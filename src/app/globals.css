@@ -2,7 +2,8 @@
 
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #000000;
+  --accent: #601B59;
 }
 
 @theme inline {
@@ -10,17 +11,109 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-inter: var(--font-inter);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: #ffffff;
+    --foreground: #000000;
+    --accent: #601B59;
   }
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-inter);
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: fit-content;
+  width: 100%;
+}
+
+.content-wrapper {
+  padding-top : 6.25rem;
+  padding-bottom : 6.25rem;
+  padding-right: 3.125rem;
+  padding-left: 3.125rem;
+  max-width: 90rem;
+  margin: 0 auto;
+  width: 100%;
+}
+
+h1 {
+  font-size: 3rem;
+  font-weight: 600;
+  line-height: 120%;
+  letter-spacing: -2%;
+}
+h2 {
+  font-size: 2.5rem;
+  font-weight: 600;
+  line-height: 120%;
+  letter-spacing: -2%;
+}
+
+p {
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 140%;
+  letter-spacing: -2%;
+}
+
+/*
+  Progressive blur overlay.
+  Blur strength increases smoothly from 0px at the side opposite to
+  --blur-direction up to ~10px at the --blur-direction edge.
+  Works by stacking 4 backdrop-blur layers; each layer is blurred more than the
+  previous one and is revealed by a mask only near the target edge, so the blurs
+  accumulate progressively (1 + 2 + 3 + 4 = 10px at that edge).
+  Place .progressive-blur (with 4 empty child divs) on top of the content to blur.
+  Set --blur-direction to any CSS gradient direction
+  (e.g. "to top", "to bottom right") — defaults to "to top".
+  Used by src/components/GradientImage.tsx.
+*/
+.progressive-blur {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.progressive-blur > div {
+  position: absolute;
+  inset: 0;
+}
+
+.progressive-blur > div:nth-child(1) {
+  -webkit-backdrop-filter: blur(1px);
+  backdrop-filter: blur(1px);
+  -webkit-mask-image: linear-gradient(var(--blur-direction, to top), transparent 0%, black 100%);
+  mask-image: linear-gradient(var(--blur-direction, to top), transparent 0%, black 100%);
+}
+
+.progressive-blur > div:nth-child(2) {
+  -webkit-backdrop-filter: blur(2px);
+  backdrop-filter: blur(2px);
+  -webkit-mask-image: linear-gradient(var(--blur-direction, to top), transparent 25%, black 100%);
+  mask-image: linear-gradient(var(--blur-direction, to top), transparent 25%, black 100%);
+}
+
+.progressive-blur > div:nth-child(3) {
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+  -webkit-mask-image: linear-gradient(var(--blur-direction, to top), transparent 50%, black 100%);
+  mask-image: linear-gradient(var(--blur-direction, to top), transparent 50%, black 100%);
+}
+
+.progressive-blur > div:nth-child(4) {
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  -webkit-mask-image: linear-gradient(var(--blur-direction, to top), transparent 75%, black 100%);
+  mask-image: linear-gradient(var(--blur-direction, to top), transparent 75%, black 100%);
 }

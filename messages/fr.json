@@ -1,0 +1,489 @@
+{
+    "home_page": {
+        "title": "Accueil",
+        "description": "Meilleure société de location de voitures au Sri Lanka",
+        "seo_title": "Accueil | Meilleure société de location de voitures au Sri Lanka",
+        "seo_description": "Meilleure société de location de voitures au Sri Lanka",
+
+        "hero_section": {
+            "title": "Votre plus beau voyage au Sri Lanka commence ici",
+            "description": "Explorez le Sri Lanka avec des voitures fiables, une réservation facile et des voyages conçus pour des aventures inoubliables."
+        },
+        "offers_section": {
+            "title": "Voyagez plus, dépensez moins",
+            "description": "Nous proposons une large gamme de voitures à louer, à des prix compétitifs et avec des options de réservation flexibles.",
+            "cta_line" : "Découvrez d'autres offres qui vous attendent",
+            "cta_button_text" : "Voir plus d'offres"
+        },
+        "fleet_section": {
+            "title" : "La voiture idéale pour chaque voyage",
+            "description" : "Choisissez parmi nos véhicules fiables et bien entretenus pour voyager confortablement à travers le Sri Lanka.",
+            "city_car": {
+                "title" : "Citadines",
+                "description": "Idéales pour deux voyageurs explorant l'île."
+            },
+            "station_wagon": {
+                "title" : "Breaks",
+                "description": "Voitures hybrides économes en carburant, parfaites pour les longs trajets avec un espace supplémentaire."
+            },
+            "suv": {
+                "title" : "SUV",
+                "description": "Explorez l'île confortablement avec des SUV intermédiaires et grands."
+            },
+            "premium": {
+                "title" : "Premium",
+                "description": "Voyagez avec style avec le constructeur de votre choix."
+            },
+            "vans": {
+                "title" : "Vans",
+                "description": "Des vans pratiques avec un espace généreux, idéals pour les groupes, les bagages et les transferts aéroport confortables."
+            },
+            "mini_vans": {
+                "title" : "Minivans",
+                "description": "Des minivans confortables offrant des sièges modulables et un espace supplémentaire pour les familles et les petits groupes."
+            }
+        },
+        "blogs_section": {
+            "title" : "Conduisez en toute confiance",
+            "description" : "Des guides utiles sur la réglementation de la conduite au Sri Lanka, l'entretien des véhicules, la sécurité routière et tout ce dont vous avez besoin pour un voyage en toute sérénité.",
+            "cta_line" : "Découvrez d'autres guides qui vous attendent",
+            "cta_button_text" : "En savoir plus"
+        }
+    },
+    "common" : {
+        "email" : "E-mail",
+        "password" : "Mot de passe",
+
+
+        "cta_continue" : "Continuer",
+        "cta_learn_more" : "En savoir plus",
+        "cta_send_message" : "Envoyer le message",
+        "message" : "Message",
+
+
+        "first_name" : "Prénom",
+        "last_name" : "Nom de famille",
+        "full_name" : "Nom complet",
+        "date_of_birth" : "Date de naissance",
+        "phone_number" : "Numéro de téléphone"
+    },
+    "navigation" : {
+        "login" : "Connexion",
+        "help" : "Aide",
+        "menu" : {
+            "button_text" : "Menu",
+            "home" : "Accueil",
+            "about" : "À propos",
+            "contact" : "Contact",
+            "work_with_us" : "Travailler avec nous",
+            "my_bookings" : "Mes réservations",
+            "fleet" : "Véhicules",
+            "business_rentals" : "Locations pour entreprises",
+            "blogs" : "Blogs",
+            "online_checkin": "Enregistrement en ligne"
+        }
+    },
+    "footer" : {
+        "title" : "Rental Cars Sri Lanka",
+        "description" : "Nous facilitons l'exploration de l'île avec des véhicules fiables, des options de location flexibles et un service convivial pour chaque voyage.",
+        "address" : "Bandaranaike International Airport, Canada Friendship Rd, Katunayake 11450, Sri Lanka",
+        "main_page": {
+            "title" : "Page principale",
+            "home" : "Accueil",
+            "reservation" : "Réservation",
+            "about" : "À propos",
+            "blogs" : "Blogs",
+            "work_with_us" : "Travailler avec nous",
+            "contact" : "Contact"
+        },
+        "legal_documents" : {
+            "title" : "Documents juridiques",
+            "legal_info" : "Informations juridiques",
+            "tos" : "Conditions générales",
+            "privacy_policy" : "Politique de confidentialité",
+            "deposit_policy" : "Politique de dépôt",
+            "damage_management_policy" : "Politique de gestion des dommages"
+        },
+        "cookies_policy" : "Politique relative aux cookies",
+        "contact_us" : "Contactez-nous"
+    },
+    "login_page": {
+        "email_page": {
+            "title" : "Connexion ou inscription",
+            "google_button" : "Continuer avec Google"
+        },
+        "password_page" : {
+            "title" : "Confirmez votre identité",
+            "description" : "Veuillez saisir votre mot de passe. Vous ne vous en souvenez pas ? <reset>Réinitialisez-le ici</reset>"
+        },
+        "reset_password" : {
+            "title" : "Réinitialiser le mot de passe",
+            "description" : "Veuillez saisir votre e-mail et nous vous enverrons un lien de récupération pour définir votre nouveau mot de passe"
+        },
+        "create_account" : {
+            "title" : "Créons votre compte",
+            "description" : "Ces informations sont requises pour la réservation.",
+            "legal_name" : {
+                "title" : "Nom légal",
+                "description" : "Assurez-vous qu'il correspond au nom figurant sur votre permis de conduire officiel"
+            },
+            "select_date" : "Sélectionnez la date",
+            "agreement": "En sélectionnant <bold>Accepter et continuer</bold>, j'accepte les <terms>Conditions générales</terms> de Rental Cars Sri Lanka et je reconnais avoir pris connaissance de la <privacy>Politique de confidentialité</privacy>.",
+            "cta_button_text" : "Accepter et continuer"
+        },
+        "online_checkin": {
+            "title" : "Enregistrement en ligne",
+            "description" : "Veuillez saisir votre numéro de réservation",
+            "booking_number" : "Numéro de réservation"
+        }
+    },
+    "business_page" : {
+        "title" : "Location de voitures pour entreprises",
+        "description" : "Meilleure société de location de voitures au Sri Lanka",
+        "seo_title" : "Location de voitures pour entreprises | Meilleure société de location de voitures au Sri Lanka",
+        "seo_description" : "Meilleure société de location de voitures au Sri Lanka",
+
+        "hero_section" : {
+            "title" : "La mobilité professionnelle, en toute simplicité.",
+            "description" : "Des voitures et des vans fiables pour les équipes, les visites clients et les déplacements professionnels quotidiens au Sri Lanka.",
+
+            "cta_button_text_for_quote" : "Obtenir un devis professionnel",
+            "cta_button_for_booking" : "Réserver un véhicule"
+        },
+
+
+        "features_section" : {
+            "title" : "Conçu pour la façon dont votre entreprise se déplace",
+            "description" : "Nous facilitons les déplacements professionnels grâce à des locations flexibles, des prix transparents et une assistance locale fiable.",
+
+            "content" : {
+                "flexible_rental_terms" : {
+                    "title" : "Conditions de location flexibles",
+                    "description" : "Louez pour une journée, une semaine ou plus, sans engager votre entreprise dans une acquisition."
+                },
+                "business_ready_rates" : {
+                    "title" : "Tarifs adaptés aux entreprises",
+                    "description" : "Des prix clairs et des devis personnalisés pour vos besoins de déplacement récurrents."
+                },
+                "dedicated_support" : {
+                    "title" : "Assistance dédiée",
+                    "description" : "Une équipe locale pour vous aider avec les réservations, les modifications et les questions sur la location."
+                },
+                "online_checkin" : {
+                    "title" : "Enregistrement en ligne",
+                    "description" : "Téléchargez votre permis de conduire avant l'arrivée pour une prise en charge plus rapide du véhicule."
+                },
+                "e_invoicing" : {
+                    "title" : "Facturation électronique",
+                    "description" : "Recevez des factures numériques claires pour vos locations, ce qui simplifie le suivi de vos dépenses professionnelles."
+                }
+            }
+        }
+
+    },
+    "contact_us_page" : {
+        "title" : "Contactez-nous",
+        "description" : "Contactez-nous pour toute question ou demande concernant nos locations de voitures pour entreprises.",
+        "seo_title" : "Contactez-nous | Meilleure société de location de voitures au Sri Lanka",
+        "seo_description" : "Meilleure société de location de voitures au Sri Lanka",
+
+        "contact_form" : {
+            "title" : "Contactez-nous",
+            "description" : "Nous sommes là pour vous aider avec votre réservation, votre véhicule ou vos projets de voyage",
+
+
+            "send_message" : "Envoyez-nous un message",
+            "booking_number" : "Référence de réservation (facultatif)",
+            "subject" : "Comment pouvons-nous vous aider ? (Objet)"
+        },
+        "contact_options" : {
+            "call_us" : "Appelez-nous",
+            "email_us" : "Écrivez-nous (réponse sous 1 jour)",
+            "visit_us" : "Rendez-nous visite",
+            "address" : "Bandaranaike International Airport, Canada Friendship Rd, Katunayake 11450, Sri Lanka",
+            "already_booked" : {
+                "title" : "Vous avez déjà une réservation ?",
+                "description" : "Trouvez des réponses et gérez votre réservation depuis votre espace client",
+                "cta_button_text" : "Accéder à l'espace client"
+            }
+        }
+    },
+    "work_with_us_page" : {
+        "title" : "Travailler avec nous",
+        "description" : "Rejoignez notre équipe et aidez-nous à simplifier les déplacements professionnels grâce à des locations flexibles, des prix transparents et une assistance locale fiable.",
+        "seo_title" : "Travailler avec nous | Meilleure société de location de voitures au Sri Lanka",
+        "seo_description" : "Meilleure société de location de voitures au Sri Lanka",
+
+        "contact_form" : {
+            "title" : "Travailler avec nous",
+            "description" : "Contactez-nous pour commencer à travailler avec Rental Cars Sri Lanka dès aujourd'hui.",
+
+            "send_message" : "Envoyez-nous un message",
+            "company_name" : "Nom de l'entreprise",
+            "company_type" : "Type d'entreprise",
+            "website" : "Site web (URL)"
+        },
+        "contact_options" : {
+            "call_us" :"Appelez-nous",
+            "email_us" : "Écrivez-nous (réponse sous 1 jour)",
+            "visit_us" :"Rendez-nous visite",
+            "address" :"Bandaranaike International Airport, Canada Friendship Rd, Katunayake 11450, Sri Lanka"
+        }
+    },
+    "request_a_quotation_page" : {
+        "title" : "Demander un devis",
+        "description" : "Obtenez un devis rapide pour les besoins de location de voitures de votre entreprise.",
+        "seo_title" : "Demander un devis | Meilleure société de location de voitures au Sri Lanka",
+        "seo_description" : "Meilleure société de location de voitures au Sri Lanka",
+
+        "contact_form" : {
+            "title" : "Demander un devis",
+            "description" : "Parlez-nous des besoins de location de votre entreprise et nous préparerons un devis sur mesure",
+            "first_step" : {
+                "title" : "Besoins de location",
+                "average_number_of_rentals" : {
+                    "title" : "Nombre moyen de locations ?",
+                    "answer_one" : "1 à 4 locations par mois",
+                    "answer_two" : "5 à 10 locations par mois",
+                    "answer_three" : "Plus de 10 locations par mois"
+                },
+                "average_rental_duration" : {
+                    "title" : "Durée moyenne de location ?",
+                    "answer_one" : "1 à 4 jours",
+                    "answer_two" : "5 à 27 jours",
+                    "answer_three" : "Plus de 28 jours"
+                },
+                "what_type_of_vehicles" : {
+                    "title" : "Quels types de véhicules louez-vous ?",
+                    "answer_one" : "Voitures",
+                    "answer_two" : "Vans",
+                    "answer_three" : "Les deux"
+                },
+                "how_many_employees" : {
+                    "title" : "Combien d'employés compte votre entreprise ?",
+                    "answer_one" : "1 à 20 personnes",
+                    "answer_two" : "20 à 50 personnes",
+                    "answer_three" : "Plus de 50 personnes"
+                },
+                "cta_button" : "Continuer"
+            },
+            "second_step" : {
+                "title" : "Informations sur l'entreprise",
+
+                "company_name" : "Nom de l'entreprise",
+                "position" : "Poste",
+                "business_phone_number" : "Numéro de téléphone professionnel"
+            }
+        }
+    
+    },
+    "reservation_page" : {
+        "title" : "Réservation",
+        "description" : "Réservez votre location de voiture en toute simplicité.",
+        "seo_title" : "Réservation | Meilleure société de location de voitures au Sri Lanka",
+        "seo_description" : "Meilleure société de location de voitures au Sri Lanka",
+
+        "filters" : {
+            "clear_all" : "Tout effacer",
+
+            "location" : {
+                "title" : "Lieu",
+
+                "airport_meet_and_greet" : "Aéroport (accueil personnalisé)",
+                "airport_outside_terminal" : "Aéroport (à l'extérieur du terminal)"
+            },
+            "transmission" : {
+                "title" : "Transmission",
+
+                "automatic" : "Automatique",
+                "manual" : "Manuelle"
+            },
+            "mileage" : {
+                "title" : "Kilométrage",
+
+                "unlimited" : "Illimité",
+                "limited" : "Limité"
+            },
+            "fuel_type" : {
+                "title" : "Type de carburant",
+
+                "petrol" : "Essence",
+                "hybrid" : "Hybride",
+                "diesel" : "Diesel",
+                "electric" : "Électrique"
+            },
+            "luggage_capacity" : {
+                "title" : "Capacité de bagages",
+                "example" : "par sac : 62 x 42 x 25 cm",
+
+                "one_bag" : "1 sac",
+                "two_bag" : "2 sacs",
+                "three_bag" : "3+ sacs"
+            },
+            "car_category" : {
+                "title" : "Catégorie de voiture",
+
+                "city_cars" : "Citadines",
+                "station_wagon" : "Breaks",
+                "suvs" : "SUV",
+                "premium" : "Premium",
+                "vans" : "Vans",
+                "minivans" : "Minivans"
+            },
+            "price_per_day" : {
+                "title" : "Prix par jour"
+            },
+            "seats" : {
+                "title" : "Places"
+            },
+            "car_specs" : {
+                "title" : "Équipements du véhicule",
+
+                "ac" : "Climatisation",
+                "bluetooth" : "Bluetooth",
+                "auto_windows" : "Vitres électriques"
+            }
+        },
+        "day" : "Jour",
+        "total" : "Total",
+        "select_vehicle" : "Sélectionner le véhicule",
+        "summary" : "Récapitulatif",
+        "recommended" : "Recommandé",
+        "continue_to_review" : "Continuer vers la vérification",
+
+        "reservation_widget" : {
+            "rental_location_and_dates" : {
+                "title" : "Lieu et dates de location",
+                "description" : "Veuillez sélectionner le lieu et les dates de location",
+                "pick_up" : "Prise en charge",
+                "drop_off" : "Restitution"
+            },
+            "vehicle" : {
+                "title" : "Véhicule",
+                "description" : "Sélectionnez le véhicule de votre choix"
+            },
+            "insuarance_and_extras" : {
+                "title" : "Assurance et options",
+                "description" : "Vous pourrez choisir l'assurance et les options après avoir sélectionné un véhicule"
+            },
+            "review" : "Vérification",
+            "reservation_form" : {
+                "type_of_vehicle" : {
+                    "title" : "Quel type de véhicule ?",
+
+                    "cars" : "Voitures",
+                    "vans" : "Vans et utilitaires"
+                },
+                "pickup_and_dropoff_location" : {
+                    "title" : "Lieu de prise en charge et de restitution",
+                    "select_location" : "Sélectionner le lieu",
+                    "same_return_location" : "Même lieu de restitution"
+                },
+                "pick_up_and_drop_off_time" : {
+                    "pick_up" : "Date et heure de prise en charge",
+                    "drop_off" : "Date et heure de restitution",
+
+                    "date" : "Sélectionner la date",
+                    "time" : "Heure"
+                },
+                "age_and_country" : {
+                    "age" : "J'ai",
+                    "country" : "Je vis en/au"
+                },
+                "search_button" : "Rechercher" 
+            }
+        },
+
+        "plans_and_extras" : {
+            "title" : "Formules et options",
+            "description" : "Choisissez la formule et les options dont vous avez besoin pour votre voyage",
+            "plans" : "Formules",
+            "included" : "Inclus",
+            "extras" : "Options"
+        },
+        "driver_details" : {
+            "title" : "Finalisez votre réservation",
+            "account_creation_prompt" : "Créez un compte ou connectez-vous",
+
+            "billing_address" : {
+                "country" : "Pays",
+                "Address" : "Adresse",
+                "Address_optional" : "Adresse 2 (facultatif)",
+                "city" : "Ville",
+                "state" : "État / Région",
+                "zip" : "Code postal",
+                "business_booking_prompt": {
+                    "title" : "S'agit-il d'une réservation professionnelle ?",
+                    "yes" : "Oui",
+                    "no" : "Non"
+                },
+                "company_name" : "Nom de l'entreprise"
+            }
+        },
+        "how_you_pay" : {
+            "title" : "Comment payez-vous ?",
+            "description" : "Vous serez redirigé vers notre passerelle de paiement sécurisée tierce pour finaliser le paiement",
+
+            "pay_in_full" : {
+                "title" : "Payer en totalité",
+                "description" : "Payez le montant total de la location maintenant"
+            },
+            "pay_partial" : {
+                "title" : "Payer partiellement",
+                "description" : "Payez un acompte maintenant, le solde à la prise en charge"
+            }
+
+        },
+        "cta_continue_to_payment" : "Continuer vers le paiement",
+        
+        "important_info" : {
+            "arrive_on_time" : {
+                "title" : "Arrivez à l'heure",
+                "description" : "Nous ne vous remettons les clés qu'à l'heure de prise en charge prévue. Nous conservons généralement votre voiture pendant une durée limitée après l'heure prévue, après quoi elle sera probablement proposée à un autre client.",
+                "pickup_time" : "Votre heure de prise en charge est <bold>{time}</bold>"
+            },
+            "bring_items" : {
+                "title" : "Ce qu'il faut apporter",
+                "description" : "Lors de la prise en charge du véhicule, vous aurez besoin de :",
+
+                "id_or_passport" : "Un passeport ou une carte d'identité nationale",
+                "idp" : "Permis de conduire international",
+                "all_drivers_licenses" : "Tous les conducteurs doivent présenter leur(s) permis de conduire",
+                "security_card" : "Une carte de crédit au nom du conducteur principal, pour le dépôt de garantie"
+            },
+            "security_deposit" : {
+                "title" : "Dépôt remboursable",
+                "description" : "Lors de la prise en charge, le conducteur principal devra disposer d'au moins <bold>{amount}</bold> sur sa carte de crédit pour le dépôt de garantie remboursable. Les espèces et les cartes de débit ne sont pas acceptées."
+            }
+        }
+    },
+    "booking_status_page" : {
+        "title" : "Réservation {status}",
+        "description" : "Votre réservation est {status}. Veuillez vérifier votre e-mail pour les détails de la réservation.",
+        "seo_title" : "Réservation {status} | Meilleure société de location de voitures au Sri Lanka",
+        "seo_description" : "Meilleure société de location de voitures au Sri Lanka",
+
+        "booking_confirmed" : {
+            "title" : "Réservation confirmée",
+            "description" : "Merci, votre réservation a été confirmée.",
+            "confirmation_email_sent" : "Votre confirmation a été envoyée à {email}",
+ 
+            "booking_reference" : {
+                "title" : "Référence de réservation"
+            },
+            "booking_details" : "Détails de la réservation",
+
+            "paid_full" : "Payé en totalité",
+            "paid_half" : "Payé à moitié",
+
+            "cta_view_booking_details" : "Voir les détails de la réservation",
+            "cta_back_to_home" : "Retour à l'accueil"
+        },
+
+        "booking_failed" : {
+            "title" : "Échec de la réservation",
+            "description" : "Désolé, votre réservation a échoué. Veuillez réessayer.",
+            "cta_back_to_home" : "Retour à l'accueil"
+        }
+    }
+}
