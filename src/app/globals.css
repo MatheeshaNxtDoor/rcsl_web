@@ -38,8 +38,8 @@ body {
 }
 
 .content-wrapper {
-  padding-top : 6.25rem;
-  padding-bottom : 6.25rem;
+  padding-top : 9.375rem;
+  padding-bottom : 9.375rem;
   padding-right: 3.125rem;
   padding-left: 3.125rem;
   max-width: 90rem;
@@ -55,6 +55,12 @@ h1 {
 }
 h2 {
   font-size: 2.5rem;
+  font-weight: 600;
+  line-height: 120%;
+  letter-spacing: -2%;
+}
+h3 {
+  font-size: 1.75rem;
   font-weight: 600;
   line-height: 120%;
   letter-spacing: -2%;

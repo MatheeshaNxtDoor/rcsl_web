@@ -10,22 +10,63 @@ with 8 direction variants:
 ```tsx
 import GradientImage from "@/components/GradientImage";
 
+// As a grid/flex cell: put the cell classes on the component itself.
+// It fills and crops to the cell — nothing needed on any parent.
+<GradientImage
+  src="/images/offers/airport-offer.jpg"
+  alt="Airport Offer"
+  direction="top-left"
+  className="col-span-3 row-span-2"
+/>
+
+// As a card with overlaid text: pass the content as children.
+// Children render above the image/blur/gradient; padding on the component
+// applies to the children while the image stays full-bleed.
+<GradientImage
+  src="/images/offers/airport-offer.jpg"
+  alt="Airport Offer"
+  direction="top-left"
+  className="col-span-3 row-span-2 p-[1.5625rem]"
+>
+  <div className="relative flex flex-col gap-[1.5625rem] z-10">
+    <h3 className="text-white">Airport Pickup Offer</h3>
+    <p className="text-white max-w-[31.25rem]">...</p>
+  </div>
+</GradientImage>
+
+// absolute: covers the nearest POSITIONED ancestor as a background layer
+// (use behind a separate z-10 content wrapper, like the hero):
 <div className="section relative">
   <div className="content-wrapper relative z-10 ..."> ...text... </div>
   <GradientImage
     src="/images/hero/hero-image-back.jpeg"
     alt="Hero Background"
-    direction="top"   // gradient & blur START at this edge: full black + 10px blur there,
-                      // fading to transparent + 0px blur at the opposite edge
+    direction="top"
     priority          // optional, forwarded to next/image
+    absolute
   />
 </div>
 ```
 
 `direction` accepts: `"top"`, `"top-right"`, `"right"`, `"bottom-right"`,
 `"bottom"`, `"bottom-left"`, `"left"`, `"top-left"` (default: `"top"`).
-The parent must be positioned (`relative`/`absolute`); the component fills it
-at `z-0`. Extra classes can be passed via `className`.
+The gradient & blur START at that edge: full black + 10px blur there, fading
+to transparent + 0px blur at the opposite edge.
+
+Sizing modes:
+- **Default (`absolute={false}`)** — root is `relative w-full h-full overflow-hidden`.
+  It fills and crops to its parent no matter what the parent's `position` is,
+  and the root itself is the containing block for the image/blur/gradient
+  layers and any `children`. The parent just needs a definite size
+  (grid cell, fixed height, aspect ratio, ...). **This is the right mode for
+  cards and grid cells.**
+- **`absolute`** — root is `absolute top-0 left-0 w-full h-full`, covering the
+  nearest positioned ancestor (`relative`/`absolute`/`fixed`/`sticky`).
+  Only for background layers behind separate content (like the hero) —
+  using it inside an unpositioned parent makes the image escape and cover
+  some ancestor further up instead of the parent you meant.
+
+Extra classes can be passed via `className`.
 
 The rest of this document explains the underlying technique for custom cases.
 

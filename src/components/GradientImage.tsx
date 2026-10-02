@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { CSSProperties } from "react";
+import { CSSProperties, ReactNode } from "react";
 
 type GradientImageDirection =
   | "top"
@@ -17,6 +17,16 @@ interface GradientImageProps {
   direction?: GradientImageDirection;
   className?: string;
   priority?: boolean;
+  /**
+   * false (default): fills its parent in normal flow and crops to it — the
+   * parent just needs a size (e.g. a grid cell, a fixed-height container).
+   * Works as a card: pass overlay content via `children`.
+   * true: absolutely positioned layer covering the nearest POSITIONED ancestor
+   * (background-layer usage behind a separate content wrapper, e.g. the hero).
+   */
+  absolute?: boolean;
+  /** Overlay content rendered above the image, blur and gradient (e.g. card text). */
+  children?: ReactNode;
 }
 
 // Gradient tint flows AWAY from the direction edge toward the opposite side.
@@ -49,10 +59,14 @@ export default function GradientImage({
   direction = "top",
   className = "",
   priority = false,
+  absolute = false,
+  children,
 }: GradientImageProps) {
   return (
     <div
-      className={`absolute top-0 left-0 w-full h-full z-0 ${className}`}
+      className={`${
+        absolute ? "absolute top-0 left-0 w-full h-full" : "relative w-full h-full"
+      } z-0 overflow-hidden ${className}`}
       style={{ "--blur-direction": blurDirections[direction] } as CSSProperties}
     >
       <Image src={src} alt={alt} fill priority={priority} className="object-cover" />
@@ -65,6 +79,8 @@ export default function GradientImage({
       </div>
       {/* Gradient tint: #000000 at 100% opacity at the direction edge -> transparent at the opposite side */}
       <div className={`absolute inset-0 from-black to-transparent ${gradientClasses[direction]}`}></div>
+      {/* Overlay content (card text, buttons...) paints above the layers */}
+      {children}
     </div>
   );
 }
