@@ -99,10 +99,9 @@
         "legal_documents" : {
             "title" : "Legal Documents",
             "legal_info" : "Legal Information",
-            "tos" : "Terms and Conditions",
+            "car_rental_agreement" : "Car Rental Agreement",
             "privacy_policy" : "Privacy Policy",
-            "deposit_policy" : "Deposit Policy",
-            "damage_management_policy" : "Damage Management Policy"
+            "deposit_policy" : "Deposit Policy"
         },
         "cookies_policy" : "Cookie Policy",
         "contact_us" : "Contact Us"
@@ -485,5 +484,10 @@
             "description" : "Sorry, your booking has failed. Please try again.",
             "cta_back_to_home" : "Back To Home"
         }
+    },
+    "cta" : {
+        "title" : "Ready to Explore Sri Lanka?",
+        "description" : "Book your perfect rental car today and start your island adventure with confidence.",
+        "cta_button_text" : "Book your vehicle"
     }
 }

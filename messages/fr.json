@@ -99,10 +99,9 @@
         "legal_documents" : {
             "title" : "Documents juridiques",
             "legal_info" : "Informations juridiques",
-            "tos" : "Conditions générales",
+            "car_rental_agreement": "Contrat de location de voiture",
             "privacy_policy" : "Politique de confidentialité",
-            "deposit_policy" : "Politique de dépôt",
-            "damage_management_policy" : "Politique de gestion des dommages"
+            "deposit_policy" : "Politique de dépôt"
         },
         "cookies_policy" : "Politique relative aux cookies",
         "contact_us" : "Contactez-nous"
@@ -485,5 +484,10 @@
             "description" : "Désolé, votre réservation a échoué. Veuillez réessayer.",
             "cta_back_to_home" : "Retour à l'accueil"
         }
+    },
+    "cta": {
+        "title": "Prêt à explorer le Sri Lanka ?",
+        "description": "Réservez votre voiture de location idéale dès aujourd’hui et commencez votre aventure sur l’île en toute sérénité.",
+        "cta_button_text": "Réserver votre véhicule"
     }
 }
