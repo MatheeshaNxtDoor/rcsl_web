@@ -80,18 +80,13 @@ p {
   letter-spacing: -2%;
 }
 
-/*
-  Progressive blur overlay.
-  Blur strength increases smoothly from 0px at the side opposite to
-  --blur-direction up to ~10px at the --blur-direction edge.
-  Works by stacking 4 backdrop-blur layers; each layer is blurred more than the
-  previous one and is revealed by a mask only near the target edge, so the blurs
-  accumulate progressively (1 + 2 + 3 + 4 = 10px at that edge).
-  Place .progressive-blur (with 4 empty child divs) on top of the content to blur.
-  Set --blur-direction to any CSS gradient direction
-  (e.g. "to top", "to bottom right") — defaults to "to top".
-  Used by src/components/GradientImage.tsx.
-*/
+.metrics-value {
+  font-size: 4rem;
+  font-weight: 600;
+  line-height: 140%;
+  letter-spacing: -2%;
+}
+
 .progressive-blur {
   position: absolute;
   inset: 0;

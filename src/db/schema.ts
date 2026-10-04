@@ -1,0 +1,207 @@
+import {
+    pgTable,
+    pgSchema,
+    uuid,
+    text,
+    timestamp,
+    date,
+    jsonb,
+    boolean,
+    numeric,
+    integer,
+    time,
+} from "drizzle-orm/pg-core";
+
+
+type LocalizedText = {
+    en: string;
+    fr: string;
+    ru: string;
+  };
+
+  
+const neonAuth = pgSchema('neon_auth');
+
+export const neonAuthUsers = neonAuth.table('user', {
+    id: uuid('id').primaryKey(),
+    email: text('email').notNull(),
+  });
+
+export const customerProfiles = pgTable("customer_profiles", {
+    id: uuid("id").defaultRandom().primaryKey(),
+
+    authUserId: text("auth_user_id").notNull().unique(),
+    hq_id: numeric("hq_id"),
+
+    firstName: text("first_name").notNull(),
+    lastName: text("last_name").notNull(),
+
+    dateOfBirth: date("date_of_birth", {
+        mode: "string",
+      }).notNull(),
+
+    phone: text("phone").notNull(),
+
+    createdAt: timestamp("created_at")
+    .defaultNow()
+    .notNull(),
+
+});
+
+export const billingAddresses = pgTable("billing_addresses", {
+    id: uuid("id").defaultRandom().primaryKey(),
+    
+    customerId: uuid("user_id").notNull().references(() => customerProfiles.id),
+
+    country: text("country").notNull(),
+    address: text("address").notNull(),
+    addressSecondary: text("address_secondary"),
+    city: text("city").notNull(),
+    state: text("state").notNull(),
+    zip: text("zip").notNull(),
+    companyName: text("company_name"),
+    hqId: text("hq_id"),
+
+    createdAt: timestamp("created_at")
+    .defaultNow()
+    .notNull(),
+
+});
+
+export const offers = pgTable("offers", {
+    id: uuid("id").defaultRandom().primaryKey(),
+
+    offerTitle: jsonb("offer_title")
+    .$type<LocalizedText>()
+    .notNull(),
+    offerDescription: jsonb("offer_description")
+    .$type<LocalizedText>()
+    .notNull(),
+
+    offerEyebrowTag: jsonb("offer_eyebrow_tag")
+    .$type<LocalizedText>()
+    .notNull(),
+    
+    offerValue: text("offer_value"),
+
+    bannerImage: text("banner_image"),
+
+    externalLink: text("external_link"),
+
+    featured: boolean("featured"),
+
+    order: numeric("order"),
+
+    startDate: timestamp("start_date")
+    .defaultNow()
+    .notNull(),
+
+    endDate: timestamp("end_date"),
+
+    createdAt: timestamp("created_at")
+    .defaultNow()
+    .notNull(),
+
+
+});
+
+export const blogs = pgTable ("blogs", {
+
+    id: uuid("id").defaultRandom().primaryKey(),
+
+    blogTitle: jsonb("blog_title")
+    .$type<LocalizedText>()
+    .notNull(),
+    blogDescription: jsonb("blog_description")
+    .$type<LocalizedText>()
+    .notNull(),
+
+    blogSlug: text("blog_slug").notNull(),
+
+    blogShortDescription: jsonb("blog_short_description")
+    .$type<LocalizedText>()
+    .notNull(),
+    category: text("category"),
+
+    hidden: boolean("hidden").default(false),
+
+    scheduledFor: timestamp("scheduled_for"),
+
+    bannerImage: text("banner_image"),
+
+    ctaLink: text("cta_link"),
+    ctaButtonText: jsonb("cta_button_text")
+    .$type<LocalizedText>()
+    .notNull(),
+
+    updatedAt: timestamp("updated_at")
+    .defaultNow()
+    .notNull(),
+
+    createdAt: timestamp("created_at")
+    .defaultNow()
+    .notNull(),
+
+
+})
+
+export const savedCarts = pgTable("saved_carts", {
+    id: uuid("id").defaultRandom().primaryKey(),
+
+    customerId: uuid("user_id").references(() => customerProfiles.id),
+
+    pickUpDate: date("pick_up_date").notNull(),
+    pickUpTime: time("pick_up_time").notNull(),
+
+    returnDate: date("return_date").notNull(),
+    returnTime: time("return_time").notNull(),
+
+    pickUpLocation: integer("pick_up_location").notNull(),
+    returnLocation: integer("return_location").notNull(),
+
+    brandId: integer("brand_id").notNull(),
+    vehicleClassId: integer("vehicle_class_id").notNull(),
+
+    couponCode: text("coupon_code"),
+    manualDiscount: numeric("manual_discount"),
+    manualDiscountIsPercentage: boolean("manual_discount_is_percentae").default(false),
+
+    createdAt: timestamp("created_at")
+        .defaultNow()
+        .notNull(),
+
+})
+
+export const cartAdditionalCharges = pgTable("cart_additional_charges", {
+    id: uuid("id").defaultRandom().primaryKey(),
+  
+    cartId: uuid("cart_id")
+      .notNull()
+      .references(() => savedCarts.id),
+  
+    additionalChargeId: integer("additional_charge_id")
+      .notNull(),
+  
+    quantity: integer("quantity")
+      .notNull()
+      .default(1),
+  });
+
+export const bookings = pgTable("bookings", {
+    id: uuid("id").defaultRandom().primaryKey(),
+
+    cartId: uuid("cart_id")
+      .notNull()
+      .references(() => savedCarts.id),
+    
+    hq_id: numeric("hq_id"),
+
+    status: text("status").default("draft"),
+
+    billingAddress: uuid("billing_address_id").references(() => billingAddresses.id),
+
+    platform: text("platform").notNull().default("rcsl_web"),
+
+    bookingNumber: text("booking_number")
+    
+})

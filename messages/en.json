@@ -48,6 +48,29 @@
             "description" : "Helpful guides covering Sri Lankan driving regulations, vehicle care, road safety, and everything you need for a smooth journey.",
             "cta_line" : "Explore more guides waiting for you",
             "cta_button_text" : "Learn More"
+        },
+        "metrics_section": {
+            "title" : "Trusted by Thousands of Travelers",
+            "description" : "From well-maintained vehicles to dependable service, our numbers reflect the confidence customers place in us every time they hit the road.",
+
+            "metric_values": {
+                "int_travellers" : {
+                    "title" : "International travelers",
+                    "value" : "50K+"
+                },
+                "coporate_clients" : {
+                    "title" : "Cooperate clients",
+                    "value" : "20K+"
+                },
+                "hotel_partners" : {
+                    "title" : "Hotel Partners",
+                    "value" : "15+"
+                },
+                "ngos" : {
+                    "title" : "Embassies, NGO & NGO international Organization",
+                    "value" : "7+"
+                }
+            }
         }
     },
     "common" : {

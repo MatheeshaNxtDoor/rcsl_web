@@ -7,6 +7,7 @@ import Offers from "@/components/sections/Home/Offers"
 import Fleet from "@/components/sections/Home/Fleet"
 import CTA from "@/components/common/CTA"
 import Footer from "@/components/common/Footer"
+import Metrics from "@/components/sections/Home/Metrics"
 
 export default async function Home() {
 
@@ -14,11 +15,11 @@ export default async function Home() {
   return (
     <>
       <Hero/>
+      <Metrics/>
       <Offers/>
       <Fleet/>
       <CTA/>
       <Footer/>
-
       </>
   );
 }

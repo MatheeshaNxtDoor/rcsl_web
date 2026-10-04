@@ -48,6 +48,29 @@
             "description" : "Des guides utiles sur la réglementation de la conduite au Sri Lanka, l'entretien des véhicules, la sécurité routière et tout ce dont vous avez besoin pour un voyage en toute sérénité.",
             "cta_line" : "Découvrez d'autres guides qui vous attendent",
             "cta_button_text" : "En savoir plus"
+        },
+        "metrics_section": {
+            "title" : "La confiance de milliers de voyageurs",
+            "description" : "Des véhicules bien entretenus à un service fiable, nos chiffres reflètent la confiance que nos clients nous accordent chaque fois qu'ils prennent la route.",
+
+            "metric_values": {
+                "int_travellers" : {
+                    "title" : "Voyageurs internationaux",
+                    "value" : "50K+"
+                },
+                "coporate_clients" : {
+                    "title" : "Clients professionnels",
+                    "value" : "20K+"
+                },
+                "hotel_partners" : {
+                    "title" : "Hôtels partenaires",
+                    "value" : "15+"
+                },
+                "ngos" : {
+                    "title" : "Ambassades, ONG et organisations internationales",
+                    "value" : "7+"
+                }
+            }
         }
     },
     "common" : {
