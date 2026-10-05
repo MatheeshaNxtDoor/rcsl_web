@@ -1,7 +1,6 @@
 import GradientImage from "@/components/common/GradientImage";
 import { getTranslations } from "next-intl/server";
 
-import Email from "@/components/sections/login/Email"
 import AuthFlow from "@/components/sections/login/Auth"
 
 export default async function Auth() {

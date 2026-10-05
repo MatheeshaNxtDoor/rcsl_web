@@ -1,7 +1,7 @@
 'use client';
 
 import {useState, useEffect, useRef, FormEvent} from 'react'
-import {useRouter} from 'next/navigation'
+import {useRouter, useSearchParams} from 'next/navigation'
 
 import {authClient} from '@/lib/auth/client';
 import {COUNTRIES, flagUrl} from '@/lib/countries';
@@ -26,6 +26,8 @@ type Step =
 export default function AuthFlow() {
 
     const router = useRouter();
+    const searchParams = useSearchParams();
+
 
     const [mode, setMode] = useState<Mode>('index');
     const [step, setStep] = useState<Step>('email');
@@ -65,6 +67,45 @@ export default function AuthFlow() {
         document.addEventListener('mousedown', handleClickOutside);
         return () => document.removeEventListener('mousedown', handleClickOutside);
     }, []);
+
+    useEffect(() => {
+        if (searchParams.get('oauth') !== 'new') {
+          return;
+        }
+      
+        let cancelled = false;
+      
+        async function loadGoogleUser() {
+          const {data, error} = await authClient.getSession();
+      
+          if (error || !data?.user || cancelled) {
+            return;
+          }
+      
+          const user = data.user;
+          const fullName = user.name?.trim() ?? '';
+      
+          const nameParts = fullName.split(/\s+/).filter(Boolean);
+      
+          const firstName = nameParts[0] ?? '';
+          const lastName = nameParts.slice(1).join(' ');
+      
+          setEmail(user.email ?? '');
+          setFirstName(firstName);
+          setLastName(lastName);
+      
+          // This is the important part:
+          setMode('sign-up');
+          setStep('profile');
+        }
+      
+        loadGoogleUser();
+      
+        return () => {
+          cancelled = true;
+        };
+      }, [searchParams]);
+      
 
     const selectedCountry = COUNTRIES.find((country) => country.code === countryIso) ?? COUNTRIES[0];
 
@@ -283,22 +324,49 @@ export default function AuthFlow() {
         clearError();
         setLoading(true);
       
-        const callbackURL = `${window.location.origin}/account`;
-        const newUserCallbackURL = `${window.location.origin}/account`;
-        const errorCallbackURL = `${window.location.origin}/auth/sign-in`;
+        const returnTo =
+          new URLSearchParams(window.location.search).get('returnTo') ||
+          '/account';
+      
+        const safeReturnTo =
+          returnTo.startsWith('/') && !returnTo.startsWith('//')
+            ? returnTo
+            : '/account';
+      
+        // Preserve the current localized auth page, for example /en/auth.
+        const newUserUrl = new URL(
+          window.location.pathname,
+          window.location.origin,
+        );
+      
+        newUserUrl.searchParams.set('oauth', 'new');
+        newUserUrl.searchParams.set('returnTo', safeReturnTo);
+      
+        const errorUrl = new URL(
+          window.location.pathname,
+          window.location.origin,
+        );
+      
+        errorUrl.searchParams.set('oauth', 'error');
       
         console.group('[Google Auth Debug]');
-        console.log('callbackURL:', callbackURL);
-        console.log('newUserCallbackURL:', newUserCallbackURL);
-        console.log('errorCallbackURL:', errorCallbackURL);
+        console.log('Existing user callback:', safeReturnTo);
+        console.log('New user callback:', newUserUrl.toString());
+        console.log('Error callback:', errorUrl.toString());
         console.groupEnd();
       
         try {
           await authClient.signIn.social({
             provider: 'google',
-            callbackURL,
-            newUserCallbackURL,
-            errorCallbackURL,
+      
+            // Existing Google user goes directly back to the original page.
+            callbackURL: `${window.location.origin}${safeReturnTo}`,
+      
+            // New Google user returns to /en/auth?oauth=new.
+            newUserCallbackURL: newUserUrl.toString(),
+      
+            // Failed/cancelled OAuth returns to the auth page.
+            errorCallbackURL: errorUrl.toString(),
           });
         } catch (error) {
           console.error('[Google Auth Debug] OAuth start failed:', error);
@@ -307,6 +375,7 @@ export default function AuthFlow() {
           setError('Unable to continue with Google.');
         }
       }
+      
       
     
     const t =  useTranslations('')
