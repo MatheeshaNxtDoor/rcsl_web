@@ -1,0 +1,603 @@
+'use client';
+
+import {useState, useEffect, useRef, FormEvent} from 'react'
+import {useRouter} from 'next/navigation'
+
+import {authClient} from '@/lib/auth/client';
+import {COUNTRIES, flagUrl} from '@/lib/countries';
+import Image from "next/image";
+import { useTranslations } from 'next-intl';
+
+import Button from "@/components/common/Button";
+import IconButton from "@/components/common/IconButton"
+import DatePicker from "@/components/common/DatePicker";
+
+
+
+type Mode = 'index' | 'sign-in' | 'sign-up';
+
+type Step =
+    | 'email'
+    | 'password'
+    | 'create-password'
+    | 'otp'
+    | 'profile';
+
+export default function AuthFlow() {
+
+    const router = useRouter();
+
+    const [mode, setMode] = useState<Mode>('index');
+    const [step, setStep] = useState<Step>('email');
+
+    const [email, setEmail] = useState('');
+    const [password, setPassword] = useState('');
+    const [confirmPassword, setConfirmPassword] = useState('');
+    const [otp, setOtp] = useState('');
+  
+    const [firstName, setFirstName] = useState('');
+    const [lastName, setLastName] = useState('');
+    const [dateOfBirth, setDateOfBirth] = useState('')
+    const [phone, setPhone] = useState('');
+  
+    const [error, setError] = useState('');
+    const [loading, setLoading] = useState(false);
+    const [resendCooldown, setResendCooldown] = useState(0);
+
+    const [countryIso, setCountryIso] = useState('lk');
+    const [countryPickerOpen, setCountryPickerOpen] = useState(false);
+    const [countryQuery, setCountryQuery] = useState('');
+    const countryPickerRef = useRef<HTMLDivElement>(null);
+
+    useEffect(() => {
+        if (resendCooldown <= 0) return;
+        const timer = setTimeout(() => setResendCooldown((s) => s - 1), 1000);
+        return () => clearTimeout(timer);
+    }, [resendCooldown]);
+
+    useEffect(() => {
+        function handleClickOutside(event: MouseEvent) {
+            if (countryPickerRef.current && !countryPickerRef.current.contains(event.target as Node)) {
+                setCountryPickerOpen(false);
+            }
+        }
+
+        document.addEventListener('mousedown', handleClickOutside);
+        return () => document.removeEventListener('mousedown', handleClickOutside);
+    }, []);
+
+    const selectedCountry = COUNTRIES.find((country) => country.code === countryIso) ?? COUNTRIES[0];
+
+    const normalizedQuery = countryQuery.trim().toLowerCase();
+    const filteredCountries = normalizedQuery
+        ? COUNTRIES.filter((country) =>
+            country.name.toLowerCase().includes(normalizedQuery) ||
+            country.dial.includes(normalizedQuery) ||
+            country.code.includes(normalizedQuery))
+        : COUNTRIES;
+
+    function clearError() {
+        setError('');
+      }
+    
+    function switchMode(nextMode: Mode) {
+        setMode(nextMode);
+        setStep('password');
+        clearError();
+      }
+
+    async function handleEmailSubmit(event: FormEvent<HTMLFormElement>) {
+        event.preventDefault();
+        clearError();
+    
+        const normalizedEmail = email.trim().toLowerCase();
+    
+        if (!normalizedEmail) {
+          setError('Enter your email address.');
+          return;
+        }
+    
+        setEmail(normalizedEmail);
+        const response = await fetch('/api/auth/check-email', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+              email,
+            }),
+          });
+          
+          const result = await response.json();
+          
+          if (result.exists) {
+            // Existing account
+            setMode('sign-in')
+            setStep('password');
+          } else {
+            // New account
+            setMode('sign-up')
+            setStep('create-password');
+          }
+    }
+
+    async function handleSignIn(event: FormEvent<HTMLFormElement>) {
+        event.preventDefault();
+        clearError();
+        setLoading(true);
+    
+        const {error} = await authClient.signIn.email({
+          email,
+          password,
+        });
+    
+        setLoading(false);
+    
+        if (error) {
+          setError(
+            error.message || 'Unable to sign in with those credentials.',
+          );
+          return;
+        }
+    
+        router.push('/account');
+        router.refresh();
+    }
+
+    async function handleSignUp(event: FormEvent<HTMLFormElement>) {
+        event.preventDefault();
+        clearError();
+
+        console.log('[AuthFlow] handleSignUp triggered', {email, passwordLength: password.length, confirmPasswordLength: confirmPassword.length});
+
+        if (password.length < 8) {
+          console.warn('[AuthFlow] Validation failed: password shorter than 8 characters');
+          setError('Password must contain at least 8 characters.');
+          return;
+        }
+
+        if (password !== confirmPassword) {
+          console.warn('[AuthFlow] Validation failed: passwords do not match');
+          setError('Passwords do not match.');
+          return;
+        }
+
+        setLoading(true);
+
+        const {error} = await authClient.signUp.email({
+          email,
+          password,
+
+          // Neon requires a name during signup.
+          // It can be updated after OTP verification.
+          name: email.split('@')[0],
+        });
+
+        setLoading(false);
+
+        if (error) {
+          console.error('[AuthFlow] signUp.email failed:', error);
+          setError(error.message || 'Unable to create your account.');
+          return;
+        }
+
+        console.log('[AuthFlow] signUp.email succeeded, moving to OTP step');
+
+        // If “Verify at sign-up” and “Verification code” are enabled
+        // in Neon Console, Neon sends the OTP automatically.
+        setResendCooldown(60);
+        setStep('otp');
+    }
+
+    async function handleOtpResend() {
+        clearError();
+        setLoading(true);
+
+        const {error: authError} = await authClient.emailOtp.sendVerificationOtp({
+            email,
+            type: 'email-verification',
+          });
+          setLoading(false);
+
+          if (authError) {
+            setError(authError.message || t('login_page.account_verification.resend_failed'));
+            return;
+          }
+
+          setResendCooldown(60);
+    }
+
+    async function handleOtpSubmit(event: FormEvent<HTMLFormElement>) {
+        event.preventDefault();
+        clearError();
+        setLoading(true);
+    
+        const {error} = await authClient.emailOtp.verifyEmail({
+          email,
+          otp,
+        });
+    
+        setLoading(false);
+    
+        if (error) {
+          setError(error.message || 'The verification code is invalid.');
+          return;
+        }
+    
+        setStep('profile');
+      }
+
+    async function handleProfileSubmit(event: FormEvent<HTMLFormElement>) {
+        event.preventDefault();
+        clearError();
+
+        if (!dateOfBirth) {
+          setError(t('login_page.create_account.select_date'));
+          return;
+        }
+
+        setLoading(true);
+    
+        const fullName = `${firstName.trim()} ${lastName.trim()}`.trim();
+    
+        // Neon supports updating standard user fields such as name.
+        const {error: userError} = await authClient.updateUser({
+          name: fullName,
+        });
+    
+        if (userError) {
+          setLoading(false);
+          setError(userError.message || 'Unable to update your profile.');
+          return;
+        }
+    
+        // Save the phone number in your own profile table.
+        const profileResponse = await fetch('/api/auth/complete-profile', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            firstName,
+            lastName,
+            dateOfBirth,
+            phone: `${selectedCountry.dial}${phone}`,
+          }),
+        });
+
+        const result = await profileResponse.json();
+    
+        setLoading(false);
+    
+        if (!profileResponse.ok) {
+            setError(result.error ?? 'Unable to save your profile.');
+            return;
+          }
+    
+        router.push('/account');
+        router.refresh();
+      }
+
+
+      async function handleGoogleSignIn() {
+        clearError();
+        setLoading(true);
+      
+        const callbackURL = `${window.location.origin}/account`;
+        const newUserCallbackURL = `${window.location.origin}/account`;
+        const errorCallbackURL = `${window.location.origin}/auth/sign-in`;
+      
+        console.group('[Google Auth Debug]');
+        console.log('callbackURL:', callbackURL);
+        console.log('newUserCallbackURL:', newUserCallbackURL);
+        console.log('errorCallbackURL:', errorCallbackURL);
+        console.groupEnd();
+      
+        try {
+          await authClient.signIn.social({
+            provider: 'google',
+            callbackURL,
+            newUserCallbackURL,
+            errorCallbackURL,
+          });
+        } catch (error) {
+          console.error('[Google Auth Debug] OAuth start failed:', error);
+      
+          setLoading(false);
+          setError('Unable to continue with Google.');
+        }
+      }
+      
+    
+    const t =  useTranslations('')
+
+
+
+    return (
+        <div className="w-fit-content h-fit-content flex flex-col justify-center items-top relative">
+            <div className="flex flex-col justify-center items-center relative pb-[0.625rem]">
+                            <Image
+                              src="/images/common/logo.png"
+                              alt="Rental Cars Sri Lanka Logo"
+                              width={91}
+                              height={63}
+                              className="w-[6.6875rem] h-auto object-contain"
+                            />
+            </div>
+
+
+
+            {error && (
+                <p className="text-center text-red-600 pb-[0.625rem]">{error}</p>
+            )}
+
+            {step === 'email' && (
+                <>
+                    <form onSubmit={handleEmailSubmit} className="gap-[0.9375rem] relative flex flex-col items-center justify-center">
+                        <h3 className="text-center text-black">{t("login_page.email_page.title")}</h3>
+                            <label className='block relative relative pt-[0.9375rem]'>
+                                {/*<span className="mb-1 block text-[1rem]"> Email Address</span>*/}
+                                <input type="email"
+                                value={email}
+                                onChange={(event) => setEmail(event.target.value)}
+                                required
+                                autoComplete="email"
+                                placeholder={t('common.email')}
+                                className="w-[21.875rem] relative h-[2.625rem] p-[0.625rem] rounded-[0.3125rem] border border-[#D9D9D9]"
+                                />
+                            </label>
+                            <Button variant="primary" className="!w-full !max-w-[21.875rem]" type="submit">{t('common.cta_continue')}</Button>
+
+                            <div className="max-w-[21.875rem] w-full relative flex flex-row items-center justify-center gap-[0.625rem]">
+                                <div className="w-full h-[0.0625rem] bg-[#D9D9D9]"></div>
+                                <p className="text-black !font-medium">Or</p>
+                                <div className="w-full h-[0.0625rem] bg-[#D9D9D9]"></div>
+                            </div>
+                            <IconButton
+                                icon="/images/common/google.png"
+                                iconAlt="Google"
+                                onClick={handleGoogleSignIn}
+                                disabled={loading}
+                                className="!w-full !max-w-[21.875rem]"
+                                >
+                                {loading ? "Connecting..." :  t('login_page.email_page.google_button')}
+                            </IconButton>
+
+                    </form>
+                </>
+            )}
+
+            {step === 'password' && mode === 'sign-in' && (
+                <>
+                <form onSubmit={handleSignIn} className="gap-[0.9375rem] relative flex flex-col items-center justify-center">
+                    <h3 className="text-center text-black">{t("login_page.password_page.title")}</h3>
+                    <p className="text-center text-black">{t("login_page.password_page.description")}</p>
+                        <label className='block relative relative pt-[0.9375rem]'>
+                            {/*<span className="mb-1 block text-[1rem]"> Email Address</span>*/}
+                            <input type="password"
+                            value={password}
+                            onChange={(event) => setPassword(event.target.value)}
+                            required
+                            autoComplete="current-password"
+                            placeholder={t('common.password')}
+                            className="w-[21.875rem] relative h-[2.625rem] p-[0.625rem] rounded-[0.3125rem] border border-[#D9D9D9]"
+                            />
+                        </label>
+                        <Button variant="primary" className="!w-full !max-w-[21.875rem]" type="submit">{t('common.cta_continue')}</Button>
+
+                </form>
+            </>
+            )}
+
+            {step === 'create-password' && mode === 'sign-up' && (
+                <>
+                <form onSubmit={handleSignUp} className="gap-[0.9375rem] relative flex flex-col items-center justify-center">
+                    <h3 className="text-center text-black">{t("login_page.create_password.title")}</h3>
+                    <p className="text-center text-black">{t("login_page.create_password.description")}</p>
+                        <label className='block relative relative pt-[0.9375rem]'>
+                            {/*<span className="mb-1 block text-[1rem]"> Email Address</span>*/}
+                            <input type="password"
+                            value={password}
+                            onChange={(event) => setPassword(event.target.value)}
+                            required
+                            autoComplete="new-password"
+                            placeholder={t('common.password')}
+                            className="w-[21.875rem] relative h-[2.625rem] p-[0.625rem] rounded-[0.3125rem] border border-[#D9D9D9]"
+                            />
+                        </label>
+                        <label className='block relative relative pt-[0.9375rem]'>
+                            {/*<span className="mb-1 block text-[1rem]"> Email Address</span>*/}
+                            <input type="password"
+                            value={confirmPassword}
+                            onChange={(event) => setConfirmPassword(event.target.value)}
+                            required
+                            autoComplete="new-password"
+                            placeholder={t('login_page.create_password.confirm_password')}
+                            className="w-[21.875rem] relative h-[2.625rem] p-[0.625rem] rounded-[0.3125rem] border border-[#D9D9D9]"
+                            />
+                        </label>
+                        <Button variant="primary" className="!w-full !max-w-[21.875rem]" type="submit">{t('common.cta_continue')}</Button>
+
+                </form>
+            </>
+            )}
+
+            {step === 'otp' && mode === 'sign-up' && (
+                <>
+                <form onSubmit={handleOtpSubmit} className="gap-[0.9375rem] relative flex flex-col items-center justify-center">
+                    <h3 className="text-center text-black">{t("login_page.account_verification.title")}</h3>
+                    <p className="text-center text-black max-w-[21rem]">{t("login_page.account_verification.description", {email})}</p>
+                        <label className='block relative relative pt-[0.9375rem]'>
+                            {/*<span className="mb-1 block text-[1rem]"> Email Address</span>*/}
+                            <input type="text"
+                            value={otp}
+                            onChange={(event) => setOtp(event.target.value)}
+                            required
+                            inputMode="numeric"
+                            pattern="[0-9]*"
+                            maxLength={6}
+                            autoComplete="one-time-code"
+                            placeholder={t('login_page.account_verification.otp_code')}
+                            className="w-[21.875rem] relative h-[2.625rem] p-[0.625rem] rounded-[0.3125rem] border border-[#D9D9D9]"
+                            />
+                        </label>
+                        <Button variant="primary" className="!w-full !max-w-[21.875rem]" type="submit">{t('common.cta_continue')}</Button>
+
+                        <p className="text-center text-black">
+                            {t.rich('login_page.account_verification.resend_otp', {
+                                resend_trigger: (chunks) => (
+                                    <button
+                                        type="button"
+                                        onClick={handleOtpResend}
+                                        disabled={loading || resendCooldown > 0}
+                                        className="underline font-medium disabled:no-underline disabled:opacity-50 disabled:cursor-not-allowed"
+                                    >
+                                        {chunks}
+                                    </button>
+                                ),
+                            })}
+                        </p>
+                        {resendCooldown > 0 && (
+                            <p className="text-center text-black text-sm opacity-60">
+                                {t('login_page.account_verification.resend_cooldown', {seconds: resendCooldown})}
+                            </p>
+                        )}
+
+                </form>
+            </>
+            )}
+            {step === 'profile' && mode === 'sign-up' && (
+                <>
+                <form onSubmit={handleProfileSubmit} className="gap-[0.9375rem] relative flex flex-col items-center justify-center">
+                    <h3 className="text-center text-black">{t("login_page.create_account.title")}</h3>
+                    <p className="text-center text-black">{t("login_page.create_account.description")}</p>
+                    <div className="relative flex flex-col items-center-justify-center gap-[0.6rem] mt-[1rem]">
+                        <p className="text-black !font-medium !text-[1.125rem]">{t('login_page.create_account.legal_name.title')}</p>
+                        <div className="flex flex-col gap-[0.625rem] justify-center items-center">
+                            <label className='block relative relative'>
+                                <input type="text"
+                                value={firstName}
+                                onChange={(event) => setFirstName(event.target.value)}
+                                required
+                                autoComplete="given-name"
+                                placeholder={t('common.first_name')}
+                                className="w-[21.875rem] relative h-[2.625rem] p-[0.625rem] rounded-[0.3125rem] border border-[#D9D9D9]"
+                                />
+                            </label>
+                            <label className='block relative relative'>
+                                <input type="text"
+                                value={lastName}
+                                onChange={(event) => setLastName(event.target.value)}
+                                required
+                                autoComplete="family-name"
+                                placeholder={t('common.last_name')}
+                                className="w-[21.875rem] relative h-[2.625rem] p-[0.625rem] rounded-[0.3125rem] border border-[#D9D9D9]"
+                                />
+                            </label>
+                        </div>
+                        <p className="text-black relative w-full max-w-[21rem] !text-[0.95rem]">{t('login_page.create_account.legal_name.description')}</p>
+                        <p className="text-black !font-medium !text-[1.125rem] mt-[0.625rem]">{t('common.date_of_birth')}</p>
+                        <div className="flex flex-col gap-[0.625rem] justify-center items-center">
+                        <DatePicker
+                            value={dateOfBirth}
+                            onChange={setDateOfBirth}
+                            min="1900-01-01"
+                            max={new Date().toLocaleDateString('en-CA')}
+                            placeholder={t('login_page.create_account.select_date')}
+                            className="w-[21.875rem]"
+                        />
+
+                        </div>
+                        <p className="text-black !font-medium !text-[1.125rem] mt-[0.95rem]">{t('common.phone_number')}</p>
+                        <div className="flex flex-row gap-[0.625rem] w-[21.875rem]">
+                            <div className="relative shrink-0" ref={countryPickerRef}>
+                                <button
+                                    type="button"
+                                    onClick={() => {
+                                        setCountryPickerOpen((open) => !open);
+                                        setCountryQuery('');
+                                    }}
+                                    aria-haspopup="listbox"
+                                    aria-expanded={countryPickerOpen}
+                                    className="flex items-center gap-[0.375rem] h-[2.625rem] px-[0.625rem] rounded-[0.3125rem] border border-[#D9D9D9] bg-white"
+                                >
+                                    <img
+                                        src={flagUrl(selectedCountry.code, 40)}
+                                        srcSet={`${flagUrl(selectedCountry.code, 80)} 2x`}
+                                        alt={selectedCountry.name}
+                                        className="w-[1.25rem] h-[0.9375rem] object-cover rounded-[0.125rem]"
+                                    />
+                                    <span className="text-black">{selectedCountry.dial}</span>
+                                    <svg
+                                        viewBox="0 0 12 12"
+                                        fill="none"
+                                        className={`w-[0.75rem] h-[0.75rem] text-black transition-transform ${countryPickerOpen ? 'rotate-180' : ''}`}
+                                    >
+                                        <path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                                    </svg>
+                                </button>
+                                {countryPickerOpen && (
+                                    <div
+                                        role="listbox"
+                                        className="absolute left-0 z-20 mt-[0.25rem] w-[16rem] max-h-[15rem] overflow-y-auto rounded-[0.3125rem] border border-[#D9D9D9] bg-white shadow-[0_0.5rem_1.5rem_rgba(0,0,0,0.12)]"
+                                    >
+                                        <div className="sticky top-0 bg-white p-[0.5rem] border-b border-[#D9D9D9]">
+                                            <input
+                                                type="text"
+                                                value={countryQuery}
+                                                onChange={(event) => setCountryQuery(event.target.value)}
+                                                placeholder={t('common.search_country')}
+                                                className="w-full h-[2.25rem] px-[0.625rem] rounded-[0.3125rem] border border-[#D9D9D9]"
+                                            />
+                                        </div>
+                                        {filteredCountries.length === 0 && (
+                                            <p className="px-[0.75rem] py-[0.75rem] text-black opacity-60">{t('common.no_countries_found')}</p>
+                                        )}
+                                        {filteredCountries.map((country) => (
+                                            <button
+                                                key={country.code}
+                                                type="button"
+                                                role="option"
+                                                aria-selected={country.code === countryIso}
+                                                onClick={() => {
+                                                    setCountryIso(country.code);
+                                                    setCountryPickerOpen(false);
+                                                    setCountryQuery('');
+                                                }}
+                                                className={`flex w-full items-center gap-[0.625rem] px-[0.75rem] py-[0.5rem] text-left hover:bg-[#F5F5F5] ${country.code === countryIso ? 'bg-[#F0F0F0]' : 'bg-white'}`}
+                                            >
+                                                <img
+                                                    src={flagUrl(country.code, 40)}
+                                                    srcSet={`${flagUrl(country.code, 80)} 2x`}
+                                                    alt={country.name}
+                                                    loading="lazy"
+                                                    className="w-[1.25rem] h-[0.9375rem] object-cover rounded-[0.125rem]"
+                                                />
+                                                <span className="flex-1 text-black">{country.name}</span>
+                                                <span className="text-black opacity-60">{country.dial}</span>
+                                            </button>
+                                        ))}
+                                    </div>
+                                )}
+                            </div>
+                            <input
+                                type="tel"
+                                value={phone}
+                                onChange={(event) => setPhone(event.target.value.replace(/[^\d]/g, ''))}
+                                required
+                                inputMode="tel"
+                                autoComplete="tel-national"
+                                placeholder={t('common.phone_number')}
+                                className="flex-1 min-w-0 h-[2.625rem] p-[0.625rem] rounded-[0.3125rem] border border-[#D9D9D9]"
+                            />
+                        </div>
+                        <Button variant="primary" className="!w-full !max-w-[21.875rem]" type="submit">{t('common.cta_continue')}</Button>
+                    </div>
+
+                </form>
+            </>
+            )}
+
+        </div>
+    )
+}

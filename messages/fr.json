@@ -88,7 +88,9 @@
         "last_name" : "Nom de famille",
         "full_name" : "Nom complet",
         "date_of_birth" : "Date de naissance",
-        "phone_number" : "Numéro de téléphone"
+        "phone_number" : "Numéro de téléphone",
+        "search_country" : "Rechercher un pays",
+        "no_countries_found" : "Aucun pays trouvé"
     },
     "navigation" : {
         "login" : "Connexion",
@@ -141,6 +143,21 @@
         "reset_password" : {
             "title" : "Réinitialiser le mot de passe",
             "description" : "Veuillez saisir votre e-mail et nous vous enverrons un lien de récupération pour définir votre nouveau mot de passe"
+        },
+        "create_password" : {
+            "title" : "Créez votre mot de passe",
+            "description" : "Veuillez saisir un mot de passe sécurisé pour continuer la création du compte",
+            "password" : "Mot de passe",
+            "confirm_password" : "Confirmer le mot de passe",
+            "cta_button" : "Continuer"
+        },
+        "account_verification" : {
+            "title" : "Procédons à votre vérification",
+            "description" : "Nous avons envoyé un code de vérification à 6 chiffres à {email}. Veuillez le saisir ci-dessous. Vérifiez vos courriers indésirables si vous ne le trouvez pas",
+            "otp_code" : "Code OTP à 6 chiffres",
+            "resend_otp" : "Vous n'avez pas reçu l'OTP ? <resend_trigger> Renvoyer l'OTP </resend_trigger>",
+            "resend_cooldown" : "Renvoi disponible dans {seconds} s",
+            "resend_failed" : "Impossible de renvoyer le code de vérification."
         },
         "create_account" : {
             "title" : "Créons votre compte",

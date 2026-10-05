@@ -88,7 +88,9 @@
         "last_name" : "Last Name",
         "full_name" : "Full Name",
         "date_of_birth" : "Date Of Birth",
-        "phone_number" : "Phone Number"
+        "phone_number" : "Phone Number",
+        "search_country" : "Search countries",
+        "no_countries_found" : "No countries found"
     },
     "navigation" : {
         "login" : "Login",
@@ -136,11 +138,26 @@
         },
         "password_page" : {
             "title" : "Confirm It's You",
-            "description" : "Please enter your password. Dont Remember? <reset>Reset Here</reset>"
+            "description" : "Please enter your password. Dont Remember? Reset Here"
         },
         "reset_password" : {
             "title" : "Reset Password",
             "description" : "Please enter your email, then we will send you a recovery link to set your new password"
+        },
+        "create_password" : {
+            "title" : "Create your Password",
+            "description" : "Please enter a secure password to continue with Account Creation",
+            "password" : "Password",
+            "confirm_password" : "Confirm Password",
+            "cta_button" : "Continue"
+        },
+        "account_verification" : {
+            "title" : "Let's get you verified",
+            "description" : "We sent a 6 Digit Verification Code to {email}. Please enter it below. Check your spam box if you can't find it",
+            "otp_code" : "6 Digit OTP Code",
+            "resend_otp" : "Didn't get the OTP? <resend_trigger> Resend OTP </resend_trigger>",
+            "resend_cooldown" : "Resend available in {seconds}s",
+            "resend_failed" : "Unable to resend the verification code."
         },
         "create_account" : {
             "title" : "Let's create your account",
