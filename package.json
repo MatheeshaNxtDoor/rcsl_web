@@ -14,6 +14,7 @@
     "@neondatabase/serverless": "^1.2.0",
     "dotenv": "^18.0.5",
     "drizzle-orm": "^1.0.0-rc.5-ab785fc",
+    "lucide-react": "^1.52.0",
     "next": "^16.3.7",
     "next-intl": "^4.14.8",
     "react": "^19.2.8",
