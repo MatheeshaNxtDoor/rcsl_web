@@ -22,8 +22,8 @@ export default async function Home() {
   return (
     <>
       <Hero/>
-      <Metrics/>
       <Offers/>
+      <Metrics/>
       <Fleet/>
       <CTA/>
       <Footer/>  
