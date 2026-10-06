@@ -10,7 +10,6 @@ import CTA from "@/components/common/CTA"
 import Footer from "@/components/common/Footer"
 import Metrics from "@/components/sections/Home/Metrics"
 
-import CustomerProfileSection from "@/components/CustomerLookup"
 
 
 
