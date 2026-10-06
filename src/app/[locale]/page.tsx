@@ -26,8 +26,7 @@ export default async function Home() {
       <Offers/>
       <Fleet/>
       <CTA/>
-      <Footer/>
-      <CustomerProfileSection/>     
+      <Footer/>  
       </>
   );
 }

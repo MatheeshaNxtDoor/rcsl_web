@@ -229,6 +229,7 @@ function LocationSelect({
         value={value}
         onChange={(event) => onChange(event.target.value)}
         className={NATIVE_INPUT}
+        required
       >
         <option value="">{placeholder}</option>
         {locations.map((location) => (
