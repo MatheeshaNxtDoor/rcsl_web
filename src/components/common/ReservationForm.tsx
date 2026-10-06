@@ -93,10 +93,11 @@ export default function ReservationEngine({ locations }: ReservationEngineProps)
 
     params.set('pick_up_date', pickupDate);
     params.set('drop_off_date', dropoffDate);
-    params.set('pick_up_time', pickupTime);
-    params.set('drop_off_time', dropoffTime);
     params.set('driver_age', driverAge);
     params.set('driver_live_in_country', driverLiveInCountry);
+
+    params.set('pick_up_time', pickupTime.includes(':') ? `${pickupTime}:00` : pickupTime);
+    params.set('drop_off_time', dropoffTime.includes(':') ? `${dropoffTime}:00` : dropoffTime);
 
     router.push(`/reserve?${params.toString()}`);
   }
