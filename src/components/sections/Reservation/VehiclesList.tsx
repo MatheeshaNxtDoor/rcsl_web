@@ -56,15 +56,30 @@ export default function VehiclesList({
     const t = useTranslations('')
 
     if (loading) {
-        return <p>Loading vehicles...</p>;
+        return <div className="relative h-[45.25rem] flex flex-col items-center justify-center gap-[0.625rem]">
+            <div className="relative max-w-[40rem] flex flex-col items-center justify-center gap-[0.625rem]">
+            <h2>{t('reservation_page.page_loading.title')}</h2>
+            <p className="text-center">{t('reservation_page.page_loading.description')}</p>
+            </div>
+        </div>;
     }
 
     if (error) {
-        return <p>{error}</p>;
+        return <div className="relative h-[45.25rem] flex flex-col items-center justify-center gap-[0.625rem]">
+            <div className="relative max-w-[40rem] flex flex-col items-center justify-center gap-[0.625rem]">
+            <h2>{t('reservation_page.page_error.title')}</h2>
+            <p className="text-center">{t('reservation_page.page_error.description')}</p>
+            </div>
+        </div>;
     }
 
     if (vehicles.length == 0) {
-        return <div></div>;
+        return <div className="relative h-[45.25rem] flex flex-col items-center justify-center gap-[0.625rem]">
+            <div className="relative max-w-[40rem] flex flex-col items-center justify-center gap-[0.625rem]">
+            <h2>{t('reservation_page.page_not_found.title')}</h2>
+            <p className="text-center">{t('reservation_page.page_not_found.description')}</p>
+            </div>
+        </div>;
     }
 
     return (

@@ -124,7 +124,7 @@ export default function ReservationFlow() {
               }
       
             setVehicles(data.vehicles ?? []);
-          } catch (error) {
+             } catch (error) {
             console.error(error);
             setError("Could not load vehicles");
           } finally {

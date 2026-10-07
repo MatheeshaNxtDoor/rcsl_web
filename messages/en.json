@@ -407,6 +407,21 @@
             "minimum_age" : "Minimum Age"
         },
 
+        "page_loading" : {
+            "title" : "Finding Available Vehicles!",
+            "description" : "Hang Tight! We are searching best deals for you!"
+        },
+
+        "page_error" : {
+            "title" : "Something Went Wrong!",
+            "description" : "Something went wrong while searching for cars. Please adjust your dates, location, or vehicle preferences and try again."
+        },
+
+        "page_not_found" : {
+            "title" : "No vehicles available",
+            "description" : "We couldn’t find any vehicles matching your search. Try changing your dates, pickup location, or vehicle preferences to see more options."
+        },
+
 
         "day" : "Day",
         "total" : "Total",

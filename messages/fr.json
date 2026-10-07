@@ -407,6 +407,21 @@
             "minimum_age" : "Âge minimum"
         },
 
+        "page_loading" : {
+            "title" : "Recherche de véhicules disponibles !",
+            "description" : "Patientez ! Nous recherchons les meilleures offres pour vous !"
+        },
+
+        "page_error" : {
+            "title" : "Une erreur est survenue !",
+            "description" : "Une erreur est survenue lors de la recherche de voitures. Veuillez ajuster vos dates, votre lieu ou vos préférences de véhicule et réessayer."
+        },
+
+        "page_not_found" : {
+            "title" : "Aucun véhicule disponible",
+            "description" : "Nous n'avons trouvé aucun véhicule correspondant à votre recherche. Essayez de modifier vos dates, votre lieu de prise en charge ou vos préférences de véhicule pour voir plus d'options."
+        },
+
         "day" : "Jour",
         "total" : "Total",
         "select_vehicle" : "Choisir",
