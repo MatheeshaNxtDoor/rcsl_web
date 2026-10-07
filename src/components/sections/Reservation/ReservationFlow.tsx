@@ -91,7 +91,7 @@ export default function ReservationFlow() {
             setLoading(true);
             setError("");
       
-            const response = await fetch("/api/vehicles", {
+            const response = await fetch("https://rcsl-web.vercel.app/api/vehicles", {
               method: "POST",
               headers: {
                 "Content-Type": "application/json",
