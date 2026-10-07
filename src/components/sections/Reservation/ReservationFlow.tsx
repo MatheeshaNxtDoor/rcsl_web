@@ -6,7 +6,6 @@ import {useState, useEffect, useMemo} from 'react'
 import FiltersCard from "./FiltersCard"
 import VehiclesCategory from './VehiclesCategory';
 import VehiclesList from './VehiclesList'
-import { getVehiclesAction } from '@/lib/hq-api/get-vehicles-action'
 
 type Step = 
     | 'date-selection'
@@ -92,16 +91,39 @@ export default function ReservationFlow() {
             setLoading(true);
             setError("");
       
-            const vehicles = await getVehiclesAction({
-              pickUpDate: pickUpDate,
-              dropOffDate: dropOffDate,
-              pickUpTime: toHoursAndMinutes(pickUpTime),
-              dropOffTime: toHoursAndMinutes(dropOffTime),
-              pickUpLocation: pickUpLocation,
-              dropOffLocation: dropOffLocation,
+            const response = await fetch("/api/vehicles", {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+              },
+              body: JSON.stringify({
+                pick_up_date: pickUpDate,
+                drop_off_date: dropOffDate,
+                pick_up_time: toHoursAndMinutes(pickUpTime),
+                drop_off_time: toHoursAndMinutes(dropOffTime),
+                pick_up_location: pickUpLocation,
+                drop_off_location: dropOffLocation,
+              }),
             });
 
-            setVehicles(vehicles);
+      
+            const data = await response.json();
+      
+            if (!response.ok) {
+                console.error("Vehicles API failed:", {
+                  status: response.status,
+                  statusText: response.statusText,
+                  response: data,
+                });
+              
+                throw new Error(
+                  data.error ||
+                    data.message ||
+                    `Vehicles API returned ${response.status}`,
+                );
+              }
+      
+            setVehicles(data.vehicles ?? []);
              } catch (error) {
             console.error(error);
             setError("Could not load vehicles");
