@@ -74,6 +74,12 @@ export default function ReservationFlow() {
       () => searchParams.get("driver_age") ?? ""
     )
 
+    const sameReturnLocation =
+      searchParams.get("same_return_location") === "true";
+    const effectiveDropOffLocation = sameReturnLocation
+      ? pickUpLocation
+      : dropOffLocation;
+
     const [selectedVehicle, setSelectedVehicle] =
       useState<Vehicle | null>(null);
 
@@ -102,7 +108,7 @@ export default function ReservationFlow() {
                 pick_up_time: toHoursAndMinutes(pickUpTime),
                 drop_off_time: toHoursAndMinutes(dropOffTime),
                 pick_up_location: pickUpLocation,
-                drop_off_location: dropOffLocation,
+                drop_off_location: effectiveDropOffLocation,
               }),
             });
 
@@ -134,7 +140,7 @@ export default function ReservationFlow() {
       
         if (
           pickUpLocation &&
-          dropOffLocation &&
+          effectiveDropOffLocation &&
           pickUpDate &&
           dropOffDate &&
           pickUpTime &&
@@ -144,7 +150,7 @@ export default function ReservationFlow() {
         }
       }, [
         pickUpLocation,
-        dropOffLocation,
+        effectiveDropOffLocation,
         pickUpDate,
         dropOffDate,
         pickUpTime,
