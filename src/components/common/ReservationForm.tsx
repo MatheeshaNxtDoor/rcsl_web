@@ -5,7 +5,6 @@ import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { CalendarCheck, MapPin } from 'lucide-react';
 import type { FleetLocation } from '@/lib/hq-api/location-fetcher';
-import Dropdown from './Dropdown';
 import Button from "@/components/common/Button";
 
 type ReservationEngineProps = {
@@ -18,10 +17,15 @@ const NATIVE_INPUT =
   'h-full min-w-0 flex-1 cursor-pointer appearance-none bg-transparent text-base text-[#666] outline-none';
 
   const ageOptions = [
-    { label: "18–24", value: "18-24" },
-    { label: "25–34", value: "25-34" },
-    { label: "35–44", value: "35-44" },
-    { label: "45+", value: "45+" },
+    { label: "18", value: "18" },
+    { label: "19", value: "19" },
+    { label: "20", value: "20" },
+    { label: "21", value: "21" },
+    { label: "22", value: "22" },
+    { label: "23", value: "23" },
+    { label: "24", value: "24" },
+    { label: "25", value: "25" },
+    { label: "26+", value: "26" },
   ];
 
   const countryOptions = [
@@ -33,7 +37,7 @@ const NATIVE_INPUT =
 
 export default function ReservationEngine({ locations }: ReservationEngineProps) {
 
-  const [age, setAge] = useState("45+");
+  const [age, setAge] = useState("21");
   const [country, setCountry] = useState("sri-lanka");
   const router = useRouter();
   const t = useTranslations('reservation_page.reservation_widget');
@@ -66,41 +70,50 @@ export default function ReservationEngine({ locations }: ReservationEngineProps)
 
   function handleSearch(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-
+  
     if (
       !pickupLocation ||
       !pickupDate ||
       !dropoffDate ||
       !pickupTime ||
       !dropoffTime ||
-      !driverAge ||
-      !driverLiveInCountry
+      !age ||
+      !country
     ) {
       return;
     }
-
+  
     if (!sameReturnLocation && !dropoffLocation) {
       return;
     }
-
+  
     const params = new URLSearchParams();
+  
     params.set('pick_up_location', pickupLocation);
     params.set('same_return_location', String(sameReturnLocation));
-
+  
     if (!sameReturnLocation) {
       params.set('drop_off_location', dropoffLocation);
     }
-
+  
     params.set('pick_up_date', pickupDate);
     params.set('drop_off_date', dropoffDate);
-    params.set('driver_age', driverAge);
-    params.set('driver_live_in_country', driverLiveInCountry);
-
-    params.set('pick_up_time', pickupTime.includes(':') ? `${pickupTime}:00` : pickupTime);
-    params.set('drop_off_time', dropoffTime.includes(':') ? `${dropoffTime}:00` : dropoffTime);
-
+    params.set('driver_age', age);
+    params.set('driver_live_in_country', country);
+  
+    params.set(
+      'pick_up_time',
+      pickupTime.includes(':') ? `${pickupTime}:00` : pickupTime,
+    );
+  
+    params.set(
+      'drop_off_time',
+      dropoffTime.includes(':') ? `${dropoffTime}:00` : dropoffTime,
+    );
+  
     router.push(`/reserve?${params.toString()}`);
   }
+  
 
   return (
     <form
@@ -182,22 +195,22 @@ export default function ReservationEngine({ locations }: ReservationEngineProps)
 
 
       <div className="relative flex flex-row items-center justify-between w-full">
-        <div className="relative flex flex-row items-center gap-[1.625rem] w-full">
-            <Dropdown
-                label="I am"
-                value={age}
-                options={ageOptions}
-                onChange={setAge}
+        <div className="relative flex flex-row items-center gap-[1.625rem] z-10">
+            <NativeSelect
+              label="I am"
+              value={age}
+              options={ageOptions}
+              onChange={setAge}
             />
 
-            <Dropdown
-                label="I live in"
-                value={country}
-                options={countryOptions}
-                onChange={setCountry}
+            <NativeSelect
+              label="I live in"
+              value={country}
+              options={countryOptions}
+              onChange={setCountry}
             />
         </div>
-        <Button variant="primary">{t('reservation_form.search_button')}</Button>
+        <Button variant="primary" type="submit">{t('reservation_form.search_button')}</Button>
 
 
 
@@ -205,6 +218,37 @@ export default function ReservationEngine({ locations }: ReservationEngineProps)
 
 
     </form>
+  );
+}
+
+function NativeSelect({
+  label,
+  value,
+  options,
+  onChange,
+}: {
+  label: string;
+  value: string;
+  options: { label: string; value: string }[];
+  onChange: (value: string) => void;
+}) {
+  return (
+    <label className="flex min-w-0 flex-1 items-center gap-1 text-base text-[#666]">
+      <span className="shrink-0">{label}</span>
+      <select
+        value={value}
+        onChange={(event) => onChange(event.target.value)}
+        aria-label={label}
+        required
+        className="min-w-0 cursor-pointer appearance-auto border-0 bg-transparent p-0 text-base font-semibold text-[#333] outline-none"
+      >
+        {options.map((option) => (
+          <option key={option.value} value={option.value}>
+            {option.label}
+          </option>
+        ))}
+      </select>
+    </label>
   );
 }
 

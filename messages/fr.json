@@ -343,6 +343,13 @@
                 "unlimited" : "Illimité",
                 "limited" : "Limité"
             },
+            "distance_limit" : {
+                "title" : "Limite de distance",
+
+                "per_day" : "Par jour",
+                "per_week" : "Par semaine",
+                "per_month" : "Par mois"
+            },
             "fuel_type" : {
                 "title" : "Type de carburant",
 
@@ -383,9 +390,26 @@
                 "auto_windows" : "Vitres électriques"
             }
         },
+
+        "vehicles_card" : {
+            "hide_details" : "Masquer les détails",
+            "view_details" : "Voir les détails",
+            "security_deposit" : "Dépôt de garantie",
+            "limited_mileage" : "Kilométrage limité",
+            "daily" : "Par jour",
+            "weekly" : "Par semaine",
+            "monthly" : "Par mois",
+            "total" : "Total {amount}",
+            "day" : "{amount} / jour",
+            "similar" : "Ou modèle similaire",
+            "mileage" : "Kilométrage",
+            "unlimited_mileage" : "Kilométrage illimité",
+            "minimum_age" : "Âge minimum"
+        },
+
         "day" : "Jour",
         "total" : "Total",
-        "select_vehicle" : "Sélectionner le véhicule",
+        "select_vehicle" : "Choisir",
         "summary" : "Récapitulatif",
         "recommended" : "Recommandé",
         "continue_to_review" : "Continuer vers la vérification",

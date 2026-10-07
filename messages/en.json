@@ -6,8 +6,8 @@
         "seo_description": "Best Rental Cars Company in Sri Lanka",
 
         "hero_section": {
-            "title": "Your Best Sri Lankan Tour Starts Here",
-            "description": "Explore Sri Lanka with reliable cars, easy booking, and journeys made for unforgettable adventures."
+            "title": "Book Direct & Save up to 40% on Car rentals",
+            "description": "Cheaper than Online Travel Agencies — No Hidden Fees."
         },
         "offers_section": {
             "title": "Travel More, Spend Less",
@@ -343,6 +343,13 @@
                 "unlimited" : "Unlimited",
                 "limited" : "Limited"
             },
+            "distance_limit" : {
+                "title" : "Distance Limit",
+
+                "per_day" : "Daily",
+                "per_week" : "Weekly",
+                "per_month" : "Monthly"
+            },
             "fuel_type" : {
                 "title" : "Fuel Type",
 
@@ -383,6 +390,24 @@
                 "auto_windows" : "Automatic Windows"
             }
         },
+
+        "vehicles_card" : {
+            "hide_details" : "Hide Details",
+            "view_details" : "View Details",
+            "security_deposit" : "Security Deposit",
+            "limited_mileage" : "Limited Mileage",
+            "daily" : "Daily",
+            "weekly" : "Weekly",
+            "monthly" : "Monthly",
+            "total" : "Total {amount}",
+            "day" : "{amount} / Day",
+            "similar" : "Or Similar Model",
+            "mileage" : "Mileage",
+            "unlimited_mileage" : "Unlimited Mileage",
+            "minimum_age" : "Minimum Age"
+        },
+
+
         "day" : "Day",
         "total" : "Total",
         "select_vehicle" : "Select Vehicle",

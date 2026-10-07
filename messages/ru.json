@@ -319,6 +319,13 @@
                 "unlimited": "Неограниченный",
                 "limited": "Ограниченный"
             },
+            "distance_limit": {
+                "title": "Лимит пробега",
+
+                "per_day": "В день",
+                "per_week": "В неделю",
+                "per_month": "В месяц"
+            },
             "fuel_type": {
                 "title": "Тип топлива",
                 "petrol": "Бензин",
@@ -355,9 +362,26 @@
                 "auto_windows": "Электрические стеклоподъёмники"
             }
         },
+
+        "vehicles_card": {
+            "hide_details": "Скрыть детали",
+            "view_details": "Показать детали",
+            "security_deposit": "Страховой депозит",
+            "limited_mileage": "Ограниченный пробег",
+            "daily": "В день",
+            "weekly": "В неделю",
+            "monthly": "В месяц",
+            "total": "Итого {amount}",
+            "day": "{amount} / день",
+            "similar": "Или похожая модель",
+            "mileage": "Пробег",
+            "unlimited_mileage": "Неограниченный пробег",
+            "minimum_age": "Минимальный возраст"
+        },
+
         "day": "День",
         "total": "Итого",
-        "select_vehicle": "Выберите автомобиль",
+        "select_vehicle": "Выбрать",
         "summary": "Итоги",
         "recommended": "Рекомендуем",
         "continue_to_review": "Перейти к проверке",

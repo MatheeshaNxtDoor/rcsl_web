@@ -11,6 +11,7 @@ type Money = {
 type OtaVehicle = {
   status: string;
   name: string;
+  sippCode: string;
   vehicle_class_id: number;
   seats: number;
   bags: number;
@@ -60,6 +61,7 @@ type OtaApiResponse = {
 type Vehicle = {
   id: number;
   name: string;
+  sippCode: string;
   imageUrl: string;
   baseDailyPrice: number;
   totalPrice: number;
@@ -68,24 +70,44 @@ type Vehicle = {
   seats: number;
   luggageCapacity: number;
   transmission: "manual" | "automatic";
-  fuelType: "petrol" | "diesel" | "electric";
+  fuelType: "petrol" | "diesel" | "electric" | "hybrid";
   minimumDriverAge: number;
   dailyDistanceLimit: number;
   security_deposits: Record<string, number>;
 };
 
-function mapFuelType(engineType: string | undefined): Vehicle["fuelType"] {
+function mapFuelType(
+  engineType: string | undefined,
+  sippCode: string | undefined
+): Vehicle["fuelType"] {
+  /*
+   * The 4th SIPP letter is the ACRISS fuel indicator and is more reliable
+   * than engineType (the API reports "gasoline" for every vehicle,
+   * including the diesel Prado and the hybrid Axio).
+   */
+  const fuelLetter = sippCode?.[3]?.toUpperCase();
+
+  if (fuelLetter === "H" || fuelLetter === "I") return "hybrid";
+  if (fuelLetter === "D" || fuelLetter === "Q") return "diesel";
+  if (fuelLetter === "E" || fuelLetter === "C") return "electric";
+
   switch (engineType?.toLowerCase()) {
     case "diesel":
       return "diesel";
+
     case "electric":
     case "electricity":
       return "electric";
+
+    case "hybrid":
+      return "hybrid";
+
     default:
       // "gasoline" and anything unknown defaults to petrol
       return "petrol";
   }
 }
+
 
 // Matches feature labels like "premium_security_deposit_150"
 const SECURITY_DEPOSIT_PATTERN = /^(.+)_security_deposit_(\d+(?:\.\d+)?)$/i;
@@ -104,6 +126,17 @@ function parseSecurityDeposits(
 
   return deposits;
 }
+
+
+
+function stripOrSimilar(vehicleName: string): string {
+  return vehicleName
+    .replace(/\s+or\s+similar\b/gi, "")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+
 
 function mapVehicles(
   vehiclesData: VehiclesApiResponse,
@@ -131,7 +164,8 @@ function mapVehicles(
 
     return {
       id: Number(v.vehicle_class_id),
-      name: v.name ?? "",
+      name: stripOrSimilar(v.name ?? ""),
+      sippCode: v.sippCode ?? "",
       imageUrl: classInfo?.image ?? "",
       // Base daily price of the FIRST day only
       baseDailyPrice: Number(v.price?.details?.[0]?.base_daily_price?.amount ?? 0),
@@ -142,7 +176,7 @@ function mapVehicles(
       luggageCapacity: Number(v.bags ?? 0),
       // manualTransmission === false means the car is automatic
       transmission: v.manualTransmission ? "manual" : "automatic",
-      fuelType: mapFuelType(v.engineType),
+      fuelType: mapFuelType(v.engineType, v.sippCode),
       minimumDriverAge: Number(v.age_ranges?.youngest_age_driver ?? 0),
       dailyDistanceLimit: Number(v.distance_limits?.distance_limit_per_day ?? 0),
       security_deposits: classInfo?.securityDeposits ?? {},
