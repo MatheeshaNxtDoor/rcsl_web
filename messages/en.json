@@ -369,11 +369,11 @@
             "car_category" : {
                 "title" : "Car Category",
 
-                "city_cars" : "City Cars",
-                "station_wagon" : "Station Wagons",
+                "city_cars" : "Small Cars",
+                "station_wagon" : "Medium",
                 "suvs" : "SUVs",
                 "premium" : "Premium",
-                "vans" : "Vans",
+                "vans" : "People Carrier",
                 "minivans" : "Mini Vans"
             },
             "price_per_day" : {

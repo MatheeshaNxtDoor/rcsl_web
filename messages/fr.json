@@ -369,11 +369,11 @@
             "car_category" : {
                 "title" : "Catégorie de voiture",
 
-                "city_cars" : "Citadines",
-                "station_wagon" : "Breaks",
+                "city_cars" : "Petite voiture",
+                "station_wagon" : "Moyenne",
                 "suvs" : "SUV",
                 "premium" : "Premium",
-                "vans" : "Vans",
+                "vans" : "Monospace",
                 "minivans" : "Minivans"
             },
             "price_per_day" : {
