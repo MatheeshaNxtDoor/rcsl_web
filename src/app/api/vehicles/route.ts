@@ -65,6 +65,7 @@ type Vehicle = {
   imageUrl: string;
   baseDailyPrice: number;
   totalPrice: number;
+  totalPriceWithoutTaxes: number;
   airConditioning: boolean;
   doors: number;
   seats: number;
@@ -170,6 +171,8 @@ function mapVehicles(
       // Base daily price of the FIRST day only
       baseDailyPrice: Number(v.price?.details?.[0]?.base_daily_price?.amount ?? 0),
       totalPrice: Number(v.totalValue?.amount ?? 0),
+      // Total for the whole rental excluding taxes
+      totalPriceWithoutTaxes: Number(v.price?.base_price?.amount ?? 0),
       airConditioning: Boolean(v.airConditioning),
       doors: Number(v.doors ?? 0),
       seats: Number(v.seats ?? 0),

@@ -12,9 +12,10 @@ The layout grid is `grid-cols-6`: plans currently occupy `col-span-4` → place 
 | Card row | Source | Field(s) |
 |---|---|---|
 | Vehicle name | `selectedVehicle` | `selectedVehicle.name` |
-| Vehicle price | `selectedVehicle` | `selectedVehicle.totalPrice` (number — use `.toFixed(2)`) |
+| Vehicle price | `selectedVehicle` | `selectedVehicle.totalPriceWithoutTaxes` (excl. taxes) |
 | Plan name | `selectedPlanPricing.packageKey` | `t(\`reservation_page.plans_and_extras.plan_names.${packageKey}\`)` |
-| Plan price | `selectedPlanPricing.totalPrice.withTaxes` | `.amount` (string) + `.currency`; show "Free" when `parseFloat(amount) === 0` |
+| Plan price | `selectedPlanPricing.totalPrice.withoutTaxes` | excl. taxes; taxes itemized separately |
+| Tax row | `summaryTaxes` | computed as (incl − excl) of vehicle + plan totals; label from `taxesDetails[].name` (joined with ` + ` if several) |
 | Extras rows | `selectedExtras` ⚠️ **not built yet** | see "Known gaps" |
 | Total | computed | `selectedVehicle.totalPrice + parseFloat(selectedPlanPricing.totalPrice.withTaxes.amount) + extrasTotal` |
 | CTA button | — | existing `Button` component, `type="button"` |
@@ -97,7 +98,7 @@ Already translated (en/fr/ru):
 
 ## Status / known gaps
 
-Built in `ReservationFlow.tsx` (`col-span-2` beside the plans grid): Summary title, vehicle row, plan row (raw amount, no "Free" label), divider, total (vehicle + plan, `summaryTotalPrice`), CTA button. The CTA is intentionally **not wired** — no `onClick` yet.
+Built as `SummaryCard.tsx` (rendered by `ReservationFlow.tsx` in the `col-span-2` beside the plans grid, which lives in `PlansSection.tsx`): Summary title, vehicle row, plan row (raw amount, no "Free" label), divider, total (vehicle + plan), CTA button. Plan/summary types live in `./types.ts`. The CTA is intentionally **not wired** — no `onClick` yet.
 
-1. **Extras selection state** — addons (baby seat, GPS, …) arrive in `additionalCharges` but there is no `selectedExtras` state yet, so the card has no Extras section for now. Plan: `Map<number, number>` (chargeId → quantity), then each row renders `{qty}x {charge.label}` + `charge.totalPrice.withTaxes.amount`, and `summaryTotalPrice += Σ qty × parseFloat(amount)`.
+1. ~~Extras selection state~~ — done: `selectedExtras` (`Record<chargeId, quantity>`) in `ReservationFlow`, `ExtrasSection` renders addon cards with steppers, and the summary card lists `{qty}x {label}` rows under a Gift-icon "Extras" header. Extras are included in `summarySubtotal`, `summaryTaxTotal` (each contributes `qty × (incl − excl)`), and `summaryTotalPrice`.
 2. **CTA behavior** — when ready: advance to the `finalize` step, and persist `selectedPackageId` + `selectedExtras` to `saved_carts` / `cart_additional_charges`.

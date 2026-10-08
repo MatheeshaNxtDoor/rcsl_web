@@ -5,6 +5,7 @@ import type { Vehicle } from "./types";
 import { useState } from "react";
 
 import Button from "@/components/common/Button";
+import { formatPrice } from "@/lib/format-price";
 
 const SECURITY_DEPOSITS = [
     { name: "Standard", amount: 500 },
@@ -189,7 +190,7 @@ export default function VehiclesList({
                                         </p>
 
                                         <p className="!text-[1rem] !font-medium">
-                                        ${vehicle.security_deposits[depositName]}
+                                        ${formatPrice(vehicle.security_deposits[depositName], 0)}
                                         </p>
                                     </div>
                                     )
@@ -258,8 +259,9 @@ export default function VehiclesList({
                     />
 
                     <div className="flex flex-col items-end gap-[0.625rem]">
-                        <h5 className="!text-right">{t('reservation_page.vehicles_card.total', {amount: `USD ${vehicle.totalPrice.toFixed(2)}`} )}</h5>
-                        <p className="!text-right">{t('reservation_page.vehicles_card.day', {amount: `USD ${vehicle.baseDailyPrice.toFixed(2)}`})}</p>
+                        <h5 className="!text-right">{t('reservation_page.vehicles_card.total', {amount: `USD ${formatPrice(vehicle.totalPriceWithoutTaxes)}`} )}</h5>
+                        <p className="!text-right">{t('reservation_page.vehicles_card.day', {amount: `USD ${formatPrice(vehicle.baseDailyPrice)}`})}</p>
+                        <p className="!text-right !text-[0.8125rem] text-[#6B6B6B]">excl. taxes</p>
 
                         {vehicle.minimumDriverAge <= driverAge ? (
                             <Button variant="primary" type="button" onClick={() => onSelectVehicle(vehicle)}>{t('reservation_page.select_vehicle')}</Button>

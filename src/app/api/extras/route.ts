@@ -133,6 +133,14 @@ export async function POST(request: NextRequest) {
                 shortDescription: charge.short_description,
                 selectionType: charge.selection_type,
                 chargeType: charge.charge_type,
+
+                // Max selectable quantity = number of dropdown options HQ offers
+                // (e.g. Baby Seat 18_1..18_4 -> 4). Null when HQ offers no dropdown.
+                maxQuantity:
+                    charge.dropdown_options &&
+                    Object.keys(charge.dropdown_options).length > 0
+                        ? Object.keys(charge.dropdown_options).length
+                        : null,
         
                 basePrice: {
                     withTaxes: {

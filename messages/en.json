@@ -435,6 +435,7 @@
 
         "day" : "Day",
         "total" : "Total",
+        "rental_days" : "{count, plural, one {# Day} other {# Days}}",
         "select_vehicle" : "Select Vehicle",
         "summary" : "Summary",
         "recommended" : "Recommended",

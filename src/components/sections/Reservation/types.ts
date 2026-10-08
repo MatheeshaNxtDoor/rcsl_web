@@ -41,6 +41,8 @@ export type Vehicle = {
   imageUrl: string;
   baseDailyPrice: number;
   totalPrice: number;
+  /** Total rental price excluding taxes (OTA price.base_price). */
+  totalPriceWithoutTaxes: number;
   airConditioning: boolean;
   doors: number;
   seats: number;
@@ -50,4 +52,76 @@ export type Vehicle = {
   minimumDriverAge: number;
   dailyDistanceLimit: number;
   security_deposits: Record<string, number>;
+};
+
+export type LocalizedText = {
+  en: string;
+  fr: string;
+  ru: string;
+};
+
+/** A single feature line of a rental package, localized. */
+export type PackageFeatureItem = {
+  id: string;
+  name: string;
+  description: LocalizedText;
+};
+
+/** A rental package (standard / plus / premium) from our DB. */
+export type RentalPackage = {
+  id: string;
+  packageKey: string;
+  packageId: number; // ID of the matching additional charge in the HQ system
+  features: PackageFeatureItem[];
+};
+
+export type ChargePrice = {
+  withTaxes: { currency: string; amount: string };
+  withoutTaxes: { currency: string; amount: string };
+};
+
+/** An additional charge (plan or addon) returned by /api/extras. */
+export type ExtrasCharge = {
+  id: number;
+  label: string;
+  selected: boolean;
+  chargeType: string;
+  selectionType: string;
+  /** Quantity ceiling from HQ dropdown_options; null = no explicit limit. */
+  maxQuantity: number | null;
+  basePrice: ChargePrice;
+  totalPrice: ChargePrice;
+};
+
+/** Pricing snapshot of the currently selected plan, used by the summary card. */
+export type SelectedPlanPricing = {
+  packageKey: string | null;
+  totalPrice: ChargePrice;
+  basePrice: ChargePrice;
+};
+
+/** A tax line returned by /api/extras (taxesDetails). */
+export type TaxDetail = {
+  name: string;
+  /** For chargeType "percent" this is the rate (e.g. "18.0000000"). */
+  basePrice: string;
+  chargeType: string;
+  totalAmount: { currency: string; amount: string };
+};
+
+/** A computed tax row for the summary card. */
+export type SummaryTaxRow = {
+  name: string;
+  currency: string;
+  amount: number;
+};
+
+/** A selected addon row for the summary card. */
+export type SummaryExtraRow = {
+  id: number;
+  label: string;
+  quantity: number;
+  currency: string;
+  /** Total for the quantity, excl. taxes. */
+  amount: number;
 };

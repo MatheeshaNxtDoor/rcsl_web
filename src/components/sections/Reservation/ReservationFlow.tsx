@@ -2,16 +2,26 @@
 
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useState, useEffect, useMemo } from 'react';
-import { useLocale, useTranslations } from 'next-intl';
-import { Car, ShieldCheck, Check } from 'lucide-react';
+import { useTranslations } from 'next-intl';
 
 import FiltersCard from './FiltersCard';
 import VehiclesCategory from './VehiclesCategory';
 import VehiclesList from './VehiclesList';
-import Button from '@/components/common/Button';
+import PlansSection from './PlansSection';
+import ExtrasSection from './ExtrasSection';
+import SummaryCard from './SummaryCard';
 
 import { CAR_CATEGORY_SIPP_CODES } from './constants';
-import type { Filters, Vehicle } from './types';
+import type {
+  ExtrasCharge,
+  Filters,
+  RentalPackage,
+  SelectedPlanPricing,
+  SummaryExtraRow,
+  SummaryTaxRow,
+  TaxDetail,
+  Vehicle,
+} from './types';
 
 /* -------------------------------------------------------------------------- */
 /*                                   Types                                    */
@@ -22,48 +32,6 @@ type Step =
   | 'select-vehicle'
   | 'extras'
   | 'finalize';
-
-type LocalizedText = {
-  en: string;
-  fr: string;
-  ru: string;
-};
-
-/** A single feature line of a rental package, localized. */
-type PackageFeatureItem = {
-  id: string;
-  name: string;
-  description: LocalizedText;
-};
-
-/** A rental package (standard / plus / premium) from our DB. */
-type RentalPackage = {
-  id: string;
-  packageKey: string;
-  packageId: number; // ID of the matching additional charge in the HQ system
-  features: PackageFeatureItem[];
-};
-
-type ChargePrice = {
-  withTaxes: { currency: string; amount: string };
-  withoutTaxes: { currency: string; amount: string };
-};
-
-/** An additional charge (plan or addon) returned by /api/extras. */
-type ExtrasCharge = {
-  id: number;
-  label: string;
-  selected: boolean;
-  basePrice: ChargePrice;
-  totalPrice: ChargePrice;
-};
-
-/** Pricing snapshot of the currently selected plan, used by the summary card. */
-type SelectedPlanPricing = {
-  packageKey: string | null;
-  totalPrice: ChargePrice;
-  basePrice: ChargePrice;
-};
 
 /* -------------------------------------------------------------------------- */
 
@@ -84,7 +52,6 @@ const initialFilters: Filters = {
 
 export default function ReservationFlow() {
   const t = useTranslations('');
-  const locale = useLocale() as keyof LocalizedText;
 
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -138,11 +105,17 @@ export default function ReservationFlow() {
 
   const [rentalPackages, setRentalPackages] = useState<RentalPackage[]>([]);
   const [additionalCharges, setAdditionalCharges] = useState<ExtrasCharge[]>([]);
+  const [taxDetails, setTaxDetails] = useState<TaxDetail[]>([]);
   const [packagesLoading, setPackagesLoading] = useState(false);
   const [packagesError, setPackagesError] = useState('');
   const [selectedPackageId, setSelectedPackageId] = useState<number | null>(null);
   const [selectedPlanPricing, setSelectedPlanPricing] =
     useState<SelectedPlanPricing | null>(null);
+
+  // Addons (baby seat, GPS, ...): chargeId -> quantity. 0/absent = not selected
+  const [selectedExtras, setSelectedExtras] = useState<Record<number, number>>(
+    {}
+  );
 
   /* --------- Fetch vehicles whenever the reservation criteria set --------- */
 
@@ -256,6 +229,7 @@ export default function ReservationFlow() {
 
         setRentalPackages(packagesData.packages ?? []);
         setAdditionalCharges(charges);
+        setTaxDetails(extrasData.taxesDetails ?? []);
 
         // Pre-select the plan HQ marks as selected (Standard), but never
         // override a plan the user already picked.
@@ -430,13 +404,142 @@ export default function ReservationFlow() {
     setStep('extras');
   }
 
+  /* ------------------------- Rental duration (days) ----------------------- */
+
+  const rentalDays = useMemo(() => {
+    if (!pickUpDate || !dropOffDate) return 0;
+
+    const msPerDay = 24 * 60 * 60 * 1000;
+    const diff = new Date(dropOffDate).getTime() - new Date(pickUpDate).getTime();
+
+    return Math.max(1, Math.round(diff / msPerDay));
+  }, [pickUpDate, dropOffDate]);
+
+  /* ------- Addons: whitelisted charges without a package (plan) record ---- */
+
+  const addonCharges = useMemo(() => {
+    const packageIds = new Set(rentalPackages.map((pkg) => pkg.packageId));
+
+    return additionalCharges.filter((charge) => !packageIds.has(charge.id));
+  }, [additionalCharges, rentalPackages]);
+
+  // Toggling a card selects it with quantity 1; quantity 0 deselects it
+  function handleToggleExtra(chargeId: number) {
+    setSelectedExtras((currentExtras) => {
+      const nextExtras = { ...currentExtras };
+
+      if (nextExtras[chargeId]) {
+        delete nextExtras[chargeId];
+      } else {
+        nextExtras[chargeId] = 1;
+      }
+
+      return nextExtras;
+    });
+  }
+
+  function handleExtraQuantityChange(chargeId: number, quantity: number) {
+    setSelectedExtras((currentExtras) => {
+      const nextExtras = { ...currentExtras };
+
+      if (quantity <= 0) {
+        delete nextExtras[chargeId];
+      } else {
+        nextExtras[chargeId] = quantity;
+      }
+
+      return nextExtras;
+    });
+  }
+
   /* ---------------------- Summary card derived totals --------------------- */
 
-  const summaryPlanTotal = selectedPlanPricing
-    ? parseFloat(selectedPlanPricing.totalPrice.withTaxes.amount)
+  // Subtotal: vehicle (excl. taxes) + selected plan (excl. taxes)
+  const summaryVehicleSubtotal = selectedVehicle?.totalPriceWithoutTaxes ?? 0;
+  const summaryPlanSubtotal = selectedPlanPricing
+    ? parseFloat(selectedPlanPricing.totalPrice.withoutTaxes.amount)
     : 0;
-  const summaryTotalPrice =
-    (selectedVehicle?.totalPrice ?? 0) + summaryPlanTotal;
+  const summaryExtrasSubtotal = Object.entries(selectedExtras).reduce(
+    (sum, [chargeId, quantity]) => {
+      const charge = additionalCharges.find(
+        (item) => item.id === Number(chargeId)
+      );
+
+      if (!charge) return sum;
+
+      return (
+        sum + quantity * parseFloat(charge.totalPrice.withoutTaxes.amount)
+      );
+    },
+    0
+  );
+
+  const summarySubtotal =
+    summaryVehicleSubtotal + summaryPlanSubtotal + summaryExtrasSubtotal;
+
+  // Tax = (incl. taxes − excl. taxes) of vehicle + selected plan, so the row
+  // always reconciles with the prices shown. The label comes from the API.
+  const summaryVehicleTax = selectedVehicle
+    ? selectedVehicle.totalPrice - selectedVehicle.totalPriceWithoutTaxes
+    : 0;
+  const summaryPlanTax = selectedPlanPricing
+    ? parseFloat(selectedPlanPricing.totalPrice.withTaxes.amount) -
+      parseFloat(selectedPlanPricing.totalPrice.withoutTaxes.amount)
+    : 0;
+  const summaryExtrasTax = Object.entries(selectedExtras).reduce(
+    (sum, [chargeId, quantity]) => {
+      const charge = additionalCharges.find(
+        (item) => item.id === Number(chargeId)
+      );
+
+      if (!charge) return sum;
+
+      return (
+        sum +
+        quantity *
+          (parseFloat(charge.totalPrice.withTaxes.amount) -
+            parseFloat(charge.totalPrice.withoutTaxes.amount))
+      );
+    },
+    0
+  );
+
+  const summaryTaxTotal = summaryVehicleTax + summaryPlanTax + summaryExtrasTax;
+
+  const summaryTaxes: SummaryTaxRow[] =
+    summaryTaxTotal > 0
+      ? [
+          {
+            name:
+              taxDetails.map((tax) => tax.name).join(' + ') || 'Taxes',
+            currency: taxDetails[0]?.totalAmount.currency ?? 'usd',
+            amount: summaryTaxTotal,
+          },
+        ]
+      : [];
+
+  const summaryTotalPrice = summarySubtotal + summaryTaxTotal;
+
+  // Selected addons as summary rows ("2x Baby Seat — USD 200.00")
+  const summaryExtras: SummaryExtraRow[] = Object.entries(selectedExtras).flatMap(
+    ([chargeId, quantity]) => {
+      const charge = additionalCharges.find(
+        (item) => item.id === Number(chargeId)
+      );
+
+      if (!charge) return [];
+
+      return [
+        {
+          id: charge.id,
+          label: charge.label,
+          quantity,
+          currency: charge.totalPrice.withoutTaxes.currency,
+          amount: quantity * parseFloat(charge.totalPrice.withoutTaxes.amount),
+        },
+      ];
+    }
+  );
 
   /* --------------------------------- Render ------------------------------- */
 
@@ -445,254 +548,80 @@ export default function ReservationFlow() {
       <div className="content-wrapper relative z-10 flex flex-col items-center justify-center">
         {/* ---------------------- STEP: select a vehicle --------------------- */}
         {step == 'select-vehicle' && (
-          <>
-            <div className="grid grid-cols-4 relative gap-[0.625rem] w-full">
-              <div className="relative col-span-1">
-                <FiltersCard
-                  filters={filters}
-                  onToggleFilter={toggleFilter}
-                  onUpdateFilter={updateFilter}
-                  onReset={resetFilters}
-                />
-              </div>
-
-              <div className="relative col-span-3 w-full px-[1.5625rem]">
-                <VehiclesCategory
-                  filters={filters}
-                  onToggleFilter={toggleFilter}
-                  onUpdateFilter={updateFilter}
-                  onReset={resetFilters}
-                />
-                <VehiclesList
-                  vehicles={filteredVehicles}
-                  loading={loading}
-                  error={error}
-                  onSelectVehicle={handleSelectVehicle}
-                  driverAge={Number(driverAge)}
-                />
-              </div>
+          <div className="grid grid-cols-4 relative gap-[0.625rem] w-full">
+            <div className="relative col-span-1">
+              <FiltersCard
+                filters={filters}
+                onToggleFilter={toggleFilter}
+                onUpdateFilter={updateFilter}
+                onReset={resetFilters}
+              />
             </div>
-          </>
+
+            <div className="relative col-span-3 w-full px-[1.5625rem]">
+              <VehiclesCategory
+                filters={filters}
+                onToggleFilter={toggleFilter}
+                onUpdateFilter={updateFilter}
+                onReset={resetFilters}
+              />
+              <VehiclesList
+                vehicles={filteredVehicles}
+                loading={loading}
+                error={error}
+                onSelectVehicle={handleSelectVehicle}
+                driverAge={Number(driverAge)}
+              />
+            </div>
+          </div>
         )}
 
         {/* --------------------- STEP: plans & extras ------------------------ */}
         {step == 'extras' && (
-          <>
-            <div className="grid grid-cols-6 relative gap-[1.5625rem] w-full min-h-[100px]">
-              {/* Plans column */}
-              <div className="col-span-4 w-full flex flex-col gap-[1.5625rem]">
-                <div className="w-full flex flex-col gap-[0.625rem]">
-                  <h3>{t('reservation_page.plans_and_extras.title')}</h3>
-                  <p>{t('reservation_page.plans_and_extras.description')}</p>
-                </div>
-
-                <div className="w-full flex flex-col gap-[0.625rem]">
-                  <h5>{t('reservation_page.plans_and_extras.plans')}</h5>
-
-                  {packagesLoading && (
-                    <div className="relative h-[45.25rem] flex flex-col items-center justify-center gap-[0.625rem]">
-                      <div className="relative max-w-[40rem] flex flex-col items-center justify-center gap-[0.625rem]">
-                        <h2>{t('reservation_page.plans_loading.title')}</h2>
-                        <p className="text-center">
-                          {t('reservation_page.plans_loading.description')}
-                        </p>
-                      </div>
-                    </div>
-                  )}
-
-                  {packagesError && (
-                    <div className="relative h-[45.25rem] flex flex-col items-center justify-center gap-[0.625rem]">
-                      <div className="relative max-w-[40rem] flex flex-col items-center justify-center gap-[0.625rem]">
-                        <h2>{t('reservation_page.plans_error.title')}</h2>
-                        <p className="text-center">
-                          {t('reservation_page.plans_error.description')}
-                        </p>
-                      </div>
-                    </div>
-                  )}
-
-                  {!packagesLoading && !packagesError && (
-                    <div className="grid grid-cols-3 relative w-full min-h-[100px] gap-[1.5625rem]">
-                      {rentalPackages.map((pkg) => {
-                        const isSelected = selectedPackageId === pkg.packageId;
-                        const charge = additionalCharges.find(
-                          (item) => item.id === pkg.packageId
-                        );
-                        const securityDeposit =
-                          selectedVehicle?.security_deposits?.[pkg.packageKey];
-
-                        return (
-                          <div
-                            key={pkg.id}
-                            onClick={() => setSelectedPackageId(pkg.packageId)}
-                            className={`w-full rounded-[0.625rem] border p-[1.5rem] flex flex-col gap-[1.25rem] cursor-pointer transition-all hover:border-[#761B6F]/60 ${
-                              isSelected
-                                ? 'border-[#761B6F] ring-1 ring-[#761B6F]'
-                                : 'border-[#D9D9D9]'
-                            }`}
-                          >
-                            {/* Plan name, with the tag pinned to the far right */}
-                            <div className="flex items-center justify-between gap-[0.625rem]">
-                              <p className="!text-[1.125rem] !font-semibold">
-                                {t(
-                                  `reservation_page.plans_and_extras.plan_names.${pkg.packageKey}`
-                                )}
-                              </p>
-
-                              {isSelected && (
-                                <span className="w-fit shrink-0 rounded-full bg-[#F4E8F3] px-[0.625rem] py-[0.1875rem] !text-[0.6875rem] !font-semibold uppercase tracking-[0.05em] text-[#761B6F]">
-                                  {t(
-                                    'reservation_page.plans_and_extras.selected'
-                                  )}
-                                </span>
-                              )}
-                            </div>
-
-                            {/* Total price: incl. taxes, then excl. taxes */}
-                            {charge && (
-                              <div className="flex flex-col gap-[0.1875rem]">
-                                <p className="!text-[1.5rem] !font-bold leading-tight">
-                                  <span className="uppercase">
-                                    {charge.totalPrice.withTaxes.currency}
-                                  </span>{' '}
-                                  {charge.totalPrice.withTaxes.amount}
-                                </p>
-                                <p className="!text-[0.8125rem] text-[#6B6B6B]">
-                                  <span className="uppercase">
-                                    {charge.totalPrice.withoutTaxes.currency}
-                                  </span>{' '}
-                                  {charge.totalPrice.withoutTaxes.amount} excl.
-                                  taxes
-                                </p>
-                              </div>
-                            )}
-
-                            <div className="border-t border-[#EBEBEB]" />
-
-                            {/* Localized feature list with check icons */}
-                            <ul className="flex flex-col gap-[0.625rem]">
-                              {pkg.features.map((feature) => (
-                                <li
-                                  key={feature.id}
-                                  className="flex items-start gap-[0.625rem]"
-                                >
-                                  <Check
-                                    size={16}
-                                    strokeWidth={2.5}
-                                    className="mt-[0.1875rem] shrink-0 text-[#761B6F]"
-                                  />
-                                  <span className="text-[0.95rem] text-[#666]">
-                                    {feature.description[locale] ??
-                                      feature.description.en}
-                                  </span>
-                                </li>
-                              ))}
-                            </ul>
-
-                            {/* Security deposit as a quiet label/value row */}
-                            {securityDeposit !== undefined && (
-                              <div className="flex items-center justify-between gap-[0.625rem]">
-                                <p className="!text-[0.85rem] text-[#6B6B6B]">
-                                  {t(
-                                    'reservation_page.vehicles_card.security_deposit'
-                                  )}
-                                </p>
-                                <p className="!text-[0.95rem] !font-medium">
-                                  USD {securityDeposit}
-                                </p>
-                              </div>
-                            )}
-
-                            {/* Per-day base price, pinned to the card bottom */}
-                            {charge && (
-                              <div className="mt-auto flex flex-col gap-[0.1875rem] border-t border-[#EBEBEB] pt-[1.25rem]">
-                                <p className="!font-medium">
-                                  <span className="uppercase">
-                                    {charge.basePrice.withTaxes.currency}
-                                  </span>{' '}
-                                  {charge.basePrice.withTaxes.amount} /{' '}
-                                  {t('reservation_page.day')}
-                                </p>
-                                <p className="!text-[0.8125rem] text-[#6B6B6B]">
-                                  <span className="uppercase">
-                                    {charge.basePrice.withoutTaxes.currency}
-                                  </span>{' '}
-                                  {charge.basePrice.withoutTaxes.amount} /{' '}
-                                  {t('reservation_page.day')} excl. taxes
-                                </p>
-                              </div>
-                            )}
-                          </div>
-                        );
-                      })}
-                    </div>
-                  )}
-                </div>
+          <div className="grid grid-cols-6 relative gap-[1.5625rem] w-full min-h-[100px]">
+            <div className="col-span-4 w-full flex flex-col gap-[1.5625rem]">
+              <div className="w-full flex flex-col gap-[0.625rem]">
+                <h3>{t('reservation_page.plans_and_extras.title')}</h3>
+                <p>{t('reservation_page.plans_and_extras.description')}</p>
               </div>
 
-              {/* Summary card column */}
-              <div className="col-span-2">
-                <div className="flex w-full flex-col gap-[1.25rem] rounded-[0.625rem] border border-[#D9D9D9] p-[1.25rem]">
-                  <h4>{t('reservation_page.summary')}</h4>
+              <div className="w-full flex flex-col gap-[0.625rem]">
+                <h5>{t('reservation_page.plans_and_extras.plans')}</h5>
 
-                  {/* Vehicle row */}
-                  {selectedVehicle && (
-                    <div className="flex items-center justify-between gap-[0.625rem]">
-                      <div className="flex items-center gap-[0.625rem]">
-                        <Car
-                          size={20}
-                          strokeWidth={1.5}
-                          className="shrink-0 text-[#761B6F]"
-                        />
-                        <p>{selectedVehicle.name}</p>
-                      </div>
-                      <p>USD {selectedVehicle.totalPrice.toFixed(2)}</p>
-                    </div>
-                  )}
-
-                  {/* Selected plan row */}
-                  {selectedPlanPricing?.packageKey && (
-                    <div className="flex items-center justify-between gap-[0.625rem]">
-                      <div className="flex items-center gap-[0.625rem]">
-                        <ShieldCheck
-                          size={20}
-                          strokeWidth={1.5}
-                          className="shrink-0 text-[#761B6F]"
-                        />
-                        <p>
-                          {t(
-                            `reservation_page.plans_and_extras.plan_names.${selectedPlanPricing.packageKey}`
-                          )}
-                        </p>
-                      </div>
-                      <p>
-                        <span className="uppercase">
-                          {selectedPlanPricing.totalPrice.withTaxes.currency}
-                        </span>{' '}
-                        {selectedPlanPricing.totalPrice.withTaxes.amount}
-                      </p>
-                    </div>
-                  )}
-
-                  <div className="border-t border-[#D9D9D9]" />
-
-                  {/* Grand total: vehicle + plan */}
-                  <div className="flex items-center justify-between gap-[0.625rem]">
-                    <p className="!font-semibold">
-                      {t('reservation_page.total')}
-                    </p>
-                    <p className="!font-semibold">
-                      USD {summaryTotalPrice.toFixed(2)}
-                    </p>
-                  </div>
-
-                  <Button variant="primary" type="button" className="w-full">
-                    {t('reservation_page.continue_to_review')}
-                  </Button>
-                </div>
+                <PlansSection
+                  packages={rentalPackages}
+                  additionalCharges={additionalCharges}
+                  loading={packagesLoading}
+                  error={packagesError}
+                  selectedPackageId={selectedPackageId}
+                  securityDeposits={selectedVehicle?.security_deposits}
+                  onSelectPackage={setSelectedPackageId}
+                />
               </div>
+
+              {!packagesLoading && !packagesError && addonCharges.length > 0 && (
+                <div className="w-full flex flex-col gap-[0.625rem]">
+                  <h5>{t('reservation_page.plans_and_extras.extras')}</h5>
+
+                  <ExtrasSection
+                    addons={addonCharges}
+                    selectedExtras={selectedExtras}
+                    onToggleExtra={handleToggleExtra}
+                    onQuantityChange={handleExtraQuantityChange}
+                  />
+                </div>
+              )}
             </div>
-          </>
+
+            <SummaryCard
+              vehicle={selectedVehicle}
+              planPricing={selectedPlanPricing}
+              taxes={summaryTaxes}
+              totalPrice={summaryTotalPrice}
+              rentalDays={rentalDays}
+              extras={summaryExtras}
+            />
+          </div>
         )}
       </div>
     </div>

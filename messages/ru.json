@@ -406,6 +406,7 @@
 
         "day": "День",
         "total": "Итого",
+        "rental_days": "{count, plural, one {# день} few {# дня} many {# дней}}",
         "select_vehicle": "Выбрать",
         "summary": "Итоги",
         "recommended": "Рекомендуем",
