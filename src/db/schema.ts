@@ -205,3 +205,45 @@ export const bookings = pgTable("bookings", {
     bookingNumber: text("booking_number")
     
 })
+
+export const packages = pgTable("packages", {
+  id: uuid("id").defaultRandom().primaryKey(),
+
+  packageKey: text("package_key").notNull(),
+  packageId: numeric("package_id").notNull(),
+
+  createdAt: timestamp("created_at")
+    .notNull()
+    .defaultNow(),
+
+
+})
+
+export const packageFeatures = pgTable("package_feature", {
+  id: uuid("id").defaultRandom().primaryKey(),
+
+  featureName: text("feature_name").notNull(),
+
+  featureDescription: jsonb("feature_desciption")
+  .$type<LocalizedText>()
+  .notNull(),
+
+  packageId: uuid("package_id").references(() => packages.id),
+
+  createdAt: timestamp("created_at")
+    .notNull()
+    .defaultNow()
+
+})
+
+
+export const whitelistPackageCategories = pgTable("whitelisted_packages", {
+  id: uuid("id").defaultRandom().primaryKey(),
+
+  categoryId: numeric("category_id").notNull(),
+  whitelistInactive: boolean("whitelist_inactive").default(false),
+
+  createdAt: timestamp("created_at")
+    .notNull()
+    .defaultNow()
+})

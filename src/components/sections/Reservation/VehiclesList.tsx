@@ -262,7 +262,7 @@ export default function VehiclesList({
                         <p className="!text-right">{t('reservation_page.vehicles_card.day', {amount: `USD ${vehicle.baseDailyPrice.toFixed(2)}`})}</p>
 
                         {vehicle.minimumDriverAge <= driverAge ? (
-                            <Button variant="primary" type="submit">{t('reservation_page.select_vehicle')}</Button>
+                            <Button variant="primary" type="button" onClick={() => onSelectVehicle(vehicle)}>{t('reservation_page.select_vehicle')}</Button>
                         ): (
                             <p className="text-[#8B0000] !font-medium">{t('reservation_page.vehicles_card.minimum_age')}: {vehicle.minimumDriverAge}</p>
                         )}

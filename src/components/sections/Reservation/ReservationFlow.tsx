@@ -24,6 +24,7 @@ import type {
       } from "./types";
       
       import { CAR_CATEGORY_SIPP_CODES } from "./constants";
+import { useTranslations } from 'next-intl';
 
 
 const initialFilters: Filters = {
@@ -44,6 +45,8 @@ const initialFilters: Filters = {
   
 
 export default function ReservationFlow() {
+
+    const t = useTranslations('')
 
     const router = useRouter()
     const searchParams = useSearchParams();
@@ -156,6 +159,10 @@ export default function ReservationFlow() {
         pickUpTime,
         dropOffTime,
       ]);
+
+    useEffect(() => {
+
+    })
 
       const filteredVehicles = useMemo(() => {
         return vehicles.filter((vehicle) => {
@@ -294,6 +301,8 @@ export default function ReservationFlow() {
       return (
         <div className="section relative">
             <div className="content-wrapper relative z-10 flex flex-col items-center justify-center">
+            {step == 'select-vehicle' && (
+            <>
               <div></div>
                 <div className="grid grid-cols-4 relative gap-[0.625rem] w-full">
                     <div className="relative col-span-1">
@@ -322,6 +331,64 @@ export default function ReservationFlow() {
                     </div>
 
                 </div>
+                </>
+                )}
+
+                {step == 'extras' && (
+                  <>
+                    <div className='grid grid-cols-6 relative gap-[1.5625rem] w-full min-h-[100px]'>
+                      <div className='col-span-4 w-full flex flex-col gap-[1.5625rem]'>
+
+
+                        <div className="w-full flex flex-col gap-[0.625rem]">
+                          <h3>{t('reservation_page.plans_and_extras.title')}</h3>
+                          <p>{t('reservation_page.plans_and_extras.description')}</p>
+                        </div>
+
+                        <div className="w-full flex flex-col gap-[0.625rem]">
+                          <h5>{t('reservation_page.plans_and_extras.plans')}</h5>
+
+                          <div className="grid grid-cols-3 relative w-full min-h-[100px] gap-[1.5625rem]">
+
+                            <div className="w-full border border-[#D9D9D9] rounded-[0.625rem] p-[1.25rem] flex flex-col gap-[0.625rem]">
+                              <p className="!text-[1.125rem] !font-semibold">Standard</p>
+                              <ul className="flex flex-col gap-[0.3125rem] list-disc pl-4 text-[#666]">
+                                <li>Collision Damage Waiver (CDW)</li>
+                                <li>Standard Deposit</li>
+                                <li>Full Excess</li>
+                                <li>Airport delivery and collection</li>
+                              </ul>
+                            </div>
+
+                            <div className="w-full border border-[#D9D9D9] rounded-[0.625rem] p-[1.25rem] flex flex-col gap-[0.625rem]">
+                              <p className="!text-[1.125rem] !font-semibold">Plus</p>
+                              <p className="text-[#666]">Everything in Standard, plus:</p>
+                              <ul className="flex flex-col gap-[0.3125rem] list-disc pl-4 text-[#666]">
+                                <li>Glass, lights and tyre protection</li>
+                                <li>Reduced Excess</li>
+                                <li>Reduced deposit</li>
+                              </ul>
+                            </div>
+
+                            <div className="w-full border border-[#D9D9D9] rounded-[0.625rem] p-[1.25rem] flex flex-col gap-[0.625rem]">
+                              <p className="!text-[1.125rem] !font-semibold">Premium</p>
+                              <p className="text-[#666]">Everything in Plus, plus:</p>
+                              <ul className="flex flex-col gap-[0.3125rem] list-disc pl-4 text-[#666]">
+                                <li>Zero excess</li>
+                                <li>Lowest deposit</li>
+                                <li>Temporary Sri Lankan Driving Permit included.</li>
+                              </ul>
+                            </div>
+
+                          </div>
+
+                        </div>
+
+                      </div>
+                    </div>
+
+                  </>
+                )}
             </div>
         </div>
       )
