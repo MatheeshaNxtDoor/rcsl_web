@@ -422,6 +422,16 @@
             "description" : "Nous n'avons trouvé aucun véhicule correspondant à votre recherche. Essayez de modifier vos dates, votre lieu de prise en charge ou vos préférences de véhicule pour voir plus d'options."
         },
 
+        "plans_loading" : {
+            "title" : "Recherche des formules disponibles !",
+            "description" : "Patientez ! Nous récupérons les meilleures formules et options pour vous !"
+        },
+
+        "plans_error" : {
+            "title" : "Une erreur est survenue !",
+            "description" : "Une erreur est survenue lors du chargement des formules et options. Veuillez revenir en arrière, ajuster votre recherche et réessayer."
+        },
+
         "day" : "Jour",
         "total" : "Total",
         "select_vehicle" : "Choisir",
@@ -477,7 +487,13 @@
             "description" : "Choisissez la formule et les options dont vous avez besoin pour votre voyage",
             "plans" : "Formules",
             "included" : "Inclus",
-            "extras" : "Options"
+            "extras" : "Options",
+            "selected" : "Sélectionné",
+            "plan_names" : {
+                "standard" : "Standard",
+                "plus" : "Plus",
+                "premium" : "Premium"
+            }
         },
         "driver_details" : {
             "title" : "Finalisez votre réservation",

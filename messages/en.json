@@ -422,6 +422,16 @@
             "description" : "We couldn’t find any vehicles matching your search. Try changing your dates, pickup location, or vehicle preferences to see more options."
         },
 
+        "plans_loading" : {
+            "title" : "Finding Available Plans!",
+            "description" : "Hang Tight! We are fetching the best plans and extras for you!"
+        },
+
+        "plans_error" : {
+            "title" : "Something Went Wrong!",
+            "description" : "Something went wrong while loading plans and extras. Please go back, adjust your search, and try again."
+        },
+
 
         "day" : "Day",
         "total" : "Total",
@@ -478,7 +488,13 @@
             "description" : "Choose the Plan and extras you need for your trip",
             "plans" : "Plans",
             "included" : "Included",
-            "extras" : "Extras"
+            "extras" : "Extras",
+            "selected" : "Selected",
+            "plan_names" : {
+                "standard" : "Standard",
+                "plus" : "Plus",
+                "premium" : "Premium"
+            }
         },
         "driver_details" : {
             "title" : "Complete Your Booking",
