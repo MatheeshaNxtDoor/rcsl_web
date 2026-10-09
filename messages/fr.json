@@ -507,9 +507,11 @@
         },
         "driver_details" : {
             "title" : "Finalisez votre réservation",
+            "section_title" : "Détails du conducteur",
             "account_creation_prompt" : "Créez un compte ou connectez-vous",
 
             "billing_address" : {
+                "title" : "Adresse de facturation",
                 "country" : "Pays",
                 "Address" : "Adresse",
                 "Address_optional" : "Adresse 2 (facultatif)",

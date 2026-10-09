@@ -23,7 +23,14 @@ type Step =
     | 'otp'
     | 'profile';
 
-export default function AuthFlow() {
+type AuthFlowProps = {
+    /** Called instead of navigating away on successful auth (modal usage). */
+    onSuccess?: () => void;
+    /** Where Google OAuth returns to (defaults to the current page / /account). */
+    returnTo?: string;
+};
+
+export default function AuthFlow({ onSuccess, returnTo }: AuthFlowProps) {
 
     const router = useRouter();
     const searchParams = useSearchParams();
@@ -67,6 +74,13 @@ export default function AuthFlow() {
         document.addEventListener('mousedown', handleClickOutside);
         return () => document.removeEventListener('mousedown', handleClickOutside);
     }, []);
+
+    // Surface a failed/cancelled Google sign-in instead of failing silently
+    useEffect(() => {
+        if (searchParams.get('oauth') === 'error') {
+          setError('Google sign-in was cancelled or failed. Please try again.');
+        }
+      }, [searchParams]);
 
     useEffect(() => {
         if (searchParams.get('oauth') !== 'new') {
@@ -181,6 +195,11 @@ export default function AuthFlow() {
           return;
         }
     
+        if (onSuccess) {
+          onSuccess();
+          return;
+        }
+
         router.push('/account');
         router.refresh();
     }
@@ -315,6 +334,11 @@ export default function AuthFlow() {
             return;
           }
     
+        if (onSuccess) {
+          onSuccess();
+          return;
+        }
+
         router.push('/account');
         router.refresh();
       }
@@ -324,29 +348,30 @@ export default function AuthFlow() {
         clearError();
         setLoading(true);
       
-        const returnTo =
+        const returnToTarget =
+          returnTo ||
           new URLSearchParams(window.location.search).get('returnTo') ||
           '/account';
-      
+
         const safeReturnTo =
-          returnTo.startsWith('/') && !returnTo.startsWith('//')
-            ? returnTo
+          returnToTarget.startsWith('/') && !returnToTarget.startsWith('//')
+            ? returnToTarget
             : '/account';
       
-        // Preserve the current localized auth page, for example /en/auth.
+        // Preserve the current page AND its query (reservation criteria, cart)
         const newUserUrl = new URL(
-          window.location.pathname,
+          window.location.pathname + window.location.search,
           window.location.origin,
         );
-      
+
         newUserUrl.searchParams.set('oauth', 'new');
         newUserUrl.searchParams.set('returnTo', safeReturnTo);
-      
+
         const errorUrl = new URL(
-          window.location.pathname,
+          window.location.pathname + window.location.search,
           window.location.origin,
         );
-      
+
         errorUrl.searchParams.set('oauth', 'error');
       
         console.group('[Google Auth Debug]');
@@ -356,21 +381,32 @@ export default function AuthFlow() {
         console.groupEnd();
       
         try {
-          await authClient.signIn.social({
+          const result = await authClient.signIn.social({
             provider: 'google',
-      
+
             // Existing Google user goes directly back to the original page.
             callbackURL: `${window.location.origin}${safeReturnTo}`,
-      
-            // New Google user returns to /en/auth?oauth=new.
+
+            // New Google user returns with ?oauth=new to finish the profile.
             newUserCallbackURL: newUserUrl.toString(),
-      
-            // Failed/cancelled OAuth returns to the auth page.
+
+            // Failed/cancelled OAuth returns with ?oauth=error.
             errorCallbackURL: errorUrl.toString(),
           });
+
+          // signIn.social resolves with { data, error } — it only throws on
+          // network failure. Surface an initiation error instead of leaving
+          // the button stuck in the loading state.
+          if (result?.error) {
+            console.error('[Google Auth] Initiation error:', result.error);
+            setLoading(false);
+            setError(
+              result.error.message || 'Unable to continue with Google.'
+            );
+          }
         } catch (error) {
-          console.error('[Google Auth Debug] OAuth start failed:', error);
-      
+          console.error('[Google Auth] OAuth start failed:', error);
+
           setLoading(false);
           setError('Unable to continue with Google.');
         }

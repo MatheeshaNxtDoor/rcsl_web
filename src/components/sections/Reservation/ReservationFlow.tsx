@@ -1,7 +1,7 @@
 'use client';
 
-import { useRouter, useSearchParams } from 'next/navigation';
-import { useState, useEffect, useMemo } from 'react';
+import { usePathname, useRouter, useSearchParams } from 'next/navigation';
+import { useState, useEffect, useMemo, useRef } from 'react';
 import { useTranslations } from 'next-intl';
 
 import FiltersCard from './FiltersCard';
@@ -12,7 +12,9 @@ import ExtrasSection from './ExtrasSection';
 import SummaryCard from './SummaryCard';
 import StepsWidget from './StepsWidget';
 import ImportantInfo from './ImportantInfo';
+import DriverDetailsForm from './DriverDetailsForm';
 import ReservationEngine from '@/components/common/ReservationForm';
+import AuthModal from '@/components/common/AuthModal';
 
 import { CAR_CATEGORY_SIPP_CODES } from './constants';
 import type { FleetLocation } from '@/lib/hq-api/location-fetcher';
@@ -120,6 +122,18 @@ export default function ReservationFlow() {
 
   /* ------- Keep criteria in sync when the URL changes (form re-submit) ---- */
 
+  // Only criteria params reset the flow — appending ?cart=<id> must not.
+  const criteriaSignature = [
+    searchParams.get('pick_up_location') ?? '',
+    searchParams.get('drop_off_location') ?? '',
+    searchParams.get('same_return_location') ?? '',
+    searchParams.get('pick_up_date') ?? '',
+    searchParams.get('drop_off_date') ?? '',
+    searchParams.get('pick_up_time') ?? '',
+    searchParams.get('drop_off_time') ?? '',
+    searchParams.get('driver_age') ?? '',
+  ].join('|');
+
   // router.push('/reserve?...') is a soft navigation: the useState
   // initializers above do NOT re-run, so re-read the params here.
   useEffect(() => {
@@ -144,7 +158,7 @@ export default function ReservationFlow() {
     setAppliedSavings(null);
     setStep('select-vehicle');
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [searchParams]);
+  }, [criteriaSignature]);
 
   /* ----------------------- Vehicle selection & filters -------------------- */
 
@@ -187,6 +201,161 @@ export default function ReservationFlow() {
     currency: string;
     amount: number;
   } | null>(null);
+
+  /* ------------------ Saved cart, auth modal & form prefill --------------- */
+
+  const [cartId, setCartId] = useState<string | null>(null);
+  const [authModalOpen, setAuthModalOpen] = useState(false);
+  const [prefillRefreshKey, setPrefillRefreshKey] = useState(0);
+
+  const pathname = usePathname();
+
+  /* ------ Auto-open the auth modal when returning from Google OAuth ------ */
+
+  useEffect(() => {
+    const oauth = searchParams.get('oauth');
+
+    if (oauth === 'new' || oauth === 'error') {
+      setAuthModalOpen(true);
+    }
+  }, [searchParams]);
+
+  /* --------- Save (or update) the cart whenever the review step set ------- */
+
+  useEffect(() => {
+    const isReviewStep = step === 'finalize-kyc' || step === 'finalize-payment';
+
+    if (!isReviewStep || !selectedVehicle || !selectedPackageId) return;
+
+    async function saveCart() {
+      try {
+        const response = await fetch('/api/cart', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            cart_id: cartId ?? undefined,
+            pick_up_date: pickUpDate,
+            drop_off_date: dropOffDate,
+            pick_up_time: toHoursAndMinutes(pickUpTime),
+            drop_off_time: toHoursAndMinutes(dropOffTime),
+            pick_up_location: pickUpLocation,
+            drop_off_location: effectiveDropOffLocation,
+            vehicle_class_id: selectedVehicle!.id,
+            coupon_code: appliedCouponCode || undefined,
+            additional_charges: [
+              { id: selectedPackageId, quantity: 1 },
+              ...Object.entries(selectedExtras).map(([chargeId, quantity]) => ({
+                id: Number(chargeId),
+                quantity,
+              })),
+            ],
+          }),
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+          throw new Error(data.error || 'Cart API failed');
+        }
+
+        // First save: remember the id and pin it on the URL for OAuth return
+        if (!cartId && data.cartId) {
+          setCartId(data.cartId);
+
+          const params = new URLSearchParams(searchParams.toString());
+          params.set('cart', data.cartId);
+          router.replace(`?${params.toString()}`, { scroll: false });
+        }
+      } catch (error) {
+        console.error('Could not save the cart:', error);
+      }
+    }
+
+    saveCart();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [
+    step,
+    selectedVehicle,
+    selectedPackageId,
+    selectedExtras,
+    appliedCouponCode,
+    cartId,
+  ]);
+
+  /* ------- Restore selections from ?cart=<id> (e.g. after OAuth) ---------- */
+
+  const cartRestoreAttempted = useRef(false);
+
+  useEffect(() => {
+    if (cartRestoreAttempted.current) return;
+
+    const cartParam = searchParams.get('cart');
+    if (!cartParam) return;
+
+    // Wait for the vehicles list: the vehicle object is restored from it
+    if (vehicles.length === 0) return;
+
+    cartRestoreAttempted.current = true;
+
+    async function restoreCart() {
+      try {
+        const response = await fetch(`/api/cart?id=${cartParam}`);
+        const data = await response.json();
+
+        if (!response.ok) {
+          throw new Error(data.error || 'Cart API failed');
+        }
+
+        const cart = data.cart;
+        const charges: { additionalChargeId: number; quantity: number }[] =
+          data.additionalCharges ?? [];
+
+        const vehicle = vehicles.find(
+          (item) => item.id === Number(cart.vehicleClassId)
+        );
+
+        if (!vehicle) return;
+
+        setSelectedVehicle(vehicle);
+        setCartId(cart.id);
+
+        // Plan charges vs extras — split them using the DB package records
+        const packagesResponse = await fetch('/api/packages');
+        const packagesData = await packagesResponse.json();
+        const packageIds = new Set<number>(
+          (packagesData.packages ?? []).map(
+            (pkg: { packageId: number }) => pkg.packageId
+          )
+        );
+
+        const restoredExtras: Record<number, number> = {};
+
+        for (const charge of charges) {
+          if (packageIds.has(charge.additionalChargeId)) {
+            setSelectedPackageId(charge.additionalChargeId);
+          } else {
+            restoredExtras[charge.additionalChargeId] = charge.quantity;
+          }
+        }
+
+        setSelectedExtras(restoredExtras);
+
+        if (cart.couponCode) {
+          setCouponCode(cart.couponCode);
+          setAppliedCouponCode(cart.couponCode);
+        }
+
+        setStep('finalize-kyc');
+      } catch (error) {
+        console.error('Could not restore the cart:', error);
+      }
+    }
+
+    restoreCart();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [vehicles, searchParams]);
 
   /* --------- Fetch vehicles whenever the reservation criteria set --------- */
 
@@ -258,7 +427,10 @@ export default function ReservationFlow() {
   /* ------- Fetch plans & charges when the extras step becomes active ------ */
 
   useEffect(() => {
-    if (step !== 'extras' || !selectedVehicle) return;
+    const needsPlans =
+      step === 'extras' || step === 'finalize-kyc' || step === 'finalize-payment';
+
+    if (!needsPlans || !selectedVehicle) return;
 
     async function fetchPackagesAndExtras() {
       try {
@@ -948,7 +1120,10 @@ export default function ReservationFlow() {
 
             <div className='col-span-4 w-full'>
 
-              
+              <DriverDetailsForm
+                onOpenAuth={() => setAuthModalOpen(true)}
+                refreshKey={prefillRefreshKey}
+              />
 
             </div>
             <div className="col-span-2 flex flex-col gap-[1.5625rem]">
@@ -978,6 +1153,25 @@ export default function ReservationFlow() {
 
           </div>
         )}
+
+        {/* Auth modal for the review step's "Create an account or sign in" */}
+        <AuthModal
+          open={authModalOpen}
+          onClose={() => setAuthModalOpen(false)}
+          onSuccess={() => {
+            setAuthModalOpen(false);
+            setPrefillRefreshKey((key) => key + 1);
+
+            // Strip the OAuth params after a successful return
+            if (searchParams.get('oauth')) {
+              const params = new URLSearchParams(searchParams.toString());
+              params.delete('oauth');
+              params.delete('returnTo');
+              router.replace(`?${params.toString()}`, { scroll: false });
+            }
+          }}
+          returnTo={`${pathname}?${searchParams.toString()}`}
+        />
 
         {/* --------------------- STEP: Finalize (Payment) -------------------- */}
         {step == 'finalize-payment' && (

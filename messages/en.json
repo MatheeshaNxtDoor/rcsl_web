@@ -508,9 +508,11 @@
         },
         "driver_details" : {
             "title" : "Complete Your Booking",
+            "section_title" : "Driver Details",
             "account_creation_prompt" : "Create an account or sign in",
 
             "billing_address" : {
+                "title" : "Billing Address",
                 "country" : "Country",
                 "Address" : "Address",
                 "Address_optional" : "Address 2 (Optional)",

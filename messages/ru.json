@@ -475,8 +475,10 @@
         },
         "driver_details": {
             "title": "Завершите бронирование",
+            "section_title": "Данные водителя",
             "account_creation_prompt": "Создайте учётную запись или войдите",
             "billing_address": {
+                "title": "Платёжный адрес",
                 "country": "Страна",
                 "Address": "Адрес",
                 "Address_optional": "Адрес 2 (необязательно)",
