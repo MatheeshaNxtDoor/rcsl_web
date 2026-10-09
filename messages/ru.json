@@ -407,6 +407,8 @@
         "day": "День",
         "total": "Итого",
         "rental_days": "{count, plural, one {# день} few {# дня} many {# дней}}",
+        "extras_count": "{count, plural, one {# доп. услуга} few {# доп. услуги} many {# доп. услуг}}",
+        "total_price": "Итоговая цена",
         "select_vehicle": "Выбрать",
         "summary": "Итоги",
         "recommended": "Рекомендуем",

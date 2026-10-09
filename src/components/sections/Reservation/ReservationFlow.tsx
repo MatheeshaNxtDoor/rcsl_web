@@ -10,28 +10,22 @@ import VehiclesList from './VehiclesList';
 import PlansSection from './PlansSection';
 import ExtrasSection from './ExtrasSection';
 import SummaryCard from './SummaryCard';
+import StepsWidget from './StepsWidget';
+import ReservationEngine from '@/components/common/ReservationForm';
 
 import { CAR_CATEGORY_SIPP_CODES } from './constants';
+import type { FleetLocation } from '@/lib/hq-api/location-fetcher';
 import type {
   ExtrasCharge,
   Filters,
   RentalPackage,
   SelectedPlanPricing,
+  Step,
   SummaryExtraRow,
   SummaryTaxRow,
   TaxDetail,
   Vehicle,
 } from './types';
-
-/* -------------------------------------------------------------------------- */
-/*                                   Types                                    */
-/* -------------------------------------------------------------------------- */
-
-type Step =
-  | 'date-selection'
-  | 'select-vehicle'
-  | 'extras'
-  | 'finalize';
 
 /* -------------------------------------------------------------------------- */
 
@@ -84,6 +78,9 @@ export default function ReservationFlow() {
     () => searchParams.get('driver_age') ?? ''
   );
 
+  // All fleet locations (fetched once) so location ids can be shown as names
+  const [locations, setLocations] = useState<FleetLocation[]>([]);
+
   // When "same return location" is checked, the form omits drop_off_location
   // from the URL — fall back to the pickup location so the API always gets one.
   const sameReturnLocation =
@@ -91,6 +88,56 @@ export default function ReservationFlow() {
   const effectiveDropOffLocation = sameReturnLocation
     ? pickUpLocation
     : dropOffLocation;
+
+  /* ------------------- Fetch fleet locations (once, on mount) ------------- */
+
+  useEffect(() => {
+    async function fetchLocations() {
+      try {
+        const response = await fetch('/api/locations');
+        const data = await response.json();
+
+        if (!response.ok) {
+          throw new Error(data.error || 'Locations API failed');
+        }
+
+        setLocations(data.locations ?? []);
+      } catch (error) {
+        console.error(error);
+      }
+    }
+
+    fetchLocations();
+  }, []);
+
+  // Selected pick-up / drop-off locations (id + name), resolved from the URL ids
+  const pickUpLocationDetails =
+    locations.find((location) => location.id === pickUpLocation) ?? null;
+  const dropOffLocationDetails =
+    locations.find((location) => location.id === effectiveDropOffLocation) ??
+    null;
+
+  /* ------- Keep criteria in sync when the URL changes (form re-submit) ---- */
+
+  // router.push('/reserve?...') is a soft navigation: the useState
+  // initializers above do NOT re-run, so re-read the params here.
+  useEffect(() => {
+    setPickUpLocation(searchParams.get('pick_up_location') ?? '');
+    setDropOffLocation(searchParams.get('drop_off_location') ?? '');
+    setPickUpDate(searchParams.get('pick_up_date') ?? '');
+    setDropOffDate(searchParams.get('drop_off_date') ?? '');
+    setPickUpTime(searchParams.get('pick_up_time') ?? '');
+    setDropOffTime(searchParams.get('drop_off_time') ?? '');
+    setDriverAge(searchParams.get('driver_age') ?? '');
+
+    // New criteria invalidate everything chosen downstream
+    setSelectedVehicle(null);
+    setSelectedPackageId(null);
+    setSelectedPlanPricing(null);
+    setSelectedExtras({});
+    setStep('select-vehicle');
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [searchParams]);
 
   /* ----------------------- Vehicle selection & filters -------------------- */
 
@@ -404,6 +451,11 @@ export default function ReservationFlow() {
     setStep('extras');
   }
 
+  // Steps widget: navigates back to an earlier step (selections are kept)
+  function handleNavigateToStep(step: Step) {
+    setStep(step);
+  }
+
   /* ------------------------- Rental duration (days) ----------------------- */
 
   const rentalDays = useMemo(() => {
@@ -541,11 +593,89 @@ export default function ReservationFlow() {
     }
   );
 
+  /* --------------------- Steps widget derived values ---------------------- */
+
+  // "2026-10-15 14:01" style labels for the location & dates card
+  const pickUpDateTime =
+    pickUpDate && pickUpTime
+      ? `${pickUpDate} ${toHoursAndMinutes(pickUpTime)}`
+      : '';
+  const dropOffDateTime =
+    dropOffDate && dropOffTime
+      ? `${dropOffDate} ${toHoursAndMinutes(dropOffTime)}`
+      : '';
+
+  const selectedExtrasQuantity = Object.values(selectedExtras).reduce(
+    (sum, quantity) => sum + quantity,
+    0
+  );
+
+  // Incl.-taxes figures so the widget cards visibly sum to the total
+  const vehicleTotalInclTaxes = selectedVehicle?.totalPrice ?? null;
+
+  const planTotalInclTaxes = selectedPlanPricing
+    ? parseFloat(selectedPlanPricing.totalPrice.withTaxes.amount)
+    : null;
+
+  const extrasTotalInclTaxes = Object.entries(selectedExtras).reduce(
+    (sum, [chargeId, quantity]) => {
+      const charge = additionalCharges.find(
+        (item) => item.id === Number(chargeId)
+      );
+
+      if (!charge) return sum;
+
+      return sum + quantity * parseFloat(charge.totalPrice.withTaxes.amount);
+    },
+    0
+  );
+
   /* --------------------------------- Render ------------------------------- */
 
   return (
     <div className="section relative">
-      <div className="content-wrapper relative z-10 flex flex-col items-center justify-center">
+      <div className="content-wrapper relative z-10 flex flex-col items-center justify-center gap-[1.5652rem] !pt-[5rem]">
+        <div className="w-full relative flex">
+          <StepsWidget
+            currentStep={step}
+            pickUpLocationName={pickUpLocationDetails?.name ?? null}
+            dropOffLocationName={dropOffLocationDetails?.name ?? null}
+            pickUpDateTime={pickUpDateTime}
+            dropOffDateTime={dropOffDateTime}
+            vehicleName={selectedVehicle?.name ?? null}
+            vehicleTotalPrice={vehicleTotalInclTaxes}
+            selectedPackageKey={selectedPlanPricing?.packageKey ?? null}
+            planTotalPrice={planTotalInclTaxes}
+            extrasQuantity={selectedExtrasQuantity}
+            extrasTotalPrice={extrasTotalInclTaxes}
+            grandTotalPrice={summaryTotalPrice}
+            onNavigate={handleNavigateToStep}
+          />
+        </div>
+
+        
+
+        {/* ----------------- STEP: rental location and dates ----------------- */}
+        {step == 'date-selection' && (
+          <div className="w-full flex justify-center">
+            <ReservationEngine
+              locations={locations}
+              initialValues={{
+                pickupLocation: pickUpLocation,
+                dropoffLocation: dropOffLocation,
+                sameReturnLocation,
+                pickupDate: pickUpDate,
+                dropoffDate: dropOffDate,
+                pickupTime: toHoursAndMinutes(pickUpTime),
+                dropoffTime: toHoursAndMinutes(dropOffTime),
+                age: driverAge || undefined,
+                country:
+                  searchParams.get('driver_live_in_country') || undefined,
+              }}
+            />
+          </div>
+        )}
+
         {/* ---------------------- STEP: select a vehicle --------------------- */}
         {step == 'select-vehicle' && (
           <div className="grid grid-cols-4 relative gap-[0.625rem] w-full">

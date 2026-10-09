@@ -436,6 +436,8 @@
         "day" : "Day",
         "total" : "Total",
         "rental_days" : "{count, plural, one {# Day} other {# Days}}",
+        "extras_count" : "{count, plural, one {# Extra} other {# Extras}}",
+        "total_price" : "Total Price",
         "select_vehicle" : "Select Vehicle",
         "summary" : "Summary",
         "recommended" : "Recommended",
@@ -453,8 +455,8 @@
                 "description" : "Select the vehicle you prefer"
             },
             "insuarance_and_extras" : {
-                "title" : "Insuarance and Extras",
-                "description" : "You will be able to choose insuatance and extras after selecting a vehicle"
+                "title" : "Plan and Extras",
+                "description" : "You will be able to choose plan and extras after selecting a vehicle"
             },
             "review" : "Review",
             "reservation_form" : {

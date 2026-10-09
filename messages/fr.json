@@ -435,6 +435,8 @@
         "day" : "Jour",
         "total" : "Total",
         "rental_days" : "{count, plural, one {# jour} other {# jours}}",
+        "extras_count" : "{count, plural, one {# Option} other {# Options}}",
+        "total_price" : "Prix total",
         "select_vehicle" : "Choisir",
         "summary" : "Récapitulatif",
         "recommended" : "Recommandé",

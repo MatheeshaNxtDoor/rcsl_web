@@ -7,8 +7,21 @@ import { CalendarCheck, MapPin } from 'lucide-react';
 import type { FleetLocation } from '@/lib/hq-api/location-fetcher';
 import Button from "@/components/common/Button";
 
+type ReservationEngineInitialValues = {
+  pickupLocation?: string;
+  dropoffLocation?: string;
+  sameReturnLocation?: boolean;
+  pickupDate?: string;
+  dropoffDate?: string;
+  pickupTime?: string;
+  dropoffTime?: string;
+  age?: string;
+  country?: string;
+};
+
 type ReservationEngineProps = {
   locations: FleetLocation[];
+  initialValues?: ReservationEngineInitialValues;
 };
 
 const FIELD_HEIGHT = 'h-12';
@@ -35,21 +48,31 @@ const NATIVE_INPUT =
     { label: "United Kingdom", value: "uk" },
   ];
 
-export default function ReservationEngine({ locations }: ReservationEngineProps) {
+export default function ReservationEngine({ locations, initialValues }: ReservationEngineProps) {
 
-  const [age, setAge] = useState("21");
-  const [country, setCountry] = useState("sri-lanka");
+  const [age, setAge] = useState(initialValues?.age ?? "21");
+  const [country, setCountry] = useState(initialValues?.country ?? "sri-lanka");
   const router = useRouter();
   const t = useTranslations('reservation_page.reservation_widget');
 
-  const [pickupLocation, setPickupLocation] = useState('');
-  const [dropoffLocation, setDropoffLocation] = useState('');
-  const [sameReturnLocation, setSameReturnLocation] = useState(false);
+  const [pickupLocation, setPickupLocation] = useState(
+    initialValues?.pickupLocation ?? ''
+  );
+  const [dropoffLocation, setDropoffLocation] = useState(
+    initialValues?.dropoffLocation ?? ''
+  );
+  const [sameReturnLocation, setSameReturnLocation] = useState(
+    initialValues?.sameReturnLocation ?? false
+  );
 
-  const [pickupDate, setPickupDate] = useState('');
-  const [dropoffDate, setDropoffDate] = useState('');
-  const [pickupTime, setPickupTime] = useState('');
-  const [dropoffTime, setDropoffTime] = useState('');
+  const [pickupDate, setPickupDate] = useState(initialValues?.pickupDate ?? '');
+  const [dropoffDate, setDropoffDate] = useState(
+    initialValues?.dropoffDate ?? ''
+  );
+  const [pickupTime, setPickupTime] = useState(initialValues?.pickupTime ?? '');
+  const [dropoffTime, setDropoffTime] = useState(
+    initialValues?.dropoffTime ?? ''
+  );
 
   const [driverAge, setDriverAge] = useState('');
   const [driverLiveInCountry, setDriverLiveInCountry] = useState('');
@@ -118,7 +141,7 @@ export default function ReservationEngine({ locations }: ReservationEngineProps)
   return (
     <form
       onSubmit={handleSearch}
-      className="relative flex w-full max-w-[80rem] flex-col gap-[1.5625rem] rounded-[0.625rem] bg-white p-[2.1875rem]"
+      className="relative flex w-full max-w-[80rem] flex-col gap-[1.5625rem] rounded-[0.625rem] bg-white p-[2.1875rem] border border-[#D9D9D9]"
     >
       <div className="flex w-full flex-col gap-[0.625rem] lg:flex-row lg:items-stretch">
         <div className="flex min-w-0 flex-[1.35] flex-col justify-between gap-[0.625rem]">
