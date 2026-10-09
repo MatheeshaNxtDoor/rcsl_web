@@ -407,8 +407,8 @@
 
         "day": "День",
         "total": "Итого",
-        "rental_days": "{count, plural, one {# день} few {# дня} many {# дней}}",
-        "extras_count": "{count, plural, one {# доп. услуга} few {# доп. услуги} many {# доп. услуг}}",
+        "rental_days": "{count, plural, one {# день} few {# дня} many {# дней} other {# дня}}",
+        "extras_count": "{count, plural, one {# доп. услуга} few {# доп. услуги} many {# доп. услуг} other {# доп. услуги}}",
         "total_price": "Итоговая цена",
         "discount_code": "Промокод",
         "discount_code_placeholder": "Введите код",
