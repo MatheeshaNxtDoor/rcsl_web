@@ -15,6 +15,7 @@ import ImportantInfo from './ImportantInfo';
 import DriverDetailsForm from './DriverDetailsForm';
 import ReservationEngine from '@/components/common/ReservationForm';
 import AuthModal from '@/components/common/AuthModal';
+import LoadingOverlay from '@/components/common/LoadingOverlay';
 
 import { CAR_CATEGORY_SIPP_CODES } from './constants';
 import type { FleetLocation } from '@/lib/hq-api/location-fetcher';
@@ -208,6 +209,23 @@ export default function ReservationFlow() {
   const [authModalOpen, setAuthModalOpen] = useState(false);
   const [prefillRefreshKey, setPrefillRefreshKey] = useState(0);
 
+  // Full-screen "Please Wait" overlay for background API work
+  const [busyCount, setBusyCount] = useState(0);
+
+  function busyStart() {
+    setBusyCount((count) => count + 1);
+  }
+
+  function busyStop() {
+    setBusyCount((count) => Math.max(0, count - 1));
+  }
+
+  // Stays true from page load until the ?cart= restore finishes (or fails),
+  // so the user never sees the flow flash through earlier steps
+  const [cartRestorePending, setCartRestorePending] = useState(
+    () => Boolean(searchParams.get('cart'))
+  );
+
   const pathname = usePathname();
 
   /* ------ Auto-open the auth modal when returning from Google OAuth ------ */
@@ -228,6 +246,8 @@ export default function ReservationFlow() {
     if (!isReviewStep || !selectedVehicle || !selectedPackageId) return;
 
     async function saveCart() {
+      busyStart();
+
       try {
         const response = await fetch('/api/cart', {
           method: 'POST',
@@ -270,6 +290,8 @@ export default function ReservationFlow() {
         }
       } catch (error) {
         console.error('Could not save the cart:', error);
+      } finally {
+        busyStop();
       }
     }
 
@@ -294,10 +316,15 @@ export default function ReservationFlow() {
     const cartParam = searchParams.get('cart');
     if (!cartParam) return;
 
-    // Wait for the vehicles list: the vehicle object is restored from it
-    if (vehicles.length === 0) return;
+    // Wait for the vehicles list: the vehicle object is restored from it.
+    // If the fetch failed or returned nothing, don't leave the overlay up.
+    if (vehicles.length === 0) {
+      if (!loading) setCartRestorePending(false);
+      return;
+    }
 
     cartRestoreAttempted.current = true;
+    busyStart();
 
     async function restoreCart() {
       try {
@@ -316,7 +343,9 @@ export default function ReservationFlow() {
           (item) => item.id === Number(cart.vehicleClassId)
         );
 
-        if (!vehicle) return;
+        if (!vehicle) {
+          throw new Error('Saved vehicle is no longer available');
+        }
 
         setSelectedVehicle(vehicle);
         setCartId(cart.id);
@@ -350,6 +379,9 @@ export default function ReservationFlow() {
         setStep('finalize-kyc');
       } catch (error) {
         console.error('Could not restore the cart:', error);
+      } finally {
+        setCartRestorePending(false);
+        busyStop();
       }
     }
 
@@ -512,6 +544,8 @@ export default function ReservationFlow() {
     }
 
     async function revalidatePrices() {
+      busyStart();
+
       try {
         // Plan as bare id; extras as "id" (qty 1) or "id_quantity" (qty > 1)
         const chargeParams = [
@@ -611,6 +645,8 @@ export default function ReservationFlow() {
         }
       } catch (error) {
         console.error('Price revalidation failed:', error);
+      } finally {
+        busyStop();
       }
     }
 
@@ -1123,6 +1159,11 @@ export default function ReservationFlow() {
               <DriverDetailsForm
                 onOpenAuth={() => setAuthModalOpen(true)}
                 refreshKey={prefillRefreshKey}
+                onLoadingChange={(loading) =>
+                  setBusyCount((count) =>
+                    loading ? count + 1 : Math.max(0, count - 1)
+                  )
+                }
               />
 
             </div>
@@ -1153,6 +1194,9 @@ export default function ReservationFlow() {
 
           </div>
         )}
+
+        {/* Full-screen "Please Wait" overlay for background API work */}
+        <LoadingOverlay show={cartRestorePending || busyCount > 0} />
 
         {/* Auth modal for the review step's "Create an account or sign in" */}
         <AuthModal

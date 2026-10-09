@@ -11,6 +11,8 @@ type DriverDetailsFormProps = {
   onOpenAuth: () => void;
   /** Bump to re-fetch /api/auth/me and re-prefill (e.g. after modal login). */
   refreshKey: number;
+  /** Reports prefill fetch state so the parent can show a busy overlay. */
+  onLoadingChange?: (loading: boolean) => void;
 };
 
 type MeResponse = {
@@ -38,6 +40,7 @@ const INPUT =
 export default function DriverDetailsForm({
   onOpenAuth,
   refreshKey,
+  onLoadingChange,
 }: DriverDetailsFormProps) {
   const t = useTranslations('');
 
@@ -64,6 +67,8 @@ export default function DriverDetailsForm({
     let cancelled = false;
 
     async function prefill() {
+      onLoadingChange?.(true);
+
       try {
         const response = await fetch('/api/auth/me');
 
@@ -99,6 +104,8 @@ export default function DriverDetailsForm({
         }
       } catch (error) {
         console.error('Could not prefill driver details:', error);
+      } finally {
+        onLoadingChange?.(false);
       }
     }
 
