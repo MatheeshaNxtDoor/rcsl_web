@@ -64,7 +64,8 @@ export type Step =
   | 'date-selection'
   | 'select-vehicle'
   | 'extras'
-  | 'finalize';
+  | 'finalize-kyc'
+  | 'finalize-payment';
 
 /** A single feature line of a rental package, localized. */
 export type PackageFeatureItem = {

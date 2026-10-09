@@ -19,6 +19,16 @@ type SummaryCardProps = {
   totalPrice: number;
   rentalDays: number;
   extras: SummaryExtraRow[];
+  /** When omitted, the CTA button is not rendered (read-only summary). */
+  onContinue?: () => void;
+  /** Coupon field is rendered only when all three are provided. */
+  couponCode?: string;
+  couponStatus?: 'idle' | 'validating' | 'applied';
+  couponError?: string;
+  appliedDiscountNames?: string[];
+  onCouponCodeChange?: (value: string) => void;
+  onApplyCoupon?: () => void;
+  onRemoveCoupon?: () => void;
 };
 
 export default function SummaryCard({
@@ -28,6 +38,14 @@ export default function SummaryCard({
   totalPrice,
   rentalDays,
   extras,
+  onContinue,
+  couponCode,
+  couponStatus = 'idle',
+  couponError,
+  appliedDiscountNames = [],
+  onCouponCodeChange,
+  onApplyCoupon,
+  onRemoveCoupon,
 }: SummaryCardProps) {
   const t = useTranslations('');
 
@@ -125,6 +143,83 @@ export default function SummaryCard({
           </div>
         ))}
 
+        {/* Discount code (review steps only) */}
+        {onCouponCodeChange && onApplyCoupon && (
+          <div className="flex flex-col gap-[0.625rem]">
+            <p className="!text-[0.85rem] !font-medium text-[#6B6B6B]">
+              {t('reservation_page.discount_code')}
+            </p>
+
+            {couponStatus === 'applied' ? (
+              /* Applied: show the code with a remove option */
+              <div className="flex items-center justify-between gap-[0.625rem] rounded-[0.3125rem] border border-[#761B6F] bg-[#F4E8F3] px-[0.75rem] py-[0.625rem]">
+                <div className="flex flex-col">
+                  <p className="!text-[0.8125rem] !font-medium text-[#761B6F]">
+                    {t('reservation_page.coupon_applied')}
+                  </p>
+                  <p className="!text-[0.95rem] !font-semibold">
+                    {couponCode}
+                    {appliedDiscountNames.length > 0 && (
+                      <span className="!font-normal text-[#6B6B6B]">
+                        {' '}
+                        · {appliedDiscountNames.join(', ')}
+                      </span>
+                    )}
+                  </p>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={onRemoveCoupon}
+                  className="shrink-0 cursor-pointer !text-[0.8125rem] !font-medium text-[#761B6F] underline underline-offset-2"
+                >
+                  {t('reservation_page.remove_coupon')}
+                </button>
+              </div>
+            ) : (
+              /* Idle / validating: input + apply button */
+              <>
+                <div className="flex gap-[0.625rem]">
+                  <input
+                    type="text"
+                    value={couponCode ?? ''}
+                    onChange={(event) => onCouponCodeChange(event.target.value)}
+                    placeholder={t('reservation_page.discount_code_placeholder')}
+                    disabled={couponStatus === 'validating'}
+                    className="h-[2.75rem] min-w-0 flex-1 rounded-[0.3125rem] border border-[#D9D9D9] bg-white px-[0.75rem] text-base text-[#333] outline-none focus:border-[#761B6F] disabled:cursor-not-allowed disabled:bg-[#F5F5F5] disabled:text-[#999]"
+                  />
+
+                  <Button
+                    variant="secondary"
+                    type="button"
+                    disabled={couponStatus === 'validating'}
+                    onClick={onApplyCoupon}
+                    className={
+                      couponStatus === 'validating'
+                        ? 'opacity-50 cursor-not-allowed'
+                        : ''
+                    }
+                  >
+                    {t('reservation_page.apply')}
+                  </Button>
+                </div>
+
+                {couponStatus === 'validating' && (
+                  <p className="!text-[0.8125rem] text-[#6B6B6B]">
+                    {t('reservation_page.validating_coupon')}
+                  </p>
+                )}
+
+                {couponError && (
+                  <p className="!text-[0.8125rem] text-[#8B0000]">
+                    {couponError}
+                  </p>
+                )}
+              </>
+            )}
+          </div>
+        )}
+
         <div className="border-t border-[#D9D9D9]" />
 
         {/* Grand total: vehicle + plan */}
@@ -133,9 +228,16 @@ export default function SummaryCard({
           <p className="!font-semibold">USD {formatPrice(totalPrice)}</p>
         </div>
 
-        <Button variant="primary" type="button" className="w-full">
-          {t('reservation_page.continue_to_review')}
-        </Button>
+        {onContinue && (
+          <Button
+            variant="primary"
+            type="button"
+            className="w-full"
+            onClick={onContinue}
+          >
+            {t('reservation_page.continue_to_review')}
+          </Button>
+        )}
       </div>
     </div>
   );

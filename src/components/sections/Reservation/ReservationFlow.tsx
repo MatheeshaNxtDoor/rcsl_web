@@ -11,6 +11,7 @@ import PlansSection from './PlansSection';
 import ExtrasSection from './ExtrasSection';
 import SummaryCard from './SummaryCard';
 import StepsWidget from './StepsWidget';
+import ImportantInfo from './ImportantInfo';
 import ReservationEngine from '@/components/common/ReservationForm';
 
 import { CAR_CATEGORY_SIPP_CODES } from './constants';
@@ -135,6 +136,11 @@ export default function ReservationFlow() {
     setSelectedPackageId(null);
     setSelectedPlanPricing(null);
     setSelectedExtras({});
+    setCouponCode('');
+    setAppliedCouponCode('');
+    setCouponStatus('idle');
+    setCouponError('');
+    setAppliedDiscountNames([]);
     setStep('select-vehicle');
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [searchParams]);
@@ -162,6 +168,17 @@ export default function ReservationFlow() {
   // Addons (baby seat, GPS, ...): chargeId -> quantity. 0/absent = not selected
   const [selectedExtras, setSelectedExtras] = useState<Record<number, number>>(
     {}
+  );
+
+  // Discount code: input value vs the one actually applied to the pricing
+  const [couponCode, setCouponCode] = useState('');
+  const [appliedCouponCode, setAppliedCouponCode] = useState('');
+  const [couponStatus, setCouponStatus] = useState<
+    'idle' | 'validating' | 'applied'
+  >('idle');
+  const [couponError, setCouponError] = useState('');
+  const [appliedDiscountNames, setAppliedDiscountNames] = useState<string[]>(
+    []
   );
 
   /* --------- Fetch vehicles whenever the reservation criteria set --------- */
@@ -298,6 +315,113 @@ export default function ReservationFlow() {
   }, [
     step,
     selectedVehicle,
+    pickUpLocation,
+    effectiveDropOffLocation,
+    pickUpDate,
+    dropOffDate,
+    pickUpTime,
+    dropOffTime,
+  ]);
+
+  /* --- Revalidate prices with HQ on review steps and coupon changes ------ */
+
+  useEffect(() => {
+    const isReviewStep = step === 'finalize-kyc' || step === 'finalize-payment';
+
+    if (!isReviewStep || !selectedVehicle || !selectedPackageId) {
+      return;
+    }
+
+    async function revalidatePrices() {
+      try {
+        // Plan as bare id; extras as "id" (qty 1) or "id_quantity" (qty > 1)
+        const chargeParams = [
+          `${selectedPackageId}`,
+          ...Object.entries(selectedExtras).map(([chargeId, quantity]) =>
+            quantity > 1 ? `${chargeId}_${quantity}` : chargeId
+          ),
+        ];
+
+        const response = await fetch('/api/revalidation', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            pick_up_date: pickUpDate,
+            drop_off_date: dropOffDate,
+            pick_up_time: toHoursAndMinutes(pickUpTime),
+            drop_off_time: toHoursAndMinutes(dropOffTime),
+            pick_up_location: pickUpLocation,
+            drop_off_location: effectiveDropOffLocation,
+            vehicle_class_id: selectedVehicle!.id,
+            additional_charges: chargeParams,
+            coupon_code: appliedCouponCode || undefined,
+          }),
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+          console.error('Revalidation API failed:', {
+            status: response.status,
+            response: data,
+          });
+
+          // Invalid coupon (or other HQ error): show it under the input and
+          // roll back the applied code so prices stay as they were.
+          setCouponError(data.error || 'Invalid discount code');
+          setAppliedCouponCode('');
+          setCouponStatus('idle');
+          setAppliedDiscountNames([]);
+          return;
+        }
+
+        // Success: with a coupon it's applied, without one we're back to idle
+        setCouponError('');
+        setCouponStatus(appliedCouponCode ? 'applied' : 'idle');
+        setAppliedDiscountNames(
+          Array.isArray(data.discounts)
+            ? data.discounts.map((discount: { name: string }) => discount.name)
+            : []
+        );
+
+        // Revalidated prices flow through the same summary pipeline
+        if (Array.isArray(data.additionalChargesDetails)) {
+          setAdditionalCharges(data.additionalChargesDetails);
+        }
+
+        if (Array.isArray(data.taxesDetails)) {
+          setTaxDetails(data.taxesDetails);
+        }
+
+        if (data.vehiclePrice) {
+          setSelectedVehicle((currentVehicle) =>
+            currentVehicle
+              ? {
+                  ...currentVehicle,
+                  totalPrice: parseFloat(data.vehiclePrice.withTaxes.amount),
+                  totalPriceWithoutTaxes: parseFloat(
+                    data.vehiclePrice.withoutTaxes.amount
+                  ),
+                }
+              : currentVehicle
+          );
+        }
+      } catch (error) {
+        console.error('Price revalidation failed:', error);
+      }
+    }
+
+    revalidatePrices();
+    // selectedVehicle is intentionally not a dep: updating it here must not
+    // refire the revalidation. Fires on step / selection / criteria changes.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [
+    step,
+    selectedPackageId,
+    selectedExtras,
+    appliedCouponCode,
     pickUpLocation,
     effectiveDropOffLocation,
     pickUpDate,
@@ -456,6 +580,27 @@ export default function ReservationFlow() {
     setStep(step);
   }
 
+  // Summary card: advances to the KYC/review step
+  function handleContinueToReview() {
+    setStep('finalize-kyc');
+  }
+
+  // Applies the typed coupon — locks the field while HQ validates it
+  function handleApplyCoupon() {
+    if (!couponCode.trim() || couponStatus === 'validating') return;
+
+    setCouponError('');
+    setCouponStatus('validating');
+    setAppliedCouponCode(couponCode.trim());
+  }
+
+  // Removes the applied coupon and revalidates without it
+  function handleRemoveCoupon() {
+    setCouponError('');
+    setCouponStatus('validating');
+    setAppliedCouponCode('');
+  }
+
   /* ------------------------- Rental duration (days) ----------------------- */
 
   const rentalDays = useMemo(() => {
@@ -571,6 +716,12 @@ export default function ReservationFlow() {
       : [];
 
   const summaryTotalPrice = summarySubtotal + summaryTaxTotal;
+
+  // Refundable security deposit of the selected plan (for the KYC info card)
+  const selectedSecurityDeposit = selectedPlanPricing?.packageKey
+    ? (selectedVehicle?.security_deposits?.[selectedPlanPricing.packageKey] ??
+      null)
+    : null;
 
   // Selected addons as summary rows ("2x Baby Seat — USD 200.00")
   const summaryExtras: SummaryExtraRow[] = Object.entries(selectedExtras).flatMap(
@@ -750,9 +901,80 @@ export default function ReservationFlow() {
               totalPrice={summaryTotalPrice}
               rentalDays={rentalDays}
               extras={summaryExtras}
+              onContinue={handleContinueToReview}
             />
           </div>
         )}
+
+        {/* --------------------- STEP: Finalize (KYC Info) --------------------- */}
+        {step == 'finalize-kyc' && (
+          <div className="grid grid-cols-6 relative gap-[1.5625rem] w-full min-h-[100px]">
+
+            <div className='col-span-4 w-full'>
+
+              
+
+            </div>
+            <div className="col-span-2 flex flex-col gap-[1.5625rem]">
+
+              <SummaryCard
+                vehicle={selectedVehicle}
+                planPricing={selectedPlanPricing}
+                taxes={summaryTaxes}
+                totalPrice={summaryTotalPrice}
+                rentalDays={rentalDays}
+                extras={summaryExtras}
+                couponCode={couponCode}
+                couponStatus={couponStatus}
+                couponError={couponError}
+                appliedDiscountNames={appliedDiscountNames}
+                onCouponCodeChange={setCouponCode}
+                onApplyCoupon={handleApplyCoupon}
+                onRemoveCoupon={handleRemoveCoupon}
+              />
+
+              <ImportantInfo
+                pickUpTime={pickUpTime}
+                securityDeposit={selectedSecurityDeposit}
+              />
+            </div>
+
+          </div>
+        )}
+
+        {/* --------------------- STEP: Finalize (Payment) -------------------- */}
+        {step == 'finalize-payment' && (
+          <div className="grid grid-cols-6 relative gap-[1.5625rem] w-full min-h-[100px]">
+
+            <div className='col-span-4 w-full'></div>
+            <div className="col-span-2 flex flex-col gap-[1.5625rem]">
+
+              <SummaryCard
+                vehicle={selectedVehicle}
+                planPricing={selectedPlanPricing}
+                taxes={summaryTaxes}
+                totalPrice={summaryTotalPrice}
+                rentalDays={rentalDays}
+                extras={summaryExtras}
+                couponCode={couponCode}
+                couponStatus={couponStatus}
+                couponError={couponError}
+                appliedDiscountNames={appliedDiscountNames}
+                onCouponCodeChange={setCouponCode}
+                onApplyCoupon={handleApplyCoupon}
+                onRemoveCoupon={handleRemoveCoupon}
+              />
+
+              <ImportantInfo
+                pickUpTime={pickUpTime}
+                securityDeposit={selectedSecurityDeposit}
+              />
+
+            </div>
+
+          </div>
+        )}
+
       </div>
     </div>
   );

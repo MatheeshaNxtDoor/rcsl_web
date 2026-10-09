@@ -24,7 +24,7 @@ const CARD_STEPS: Record<number, Step> = {
   1: 'date-selection',
   2: 'select-vehicle',
   3: 'extras',
-  4: 'finalize',
+  4: 'finalize-kyc',
 };
 
 // Maps the flow's step to the widget's 1-4 card numbering
@@ -36,7 +36,8 @@ function activeCardNumber(step: Step): number {
       return 2;
     case 'extras':
       return 3;
-    case 'finalize':
+    case 'finalize-kyc':
+    case 'finalize-payment':
       return 4;
   }
 }
