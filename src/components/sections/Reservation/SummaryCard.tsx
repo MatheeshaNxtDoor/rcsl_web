@@ -26,6 +26,8 @@ type SummaryCardProps = {
   couponStatus?: 'idle' | 'validating' | 'applied';
   couponError?: string;
   appliedDiscountNames?: string[];
+  /** Coupon savings, displayed as a "You Save" row (prices stay original). */
+  appliedSavings?: { currency: string; amount: number } | null;
   onCouponCodeChange?: (value: string) => void;
   onApplyCoupon?: () => void;
   onRemoveCoupon?: () => void;
@@ -43,6 +45,7 @@ export default function SummaryCard({
   couponStatus = 'idle',
   couponError,
   appliedDiscountNames = [],
+  appliedSavings = null,
   onCouponCodeChange,
   onApplyCoupon,
   onRemoveCoupon,
@@ -126,6 +129,28 @@ export default function SummaryCard({
                 </p>
               </div>
             ))}
+          </div>
+        )}
+
+        {/* Coupon savings (discount is shown as savings, not a price cut) */}
+        {appliedSavings && (
+          <div className="flex items-center justify-between gap-[0.625rem]">
+            <p className="!font-medium text-[#761B6F]">
+              {t('reservation_page.you_save')}
+              {appliedDiscountNames.length > 0 && (
+                <span className="!font-normal text-[#6B6B6B]">
+                  {' '}
+                  · {appliedDiscountNames.join(', ')}
+                </span>
+              )}
+            </p>
+            <p className="!font-medium text-[#761B6F]">
+              −
+              <span className="uppercase">
+                {appliedSavings.currency}
+              </span>{' '}
+              {formatPrice(appliedSavings.amount)}
+            </p>
           </div>
         )}
 

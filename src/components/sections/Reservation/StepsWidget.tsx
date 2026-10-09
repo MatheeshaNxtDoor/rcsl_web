@@ -16,6 +16,7 @@ type StepsWidgetProps = {
   extrasQuantity: number;
   extrasTotalPrice: number;
   grandTotalPrice: number;
+  appliedSavings: { currency: string; amount: number } | null;
   onNavigate: (step: Step) => void;
 };
 
@@ -67,6 +68,7 @@ export default function StepsWidget({
   extrasQuantity,
   extrasTotalPrice,
   grandTotalPrice,
+  appliedSavings,
   onNavigate,
 }: StepsWidgetProps) {
   const t = useTranslations('');
@@ -209,6 +211,13 @@ export default function StepsWidget({
               {t('reservation_page.total_price')}
             </p>
             <p className="!font-medium">USD {formatPrice(grandTotalPrice)}</p>
+            {appliedSavings && (
+              <p className="!text-[0.8125rem] !font-medium text-[#761B6F]">
+                {t('reservation_page.you_save')}{' '}
+                <span className="uppercase">{appliedSavings.currency}</span>{' '}
+                {formatPrice(appliedSavings.amount)}
+              </p>
+            )}
           </div>
         )}
       </div>

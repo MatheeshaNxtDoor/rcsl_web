@@ -141,6 +141,7 @@ export default function ReservationFlow() {
     setCouponStatus('idle');
     setCouponError('');
     setAppliedDiscountNames([]);
+    setAppliedSavings(null);
     setStep('select-vehicle');
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [searchParams]);
@@ -180,6 +181,12 @@ export default function ReservationFlow() {
   const [appliedDiscountNames, setAppliedDiscountNames] = useState<string[]>(
     []
   );
+
+  // How much the coupon saves (HQ's discounted_amount), shown as info only
+  const [appliedSavings, setAppliedSavings] = useState<{
+    currency: string;
+    amount: number;
+  } | null>(null);
 
   /* --------- Fetch vehicles whenever the reservation criteria set --------- */
 
@@ -374,6 +381,7 @@ export default function ReservationFlow() {
           setAppliedCouponCode('');
           setCouponStatus('idle');
           setAppliedDiscountNames([]);
+          setAppliedSavings(null);
           return;
         }
 
@@ -386,27 +394,48 @@ export default function ReservationFlow() {
             : []
         );
 
-        // Revalidated prices flow through the same summary pipeline
-        if (Array.isArray(data.additionalChargesDetails)) {
-          setAdditionalCharges(data.additionalChargesDetails);
+        // Savings from the coupon (shown separately; prices stay original)
+        const savingsAmount = Array.isArray(data.discounts)
+          ? data.discounts.reduce(
+              (sum: number, discount: { amount: { amount: string } }) =>
+                sum + parseFloat(discount.amount.amount),
+              0
+            )
+          : 0;
+
+        setAppliedSavings(
+          savingsAmount > 0
+            ? {
+                currency: data.discounts[0].amount.currency,
+                amount: savingsAmount,
+              }
+            : null
+        );
+
+        // With a coupon active, the discounted prices HQ returns are NOT
+        // written back — vehicle/plan/extras keep their original prices.
+        if (!appliedCouponCode) {
+          if (Array.isArray(data.additionalChargesDetails)) {
+            setAdditionalCharges(data.additionalChargesDetails);
+          }
+
+          if (data.vehiclePrice) {
+            setSelectedVehicle((currentVehicle) =>
+              currentVehicle
+                ? {
+                    ...currentVehicle,
+                    totalPrice: parseFloat(data.vehiclePrice.withTaxes.amount),
+                    totalPriceWithoutTaxes: parseFloat(
+                      data.vehiclePrice.withoutTaxes.amount
+                    ),
+                  }
+                : currentVehicle
+            );
+          }
         }
 
         if (Array.isArray(data.taxesDetails)) {
           setTaxDetails(data.taxesDetails);
-        }
-
-        if (data.vehiclePrice) {
-          setSelectedVehicle((currentVehicle) =>
-            currentVehicle
-              ? {
-                  ...currentVehicle,
-                  totalPrice: parseFloat(data.vehiclePrice.withTaxes.amount),
-                  totalPriceWithoutTaxes: parseFloat(
-                    data.vehiclePrice.withoutTaxes.amount
-                  ),
-                }
-              : currentVehicle
-          );
         }
       } catch (error) {
         console.error('Price revalidation failed:', error);
@@ -599,6 +628,8 @@ export default function ReservationFlow() {
     setCouponError('');
     setCouponStatus('validating');
     setAppliedCouponCode('');
+    setAppliedSavings(null);
+    setAppliedDiscountNames([]);
   }
 
   /* ------------------------- Rental duration (days) ----------------------- */
@@ -715,7 +746,11 @@ export default function ReservationFlow() {
         ]
       : [];
 
-  const summaryTotalPrice = summarySubtotal + summaryTaxTotal;
+  // Total reflects the coupon savings (rows themselves keep original prices)
+  const summaryTotalPrice = Math.max(
+    0,
+    summarySubtotal + summaryTaxTotal - (appliedSavings?.amount ?? 0)
+  );
 
   // Refundable security deposit of the selected plan (for the KYC info card)
   const selectedSecurityDeposit = selectedPlanPricing?.packageKey
@@ -800,6 +835,7 @@ export default function ReservationFlow() {
             extrasQuantity={selectedExtrasQuantity}
             extrasTotalPrice={extrasTotalInclTaxes}
             grandTotalPrice={summaryTotalPrice}
+            appliedSavings={appliedSavings}
             onNavigate={handleNavigateToStep}
           />
         </div>
@@ -928,6 +964,7 @@ export default function ReservationFlow() {
                 couponStatus={couponStatus}
                 couponError={couponError}
                 appliedDiscountNames={appliedDiscountNames}
+                appliedSavings={appliedSavings}
                 onCouponCodeChange={setCouponCode}
                 onApplyCoupon={handleApplyCoupon}
                 onRemoveCoupon={handleRemoveCoupon}
@@ -960,6 +997,7 @@ export default function ReservationFlow() {
                 couponStatus={couponStatus}
                 couponError={couponError}
                 appliedDiscountNames={appliedDiscountNames}
+                appliedSavings={appliedSavings}
                 onCouponCodeChange={setCouponCode}
                 onApplyCoupon={handleApplyCoupon}
                 onRemoveCoupon={handleRemoveCoupon}
