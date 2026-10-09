@@ -347,35 +347,63 @@ export default function AuthFlow({ onSuccess, returnTo }: AuthFlowProps) {
       async function handleGoogleSignIn() {
         clearError();
         setLoading(true);
-      
+
         const returnToTarget =
           returnTo ||
           new URLSearchParams(window.location.search).get('returnTo') ||
           '/account';
 
+        // Drop stale OAuth params (?oauth / ?returnTo) left over from a
+        // previous attempt, so a retry can't poison the next round-trip
+        // (a stale oauth=error would flag a successful sign-in as failed).
+        const stripOAuthParams = (value: string) => {
+          try {
+            const url = new URL(value, window.location.origin);
+            url.searchParams.delete('oauth');
+            url.searchParams.delete('returnTo');
+            return url.pathname + url.search;
+          } catch {
+            return value;
+          }
+        };
+
+        const cleanedReturnTo = stripOAuthParams(returnToTarget);
         const safeReturnTo =
-          returnToTarget.startsWith('/') && !returnToTarget.startsWith('//')
-            ? returnToTarget
+          cleanedReturnTo.startsWith('/') && !cleanedReturnTo.startsWith('//')
+            ? cleanedReturnTo
             : '/account';
-      
+
         // Preserve the current page AND its query (reservation criteria, cart)
-        const newUserUrl = new URL(
+        const currentPathAndSearch = stripOAuthParams(
           window.location.pathname + window.location.search,
+        );
+
+        // New Google user returns with ?oauth=new to finish the profile.
+        const newUserUrl = new URL(
+          currentPathAndSearch,
           window.location.origin,
         );
 
         newUserUrl.searchParams.set('oauth', 'new');
-        newUserUrl.searchParams.set('returnTo', safeReturnTo);
 
+        // The URL above already carries this page's full query string — only
+        // add returnTo when it points somewhere else (e.g. the /auth page).
+        // Duplicating the whole query inside returnTo bloats the OAuth state
+        // past the cookie size limit and silently breaks the round-trip.
+        if (safeReturnTo !== currentPathAndSearch) {
+          newUserUrl.searchParams.set('returnTo', safeReturnTo);
+        }
+
+        // Failed/cancelled OAuth returns with ?oauth=error.
         const errorUrl = new URL(
-          window.location.pathname + window.location.search,
+          currentPathAndSearch,
           window.location.origin,
         );
 
         errorUrl.searchParams.set('oauth', 'error');
-      
+
         console.group('[Google Auth Debug]');
-        console.log('Existing user callback:', safeReturnTo);
+        console.log('Existing user callback:', `${window.location.origin}${safeReturnTo}`);
         console.log('New user callback:', newUserUrl.toString());
         console.log('Error callback:', errorUrl.toString());
         console.groupEnd();
