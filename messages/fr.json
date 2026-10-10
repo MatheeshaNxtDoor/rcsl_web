@@ -510,6 +510,8 @@
             "title" : "Finalisez votre réservation",
             "section_title" : "Détails du conducteur",
             "account_creation_prompt" : "Créez un compte ou connectez-vous",
+            "missing_fields" : "Veuillez remplir les champs obligatoires",
+            "submit_failed" : "Une erreur est survenue. Veuillez réessayer.",
 
             "billing_address" : {
                 "title" : "Adresse de facturation",

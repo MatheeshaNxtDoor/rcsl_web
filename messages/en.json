@@ -511,6 +511,8 @@
             "title" : "Complete Your Booking",
             "section_title" : "Driver Details",
             "account_creation_prompt" : "Create an account or sign in",
+            "missing_fields" : "Please fill in the required fields",
+            "submit_failed" : "Something went wrong. Please try again.",
 
             "billing_address" : {
                 "title" : "Billing Address",

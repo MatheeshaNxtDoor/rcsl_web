@@ -13,6 +13,8 @@ type DatePickerProps = {
     max?: string;
     placeholder?: string;
     className?: string;
+    /** Disables the trigger (locked/prefilled fields). */
+    disabled?: boolean;
 };
 
 type IsoParts = {
@@ -31,7 +33,7 @@ function parseIso(value: string): IsoParts | null {
     return {year: Number(match[1]), month: Number(match[2]) - 1, day: Number(match[3])};
 }
 
-export default function DatePicker({value, onChange, min, max, placeholder = 'Select date', className = ''}: DatePickerProps) {
+export default function DatePicker({value, onChange, min, max, placeholder = 'Select date', className = '', disabled = false}: DatePickerProps) {
     const locale = useLocale();
 
     const [open, setOpen] = useState(false);
@@ -89,6 +91,8 @@ export default function DatePicker({value, onChange, min, max, placeholder = 'Se
     }
 
     function toggleOpen() {
+        if (disabled) return;
+
         setOpen((current) => {
             if (!current && parsed) {
                 setView({year: parsed.year, month: parsed.month});
@@ -120,9 +124,10 @@ export default function DatePicker({value, onChange, min, max, placeholder = 'Se
             <button
                 type="button"
                 onClick={toggleOpen}
+                disabled={disabled}
                 aria-haspopup="dialog"
                 aria-expanded={open}
-                className="flex w-full items-center justify-between h-[2.625rem] px-[0.625rem] rounded-[0.3125rem] border border-[#D9D9D9] bg-white text-left"
+                className="flex w-full items-center justify-between h-[2.625rem] px-[0.625rem] rounded-[0.3125rem] border border-[#D9D9D9] bg-white text-left disabled:bg-[#F5F5F5] disabled:cursor-not-allowed"
             >
                 <span className={parsed ? 'text-black' : 'text-black opacity-40'}>
                     {parsed ? displayFormatter.format(new Date(parsed.year, parsed.month, parsed.day)) : placeholder}

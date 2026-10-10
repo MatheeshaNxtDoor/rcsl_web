@@ -1,0 +1,213 @@
+import { NextRequest, NextResponse } from "next/server";
+import { desc, eq } from "drizzle-orm";
+
+import { db } from "@/db/index";
+import {
+    billingAddresses,
+    bookings,
+    cartAdditionalCharges,
+    customerProfiles,
+    savedCarts,
+    transactions,
+} from "@/db/schema";
+
+const HQ_URL = process.env.RESERVATION_API_URL!;
+const HQ_KEY = process.env.RESERVATION_API_KEY!;
+
+/**
+ * Confirms the booking on HQ and returns the payment link:
+ *  1. Load the saved cart + customer profile (for the HQ customer id).
+ *  2. POST /car-rental/reservations/confirm on HQ (payment_method_id 3).
+ *  3. Create the booking row (RCSL-xxxxx from booking_seq) + transaction row
+ *     with the HQ payment link, and link them on the cart.
+ *  4. Return the payment link — the client redirects the user to it.
+ */
+export async function POST(request: NextRequest) {
+    try {
+        const body = await request.json();
+        const { cartId, paymentType } = body;
+
+        if (!cartId || (paymentType !== "full" && paymentType !== "partial")) {
+            return NextResponse.json(
+                { error: "cartId and a valid paymentType are required" },
+                { status: 400 }
+            );
+        }
+
+        // ---- Load the cart ---------------------------------------------
+        const [cart] = await db
+            .select()
+            .from(savedCarts)
+            .where(eq(savedCarts.id, String(cartId)))
+            .limit(1);
+
+        if (!cart) {
+            return NextResponse.json(
+                { error: "Cart not found" },
+                { status: 404 }
+            );
+        }
+
+        // ---- Customer profile (holds the HQ customer id) ---------------
+        let hqCustomerId: number | null = null;
+
+        if (cart.customerId) {
+            const [profile] = await db
+                .select()
+                .from(customerProfiles)
+                .where(eq(customerProfiles.id, cart.customerId))
+                .limit(1);
+
+            hqCustomerId = profile?.hq_id ? Number(profile.hq_id) : null;
+        }
+
+        if (!hqCustomerId) {
+            return NextResponse.json(
+                { error: "Customer is not registered on HQ yet" },
+                { status: 400 }
+            );
+        }
+
+        // ---- Selected charges (plan + extras) ---------------------------
+        const chargeRows = await db
+            .select({
+                additionalChargeId: cartAdditionalCharges.additionalChargeId,
+                quantity: cartAdditionalCharges.quantity,
+            })
+            .from(cartAdditionalCharges)
+            .where(eq(cartAdditionalCharges.cartId, cart.id));
+
+        // ---- Call HQ confirm --------------------------------------------
+        const origin = request.nextUrl.origin;
+        const locale = request.nextUrl.searchParams.get("locale") || "en";
+
+        const params = new URLSearchParams({
+            customer_id: String(hqCustomerId),
+            brand_id: "1",
+            pick_up_date: String(cart.pickUpDate),
+            return_date: String(cart.returnDate),
+            pick_up_time: String(cart.pickUpTime),
+            return_time: String(cart.returnTime),
+            vehicle_class_id: String(cart.vehicleClassId),
+            pick_up_location: String(cart.pickUpLocation),
+            return_location: String(cart.returnLocation),
+            return_payment_link: "1",
+            payment_method_id: "3",
+            payment_external_redirect: `${origin}/${locale}/booking/confirmed?cart=${cart.id}`,
+            set_amount_to_pay_online_from_settings:
+                paymentType === "partial" ? "1" : "0",
+        });
+
+        for (const charge of chargeRows) {
+            params.append(
+                "additional_charges[]",
+                charge.quantity > 1
+                    ? `${charge.additionalChargeId}_${charge.quantity}`
+                    : `${charge.additionalChargeId}`
+            );
+        }
+
+        if (cart.couponCode) {
+            params.set("coupon_code", cart.couponCode);
+        }
+
+        const confirmResponse = await fetch(
+            `${HQ_URL}/car-rental/reservations/confirm?${params.toString()}`,
+            {
+                method: "POST",
+                headers: {
+                    Authorization: `Basic ${HQ_KEY}`,
+                },
+            }
+        );
+
+        const data = await confirmResponse.json();
+
+        if (!confirmResponse.ok || data.success === false) {
+            const message =
+                data?.errors?.error_message ||
+                data?.message ||
+                `HQ confirm failed with ${confirmResponse.status}`;
+
+            throw new Error(message);
+        }
+
+        const reservation = data?.data?.reservation;
+        const transaction = data?.data?.transaction;
+
+        if (!reservation?.id || !transaction?.uuid || !transaction?.payment_link) {
+            throw new Error("HQ did not return a reservation and payment link");
+        }
+
+        // ---- Latest billing address for the booking record --------------
+        let billingAddressId: string | null = null;
+
+        if (cart.customerId) {
+            const [billing] = await db
+                .select({ id: billingAddresses.id })
+                .from(billingAddresses)
+                .where(eq(billingAddresses.customerId, cart.customerId))
+                .orderBy(desc(billingAddresses.createdAt))
+                .limit(1);
+
+            billingAddressId = billing?.id ?? null;
+        }
+
+        // ---- Create the booking row (RCSL-xxxxx via booking_seq) --------
+        const [booking] = await db
+            .insert(bookings)
+            .values({
+                cartId: cart.id,
+                hq_id: String(reservation.id),
+                status: "pending",
+                billingAddress: billingAddressId,
+            })
+            .returning();
+
+        const bookingNumber = `RCSL-${String(booking.bookingSeq).padStart(5, "0")}`;
+
+        await db
+            .update(bookings)
+            .set({ bookingNumber })
+            .where(eq(bookings.id, booking.id));
+
+        // ---- Record the HQ transaction ----------------------------------
+        const [transactionRow] = await db
+            .insert(transactions)
+            .values({
+                hqTransId: transaction.uuid,
+                partialPayment: paymentType === "partial",
+                currency: transaction.amount?.currency ?? "usd",
+                amount: String(transaction.amount?.amount ?? "0"),
+                paymentLink: transaction.payment_link,
+                status: "pending",
+            })
+            .returning();
+
+        await db
+            .update(savedCarts)
+            .set({ transactionId: transactionRow.id })
+            .where(eq(savedCarts.id, cart.id));
+
+        return NextResponse.json(
+            {
+                success: true,
+                paymentLink: transaction.payment_link,
+                bookingNumber,
+                transactionId: transactionRow.id,
+            },
+            { status: 200 }
+        );
+    } catch (error) {
+        console.error("Booking confirmation failed:", error);
+
+        return NextResponse.json(
+            {
+                success: false,
+                error:
+                    error instanceof Error ? error.message : "Request Failed",
+            },
+            { status: 500 }
+        );
+    }
+}

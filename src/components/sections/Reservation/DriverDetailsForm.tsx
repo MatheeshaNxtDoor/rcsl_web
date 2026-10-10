@@ -6,6 +6,16 @@ import { useTranslations } from 'next-intl';
 import Button from '@/components/common/Button';
 import DatePicker from '@/components/common/DatePicker';
 
+type ReservationContext = {
+  pickUpDate: string;
+  dropOffDate: string;
+  pickUpTime: string;
+  dropOffTime: string;
+  pickUpLocation: string;
+  dropOffLocation: string;
+  vehicleClassId: number;
+};
+
 type DriverDetailsFormProps = {
   /** Opens the auth modal (the "Create an account or sign in" bar). */
   onOpenAuth: () => void;
@@ -13,6 +23,12 @@ type DriverDetailsFormProps = {
   refreshKey: number;
   /** Reports prefill fetch state so the parent can show a busy overlay. */
   onLoadingChange?: (loading: boolean) => void;
+  /** Reservation criteria passed through to the booking initiation. */
+  reservation: ReservationContext;
+  /** Saved cart id to bind to the customer profile (when present). */
+  cartId: string | null;
+  /** Called after a successful booking initiation (advance to payment). */
+  onInitiated: () => void;
 };
 
 type MeResponse = {
@@ -35,12 +51,15 @@ type MeResponse = {
 };
 
 const INPUT =
-  'h-[2.625rem] w-full min-w-0 rounded-[0.3125rem] border border-[#D9D9D9] bg-white p-[0.625rem] text-base text-[#333] outline-none focus:border-[#761B6F]';
+  'h-[2.625rem] w-full min-w-0 rounded-[0.3125rem] border border-[#D9D9D9] bg-white p-[0.625rem] text-base text-[#333] outline-none focus:border-[#761B6F] disabled:bg-[#F5F5F5] disabled:text-[#666] disabled:cursor-not-allowed';
 
 export default function DriverDetailsForm({
   onOpenAuth,
   refreshKey,
   onLoadingChange,
+  reservation,
+  cartId,
+  onInitiated,
 }: DriverDetailsFormProps) {
   const t = useTranslations('');
 
@@ -61,6 +80,12 @@ export default function DriverDetailsForm({
   const [companyName, setCompanyName] = useState('');
 
   const [signedInEmail, setSignedInEmail] = useState<string | null>(null);
+
+  // Logged in AND has a customer profile: identity fields lock to the profile
+  const [profileLocked, setProfileLocked] = useState(false);
+
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState('');
 
   // Prefill from the signed-in customer's profile + billing address
   useEffect(() => {
@@ -87,6 +112,9 @@ export default function DriverDetailsForm({
           setLastName(data.profile.lastName ?? '');
           setDateOfBirth(data.profile.dateOfBirth ?? '');
           setPhone(data.profile.phone ?? '');
+          setProfileLocked(true);
+        } else {
+          setProfileLocked(false);
         }
 
         if (data.billingAddress) {
@@ -115,6 +143,82 @@ export default function DriverDetailsForm({
       cancelled = true;
     };
   }, [refreshKey]);
+
+  async function handleContinueToPayment() {
+    setSubmitError('');
+
+    const missing: string[] = [];
+
+    if (!firstName.trim()) missing.push(t('common.first_name'));
+    if (!lastName.trim()) missing.push(t('common.last_name'));
+    if (!dateOfBirth) missing.push(t('common.date_of_birth'));
+    if (!email.trim()) missing.push(t('common.email'));
+    if (!phone.trim()) missing.push(t('common.phone_number'));
+    if (!country.trim()) missing.push(t('reservation_page.driver_details.billing_address.country'));
+    if (!address.trim()) missing.push(t('reservation_page.driver_details.billing_address.Address'));
+    if (!city.trim()) missing.push(t('reservation_page.driver_details.billing_address.city'));
+    if (!state.trim()) missing.push(t('reservation_page.driver_details.billing_address.state'));
+    if (!zip.trim()) missing.push(t('reservation_page.driver_details.billing_address.zip'));
+
+    if (isBusinessBooking && !companyName.trim()) {
+      missing.push(t('reservation_page.driver_details.billing_address.company_name'));
+    }
+
+    if (missing.length > 0) {
+      setSubmitError(
+        `${t('reservation_page.driver_details.missing_fields')}: ${missing.join(', ')}`
+      );
+      return;
+    }
+
+    setSubmitting(true);
+    onLoadingChange?.(true);
+
+    try {
+      const response = await fetch('/api/booking/initiate', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          firstName: firstName.trim(),
+          lastName: lastName.trim(),
+          dateOfBirth,
+          email: email.trim(),
+          phone: phone.trim(),
+          billing: {
+            country: country.trim(),
+            address: address.trim(),
+            addressSecondary: addressSecondary.trim() || null,
+            city: city.trim(),
+            state: state.trim(),
+            zip: zip.trim(),
+            companyName: isBusinessBooking ? companyName.trim() : null,
+          },
+          reservation,
+          cartId,
+        }),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.error || 'Booking initiation failed');
+      }
+
+      onInitiated();
+    } catch (error) {
+      console.error('Continue to payment failed:', error);
+      setSubmitError(
+        error instanceof Error
+          ? error.message
+          : t('reservation_page.driver_details.submit_failed')
+      );
+    } finally {
+      setSubmitting(false);
+      onLoadingChange?.(false);
+    }
+  }
 
   return (
     <div className="flex w-full flex-col gap-[1.5625rem]">
@@ -146,6 +250,7 @@ export default function DriverDetailsForm({
               type="text"
               value={firstName}
               onChange={(event) => setFirstName(event.target.value)}
+              disabled={profileLocked}
               autoComplete="given-name"
               className={INPUT}
             />
@@ -159,6 +264,7 @@ export default function DriverDetailsForm({
               type="text"
               value={lastName}
               onChange={(event) => setLastName(event.target.value)}
+              disabled={profileLocked}
               autoComplete="family-name"
               className={INPUT}
             />
@@ -173,6 +279,7 @@ export default function DriverDetailsForm({
               onChange={setDateOfBirth}
               min="1900-01-01"
               max={new Date().toLocaleDateString('en-CA')}
+              disabled={profileLocked}
               className="w-full"
             />
           </label>
@@ -185,6 +292,7 @@ export default function DriverDetailsForm({
               type="email"
               value={email}
               onChange={(event) => setEmail(event.target.value)}
+              disabled={profileLocked}
               autoComplete="email"
               className={INPUT}
             />
@@ -198,6 +306,7 @@ export default function DriverDetailsForm({
               type="tel"
               value={phone}
               onChange={(event) => setPhone(event.target.value)}
+              disabled={profileLocked}
               autoComplete="tel"
               className={INPUT}
             />
@@ -343,15 +452,30 @@ export default function DriverDetailsForm({
         )}
       </div>
 
-      {/* Continue to Payment — not wired yet */}
-      <div className="flex justify-end border-t border-[#D9D9D9] pt-[1.25rem]">
-        <Button variant="primary" type="button">
-          {t('reservation_page.cta_continue_to_payment')}
-        </Button>
+      {/* Continue to Payment */}
+      <div className="flex flex-col gap-[0.625rem]">
+        <div className="flex flex-row gap-[1.5625rem] items-center">
+          <div className="w-full bg-[#D9D9D9] h-[1px]"></div>
+          <Button
+            variant="primary"
+            type="button"
+            disabled={submitting}
+            onClick={handleContinueToPayment}
+            className={submitting ? 'opacity-50 cursor-not-allowed' : ''}
+          >
+            {submitting
+              ? t('common.please_wait')
+              : t('reservation_page.cta_continue_to_payment')}
+          </Button>
+        </div>
+
+        {submitError && (
+          <p className="!text-[0.85rem] text-[#8B0000] text-right">
+            {submitError}
+          </p>
+        )}
       </div>
 
-      {/* 2. How you pay (next section, content comes later) */}
-      <h4>2. {t('reservation_page.how_you_pay.title')}</h4>
     </div>
   );
 }

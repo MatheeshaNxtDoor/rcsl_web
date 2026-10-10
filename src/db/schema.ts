@@ -166,9 +166,33 @@ export const savedCarts = pgTable("saved_carts", {
     manualDiscount: numeric("manual_discount"),
     manualDiscountIsPercentage: boolean("manual_discount_is_percentae").default(false),
 
+    transactionId: uuid("transaction_id").references(() => transactions.id),
+
     createdAt: timestamp("created_at")
         .defaultNow()
         .notNull(),
+
+})
+
+
+export const transactions = pgTable("transactions", {
+  id: uuid("id").defaultRandom().primaryKey(),
+  // HQ transaction uuids are not RFC UUIDs (they contain non-hex chars),
+  // so this must stay text.
+  hqTransId: text("hq_trans_id").notNull(),
+  partialPayment: boolean("partial_payment").default(false),
+  currency: text("currency").notNull().default("USD"),
+  amount: text("amount").notNull(),
+
+  paymentLink: text("payment_link").notNull(),
+
+  status: text("status").notNull().default("pending"),
+
+  createdAt: timestamp("created_at")
+      .defaultNow()
+      .notNull(),
+
+
 
 })
 
@@ -201,6 +225,8 @@ export const bookings = pgTable("bookings", {
     billingAddress: uuid("billing_address_id").references(() => billingAddresses.id),
 
     platform: text("platform").notNull().default("rcsl_web"),
+
+    bookingSeq: integer("booking_seq").generatedAlwaysAsIdentity(),
 
     bookingNumber: text("booking_number")
     

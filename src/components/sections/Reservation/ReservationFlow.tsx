@@ -2,7 +2,7 @@
 
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { useState, useEffect, useMemo, useRef } from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 
 import FiltersCard from './FiltersCard';
 import VehiclesCategory from './VehiclesCategory';
@@ -13,6 +13,7 @@ import SummaryCard from './SummaryCard';
 import StepsWidget from './StepsWidget';
 import ImportantInfo from './ImportantInfo';
 import DriverDetailsForm from './DriverDetailsForm';
+import PaymentSection from './PaymentSection';
 import ReservationEngine from '@/components/common/ReservationForm';
 import AuthModal from '@/components/common/AuthModal';
 import LoadingOverlay from '@/components/common/LoadingOverlay';
@@ -50,6 +51,7 @@ const initialFilters: Filters = {
 
 export default function ReservationFlow() {
   const t = useTranslations('');
+  const locale = useLocale();
 
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -208,6 +210,11 @@ export default function ReservationFlow() {
   const [cartId, setCartId] = useState<string | null>(null);
   const [authModalOpen, setAuthModalOpen] = useState(false);
   const [prefillRefreshKey, setPrefillRefreshKey] = useState(0);
+
+  // Payment step: Pay in Full vs Pay Partial (50% shown; HQ decides the charge)
+  const [paymentType, setPaymentType] = useState<'full' | 'partial'>('full');
+  const [paymentSubmitting, setPaymentSubmitting] = useState(false);
+  const [paymentError, setPaymentError] = useState('');
 
   // Full-screen "Please Wait" overlay for background API work
   const [busyCount, setBusyCount] = useState(0);
@@ -822,6 +829,44 @@ export default function ReservationFlow() {
     setStep('finalize-kyc');
   }
 
+  // Payment step: confirm the booking on HQ, then redirect to the payment link
+  async function handleConfirmAndPay() {
+    if (!cartId || paymentSubmitting) return;
+
+    setPaymentError('');
+    setPaymentSubmitting(true);
+    busyStart();
+
+    try {
+      const response = await fetch('/api/booking/confirm', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          cartId,
+          paymentType,
+          locale,
+        }),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.error || 'Booking confirmation failed');
+      }
+
+      window.location.href = data.paymentLink;
+    } catch (error) {
+      console.error('Confirm & pay failed:', error);
+      setPaymentError(
+        error instanceof Error ? error.message : 'Something went wrong'
+      );
+      setPaymentSubmitting(false);
+      busyStop();
+    }
+  }
+
   // Applies the typed coupon — locks the field while HQ validates it
   function handleApplyCoupon() {
     if (!couponCode.trim() || couponStatus === 'validating') return;
@@ -1164,6 +1209,17 @@ export default function ReservationFlow() {
                     loading ? count + 1 : Math.max(0, count - 1)
                   )
                 }
+                reservation={{
+                  pickUpDate,
+                  dropOffDate,
+                  pickUpTime: toHoursAndMinutes(pickUpTime),
+                  dropOffTime: toHoursAndMinutes(dropOffTime),
+                  pickUpLocation,
+                  dropOffLocation: effectiveDropOffLocation,
+                  vehicleClassId: selectedVehicle?.id ?? 0,
+                }}
+                cartId={cartId}
+                onInitiated={() => setStep('finalize-payment')}
               />
 
             </div>
@@ -1221,7 +1277,16 @@ export default function ReservationFlow() {
         {step == 'finalize-payment' && (
           <div className="grid grid-cols-6 relative gap-[1.5625rem] w-full min-h-[100px]">
 
-            <div className='col-span-4 w-full'></div>
+            <div className='col-span-4 w-full'>
+              <PaymentSection
+                paymentType={paymentType}
+                totalPrice={summaryTotalPrice}
+                submitting={paymentSubmitting}
+                error={paymentError}
+                onSelect={setPaymentType}
+                onContinue={handleConfirmAndPay}
+              />
+            </div>
             <div className="col-span-2 flex flex-col gap-[1.5625rem]">
 
               <SummaryCard
