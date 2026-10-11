@@ -234,7 +234,11 @@
 
             "send_message" : "Send us a message",
             "booking_number" : "Booking Reference (Optional)",
-            "subject" : "How we can help you? (Subject)"
+            "subject" : "How we can help you? (Subject)",
+            "success_message" : "Your message has been sent. We will get back to you within 1 day.",
+            "error_message" : "Something went wrong. Please try again.",
+            "received_title" : "We received your message",
+            "send_another" : "Send another message"
         },
         "contact_options" : {
             "call_us" : "Call Us",
@@ -261,6 +265,8 @@
             "send_message" : "Send us a message",
             "company_name" : "Company Name",
             "company_type" : "Company Type",
+            "individual" : "Individual",
+            "business" : "Business",
             "website" : "Website (URL)"
         },
         "contact_options" : {
@@ -279,6 +285,12 @@
         "contact_form" : {
             "title" : "Request a quotation",
             "description" : "Tell us about your company’s rental needs and we’ll prepare a tailored quote",
+            "success_message" : "Your request has been sent. We will prepare a tailored quote for you.",
+            "error_message" : "Something went wrong. Please try again.",
+            "received_title" : "We received your message",
+            "send_another" : "Send another message",
+            "answer_all" : "Please answer all questions to continue",
+            "select_many" : "Select many",
             "first_step" : {
                 "title" : "Rental Needs",
                 "average_number_of_rentals" : {
@@ -295,9 +307,11 @@
                 },
                 "what_type_of_vehicles" : {
                     "title" : "What type of vehicles do you rent?",
-                    "answer_one" : "Cars",
-                    "answer_two" : "Vans",
-                    "answer_three" : "Both"
+                    "city_cars" : "City Cars",
+                    "suv" : "SUV",
+                    "premium" : "Premium",
+                    "vans" : "Vans",
+                    "other" : "Other"
                 },
                 "how_many_employees" : {
                     "title" : "How many employees does your company have?",

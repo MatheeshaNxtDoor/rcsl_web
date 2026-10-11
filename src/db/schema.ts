@@ -273,3 +273,61 @@ export const whitelistPackageCategories = pgTable("whitelisted_packages", {
     .notNull()
     .defaultNow()
 })
+
+export const contactSubmissions = pgTable("contact_submission", {
+  id: uuid("id").defaultRandom().primaryKey(),
+
+  fullName: text("full_name").notNull(),
+  email: text("email").notNull(),
+  bookingReference: text("booking_reference"),
+  subject: text("subject"),
+  message: text("message").notNull(),
+
+  createdAt: timestamp("created_at")
+    .notNull()
+    .defaultNow()
+
+})
+
+
+export const workWithUsSubmissions = pgTable("work_with_us_submissions", {
+
+  id: uuid("id").defaultRandom().primaryKey(),
+
+  fullName: text("full_name").notNull(),
+  email: text("email").notNull(),
+  phone: text("phone"),
+  companyType: text("company_type").notNull().default("Induvidual"),
+  companyName: text("company_name"),
+  website: text("website"),
+  message: text("message").notNull(),
+
+  createdAt: timestamp("created_at")
+    .notNull()
+    .defaultNow()
+
+})
+
+export const quotationRequests = pgTable("quotation_requests", {
+
+  id: uuid("id").defaultRandom().primaryKey(),
+
+  fullName: text("full_name").notNull(),
+  email: text("email").notNull(),
+  companyName: text("company_name"),
+  position: text("position"),
+  phone: text("phone"),
+  message: text("message").notNull(),
+
+
+
+  averageNumOfRents: text("average_num_of_rentals").notNull().default("1_to_4"),
+  averageRentDuration: text("average_rent_duration").notNull().default("1_to_4"),
+  whatTypeOfVehicles: text("type_of_vehicles").notNull().default("city_cars"),
+  employees: text("employees").notNull().default("1_to_20"),
+
+  createdAt: timestamp("created_at")
+    .notNull()
+    .defaultNow()
+
+})

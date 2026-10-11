@@ -252,56 +252,6 @@ export default function ReservationFlow() {
 
     if (!isReviewStep || !selectedVehicle || !selectedPackageId) return;
 
-    async function saveCart() {
-      busyStart();
-
-      try {
-        const response = await fetch('/api/cart', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify({
-            cart_id: cartId ?? undefined,
-            pick_up_date: pickUpDate,
-            drop_off_date: dropOffDate,
-            pick_up_time: toHoursAndMinutes(pickUpTime),
-            drop_off_time: toHoursAndMinutes(dropOffTime),
-            pick_up_location: pickUpLocation,
-            drop_off_location: effectiveDropOffLocation,
-            vehicle_class_id: selectedVehicle!.id,
-            coupon_code: appliedCouponCode || undefined,
-            additional_charges: [
-              { id: selectedPackageId, quantity: 1 },
-              ...Object.entries(selectedExtras).map(([chargeId, quantity]) => ({
-                id: Number(chargeId),
-                quantity,
-              })),
-            ],
-          }),
-        });
-
-        const data = await response.json();
-
-        if (!response.ok) {
-          throw new Error(data.error || 'Cart API failed');
-        }
-
-        // First save: remember the id and pin it on the URL for OAuth return
-        if (!cartId && data.cartId) {
-          setCartId(data.cartId);
-
-          const params = new URLSearchParams(searchParams.toString());
-          params.set('cart', data.cartId);
-          router.replace(`?${params.toString()}`, { scroll: false });
-        }
-      } catch (error) {
-        console.error('Could not save the cart:', error);
-      } finally {
-        busyStop();
-      }
-    }
-
     saveCart();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
@@ -312,6 +262,59 @@ export default function ReservationFlow() {
     appliedCouponCode,
     cartId,
   ]);
+
+  // Saves (or updates) the cart with the current selection and pins its id
+  // on the URL. Also used to claim the guest cart right after modal login,
+  // since /api/cart attaches the freshly-authenticated profile server-side.
+  async function saveCart() {
+    busyStart();
+
+    try {
+      const response = await fetch('/api/cart', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          cart_id: cartId ?? undefined,
+          pick_up_date: pickUpDate,
+          drop_off_date: dropOffDate,
+          pick_up_time: toHoursAndMinutes(pickUpTime),
+          drop_off_time: toHoursAndMinutes(dropOffTime),
+          pick_up_location: pickUpLocation,
+          drop_off_location: effectiveDropOffLocation,
+          vehicle_class_id: selectedVehicle!.id,
+          coupon_code: appliedCouponCode || undefined,
+          additional_charges: [
+            { id: selectedPackageId, quantity: 1 },
+            ...Object.entries(selectedExtras).map(([chargeId, quantity]) => ({
+              id: Number(chargeId),
+              quantity,
+            })),
+          ],
+        }),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.error || 'Cart API failed');
+      }
+
+      // First save: remember the id and pin it on the URL for OAuth return
+      if (!cartId && data.cartId) {
+        setCartId(data.cartId);
+
+        const params = new URLSearchParams(searchParams.toString());
+        params.set('cart', data.cartId);
+        router.replace(`?${params.toString()}`, { scroll: false });
+      }
+    } catch (error) {
+      console.error('Could not save the cart:', error);
+    } finally {
+      busyStop();
+    }
+  }
 
   /* ------- Restore selections from ?cart=<id> (e.g. after OAuth) ---------- */
 
@@ -1261,6 +1264,12 @@ export default function ReservationFlow() {
           onSuccess={() => {
             setAuthModalOpen(false);
             setPrefillRefreshKey((key) => key + 1);
+
+            // Claim the guest cart for the freshly-authenticated profile:
+            // /api/cart attaches the session's customer to the saved cart.
+            if (cartId && selectedVehicle && selectedPackageId) {
+              saveCart();
+            }
 
             // Strip the OAuth params after a successful return
             if (searchParams.get('oauth')) {

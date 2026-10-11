@@ -234,7 +234,11 @@
 
             "send_message" : "Envoyez-nous un message",
             "booking_number" : "Référence de réservation (facultatif)",
-            "subject" : "Comment pouvons-nous vous aider ? (Objet)"
+            "subject" : "Comment pouvons-nous vous aider ? (Objet)",
+            "success_message" : "Votre message a été envoyé. Nous vous répondrons sous 1 jour.",
+            "error_message" : "Une erreur est survenue. Veuillez réessayer.",
+            "received_title" : "Nous avons bien reçu votre message",
+            "send_another" : "Envoyer un autre message"
         },
         "contact_options" : {
             "call_us" : "Appelez-nous",
@@ -261,6 +265,8 @@
             "send_message" : "Envoyez-nous un message",
             "company_name" : "Nom de l'entreprise",
             "company_type" : "Type d'entreprise",
+            "individual" : "Particulier",
+            "business" : "Entreprise",
             "website" : "Site web (URL)"
         },
         "contact_options" : {
@@ -279,6 +285,12 @@
         "contact_form" : {
             "title" : "Demander un devis",
             "description" : "Parlez-nous des besoins de location de votre entreprise et nous préparerons un devis sur mesure",
+            "success_message" : "Votre demande a été envoyée. Nous préparerons votre devis sur mesure.",
+            "error_message" : "Une erreur est survenue. Veuillez réessayer.",
+            "received_title" : "Nous avons bien reçu votre message",
+            "send_another" : "Envoyer un autre message",
+            "answer_all" : "Veuillez répondre à toutes les questions pour continuer",
+            "select_many" : "Sélection multiple",
             "first_step" : {
                 "title" : "Besoins de location",
                 "average_number_of_rentals" : {
@@ -295,9 +307,11 @@
                 },
                 "what_type_of_vehicles" : {
                     "title" : "Quels types de véhicules louez-vous ?",
-                    "answer_one" : "Voitures",
-                    "answer_two" : "Vans",
-                    "answer_three" : "Les deux"
+                    "city_cars" : "Citadines",
+                    "suv" : "SUV",
+                    "premium" : "Premium",
+                    "vans" : "Vans",
+                    "other" : "Autre"
                 },
                 "how_many_employees" : {
                     "title" : "Combien d'employés compte votre entreprise ?",
