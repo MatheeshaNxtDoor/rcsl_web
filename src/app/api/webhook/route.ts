@@ -329,7 +329,8 @@ async function processReservation(body: any) {
         hq_id: String(id),
         status: "confirmed",
         billingAddress: billingAddressId,
-        platform: "rcsl_web",
+        platform:
+          hasTourOperator && tourOperator.name ? tourOperator.name : "rcsl_web",
         bookingNumber: purchaseOrderId,
       })
       .returning({
