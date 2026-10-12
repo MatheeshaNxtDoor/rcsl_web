@@ -6,6 +6,8 @@
 const HQ_URL = process.env.RESERVATION_API_URL!;
 const HQ_KEY = process.env.RESERVATION_API_KEY!;
 
+// a
+
 const HQ_HEADERS = {
   Authorization: `Basic ${HQ_KEY}`,
 };
