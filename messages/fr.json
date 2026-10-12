@@ -613,5 +613,39 @@
         "title": "Prêt à explorer le Sri Lanka ?",
         "description": "Réservez votre voiture de location idéale dès aujourd’hui et commencez votre aventure sur l’île en toute sérénité.",
         "cta_button_text": "Réserver votre véhicule"
+    },
+
+    "account_page": {
+        "welcome_back": "Bon retour,",
+        "driver_id": "ID conducteur : {id}",
+        "book_a_new_car": "Réserver une voiture",
+
+        "profile_card": {
+            "title": "Profil",
+            "description": "Renseignez vos informations personnelles et vos documents de voyage"
+        },
+
+        "security_card": {
+            "title": "Sécurité et paramètres",
+            "description": "Mettez à jour votre e-mail ou votre mot de passe"
+        },
+
+        "past_bookings": {
+            "title": "Réservations passées",
+            "subtitle": "Vos derniers voyages avec Rental Cars Sri Lanka"
+        },
+
+        "manage_booking": "Gérer la réservation",
+        "vehicle_fallback": "Véhicule de location",
+        "empty": "Aucune réservation pour le moment. Vos réservations apparaîtront ici.",
+        "error": "Impossible de charger vos réservations. Veuillez réessayer plus tard.",
+
+        "status": {
+            "confirmed": "Confirmée",
+            "completed": "Terminée",
+            "cancelled": "Annulée",
+            "pending": "En attente",
+            "open": "Ouverte"
+        }
     }
 }

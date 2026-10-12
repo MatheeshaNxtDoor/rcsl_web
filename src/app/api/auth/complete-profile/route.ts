@@ -1,5 +1,6 @@
 // app/api/customer-profile/route.ts
 import {NextResponse} from 'next/server';
+import {eq} from 'drizzle-orm';
 
 import {auth} from '@/lib/auth/server';
 import {db} from '@/db/index';
@@ -36,6 +37,53 @@ export async function POST(request: Request) {
 
   // This is the Neon Auth user ID.
   const neonAuthUserId = session.user.id;
+  const email = String(session.user.email ?? '').trim().toLowerCase();
+
+  // Already completed: return the existing profile instead of hitting the
+  // auth_user_id unique constraint on a retry/double-submit.
+  const [existingProfile] = await db
+    .select()
+    .from(customerProfiles)
+    .where(eq(customerProfiles.authUserId, neonAuthUserId))
+    .limit(1);
+
+  if (existingProfile) {
+    return NextResponse.json({
+      success: true,
+      profile: existingProfile,
+    });
+  }
+
+  // Guest checkout profiles are keyed by email. Claim the guest row for
+  // this account: re-keying auth_user_id carries over hq_id, billing
+  // addresses, saved carts and bookings, since they all reference the
+  // profile's stable id.
+  if (email) {
+    const [guestProfile] = await db
+      .select()
+      .from(customerProfiles)
+      .where(eq(customerProfiles.authUserId, email))
+      .limit(1);
+
+    if (guestProfile) {
+      const [claimedProfile] = await db
+        .update(customerProfiles)
+        .set({
+          authUserId: neonAuthUserId,
+          firstName,
+          lastName,
+          dateOfBirth,
+          phone,
+        })
+        .where(eq(customerProfiles.id, guestProfile.id))
+        .returning();
+
+      return NextResponse.json({
+        success: true,
+        profile: claimedProfile,
+      });
+    }
+  }
 
   const [profile] = await db
     .insert(customerProfiles)
