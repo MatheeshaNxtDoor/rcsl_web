@@ -63,74 +63,82 @@ export async function POST(request: NextRequest) {
 }
 
 async function deleteReservation(id: number) {
-  await db.transaction(async (tx) => {
-    const reservationBookings = await tx
-      .select({
-        bookingId: bookings.id,
-        cartId: bookings.cartId,
-      })
-      .from(bookings)
-      .where(eq(bookings.hq_id, String(id)));
+  const reservationBookings = await db
+    .select({
+      bookingId: bookings.id,
+      cartId: bookings.cartId,
+    })
+    .from(bookings)
+    .where(eq(bookings.hq_id, String(id)));
 
-    if (reservationBookings.length === 0) {
-      console.log("No local booking found for deleted reservation", {
-        reservationId: id,
-      });
-      return;
-    }
-
-    const cartIds = [
-      ...new Set(
-        reservationBookings
-          .map(({ cartId }) => cartId)
-          .filter((cartId): cartId is string => Boolean(cartId)),
-      ),
-    ];
-
-    const cartRows = cartIds.length
-      ? await tx
-          .select({
-            id: savedCarts.id,
-            transactionId: savedCarts.transactionId,
-          })
-          .from(savedCarts)
-          .where(inArray(savedCarts.id, cartIds))
-      : [];
-
-    const transactionIds = [
-      ...new Set(
-        cartRows
-          .map(({ transactionId }) => transactionId)
-          .filter((transactionId): transactionId is string =>
-            Boolean(transactionId),
-          ),
-      ),
-    ];
-
-    // Delete dependent rows first so the foreign-key constraints are respected.
-    if (cartIds.length > 0) {
-      await tx
-        .delete(cartAdditionalCharges)
-        .where(inArray(cartAdditionalCharges.cartId, cartIds));
-
-      await tx.delete(bookings).where(eq(bookings.hq_id, String(id)));
-      await tx.delete(savedCarts).where(inArray(savedCarts.id, cartIds));
-    }
-
-    // saved_carts.transaction_id references transactions.id, so transactions
-    // must be deleted after their carts.
-    if (transactionIds.length > 0) {
-      await tx
-        .delete(transactions)
-        .where(inArray(transactions.id, transactionIds));
-    }
-
-    console.log("Deleted reservation", {
+  if (reservationBookings.length === 0) {
+    console.log("No local booking found for deleted reservation", {
       reservationId: id,
-      bookingCount: reservationBookings.length,
-      cartCount: cartIds.length,
-      transactionCount: transactionIds.length,
     });
+    return;
+  }
+
+  const cartIds = [
+    ...new Set(
+      reservationBookings
+        .map(({ cartId }) => cartId)
+        .filter((cartId): cartId is string => Boolean(cartId)),
+    ),
+  ];
+
+  const cartRows = cartIds.length
+    ? await db
+        .select({
+          id: savedCarts.id,
+          transactionId: savedCarts.transactionId,
+        })
+        .from(savedCarts)
+        .where(inArray(savedCarts.id, cartIds))
+    : [];
+
+  const transactionIds = [
+    ...new Set(
+      cartRows
+        .map(({ transactionId }) => transactionId)
+        .filter((transactionId): transactionId is string =>
+          Boolean(transactionId),
+        ),
+    ),
+  ];
+
+  // Neon HTTP does not support interactive transactions. Keep these operations
+  // explicitly ordered. Since saved_carts.transaction_id references
+  // transactions.id, clear the references before deleting the transactions.
+  if (transactionIds.length > 0) {
+    if (cartIds.length > 0) {
+      await db
+        .update(savedCarts)
+        .set({ transactionId: null })
+        .where(inArray(savedCarts.id, cartIds));
+    }
+
+    await db
+      .delete(transactions)
+      .where(inArray(transactions.id, transactionIds));
+  }
+
+  if (cartIds.length > 0) {
+    await db
+      .delete(cartAdditionalCharges)
+      .where(inArray(cartAdditionalCharges.cartId, cartIds));
+  }
+
+  await db.delete(bookings).where(eq(bookings.hq_id, String(id)));
+
+  if (cartIds.length > 0) {
+    await db.delete(savedCarts).where(inArray(savedCarts.id, cartIds));
+  }
+
+  console.log("Deleted reservation", {
+    reservationId: id,
+    bookingCount: reservationBookings.length,
+    cartCount: cartIds.length,
+    transactionCount: transactionIds.length,
   });
 }
 
