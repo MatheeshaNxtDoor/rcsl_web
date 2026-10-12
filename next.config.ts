@@ -1,16 +1,15 @@
 import type { NextConfig } from "next";
-import createNextIntlPlugin from 'next-intl/plugin';
+import createNextIntlPlugin from "next-intl/plugin";
 
 const nextConfig: NextConfig = {
-  /* config options here */
-  serverExternalPackages: ["playwright-core"],
+    serverExternalPackages: ["playwright-core"],
 
-  outputFileTracingIncludes: {
-      "/api/webhook/**": [
-          "./node_modules/playwright-core/**",
-      ],
-  },
-
+    outputFileTracingIncludes: {
+        "/api/webhook/**": [
+            "./node_modules/playwright-core/browsers.json",
+            "./node_modules/playwright-core/**",
+        ],
+    },
 };
 
 const withNextIntl = createNextIntlPlugin();
