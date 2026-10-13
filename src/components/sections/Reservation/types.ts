@@ -91,8 +91,11 @@ export type ChargePrice = {
 export type ExtrasCharge = {
   id: number;
   label: string;
+  /** Mandatory charges are always selected and can't be removed. */
+  mandatory: boolean;
   selected: boolean;
   chargeType: string;
+  /** HQ selection mode; "only_one" hides the quantity stepper. */
   selectionType: string;
   /** Quantity ceiling from HQ dropdown_options; null = no explicit limit. */
   maxQuantity: number | null;

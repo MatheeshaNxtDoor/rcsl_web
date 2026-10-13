@@ -58,7 +58,21 @@ export default function ReservationFlow() {
 
   /* ------------------------- Step navigation state ------------------------ */
 
-  const [step, setStep] = useState<Step>('select-vehicle');
+  // The flow opens on the date-selection form when the URL is missing the
+  // pickup / return locations or times, and goes straight to vehicle
+  // selection once they are all present.
+  const hasReservationCriteria = Boolean(
+    searchParams.get('pick_up_location') &&
+      (searchParams.get('same_return_location') === 'true'
+        ? searchParams.get('pick_up_location')
+        : searchParams.get('drop_off_location')) &&
+      searchParams.get('pick_up_time') &&
+      searchParams.get('drop_off_time')
+  );
+
+  const [step, setStep] = useState<Step>(
+    hasReservationCriteria ? 'select-vehicle' : 'date-selection'
+  );
 
   /* --------------- Reservation criteria (from the URL query) -------------- */
 
@@ -159,7 +173,7 @@ export default function ReservationFlow() {
     setCouponError('');
     setAppliedDiscountNames([]);
     setAppliedSavings(null);
-    setStep('select-vehicle');
+    setStep(hasReservationCriteria ? 'select-vehicle' : 'date-selection');
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [criteriaSignature]);
 
@@ -515,6 +529,34 @@ export default function ReservationFlow() {
         setRentalPackages(packagesData.packages ?? []);
         setAdditionalCharges(charges);
         setTaxDetails(extrasData.taxesDetails ?? []);
+
+        // Mandatory addons are always selected and can't be removed. Plan
+        // charges are skipped — the plans section manages its own selection.
+        const planChargeIds = new Set(
+          (packagesData.packages ?? []).map(
+            (pkg: { packageId: number }) => pkg.packageId
+          )
+        );
+
+        setSelectedExtras((currentExtras) => {
+          let nextExtras = currentExtras;
+
+          for (const charge of charges) {
+            if (
+              charge.mandatory &&
+              !planChargeIds.has(charge.id) &&
+              !nextExtras[charge.id]
+            ) {
+              if (nextExtras === currentExtras) {
+                nextExtras = { ...currentExtras };
+              }
+
+              nextExtras[charge.id] = 1;
+            }
+          }
+
+          return nextExtras;
+        });
 
         // Pre-select the plan HQ marks as selected (Standard), but never
         // override a plan the user already picked.
@@ -907,8 +949,13 @@ export default function ReservationFlow() {
     return additionalCharges.filter((charge) => !packageIds.has(charge.id));
   }, [additionalCharges, rentalPackages]);
 
-  // Toggling a card selects it with quantity 1; quantity 0 deselects it
+  // Toggling a card selects it with quantity 1; quantity 0 deselects it.
+  // Mandatory addons stay selected.
   function handleToggleExtra(chargeId: number) {
+    const charge = additionalCharges.find((item) => item.id === chargeId);
+
+    if (charge?.mandatory && selectedExtras[chargeId]) return;
+
     setSelectedExtras((currentExtras) => {
       const nextExtras = { ...currentExtras };
 
@@ -923,6 +970,11 @@ export default function ReservationFlow() {
   }
 
   function handleExtraQuantityChange(chargeId: number, quantity: number) {
+    const charge = additionalCharges.find((item) => item.id === chargeId);
+
+    // Mandatory addons can't drop below one
+    if (charge?.mandatory && quantity < 1) return;
+
     setSelectedExtras((currentExtras) => {
       const nextExtras = { ...currentExtras };
 

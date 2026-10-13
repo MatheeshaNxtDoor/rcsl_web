@@ -43,3 +43,5 @@ next-env.d.ts
 /docs
 /drizzle
 payments.md
+/.kilo
+/.vscode

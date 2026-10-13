@@ -1,7 +1,7 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import { Car, Gift, ShieldCheck } from 'lucide-react';
+import { Car, Gift, Receipt, ShieldCheck } from 'lucide-react';
 
 import Button from '@/components/common/Button';
 import { formatPrice } from '@/lib/format-price';
@@ -154,19 +154,32 @@ export default function SummaryCard({
           </div>
         )}
 
-        {/* Tax rows, named by the API */}
-        {taxes.map((tax) => (
-          <div
-            key={tax.name}
-            className="flex items-center justify-between gap-[0.625rem]"
-          >
-            <p className="text-[#6B6B6B]">{tax.name}</p>
-            <p>
-              <span className="uppercase">{tax.currency}</span>{' '}
-              {formatPrice(tax.amount)}
-            </p>
+        {/* Applicable taxes, named by the API */}
+        {taxes.length > 0 && (
+          <div className="flex flex-col gap-[0.625rem]">
+            <div className="flex items-center gap-[0.625rem]">
+              <Receipt
+                size={20}
+                strokeWidth={1.5}
+                className="shrink-0 text-[#761B6F]"
+              />
+              <p>{t('reservation_page.applicable_taxes')}</p>
+            </div>
+
+            {taxes.map((tax) => (
+              <div
+                key={tax.name}
+                className="flex items-center justify-between gap-[0.625rem] pl-[1.875rem]"
+              >
+                <p className="text-[#6B6B6B]">{tax.name}</p>
+                <p>
+                  <span className="uppercase">{tax.currency}</span>{' '}
+                  {formatPrice(tax.amount)}
+                </p>
+              </div>
+            ))}
           </div>
-        ))}
+        )}
 
         {/* Discount code (review steps only) */}
         {onCouponCodeChange && onApplyCoupon && (
