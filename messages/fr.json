@@ -631,11 +631,26 @@
             "description": "Mettez à jour votre e-mail ou votre mot de passe"
         },
 
-        "past_bookings": {
-            "title": "Réservations passées",
-            "subtitle": "Vos derniers voyages avec Rental Cars Sri Lanka"
+        "on_the_road": {
+            "title": "Sur la route",
+            "subtitle": "Votre location est en cours — détails du retour ci-dessous"
         },
 
+        "upcoming_bookings": {
+            "title": "Réservations à venir",
+            "subtitle": "Préparez votre prochaine location"
+        },
+
+        "past_bookings": {
+            "title": "Réservations passées",
+            "subtitle": "Vos derniers voyages avec Rental Cars Sri Lanka",
+            "empty": "Aucune réservation passée pour le moment."
+        },
+
+        "check_in": "Enregistrement",
+        "pick_up_at": "Prise en charge à {location}",
+        "return_to": "Retour à {location}",
+        "date_at_time": "{date} à {time}",
         "manage_booking": "Gérer la réservation",
         "vehicle_fallback": "Véhicule de location",
         "empty": "Aucune réservation pour le moment. Vos réservations apparaîtront ici.",
@@ -646,7 +661,28 @@
             "completed": "Terminée",
             "cancelled": "Annulée",
             "pending": "En attente",
-            "open": "Ouverte"
+            "open": "Ouverte",
+            "rental": "En cours"
+        },
+        "profile_section": {
+            "profile_info": "Informations du profil",
+            "profile_disclaimer": "Pour garantir la sécurité de votre compte, veuillez contacter le service client pour toute modification de votre prénom, nom de famille ou date de naissance."
         }
+    },
+    "induvidual_booking_page": {
+        "your_trip": "Votre voyage",
+        "rental_duration": {
+            "title": "Durée de location",
+            "days": "{days} jours"
+        },
+        "pick_up": "Prise en charge",
+        "return": "Restitution",
+        "plan": "Forfait",
+        "Booked_Through": "Réservé via",
+        "summary": "Récapitulatif",
+        "cancel_booking": "Annuler la réservation",
+        "online_checkin": "Enregistrement en ligne",
+        "modify_booking": "Modifier la réservation",
+        "ota_management": "Vous avez réservé ce véhicule via la plateforme {platform}. Veuillez vous connecter à la plateforme concernée pour modifier votre réservation."
     }
 }

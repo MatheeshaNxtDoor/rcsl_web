@@ -632,11 +632,27 @@
             "description" : "Update your Email Or Password"
         },
 
-        "past_bookings" : {
-            "title" : "Past Bookings",
-            "subtitle" : "Your recent journeys with Rental Cars Sri Lanka"
+        "on_the_road" : {
+            "title" : "On the Road",
+            "subtitle" : "Your rental is in progress — return details below"
         },
 
+        "upcoming_bookings" : {
+            "title" : "Upcoming Bookings",
+            "subtitle" : "Get ready for your next rental"
+        },
+        "upcoming" : "Upcoming",
+
+        "past_bookings" : {
+            "title" : "Past Bookings",
+            "subtitle" : "Your recent journeys with Rental Cars Sri Lanka",
+            "empty" : "No past bookings yet."
+        },
+
+        "check_in" : "Check-In",
+        "pick_up_at" : "Pick up at {location}",
+        "return_to" : "Return to {location}",
+        "date_at_time" : "{date} at {time}",
         "manage_booking" : "Manage Booking",
         "vehicle_fallback" : "Rental Vehicle",
         "empty" : "No bookings yet. When you book a car, your reservations will appear here.",
@@ -647,7 +663,28 @@
             "completed" : "Completed",
             "cancelled" : "Cancelled",
             "pending" : "Pending",
-            "open" : "Open"
+            "open" : "Open",
+            "rental" : "Rental"
+        },
+        "profile_section": {
+            "profile_info" : "Profile Information",
+            "profile_disclaimer": "To maintain the security of your account, please contact customer support for any modifications to your name, last name, or date of birth."
         }
-    }
+    },
+        "induvidual_booking_page": {
+            "your_trip": "Your trip",
+            "rental_duration": {
+                "title": "Rental Duration",
+                "days": "{days} Days"
+            },
+            "pick_up": "Pick Up",
+            "return": "Return To",
+            "plan": "Plan",
+            "Booked_Through": "Booked Through",
+            "summary": "Summary",
+            "cancel_booking": "Cancel Booking",
+            "online_checkin": "Online Check-In",
+            "modify_booking": "Modify Booking",
+            "ota_management": "You booked this vehicle through {platform}. Please log in to the relevant platform to modify your booking."
+        }
 }

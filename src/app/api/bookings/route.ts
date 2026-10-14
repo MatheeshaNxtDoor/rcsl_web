@@ -18,6 +18,7 @@ type HqReservationResponse = {
             pick_up_time?: string; // "22:30"
             return_time?: string;
             pick_up_location_label?: string;
+            return_location_label?: string;
             public_link?: string;
         };
         selected_vehicle_class?: {
@@ -82,6 +83,7 @@ export async function GET() {
                     vehicleName: null as string | null,
                     vehicleImage: null as string | null,
                     pickUpLocation: null as string | null,
+                    returnLocation: null as string | null,
                     pickUpDate: cart.pickUpDate,
                     pickUpTime: cart.pickUpTime,
                     returnDate: cart.returnDate,
@@ -118,6 +120,8 @@ export async function GET() {
                         vehicleImage: vehicleClass?.image ?? null,
                         pickUpLocation:
                             reservation?.pick_up_location_label ?? null,
+                        returnLocation:
+                            reservation?.return_location_label ?? null,
                         pickUpDate:
                             reservation?.pick_up_date?.slice(0, 10) ??
                             fallback.pickUpDate,

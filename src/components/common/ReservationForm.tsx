@@ -62,7 +62,7 @@ export default function ReservationEngine({ locations, initialValues }: Reservat
     initialValues?.dropoffLocation ?? ''
   );
   const [sameReturnLocation, setSameReturnLocation] = useState(
-    initialValues?.sameReturnLocation ?? false
+    initialValues?.sameReturnLocation ?? true
   );
 
   const [pickupDate, setPickupDate] = useState(initialValues?.pickupDate ?? '');

@@ -1,0 +1,53 @@
+export type ApiMoney = {
+    currency?: string;
+    currency_icon?: string;
+    amount?: string;
+    usd_amount?: string;
+    amount_for_display?: string;
+};
+
+export type ApiAdditionalCharge = {
+    id: number;
+    name: string | null;
+    categoryId: number | null;
+    category: string | null;
+    quantity: number;
+    chargeType: string | null; // "daily" | "amount" | ...
+    mandatory: boolean;
+    selected: boolean;
+    shortDescription: string | null;
+    unitPrice: string | null; // per unit, without taxes (raw decimal string)
+    totalPrice: ApiMoney | null; // quantity x unit, without taxes
+};
+
+export type ApiTax = {
+    name: string | null;
+    basePrice: string | null; // e.g. "18.0000000" — the rate
+    chargeType: string | null; // "percent"
+    totalAmount: ApiMoney | null;
+};
+
+export type ApiBookingResponse = {
+    id: string;
+    bookingNumber: string | null;
+    platform: string;
+    status: string;
+    vehicleName: string;
+    vehicleImage: string;
+    vehicleDescription: string | null;
+    pickUpLocation: string | null;
+    returnLocation: string | null;
+    pickUpDate: string;
+    pickUpTime: string;
+    returnDate: string;
+    returnTime: string;
+    publicLink: string | null;
+    totalDays: number | null;
+    vehiclePrice: ApiMoney | null;
+    vehicleDailyPrice: ApiMoney | null;
+    taxesAmount: string | null;
+    outstandingBalance: ApiMoney | null;
+    totalPaid: ApiMoney | null;
+    additionalCharges: ApiAdditionalCharge[];
+    applicableTaxes: ApiTax[];
+};

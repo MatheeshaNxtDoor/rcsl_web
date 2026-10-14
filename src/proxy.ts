@@ -25,7 +25,7 @@ const OAUTH_CHALLENGE_COOKIES = [
   '__Secure-neon-auth.session_challange',
 ];
 
-export default function proxy(request: NextRequest) {
+export default async function proxy(request: NextRequest) {
   const {pathname} = request.nextUrl;
 
   // Supports both:
@@ -57,7 +57,23 @@ export default function proxy(request: NextRequest) {
 
   // Protect account routes; run the OAuth session exchange on OAuth returns.
   if (isAccountRoute || isOAuthReturn) {
-    return authMiddleware(request);
+    const authResponse = await authMiddleware(request);
+
+    // Unauthenticated (login redirect) or an OAuth flow step: auth wins.
+    if (authResponse.headers.has('location')) {
+      return authResponse;
+    }
+
+    // Authenticated: serve the intl response — its request headers carry the
+    // locale next-intl resolves from — and keep the cookies the auth
+    // middleware set (session refresh / OAuth session exchange). Returning
+    // the auth response here dropped next-intl's locale header, which forced
+    // /{locale}/account to always render in the default locale.
+    // (Raw headers: the auth middleware appends Set-Cookie after building its
+    // response, so response.cookies.getAll() would not see them.)
+    for (const cookie of authResponse.headers.getSetCookie()) {
+      intlResponse.headers.append('set-cookie', cookie);
+    }
   }
 
   return intlResponse;
