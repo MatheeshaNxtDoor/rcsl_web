@@ -59,6 +59,7 @@ type HqReservationResponse = {
             public_link?: string;
             total_days?: number;
             taxes_amount?: string;
+            total_price?: HqMoney;
         };
         selected_vehicle_class?: {
             price?: {
@@ -278,6 +279,7 @@ export async function GET(
                     vehicleDailyPrice:
                         vehiclePrice?.details?.[0]?.base_daily_price ?? null,
                     taxesAmount: reservation?.taxes_amount ?? null,
+                    totalAmount: reservation?.total_price ?? null,
                     outstandingBalance:
                         hqData?.data?.total?.outstanding_balance ?? null,
                     totalPaid: hqData?.data?.total?.total_paid ?? null,

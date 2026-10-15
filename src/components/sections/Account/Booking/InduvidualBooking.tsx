@@ -8,7 +8,7 @@ import LoadingOverlay from '@/components/common/LoadingOverlay';
 import WelcomeCard from "../WelcomeCard";
 import ProfileNavCard from "../ProfileNavCard";
 import SecurityNavCard from "../SecurityNavCard";
-import { CarFront, CalendarDays, MapPin, Shield, Globe } from 'lucide-react';
+import { CarFront, CalendarDays, MapPin, Shield, Globe, Gift, BadgeDollarSign } from 'lucide-react';
 
 
 interface BookingClientViewProps {
@@ -25,6 +25,21 @@ export function formatDate(date: string | null | undefined): string {
       year: 'numeric', // '2-digit' would give "23 Oct 26"
     });
   }
+
+// "60.0000000" -> "60.00". Returns '' when the value is missing/unparseable.
+export function formatAmount(value: string | null | undefined): string {
+    const n = Number(value);
+    if (!Number.isFinite(n)) return value ?? '';
+    return n.toFixed(2);
+  }
+
+
+// "18.0000000" -> "18%" (trailing zeros dropped, unknown values pass through)
+export function formatPercent(value: string | null | undefined): string {
+    const n = Number(value);
+    if (!Number.isFinite(n)) return value ?? '';
+    return `${n}%`; // 18 -> "18%", 18.5 -> "18.5%"
+}
 
 export default function InduvidualBooking({ bookingId }: BookingClientViewProps) {
 
@@ -82,6 +97,8 @@ export default function InduvidualBooking({ bookingId }: BookingClientViewProps)
 
     const allCharges = bookingData?.additionalCharges ?? [];
 
+    const taxes = bookingData?.applicableTaxes ?? [];
+
     const rentalPackage = allCharges.find(
         (charge) => charge.categoryId === RENTAL_PACKAGE_CATEGORY_ID,
       );
@@ -89,8 +106,14 @@ export default function InduvidualBooking({ bookingId }: BookingClientViewProps)
       // Everything the guest added on top — unknown set, possibly empty
       const selectedExtras = allCharges.filter(
         (charge) =>
-          charge.categoryId !== RENTAL_PACKAGE_CATEGORY_ID && charge.selected,
+          charge.categoryId !== RENTAL_PACKAGE_CATEGORY_ID,
       );
+
+// Outstanding is a *string* ("770.99" / "0.00"), so compare as a number.
+// Also false while bookingData is still null (loading) — the section auto-hides.
+    const hasOutstanding =
+        bookingData?.outstandingBalance != null &&
+        Number(bookingData.outstandingBalance.amount) !== 0;
 
     return (
         <div className="section relative">
@@ -199,6 +222,168 @@ export default function InduvidualBooking({ bookingId }: BookingClientViewProps)
                             </div>
                             
                         </div>
+
+                        <div className="w-full flex flex-col gap-[1.5652rem] p-[1.5652rem] border border-[#D9D9D9] rounded-[0.625rem]">
+                                <h5>{t('induvidual_booking_page.summary')}</h5>
+
+                                <div className="w-full flex flex-row justify-between items-center">
+                                    <div className="flex flex-row gap-[0.9375rem] items-center">
+                                        <CarFront strokeWidth={1} width={30} height={30}/>
+
+                                        <div className="flex flex-col justify-right">
+
+                                            <p>{bookingData?.vehicleName}</p>
+                                            <div className="flex flex-row gap-[0.3125rem]">
+                                                <p className="!text-[0.75rem]">USD {bookingData?.vehicleDailyPrice?.amount} / {t('reservation_page.day')}</p>
+                                                <p className="!text-[0.75rem]">x</p>
+                                                <p className="!text-[0.75rem]">{t('induvidual_booking_page.rental_duration.days', {days: bookingData?.totalDays ?? 0})}</p>
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                    <div className="flex flex-col justify-right">
+                                        <p className="!font-medium !text-right">USD {bookingData?.vehiclePrice?.amount}</p>
+                                    </div>
+                                </div>
+
+
+                                {rentalPackage && (   
+                                <div className="w-full flex flex-row justify-between items-center">
+                                    <div className="flex flex-row gap-[0.9375rem] items-center">
+                                        <Shield strokeWidth={1} width={30} height={30}/>
+
+
+                                        <div className="flex flex-col justify-right">
+                                            <p>{rentalPackage.name} {t('induvidual_booking_page.plan')}</p>
+                                                {rentalPackage.chargeType === "daily" ? (
+                                                    <div className="flex flex-row gap-[0.3125rem]">
+                                                    <p className="!text-[0.75rem]">USD {formatAmount(rentalPackage.unitPrice)}</p>
+            
+                                                    <p className="!text-[0.75rem]">/ {t('reservation_page.day')}</p>
+                                                    <p className="!text-[0.75rem]">x</p>
+                                                    <p className="!text-[0.75rem]">{t('induvidual_booking_page.rental_duration.days', {days: bookingData?.totalDays ?? 0})}</p>
+                                                    </div>
+                                                ) :  rentalPackage.chargeType === "percent" ? (
+                                                    <div className="flex flex-row gap-[0.3125rem]">
+                                                        <p className="!text-[0.75rem]">{formatPercent(rentalPackage.unitPrice)}</p>
+                                                    </div>                                             
+                                                ) : (
+                                                    <div className="flex flex-row gap-[0.3125rem]">
+                                                        <p className="!text-[0.75rem]">USD {formatAmount(rentalPackage.unitPrice)}</p>
+                                                    </div>   
+                                                )}
+                                        </div>
+                                    </div>
+                                    <p className="!font-medium">USD {rentalPackage.totalPrice?.amount}</p>
+                                </div>
+                                )}
+
+
+                                {selectedExtras.length > 0 && (
+                                    <div className="flex flex-col gap-[0.625rem]">
+                                        
+                                        <div className="flex flex-row gap-[0.9375rem] items-center">
+                                                <Gift strokeWidth={1} width={30} height={30}/>
+                                                <p className="!font-medium">{t('reservation_page.plans_and_extras.extras')}</p>
+                                        </div>
+
+                                    {selectedExtras.map((charge) => (
+                                        <div key={charge.id} className="w-full flex flex-row justify-between items-center mb-[0.3125rem]">
+                                            <div className="flex flex-row gap-[0.9375rem]">
+                                                <div className="w-[30px]"></div>
+
+
+                                                <div className="flex flex-col justify-right">
+                                                    <p className="">{charge.quantity} x {charge.name}</p>
+                                                    {charge.chargeType === "daily" ? (
+                                                        <div className="flex flex-row gap-[0.3125rem]">
+                                                            <p className="!text-[0.75rem]">USD {formatAmount(charge.unitPrice)}</p>
+                                                            <p className="!text-[0.75rem]">/ {t('reservation_page.day')}</p>
+                                                            <p className="!text-[0.75rem]">x</p>
+                                                            <p className="!text-[0.75rem]">{t('induvidual_booking_page.rental_duration.days', {days: bookingData?.totalDays ?? 0})}</p>
+                                                        </div>
+                                                    ) : charge.chargeType === "percent" ? (
+                                                        <div className="flex flex-row gap-[0.3125rem]">
+                                                            <p className="!text-[0.75rem]">{formatPercent(charge.unitPrice)}</p>
+                                                        </div>                                                       
+                                                    ) : (
+                                                        <div className="flex flex-row gap-[0.3125rem]">
+                                                            <p className="!text-[0.75rem]">USD {formatAmount(charge.unitPrice)}</p>
+                                                        </div>
+                                                    )}
+                                                </div>
+
+
+                                            </div>
+                                            <p className="!font-medium">USD {charge.totalPrice?.amount}</p>
+                                        </div>
+
+                                    ))}
+
+
+                                    </div>
+                                )}
+
+                                {taxes.length > 0 && (
+                                    <div className="flex flex-col gap-[0.625rem]">
+                                            
+                                        <div className="flex flex-row gap-[0.9375rem] items-center">
+                                                <BadgeDollarSign strokeWidth={1} width={30} height={30}/>
+                                                <p className="!font-medium">{t('reservation_page.applicable_taxes')}</p>
+                                        </div>
+
+                                    {taxes.map((tax, index) => (
+                                        <div key={index} className="w-full flex flex-row justify-between items-center">
+                                            <div className="flex flex-row gap-[0.9375rem]">
+                                                <div className="w-[30px]"></div>
+                                                <p className="!text-[0.875rem]">{tax.name}</p>
+                                            </div>
+                                            <p className="!font-medium">USD {tax.totalAmount?.amount}</p>
+                                        </div>
+
+                                    ))}
+
+
+                                    </div>                                    
+                                )}
+
+                                <div className="h-[1px] w-full bg-[#D9D9D9]"></div>
+
+                                <div className="w-full flex flex-row justify-between items-center">
+                                    <p className="!text-[1.125rem] !font-medium">{t('reservation_page.total')}</p>
+                                    <p className="!text-[1.125rem] !font-medium">USD {bookingData?.totalAmount?.amount}</p>
+                                </div>
+
+                        </div>
+
+                        
+                        {hasOutstanding && (
+                            <div className="w-full flex flex-col gap-[1.5652rem] p-[1.5652rem] border border-[#D9D9D9] rounded-[0.625rem]">
+                                <div className="w-full flex flex-row items-center justify-between">
+                                    {/* Total Amount */}
+                                    <div className="flex flex-1 flex-col items-center gap-[0.625rem]">
+                                        <p className="!text-[0.8125rem]">{t('induvidual_booking_page.total_amount')}</p>
+                                        <p className="!font-medium">USD {bookingData?.totalAmount?.amount}</p>
+                                    </div>
+
+                                    <p className="!font-medium">-</p>
+
+                                    {/* Paid */}
+                                    <div className="flex flex-1 flex-col items-center gap-[0.625rem]">
+                                        <p className="!text-[0.8125rem]">{t('induvidual_booking_page.paid')}</p>
+                                        <p className="!font-medium">USD {bookingData?.totalPaid?.amount}</p>
+                                    </div>
+
+                                    <p className="!font-medium">=</p>
+
+                                    {/* Outstanding */}
+                                    <div className="flex flex-1 flex-col items-center gap-[0.625rem]">
+                                        <p className="!text-[0.8125rem]">{t('induvidual_booking_page.outstanding_balance')}</p>
+                                        <p className="!font-medium">USD {bookingData?.outstandingBalance?.amount}</p>
+                                    </div>
+                                </div>
+                            </div>
+                        )}
 
 
 

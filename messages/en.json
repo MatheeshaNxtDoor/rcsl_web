@@ -685,6 +685,9 @@
             "cancel_booking": "Cancel Booking",
             "online_checkin": "Online Check-In",
             "modify_booking": "Modify Booking",
-            "ota_management": "You booked this vehicle through {platform}. Please log in to the relevant platform to modify your booking."
+            "ota_management": "You booked this vehicle through {platform}. Please log in to the relevant platform to modify your booking.",
+            "total_amount": "Total Amount",
+            "paid": "Paid",
+            "outstanding_balance": "Outstanding Balance"
         }
 }

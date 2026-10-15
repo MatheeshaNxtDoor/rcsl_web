@@ -105,6 +105,20 @@ export const offers = pgTable("offers", {
 
 });
 
+export const faqs = pgTable("faqs", {
+  id: uuid("id").defaultRandom().primaryKey(),
+  faqTitle: jsonb("faq_title")
+  .$type<LocalizedText>()
+  .notNull(),
+  faqDescription: jsonb("faq_description")
+  .$type<LocalizedText>()
+  .notNull(),
+
+  createdAt: timestamp("created_at")
+  .defaultNow()
+  .notNull(),
+})
+
 export const blogs = pgTable ("blogs", {
 
     id: uuid("id").defaultRandom().primaryKey(),
@@ -331,3 +345,5 @@ export const quotationRequests = pgTable("quotation_requests", {
     .defaultNow()
 
 })
+
+

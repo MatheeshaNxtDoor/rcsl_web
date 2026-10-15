@@ -46,6 +46,7 @@ export type ApiBookingResponse = {
     vehiclePrice: ApiMoney | null;
     vehicleDailyPrice: ApiMoney | null;
     taxesAmount: string | null;
+    totalAmount: ApiMoney | null;
     outstandingBalance: ApiMoney | null;
     totalPaid: ApiMoney | null;
     additionalCharges: ApiAdditionalCharge[];
