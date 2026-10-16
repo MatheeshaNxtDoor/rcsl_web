@@ -4,7 +4,6 @@
         "description": "Best Rental Cars Company in Sri Lanka",
         "seo_title": "Home | Best Rental Cars Company in Sri Lanka",
         "seo_description": "Best Rental Cars Company in Sri Lanka",
-
         "hero_section": {
             "title": "Book Direct & Save up to 40% on Car rentals",
             "description": "Cheaper than Online Travel Agencies — No Hidden Fees."
@@ -12,682 +11,664 @@
         "offers_section": {
             "title": "Travel More, Spend Less",
             "description": "We offer a wide range of cars for rent, with competitive prices and flexible booking options.",
-            "cta_line" : "Explore more offers waiting for you",
-            "cta_button_text" : "View More Offers"
+            "cta_line": "Explore more offers waiting for you",
+            "cta_button_text": "View More Offers"
         },
         "fleet_section": {
-            "title" : "The Right Car for Every Journey",
-            "description" : "Choose from our reliable, well-maintained vehicles for comfortable travel across Sri Lanka.",
+            "title": "The Right Car for Every Journey",
+            "description": "Choose from our reliable, well-maintained vehicles for comfortable travel across Sri Lanka.",
             "city_car": {
-                "title" : "City Cars",
+                "title": "City Cars",
                 "description": "Ideal for two travelers exploring the island."
             },
             "station_wagon": {
-                "title" : "Station Wagons",
+                "title": "Station Wagons",
                 "description": "Fuel-efficient hybrid cars, perfect for long journeys with extra space."
             },
             "suv": {
-                "title" : "SUV",
+                "title": "SUV",
                 "description": "Explore the island comfortably with intermediate to full-size SUVs."
             },
             "premium": {
-                "title" : "Premium",
+                "title": "Premium",
                 "description": "Travel in style with your preferred vehicle manufacturer."
             },
             "vans": {
-                "title" : "Vans",
+                "title": "Vans",
                 "description": "Practical vans with generous space, ideal for groups, luggage, and comfortable airport transfers."
             },
             "mini_vans": {
-                "title" : "Mini Vans",
+                "title": "Mini Vans",
                 "description": "Comfortable minivans offering flexible seating and extra space for families and small groups."
             }
         },
         "blogs_section": {
-            "title" : "Drive with Confidence",
-            "description" : "Helpful guides covering Sri Lankan driving regulations, vehicle care, road safety, and everything you need for a smooth journey.",
-            "cta_line" : "Explore more guides waiting for you",
-            "cta_button_text" : "Learn More"
+            "title": "Drive with Confidence",
+            "description": "Helpful guides covering Sri Lankan driving regulations, vehicle care, road safety, and everything you need for a smooth journey.",
+            "cta_line": "Explore more guides waiting for you",
+            "cta_button_text": "Learn More"
         },
         "metrics_section": {
-            "title" : "Trusted by Thousands of Travelers",
-            "description" : "From well-maintained vehicles to dependable service, our numbers reflect the confidence customers place in us every time they hit the road.",
-
+            "title": "Trusted by Thousands of Travelers",
+            "description": "From well-maintained vehicles to dependable service, our numbers reflect the confidence customers place in us every time they hit the road.",
             "metric_values": {
-                "int_travellers" : {
-                    "title" : "International travelers",
-                    "value" : "50K+"
+                "int_travellers": {
+                    "title": "International travelers",
+                    "value": "50K+"
                 },
-                "coporate_clients" : {
-                    "title" : "Cooperate clients",
-                    "value" : "20K+"
+                "coporate_clients": {
+                    "title": "Cooperate clients",
+                    "value": "20K+"
                 },
-                "hotel_partners" : {
-                    "title" : "Hotel Partners",
-                    "value" : "15+"
+                "hotel_partners": {
+                    "title": "Hotel Partners",
+                    "value": "15+"
                 },
-                "ngos" : {
-                    "title" : "International Organizations",
-                    "value" : "7+"
+                "ngos": {
+                    "title": "International Organizations",
+                    "value": "7+"
                 }
             }
         }
     },
-    "common" : {
-        "email" : "Email",
-        "password" : "Password",
-
-
-        "cta_continue" : "Continue",
-        "cta_learn_more" : "Learn More",
-        "cta_send_message" : "Send Message",
-        "message" : "Message",
-        "please_wait" : "Please Wait...",
-
-
-        "first_name" : "First Name",
-        "last_name" : "Last Name",
-        "full_name" : "Full Name",
-        "date_of_birth" : "Date Of Birth",
-        "phone_number" : "Phone Number",
-        "search_country" : "Search countries",
-        "no_countries_found" : "No countries found"
+    "common": {
+        "email": "Email",
+        "password": "Password",
+        "cta_continue": "Continue",
+        "cta_learn_more": "Learn More",
+        "cta_send_message": "Send Message",
+        "message": "Message",
+        "please_wait": "Please Wait...",
+        "first_name": "First Name",
+        "last_name": "Last Name",
+        "full_name": "Full Name",
+        "date_of_birth": "Date Of Birth",
+        "phone_number": "Phone Number",
+        "search_country": "Search countries",
+        "no_countries_found": "No countries found"
     },
-    "navigation" : {
-        "login" : "Login",
-        "help" : "Help",
-        "menu" : {
-            "button_text" : "Menu",
-            "home" : "Home",
-            "about" : "About",
-            "contact" : "Contact",
-            "work_with_us" : "Work With Us",
-            "my_bookings" : "My Bookings",
-            "fleet" : "Vehicles",
-            "business_rentals" : "Business Rentals",
-            "blogs" : "Blogs",
+    "navigation": {
+        "login": "Login",
+        "help": "Help",
+        "menu": {
+            "button_text": "Menu",
+            "home": "Home",
+            "about": "About",
+            "contact": "Contact",
+            "work_with_us": "Work With Us",
+            "my_bookings": "My Bookings",
+            "fleet": "Vehicles",
+            "business_rentals": "Business Rentals",
+            "blogs": "Blogs",
             "online_checkin": "Online Check-In"
         }
     },
-    "footer" : {
-        "title" : "Rental Cars Sri Lanka",
-        "description" : "We makes it easy to explore the island with reliable vehicles, flexible rental options, and friendly service for every journey.",
-        "address" : "Bandaranaike International Airport, Canada Friendship Rd, Katunayake 11450, Sri Lanka",
+    "footer": {
+        "title": "Rental Cars Sri Lanka",
+        "description": "We makes it easy to explore the island with reliable vehicles, flexible rental options, and friendly service for every journey.",
+        "address": "Bandaranaike International Airport, Canada Friendship Rd, Katunayake 11450, Sri Lanka",
         "main_page": {
-            "title" : "Main Page",
-            "home" : "Home",
-            "reservation" : "Reservation",
-            "about" : "About",
-            "blogs" : "Blogs",
-            "work_with_us" : "Work With Us",
-            "contact" : "Contact"
+            "title": "Main Page",
+            "home": "Home",
+            "reservation": "Reservation",
+            "about": "About",
+            "blogs": "Blogs",
+            "work_with_us": "Work With Us",
+            "contact": "Contact"
         },
-        "legal_documents" : {
-            "title" : "Legal Documents",
-            "legal_info" : "Legal Information",
-            "car_rental_agreement" : "Car Rental Agreement",
-            "privacy_policy" : "Privacy Policy",
-            "deposit_policy" : "Deposit Policy"
+        "legal_documents": {
+            "title": "Legal Documents",
+            "legal_info": "Legal Information",
+            "car_rental_agreement": "Car Rental Agreement",
+            "privacy_policy": "Privacy Policy",
+            "deposit_policy": "Deposit Policy"
         },
-        "cookies_policy" : "Cookie Policy",
-        "contact_us" : "Contact Us"
+        "cookies_policy": "Cookie Policy",
+        "contact_us": "Contact Us"
     },
     "login_page": {
         "email_page": {
-            "title" : "Login or Sign Up",
-            "google_button" : "Continue With Google"
+            "title": "Login or Sign Up",
+            "google_button": "Continue With Google"
         },
-        "password_page" : {
-            "title" : "Confirm It's You",
-            "description" : "Please enter your password. Dont Remember? Reset Here"
+        "password_page": {
+            "title": "Confirm It's You",
+            "description": "Please enter your password. Dont Remember? Reset Here"
         },
-        "reset_password" : {
-            "title" : "Reset Password",
-            "description" : "Please enter your email, then we will send you a recovery link to set your new password"
+        "reset_password": {
+            "title": "Reset Password",
+            "description": "Please enter your email, then we will send you a recovery link to set your new password"
         },
-        "create_password" : {
-            "title" : "Create your Password",
-            "description" : "Please enter a secure password to continue with Account Creation",
-            "password" : "Password",
-            "confirm_password" : "Confirm Password",
-            "cta_button" : "Continue"
+        "create_password": {
+            "title": "Create your Password",
+            "description": "Please enter a secure password to continue with Account Creation",
+            "password": "Password",
+            "confirm_password": "Confirm Password",
+            "cta_button": "Continue"
         },
-        "account_verification" : {
-            "title" : "Let's get you verified",
-            "description" : "We sent a 6 Digit Verification Code to {email}. Please enter it below. Check your spam box if you can't find it",
-            "otp_code" : "6 Digit OTP Code",
-            "resend_otp" : "Didn't get the OTP? <resend_trigger> Resend OTP </resend_trigger>",
-            "resend_cooldown" : "Resend available in {seconds}s",
-            "resend_failed" : "Unable to resend the verification code."
+        "account_verification": {
+            "title": "Let's get you verified",
+            "description": "We sent a 6 Digit Verification Code to {email}. Please enter it below. Check your spam box if you can't find it",
+            "otp_code": "6 Digit OTP Code",
+            "resend_otp": "Didn't get the OTP? <resend_trigger> Resend OTP </resend_trigger>",
+            "resend_cooldown": "Resend available in {seconds}s",
+            "resend_failed": "Unable to resend the verification code."
         },
-        "create_account" : {
-            "title" : "Let's create your account",
-            "description" : "This information is required to book.",
-            "legal_name" : {
-                "title" : "Legal Name",
-                "description" : "Make sure it matches the name on your Government Issued Driving License"
+        "create_account": {
+            "title": "Let's create your account",
+            "description": "This information is required to book.",
+            "legal_name": {
+                "title": "Legal Name",
+                "description": "Make sure it matches the name on your Government Issued Driving License"
             },
-            "select_date" : "Select the Date",
+            "select_date": "Select the Date",
             "agreement": "By selecting <bold>Agree and Continue</bold>, I agree to Rental Cars Sri Lanka’s <terms>Terms and Conditions</terms> and acknowledge the <privacy>Privacy Policy</privacy>.",
-            "cta_button_text" : "Agree and Continue"
+            "cta_button_text": "Agree and Continue"
         },
         "online_checkin": {
-            "title" : "Online Check-In",
-            "description" : "Please enter your booking number",
-            "booking_number" : "Booking Number"
+            "title": "Online Check-In",
+            "description": "Please enter your booking number",
+            "booking_number": "Booking Number"
         }
     },
-    "business_page" : {
-        "title" : "Business Car Rentals",
-        "description" : "Best Rental Cars Company in Sri Lanka",
-        "seo_title" : "Business Car Rentals | Best Rental Cars Company in Sri Lanka",
-        "seo_description" : "Best Rental Cars Company in Sri Lanka",
-
-        "hero_section" : {
-            "title" : "Business mobility, made simple.",
-            "description" : "Reliable cars and vans for teams, client visits, and everyday business travel in Sri Lanka.",
-
-            "cta_button_text_for_quote" : "Get a business quote",
-            "cta_button_for_booking" : "Book a Vehicle"
+    "business_page": {
+        "title": "Business Car Rentals",
+        "description": "Best Rental Cars Company in Sri Lanka",
+        "seo_title": "Business Car Rentals | Best Rental Cars Company in Sri Lanka",
+        "seo_description": "Best Rental Cars Company in Sri Lanka",
+        "hero_section": {
+            "title": "Business mobility, made simple.",
+            "description": "Reliable cars and vans for teams, client visits, and everyday business travel in Sri Lanka.",
+            "cta_button_text_for_quote": "Get a business quote",
+            "cta_button_for_booking": "Book a Vehicle"
         },
-
-
-        "features_section" : {
-            "title" : "Built for the Way Your Business Moves",
-            "description" : "We make business travel easier with flexible rentals, straightforward pricing, and reliable local support.",
-
-            "content" : {
-                "flexible_rental_terms" : {
-                    "title" : "Flexible Rental Terms",
-                    "description" : "Rent for a day, a week, or longer without locking your company into ownership."
+        "features_section": {
+            "title": "Built for the Way Your Business Moves",
+            "description": "We make business travel easier with flexible rentals, straightforward pricing, and reliable local support.",
+            "content": {
+                "flexible_rental_terms": {
+                    "title": "Flexible Rental Terms",
+                    "description": "Rent for a day, a week, or longer without locking your company into ownership."
                 },
-                "business_ready_rates" : {
-                    "title" : "Business-Ready Rates",
-                    "description" : "Clear pricing and tailored quotations for recurring travel needs."
+                "business_ready_rates": {
+                    "title": "Business-Ready Rates",
+                    "description": "Clear pricing and tailored quotations for recurring travel needs."
                 },
-                "dedicated_support" : {
-                    "title" : "Dedicated Support",
-                    "description" : "A local team to help with reservations, changes, and rental questions."
+                "dedicated_support": {
+                    "title": "Dedicated Support",
+                    "description": "A local team to help with reservations, changes, and rental questions."
                 },
-                "online_checkin" : {
-                    "title" : "Online Check-In",
-                    "description" : "Upload your driver’s licence before arrival for a faster vehicle collection."
+                "online_checkin": {
+                    "title": "Online Check-In",
+                    "description": "Upload your driver’s licence before arrival for a faster vehicle collection."
                 },
-                "e_invoicing" : {
-                    "title" : "E-Invoicing",
-                    "description" : "Receive clear digital invoices for your rentals, making business expense tracking simple and convenient."
+                "e_invoicing": {
+                    "title": "E-Invoicing",
+                    "description": "Receive clear digital invoices for your rentals, making business expense tracking simple and convenient."
                 }
             }
         }
-
     },
-    "contact_us_page" : {
-        "title" : "Contact Us",
-        "description" : "Get in touch with us for any questions or inquiries about our business car rentals.",
-        "seo_title" : "Contact Us | Best Rental Cars Company in Sri Lanka",
-        "seo_description" : "Best Rental Cars Company in Sri Lanka",
-
-        "contact_form" : {
-            "title" : "Contact us",
-            "description" : "We are here to help with your booking, vehicle, or travel plans",
-
-
-            "send_message" : "Send us a message",
-            "booking_number" : "Booking Reference (Optional)",
-            "subject" : "How we can help you? (Subject)",
-            "success_message" : "Your message has been sent. We will get back to you within 1 day.",
-            "error_message" : "Something went wrong. Please try again.",
-            "received_title" : "We received your message",
-            "send_another" : "Send another message"
+    "contact_us_page": {
+        "title": "Contact Us",
+        "description": "Get in touch with us for any questions or inquiries about our business car rentals.",
+        "seo_title": "Contact Us | Best Rental Cars Company in Sri Lanka",
+        "seo_description": "Best Rental Cars Company in Sri Lanka",
+        "contact_form": {
+            "title": "Contact us",
+            "description": "We are here to help with your booking, vehicle, or travel plans",
+            "send_message": "Send us a message",
+            "booking_number": "Booking Reference (Optional)",
+            "subject": "How we can help you? (Subject)",
+            "success_message": "Your message has been sent. We will get back to you within 1 day.",
+            "error_message": "Something went wrong. Please try again.",
+            "received_title": "We received your message",
+            "send_another": "Send another message"
         },
-        "contact_options" : {
-            "call_us" : "Call Us",
-            "email_us" : "Email Us (Reply within 1 day)",
-            "visit_us" : "Visit Us",
-            "address" : "Bandaranaike International Airport, Canada Friendship Rd, Katunayake 11450, Sri Lanka",
-            "already_booked" : {
-                "title" : "Already Have a Booking?",
-                "description" : "Find answers and manage your booking from your customer dashboard",
-                "cta_button_text" : "Go to Dashboard"
+        "contact_options": {
+            "call_us": "Call Us",
+            "email_us": "Email Us (Reply within 1 day)",
+            "visit_us": "Visit Us",
+            "address": "Bandaranaike International Airport, Canada Friendship Rd, Katunayake 11450, Sri Lanka",
+            "already_booked": {
+                "title": "Already Have a Booking?",
+                "description": "Find answers and manage your booking from your customer dashboard",
+                "cta_button_text": "Go to Dashboard"
             }
         }
     },
-    "work_with_us_page" : {
-        "title" : "Work With Us",
-        "description" : "Join our team and help us make business travel easier with flexible rentals, straightforward pricing, and reliable local support.",
-        "seo_title" : "Work With Us | Best Rental Cars Company in Sri Lanka",
-        "seo_description" : "Best Rental Cars Company in Sri Lanka",
-
-        "contact_form" : {
-            "title" : "Work With Us",
-            "description" : "Get in touch to start working with Rental Cars Sri Lanka today.",
-
-            "send_message" : "Send us a message",
-            "company_name" : "Company Name",
-            "company_type" : "Company Type",
-            "individual" : "Individual",
-            "business" : "Business",
-            "website" : "Website (URL)"
+    "work_with_us_page": {
+        "title": "Work With Us",
+        "description": "Join our team and help us make business travel easier with flexible rentals, straightforward pricing, and reliable local support.",
+        "seo_title": "Work With Us | Best Rental Cars Company in Sri Lanka",
+        "seo_description": "Best Rental Cars Company in Sri Lanka",
+        "contact_form": {
+            "title": "Work With Us",
+            "description": "Get in touch to start working with Rental Cars Sri Lanka today.",
+            "send_message": "Send us a message",
+            "company_name": "Company Name",
+            "company_type": "Company Type",
+            "individual": "Individual",
+            "business": "Business",
+            "website": "Website (URL)"
         },
-        "contact_options" : {
-            "call_us" :"Call Us",
-            "email_us" : "Email Us (Reply within 1 day)",
-            "visit_us" :"Visit Us",
-            "address" :"Bandaranaike International Airport, Canada Friendship Rd, Katunayake 11450, Sri Lanka"
+        "contact_options": {
+            "call_us": "Call Us",
+            "email_us": "Email Us (Reply within 1 day)",
+            "visit_us": "Visit Us",
+            "address": "Bandaranaike International Airport, Canada Friendship Rd, Katunayake 11450, Sri Lanka"
         }
     },
-    "request_a_quotation_page" : {
-        "title" : "Request a Quotation",
-        "description" : "Get a quick quote for your business car rental needs.",
-        "seo_title" : "Request a Quotation | Best Rental Cars Company in Sri Lanka",
-        "seo_description" : "Best Rental Cars Company in Sri Lanka",
-
-        "contact_form" : {
-            "title" : "Request a quotation",
-            "description" : "Tell us about your company’s rental needs and we’ll prepare a tailored quote",
-            "success_message" : "Your request has been sent. We will prepare a tailored quote for you.",
-            "error_message" : "Something went wrong. Please try again.",
-            "received_title" : "We received your message",
-            "send_another" : "Send another message",
-            "answer_all" : "Please answer all questions to continue",
-            "select_many" : "Select many",
-            "first_step" : {
-                "title" : "Rental Needs",
-                "average_number_of_rentals" : {
-                    "title" : "Average number of rentals?",
-                    "answer_one" : "1 to 4 rentals per month",
-                    "answer_two" : "5 to 10 Rentals Per Month",
-                    "answer_three" : "10+ Rentals Per Month"
+    "request_a_quotation_page": {
+        "title": "Request a Quotation",
+        "description": "Get a quick quote for your business car rental needs.",
+        "seo_title": "Request a Quotation | Best Rental Cars Company in Sri Lanka",
+        "seo_description": "Best Rental Cars Company in Sri Lanka",
+        "contact_form": {
+            "title": "Request a quotation",
+            "description": "Tell us about your company’s rental needs and we’ll prepare a tailored quote",
+            "success_message": "Your request has been sent. We will prepare a tailored quote for you.",
+            "error_message": "Something went wrong. Please try again.",
+            "received_title": "We received your message",
+            "send_another": "Send another message",
+            "answer_all": "Please answer all questions to continue",
+            "select_many": "Select many",
+            "first_step": {
+                "title": "Rental Needs",
+                "average_number_of_rentals": {
+                    "title": "Average number of rentals?",
+                    "answer_one": "1 to 4 rentals per month",
+                    "answer_two": "5 to 10 Rentals Per Month",
+                    "answer_three": "10+ Rentals Per Month"
                 },
-                "average_rental_duration" : {
-                    "title" : "Average rental duration?",
-                    "answer_one" : "1 to 4 days",
-                    "answer_two" : "5 to 27 days",
-                    "answer_three" : "More than 28 days"
+                "average_rental_duration": {
+                    "title": "Average rental duration?",
+                    "answer_one": "1 to 4 days",
+                    "answer_two": "5 to 27 days",
+                    "answer_three": "More than 28 days"
                 },
-                "what_type_of_vehicles" : {
-                    "title" : "What type of vehicles do you rent?",
-                    "city_cars" : "City Cars",
-                    "suv" : "SUV",
-                    "premium" : "Premium",
-                    "vans" : "Vans",
-                    "other" : "Other"
+                "what_type_of_vehicles": {
+                    "title": "What type of vehicles do you rent?",
+                    "city_cars": "City Cars",
+                    "suv": "SUV",
+                    "premium": "Premium",
+                    "vans": "Vans",
+                    "other": "Other"
                 },
-                "how_many_employees" : {
-                    "title" : "How many employees does your company have?",
-                    "answer_one" : "1 to 20 People",
-                    "answer_two" : "20 to 50 People",
-                    "answer_three" : "50+ People"
+                "how_many_employees": {
+                    "title": "How many employees does your company have?",
+                    "answer_one": "1 to 20 People",
+                    "answer_two": "20 to 50 People",
+                    "answer_three": "50+ People"
                 },
-                "cta_button" : "Continue"
+                "cta_button": "Continue"
             },
-            "second_step" : {
-                "title" : "Company Info",
-
-                "company_name" : "Company Name",
-                "position" : "Position",
-                "business_phone_number" : "Business Phone Number"
+            "second_step": {
+                "title": "Company Info",
+                "company_name": "Company Name",
+                "position": "Position",
+                "business_phone_number": "Business Phone Number"
             }
         }
-    
     },
-    "reservation_page" : {
-        "title" : "Reservation",
-        "description" : "Book your car rental with ease and convenience.",
-        "seo_title" : "Reservation | Best Rental Cars Company in Sri Lanka",
-        "seo_description" : "Best Rental Cars Company in Sri Lanka",
-
-        "filters" : {
-            "clear_all" : "Clear All",
-
-            "location" : {
-                "title" : "Location",
-
-                "airport_meet_and_greet" : "Airport (Meet & greet)",
-                "airport_outside_terminal" : "Airport (Outside Terminal)"
+    "reservation_page": {
+        "title": "Reservation",
+        "description": "Book your car rental with ease and convenience.",
+        "seo_title": "Reservation | Best Rental Cars Company in Sri Lanka",
+        "seo_description": "Best Rental Cars Company in Sri Lanka",
+        "filters": {
+            "clear_all": "Clear All",
+            "location": {
+                "title": "Location",
+                "airport_meet_and_greet": "Airport (Meet & greet)",
+                "airport_outside_terminal": "Airport (Outside Terminal)"
             },
-            "transmission" : {
-                "title" : "Transmission",
-
-                "automatic" : "Automatic",
-                "manual" : "Manual"
+            "transmission": {
+                "title": "Transmission",
+                "automatic": "Automatic",
+                "manual": "Manual"
             },
-            "mileage" : {
-                "title" : "Mileage",
-
-                "unlimited" : "Unlimited",
-                "limited" : "Limited"
+            "mileage": {
+                "title": "Mileage",
+                "unlimited": "Unlimited",
+                "limited": "Limited"
             },
-            "distance_limit" : {
-                "title" : "Distance Limit",
-
-                "per_day" : "Daily",
-                "per_week" : "Weekly",
-                "per_month" : "Monthly"
+            "distance_limit": {
+                "title": "Distance Limit",
+                "per_day": "Daily",
+                "per_week": "Weekly",
+                "per_month": "Monthly"
             },
-            "fuel_type" : {
-                "title" : "Fuel Type",
-
-                "petrol" : "Petrol",
-                "hybrid" : "Hybrid",
-                "diesel" : "Diesel",
-                "electric" : "Electric"
+            "fuel_type": {
+                "title": "Fuel Type",
+                "petrol": "Petrol",
+                "hybrid": "Hybrid",
+                "diesel": "Diesel",
+                "electric": "Electric"
             },
-            "luggage_capacity" : {
-                "title" : "Luggage Capacity",
-                "example" : "per bag: 62 x 42 x 25 cm",
-
-                "one_bag" : "1 Bag",
-                "two_bag" : "2 Bag",
-                "three_bag" : "3+ Bag"
+            "luggage_capacity": {
+                "title": "Luggage Capacity",
+                "example": "per bag: 62 x 42 x 25 cm",
+                "one_bag": "1 Bag",
+                "two_bag": "2 Bag",
+                "three_bag": "3+ Bag"
             },
-            "car_category" : {
-                "title" : "Car Category",
-
-                "city_cars" : "Small Cars",
-                "station_wagon" : "Medium",
-                "suvs" : "SUVs",
-                "premium" : "Premium",
-                "vans" : "People Carrier",
-                "minivans" : "Mini Vans"
+            "car_category": {
+                "title": "Car Category",
+                "city_cars": "Small Cars",
+                "station_wagon": "Medium",
+                "suvs": "SUVs",
+                "premium": "Premium",
+                "vans": "People Carrier",
+                "minivans": "Mini Vans"
             },
-            "price_per_day" : {
-                "title" : "Price Per Day"
+            "price_per_day": {
+                "title": "Price Per Day"
             },
-            "seats" : {
-                "title" : "Seats"
+            "seats": {
+                "title": "Seats"
             },
-            "car_specs" : {
-                "title" : "Car Specs",
-
-                "ac" : "Air Conditioning",
-                "bluetooth" : "Bluetooth",
-                "auto_windows" : "Automatic Windows"
+            "car_specs": {
+                "title": "Car Specs",
+                "ac": "Air Conditioning",
+                "bluetooth": "Bluetooth",
+                "auto_windows": "Automatic Windows"
             }
         },
-
-        "vehicles_card" : {
-            "hide_details" : "Hide Details",
-            "view_details" : "View Details",
-            "security_deposit" : "Security Deposit",
-            "limited_mileage" : "Limited Mileage",
-            "daily" : "Daily",
-            "weekly" : "Weekly",
-            "monthly" : "Monthly",
-            "total" : "Total {amount}",
-            "day" : "{amount} / Day",
-            "similar" : "Or Similar Model",
-            "mileage" : "Mileage",
-            "unlimited_mileage" : "Unlimited Mileage",
-            "minimum_age" : "Minimum Age"
+        "vehicles_card": {
+            "hide_details": "Hide Details",
+            "view_details": "View Details",
+            "security_deposit": "Security Deposit",
+            "limited_mileage": "Limited Mileage",
+            "daily": "Daily",
+            "weekly": "Weekly",
+            "monthly": "Monthly",
+            "total": "Total {amount}",
+            "day": "{amount} / Day",
+            "similar": "Or Similar Model",
+            "mileage": "Mileage",
+            "unlimited_mileage": "Unlimited Mileage",
+            "minimum_age": "Minimum Age"
         },
-
-        "page_loading" : {
-            "title" : "Finding Available Vehicles!",
-            "description" : "Hang Tight! We are searching best deals for you!"
+        "page_loading": {
+            "title": "Finding Available Vehicles!",
+            "description": "Hang Tight! We are searching best deals for you!"
         },
-
-        "page_error" : {
-            "title" : "Something Went Wrong!",
-            "description" : "Something went wrong while searching for cars. Please adjust your dates, location, or vehicle preferences and try again."
+        "page_error": {
+            "title": "Something Went Wrong!",
+            "description": "Something went wrong while searching for cars. Please adjust your dates, location, or vehicle preferences and try again."
         },
-
-        "page_not_found" : {
-            "title" : "No vehicles available",
-            "description" : "We couldn’t find any vehicles matching your search. Try changing your dates, pickup location, or vehicle preferences to see more options."
+        "page_not_found": {
+            "title": "No vehicles available",
+            "description": "We couldn’t find any vehicles matching your search. Try changing your dates, pickup location, or vehicle preferences to see more options."
         },
-
-        "plans_loading" : {
-            "title" : "Finding Available Plans!",
-            "description" : "Hang Tight! We are fetching the best plans and extras for you!"
+        "plans_loading": {
+            "title": "Finding Available Plans!",
+            "description": "Hang Tight! We are fetching the best plans and extras for you!"
         },
-
-        "plans_error" : {
-            "title" : "Something Went Wrong!",
-            "description" : "Something went wrong while loading plans and extras. Please go back, adjust your search, and try again."
+        "plans_error": {
+            "title": "Something Went Wrong!",
+            "description": "Something went wrong while loading plans and extras. Please go back, adjust your search, and try again."
         },
-
-
-        "day" : "Day",
-        "total" : "Total",
-        "rental_days" : "{count, plural, one {# Day} other {# Days}}",
-        "extras_count" : "{count, plural, one {# Extra} other {# Extras}}",
-        "total_price" : "Total Price",
-        "discount_code" : "Discount Code",
-        "discount_code_placeholder" : "Enter code",
-        "apply" : "Apply",
-        "validating_coupon" : "Validating Coupon Code...",
-        "coupon_applied" : "Coupon Code Applied",
-        "remove_coupon" : "Remove",
-        "you_save" : "You Save",
-        "select_vehicle" : "Select Vehicle",
-        "summary" : "Summary",
-        "applicable_taxes" : "Applicable Taxes",
-        "recommended" : "Recommended",
-        "continue_to_review" : "Continue To Review",
-
-        "reservation_widget" : {
-            "rental_location_and_dates" : {
-                "title" : "Rental Location And Dates",
-                "description" : "Please select the rental location and dates",
-                "pick_up" : "Pick Up",
-                "drop_off" : "Drop Off"
+        "day": "Day",
+        "total": "Total",
+        "rental_days": "{count, plural, one {# Day} other {# Days}}",
+        "extras_count": "{count, plural, one {# Extra} other {# Extras}}",
+        "total_price": "Total Price",
+        "discount_code": "Discount Code",
+        "discount_code_placeholder": "Enter code",
+        "apply": "Apply",
+        "validating_coupon": "Validating Coupon Code...",
+        "coupon_applied": "Coupon Code Applied",
+        "remove_coupon": "Remove",
+        "you_save": "You Save",
+        "select_vehicle": "Select Vehicle",
+        "summary": "Summary",
+        "applicable_taxes": "Applicable Taxes",
+        "recommended": "Recommended",
+        "continue_to_review": "Continue To Review",
+        "reservation_widget": {
+            "rental_location_and_dates": {
+                "title": "Rental Location And Dates",
+                "description": "Please select the rental location and dates",
+                "pick_up": "Pick Up",
+                "drop_off": "Drop Off"
             },
-            "vehicle" : {
-                "title" : "Vehicle",
-                "description" : "Select the vehicle you prefer"
+            "vehicle": {
+                "title": "Vehicle",
+                "description": "Select the vehicle you prefer"
             },
-            "insuarance_and_extras" : {
-                "title" : "Plan and Extras",
-                "description" : "You will be able to choose plan and extras after selecting a vehicle"
+            "insuarance_and_extras": {
+                "title": "Plan and Extras",
+                "description": "You will be able to choose plan and extras after selecting a vehicle"
             },
-            "review" : "Review",
-            "reservation_form" : {
-                "type_of_vehicle" : {
-                    "title" : "What Type of Vehicle?",
-
-                    "cars" : "Cars",
-                    "vans" : "Vans & Trucks"
+            "review": "Review",
+            "reservation_form": {
+                "type_of_vehicle": {
+                    "title": "What Type of Vehicle?",
+                    "cars": "Cars",
+                    "vans": "Vans & Trucks"
                 },
-                "pickup_and_dropoff_location" : {
-                    "title" : "Pick Up and Return Location",
-                    "select_location" : "Select Location",
-                    "same_return_location" : "Same Return Location"
+                "pickup_and_dropoff_location": {
+                    "title": "Pick Up and Return Location",
+                    "select_location": "Select Location",
+                    "same_return_location": "Same Return Location"
                 },
-                "pick_up_and_drop_off_time" : {
-                    "pick_up" : "Pick Up Date And Time",
-                    "drop_off" : "Return Date And Time",
-
-                    "date" : "Select Date",
-                    "time" : "Time"
+                "pick_up_and_drop_off_time": {
+                    "pick_up": "Pick Up Date And Time",
+                    "drop_off": "Return Date And Time",
+                    "date": "Select Date",
+                    "time": "Time"
                 },
-                "age_and_country" : {
-                    "age" : "I am",
-                    "country" : "I live in"
+                "age_and_country": {
+                    "age": "I am",
+                    "country": "I live in"
                 },
-                "search_button" : "Search" 
+                "search_button": "Search"
             }
         },
-
-        "plans_and_extras" : {
-            "title" : "Plans and Extras",
-            "description" : "Choose the Plan and extras you need for your trip",
-            "plans" : "Plans",
-            "included" : "Included",
-            "extras" : "Extras",
-            "selected" : "Selected",
-            "plan_names" : {
-                "standard" : "Standard",
-                "plus" : "Plus",
-                "premium" : "Premium"
+        "plans_and_extras": {
+            "title": "Plans and Extras",
+            "description": "Choose the Plan and extras you need for your trip",
+            "plans": "Plans",
+            "included": "Included",
+            "extras": "Extras",
+            "selected": "Selected",
+            "plan_names": {
+                "standard": "Standard",
+                "plus": "Plus",
+                "premium": "Premium"
             }
         },
-        "driver_details" : {
-            "title" : "Complete Your Booking",
-            "section_title" : "Driver Details",
-            "account_creation_prompt" : "Create an account or sign in",
-            "missing_fields" : "Please fill in the required fields",
-            "submit_failed" : "Something went wrong. Please try again.",
-
-            "billing_address" : {
-                "title" : "Billing Address",
-                "country" : "Country",
-                "Address" : "Address",
-                "Address_optional" : "Address 2 (Optional)",
-                "city" : "City",
-                "state" : "State",
-                "zip" : "ZIP",
+        "driver_details": {
+            "title": "Complete Your Booking",
+            "section_title": "Driver Details",
+            "account_creation_prompt": "Create an account or sign in",
+            "missing_fields": "Please fill in the required fields",
+            "submit_failed": "Something went wrong. Please try again.",
+            "billing_address": {
+                "title": "Billing Address",
+                "country": "Country",
+                "Address": "Address",
+                "Address_optional": "Address 2 (Optional)",
+                "city": "City",
+                "state": "State",
+                "zip": "ZIP",
                 "business_booking_prompt": {
-                    "title" : "Is this a business Booking?",
-                    "yes" : "Yes",
-                    "no" : "No"
+                    "title": "Is this a business Booking?",
+                    "yes": "Yes",
+                    "no": "No"
                 },
-                "company_name" : "Company Name"
+                "company_name": "Company Name"
             }
         },
-        "how_you_pay" : {
-            "title" : "How you pay?",
-            "description" : "You will be redirected to our third party secured payment gateway to complete the payment",
-
-            "pay_in_full" : {
-                "title" : "Pay In Full",
-                "description" : "Pay the full rental amount now"
+        "how_you_pay": {
+            "title": "How you pay?",
+            "description": "You will be redirected to our third party secured payment gateway to complete the payment",
+            "pay_in_full": {
+                "title": "Pay In Full",
+                "description": "Pay the full rental amount now"
             },
-            "pay_partial" : {
-                "title" : "Pay Partial",
-                "description" : "Pay a deposit now, the balance at pick-up"
+            "pay_partial": {
+                "title": "Pay Partial",
+                "description": "Pay a deposit now, the balance at pick-up"
             }
-
         },
-        "cta_continue_to_payment" : "Continue To Payment",
-        
-        "important_info" : {
-            "arrive_on_time" : {
-                "title" : "Arrive on Time",
-                "description" : "We only allow you to get your keys at your allocated pick-up time, we'll usually hold your car for a limited time after you're due to pick it up - then it's likely to be passed to another customer.",
-                "pickup_time" : "Your pick-up time is <bold>{time}</bold>"
+        "cta_continue_to_payment": "Continue To Payment",
+        "important_info": {
+            "arrive_on_time": {
+                "title": "Arrive on Time",
+                "description": "We only allow you to get your keys at your allocated pick-up time, we'll usually hold your car for a limited time after you're due to pick it up - then it's likely to be passed to another customer.",
+                "pickup_time": "Your pick-up time is <bold>{time}</bold>"
             },
-            "bring_items" : {
-                "title" : "What to bring with you",
-                "description" : "When you pick the car up, you'll need:",
-
-                "id_or_passport" : "A passport or national ID card",
-                "idp" : "International Driving Permit",
-                "all_drivers_licenses" : "All drivers to provide their driver's licence(s)",
-                "security_card" : "A credit card in the main driver's name, to hold the security deposit"
+            "bring_items": {
+                "title": "What to bring with you",
+                "description": "When you pick the car up, you'll need:",
+                "id_or_passport": "A passport or national ID card",
+                "idp": "International Driving Permit",
+                "all_drivers_licenses": "All drivers to provide their driver's licence(s)",
+                "security_card": "A credit card in the main driver's name, to hold the security deposit"
             },
-            "security_deposit" : {
-                "title" : "Refundable Deposit",
-                "description" : "At pick-up, the main driver will need at least <bold>{amount}</bold> available on their credit card for a refundable security deposit. Cash and debit cards aren't accepted."
+            "security_deposit": {
+                "title": "Refundable Deposit",
+                "description": "At pick-up, the main driver will need at least <bold>{amount}</bold> available on their credit card for a refundable security deposit. Cash and debit cards aren't accepted."
             }
         }
     },
-    "booking_status_page" : {
-        "title" : "Booking {status}",
-        "description" : "Your booking is {status}. Please check your email for the booking details.",
-        "seo_title" : "Booking {status} | Best Rental Cars Company in Sri Lanka",
-        "seo_description" : "Best Rental Cars Company in Sri Lanka",
-
-        "booking_confirmed" : {
-            "title" : "Booking Confirmed",
-            "description" : "Thank You, your booking has been confirmed.",
-            "confirmation_email_sent" : "Your confirmation has been sent to {email}",
- 
-            "booking_reference" : {
-                "title" : "Booking Reference"
+    "booking_status_page": {
+        "title": "Booking {status}",
+        "description": "Your booking is {status}. Please check your email for the booking details.",
+        "seo_title": "Booking {status} | Best Rental Cars Company in Sri Lanka",
+        "seo_description": "Best Rental Cars Company in Sri Lanka",
+        "booking_confirmed": {
+            "title": "Booking Confirmed",
+            "description": "Thank You, your booking has been confirmed.",
+            "confirmation_email_sent": "Your confirmation has been sent to {email}",
+            "booking_reference": {
+                "title": "Booking Reference"
             },
-            "booking_details" : "Booking Details",
-
-            "paid_full" : "Paid Full",
-            "paid_half" : "Paid Half",
-
-            "cta_view_booking_details" : "View Booking Details",
-            "cta_back_to_home" : "Back To Home"
+            "booking_details": "Booking Details",
+            "paid_full": "Paid Full",
+            "paid_half": "Paid Half",
+            "cta_view_booking_details": "View Booking Details",
+            "cta_back_to_home": "Back To Home"
         },
-
-        "booking_failed" : {
-            "title" : "Booking Failed",
-            "description" : "Sorry, your booking has failed. Please try again.",
-            "cta_back_to_home" : "Back To Home"
+        "booking_failed": {
+            "title": "Booking Failed",
+            "description": "Sorry, your booking has failed. Please try again.",
+            "cta_back_to_home": "Back To Home"
         }
     },
-    "cta" : {
-        "title" : "Ready to Explore Sri Lanka?",
-        "description" : "Book your perfect rental car today and start your island adventure with confidence.",
-        "cta_button_text" : "Book your vehicle"
+    "cta": {
+        "title": "Ready to Explore Sri Lanka?",
+        "description": "Book your perfect rental car today and start your island adventure with confidence.",
+        "cta_button_text": "Book your vehicle"
     },
-
-    "account_page" : {
-        "welcome_back" : "Welcome back,",
-        "driver_id" : "Driver ID : {id}",
-        "book_a_new_car" : "Book A New Car",
-
-        "profile_card" : {
-            "title" : "Profile",
-            "description" : "Provide your personal Details and Travel Documents"
+    "account_page": {
+        "welcome_back": "Welcome back,",
+        "driver_id": "Driver ID : {id}",
+        "book_a_new_car": "Book A New Car",
+        "profile_card": {
+            "title": "Profile",
+            "description": "Provide your personal Details and Travel Documents"
         },
-
-        "security_card" : {
-            "title" : "Security and Settings",
-            "description" : "Update your Email Or Password"
+        "security_card": {
+            "title": "Security and Settings",
+            "description": "Update your Email Or Password"
         },
-
-        "on_the_road" : {
-            "title" : "On the Road",
-            "subtitle" : "Your rental is in progress — return details below"
+        "on_the_road": {
+            "title": "On the Road",
+            "subtitle": "Your rental is in progress — return details below"
         },
-
-        "upcoming_bookings" : {
-            "title" : "Upcoming Bookings",
-            "subtitle" : "Get ready for your next rental"
+        "upcoming_bookings": {
+            "title": "Upcoming Bookings",
+            "subtitle": "Get ready for your next rental"
         },
-        "upcoming" : "Upcoming",
-
-        "past_bookings" : {
-            "title" : "Past Bookings",
-            "subtitle" : "Your recent journeys with Rental Cars Sri Lanka",
-            "empty" : "No past bookings yet."
+        "upcoming": "Upcoming",
+        "past_bookings": {
+            "title": "Past Bookings",
+            "subtitle": "Your recent journeys with Rental Cars Sri Lanka",
+            "empty": "No past bookings yet."
         },
-
-        "check_in" : "Check-In",
-        "pick_up_at" : "Pick up at {location}",
-        "return_to" : "Return to {location}",
-        "date_at_time" : "{date} at {time}",
-        "manage_booking" : "Manage Booking",
-        "vehicle_fallback" : "Rental Vehicle",
-        "empty" : "No bookings yet. When you book a car, your reservations will appear here.",
-        "error" : "We couldn't load your bookings. Please try again later.",
-
-        "status" : {
-            "confirmed" : "Confirmed",
-            "completed" : "Completed",
-            "cancelled" : "Cancelled",
-            "pending" : "Pending",
-            "open" : "Open",
-            "rental" : "Rental"
+        "check_in": "Check-In",
+        "pick_up_at": "Pick up at {location}",
+        "return_to": "Return to {location}",
+        "date_at_time": "{date} at {time}",
+        "manage_booking": "Manage Booking",
+        "vehicle_fallback": "Rental Vehicle",
+        "empty": "No bookings yet. When you book a car, your reservations will appear here.",
+        "error": "We couldn't load your bookings. Please try again later.",
+        "status": {
+            "confirmed": "Confirmed",
+            "completed": "Completed",
+            "cancelled": "Cancelled",
+            "pending": "Pending",
+            "open": "Open",
+            "rental": "Rental"
         },
         "profile_section": {
-            "profile_info" : "Profile Information",
+            "profile_info": "Profile Information",
             "profile_disclaimer": "To maintain the security of your account, please contact customer support for any modifications to your name, last name, or date of birth."
         }
     },
-        "induvidual_booking_page": {
-            "your_trip": "Your trip",
-            "rental_duration": {
-                "title": "Rental Duration",
-                "days": "{days} Days"
-            },
-            "pick_up": "Pick Up",
-            "return": "Return To",
-            "plan": "Plan",
-            "Booked_Through": "Booked Through",
-            "summary": "Summary",
-            "cancel_booking": "Cancel Booking",
-            "online_checkin": "Online Check-In",
-            "modify_booking": "Modify Booking",
-            "ota_management": "You booked this vehicle through {platform}. Please log in to the relevant platform to modify your booking.",
-            "total_amount": "Total Amount",
-            "paid": "Paid",
-            "outstanding_balance": "Outstanding Balance"
-        }
+    "induvidual_booking_page": {
+        "your_trip": "Your trip",
+        "rental_duration": {
+            "title": "Rental Duration",
+            "days": "{days} Days"
+        },
+        "pick_up": "Pick Up",
+        "return": "Return To",
+        "plan": "Plan",
+        "Booked_Through": "Booked Through",
+        "summary": "Summary",
+        "cancel_booking": "Cancel Booking",
+        "online_checkin": "Online Check-In",
+        "modify_booking": "Modify Booking",
+        "ota_management": "You booked this vehicle through {platform}. Please log in to the relevant platform to modify your booking.",
+        "total_amount": "Total Amount",
+        "paid": "Paid",
+        "outstanding_balance": "Outstanding Balance"
+    },
+    "online_check_in_page": {
+        "title": "Online Check In For Reservation - Rental Cars Sri Lanka",
+        "description": "Upload documents to reduce the time at pickup",
+        "check_in": "Check In",
+        "upload_docs": "Upload your relevant documents to complete online check-in",
+        "drivers_license_front": "Driver's License - Front",
+        "drivers_license_back": "Driver's License - Back",
+        "international_driving_permit": "International Driving Permit",
+        "passport_copy": "Copy of your Passport",
+        "photograph": "Passport Size Photograph",
+        "select_doc_type": "Select the Document Type",
+        "approved": "Approved",
+        "rejected": "Rejected",
+        "important": "Important!",
+        "notice": "Please ensure you bring the following documents with you when travelling to Sri Lanka. These documents are required to obtain your Sri Lankan Temporary Driving Licence, which is necessary for driving your rental vehicle.",
+        "notice_doc_idp": "International Driving Permit (IDP)",
+        "notice_doc_passport": "Copy of your Passport",
+        "notice_doc_photograph": "Recent Photograph (Passport-size)",
+        "notice_doc_license": "Copy of your National Driving Licence",
+        "notice_secondary": "Please make sure you have these documents available upon arrival in Sri Lanka to avoid delays in collecting your rental vehicle.",
+        "complete_checkin": "Complete Check-In",
+        "back_to_booking": "Back to the Booking",
+        "secured": "Your document is securely stored and used only to verify your booking",
+        "sizes": "JPG, PNG or PDF. Max 10MB Per File",
+        "choose_file": "Choose File",
+        "need_help": "Need Help?",
+        "contact_us": "Contact Us",
+        "remove_document": "Remove",
+        "preview_document": "Preview",
+        "replace_document": "Replace",
+        "min_document_required": "Please upload at least 1 document to complete check-in.",
+        "checkin_submitted_title": "Check-In Submitted Successfully!",
+        "checkin_submitted_desc": "Your documents have been received and are pending verification.",
+        "documents_uploaded_count": "Attached Documents ({count})",
+        "drop_file_here": "Drag & drop your file here, or click to browse",
+        "please_select_type": "Please select a document type first",
+        "file_too_large": "File size exceeds the 10MB limit.",
+        "invalid_file_type": "Invalid file format. Please upload JPG, PNG, or PDF.",
+        "ready_to_upload": "Ready for upload",
+        "already_added": "Already added"
+    }
 }

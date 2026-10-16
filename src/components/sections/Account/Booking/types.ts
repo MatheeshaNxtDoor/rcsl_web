@@ -52,3 +52,14 @@ export type ApiBookingResponse = {
     additionalCharges: ApiAdditionalCharge[];
     applicableTaxes: ApiTax[];
 };
+
+export type ApiUnauthBookingResponse = {
+    id: string;
+    bookingNumber: string | null;
+    status: string;
+    platform: string;
+    vehicleName: string | null;
+    vehicleImage: string | null;
+    pickUpDate: string;
+    pickUpTime: string;
+}

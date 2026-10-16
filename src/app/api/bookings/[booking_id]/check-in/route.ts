@@ -1,0 +1,228 @@
+import { NextRequest, NextResponse } from "next/server";
+import { eq } from "drizzle-orm";
+
+import { db } from "@/db/index";
+import {
+    bookings,
+    customerProfiles,
+    onlineCheckInDocuments,
+    onlineCheckIns,
+    savedCarts,
+} from "@/db/schema";
+
+const HQ_URL = process.env.RESERVATION_API_URL!;
+const HQ_KEY = process.env.RESERVATION_API_KEY!;
+
+const UUID_RE =
+    /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+// Mapping document types to expected short names for HQ file naming
+const DOC_TYPE_PREFIX: Record<string, string> = {
+    drivers_license_front: "licensefront",
+    drivers_license_back: "licenseback",
+    international_driving_permit: "idp",
+    passport_copy: "passport",
+    photograph: "photograph",
+};
+
+/**
+ * POST /api/bookings/[booking_id]/check-in
+ *
+ * 1. Finds the booking, cart, and customer profile to retrieve customer's HQ ID.
+ * 2. Finds or creates an onlineCheckIns record for this booking.
+ * 3. Loops through each uploaded document, calls HQ API:
+ *    POST {{Env}}/files/upload (multipart/form-data)
+ *    - item_type: contacts.3
+ *    - item_id: customer's HQ ID
+ *    - file: the binary document
+ *    - filename: {doctype}_RES_{bookingHqId}_RAN_{randomNumbers} (e.g. licensefront_RES_5_RAN_5463)
+ *    - field_id: 252
+ * 4. On each successful upload, records document in onlineCheckInDocuments.
+ */
+export async function POST(
+    request: NextRequest,
+    { params }: { params: Promise<{ booking_id: string }> }
+) {
+    try {
+        const { booking_id } = await params;
+
+        if (!UUID_RE.test(booking_id)) {
+            return NextResponse.json(
+                { success: false, error: "Booking not found" },
+                { status: 404 }
+            );
+        }
+
+        // 1. Find customer and booking details
+        const [row] = await db
+            .select({
+                booking: bookings,
+                cart: savedCarts,
+                customerProfile: customerProfiles,
+            })
+            .from(bookings)
+            .innerJoin(savedCarts, eq(bookings.cartId, savedCarts.id))
+            .innerJoin(
+                customerProfiles,
+                eq(savedCarts.customerId, customerProfiles.id)
+            )
+            .where(eq(bookings.id, booking_id))
+            .limit(1);
+
+        if (!row) {
+            return NextResponse.json(
+                { success: false, error: "Booking or customer profile not found" },
+                { status: 404 }
+            );
+        }
+
+        const customerHqId = row.customerProfile.hq_id;
+        if (!customerHqId) {
+            return NextResponse.json(
+                {
+                    success: false,
+                    error: "Customer profile is missing an associated HQ customer ID",
+                },
+                { status: 400 }
+            );
+        }
+
+        // 2. Parse uploaded documents from request
+        const formData = await request.formData();
+        const rawFiles = formData.getAll("files");
+        const rawTypes = formData.getAll("documentTypes");
+
+        const itemsToUpload: Array<{ file: File; documentType: string }> = [];
+
+        for (let i = 0; i < rawFiles.length; i++) {
+            const file = rawFiles[i];
+            const docType = String(rawTypes[i] || "unknown");
+            if (file instanceof File && file.size > 0) {
+                itemsToUpload.push({ file, documentType: docType });
+            }
+        }
+
+        if (itemsToUpload.length === 0) {
+            return NextResponse.json(
+                { success: false, error: "At least one document is required for check-in" },
+                { status: 400 }
+            );
+        }
+
+        // 3. Find or create an onlineCheckIns record for this booking
+        let [checkIn] = await db
+            .select()
+            .from(onlineCheckIns)
+            .where(eq(onlineCheckIns.bookingId, row.booking.id))
+            .limit(1);
+
+        if (!checkIn) {
+            const [newCheckIn] = await db
+                .insert(onlineCheckIns)
+                .values({
+                    bookingId: row.booking.id,
+                    status: "pending",
+                })
+                .returning();
+            checkIn = newCheckIn;
+        }
+
+        const bookingHqId = row.booking.hq_id
+            ? String(row.booking.hq_id)
+            : String(customerHqId);
+
+        const uploadedResults = [];
+
+        // 4. Upload each file to HQ API
+        for (const item of itemsToUpload) {
+            const docType = item.documentType;
+            const file = item.file;
+
+            // Generate filename: docType_RES_{HqId}_RAN_{RandomNumbers}
+            // Example: licensefront_RES_5_RAN_5463
+            const prefix =
+                DOC_TYPE_PREFIX[docType] ||
+                docType.toLowerCase().replace(/[^a-z0-9]/g, "");
+            const randomNum = Math.floor(1000 + Math.random() * 9000);
+            const filename = `${prefix}_RES_${bookingHqId}_RAN_${randomNum}`;
+
+            const hqFormData = new FormData();
+            hqFormData.append("item_type", "contacts.3");
+            hqFormData.append("item_id", String(customerHqId));
+            hqFormData.append("file", file, file.name);
+            hqFormData.append("filename", filename);
+            hqFormData.append("field_id", "252");
+
+            const hqResponse = await fetch(`${HQ_URL}/files/upload`, {
+                method: "POST",
+                headers: {
+                    Authorization: `Basic ${HQ_KEY}`,
+                },
+                body: hqFormData,
+            });
+
+            if (!hqResponse.ok) {
+                const errorText = await hqResponse.text();
+                console.error(`HQ file upload failed for ${docType}:`, hqResponse.status, errorText);
+                return NextResponse.json(
+                    {
+                        success: false,
+                        error: `External file upload failed for ${docType}`,
+                        details: errorText,
+                    },
+                    { status: 502 }
+                );
+            }
+
+            const hqData = await hqResponse.json();
+            const hqFileId = hqData?.data?.id ?? hqData?.id;
+            const publicLink = hqData?.data?.public_link ?? hqData?.public_link ?? null;
+
+            if (!hqFileId) {
+                console.error(`HQ returned response without file ID:`, hqData);
+                return NextResponse.json(
+                    {
+                        success: false,
+                        error: `External upload succeeded but did not return a file ID for ${docType}`,
+                    },
+                    { status: 502 }
+                );
+            }
+
+            // Create record in onlineCheckInDocuments
+            const [createdDoc] = await db
+                .insert(onlineCheckInDocuments)
+                .values({
+                    onlineCheckInId: checkIn.id,
+                    documentType: docType,
+                    hqId: String(hqFileId),
+                    publicLink: publicLink ? String(publicLink) : null,
+                    status: "pending",
+                })
+                .returning();
+
+            uploadedResults.push({
+                documentType: docType,
+                hqId: hqFileId,
+                publicLink,
+                recordId: createdDoc.id,
+            });
+        }
+
+        return NextResponse.json(
+            {
+                success: true,
+                message: "Documents uploaded and check-in processed successfully",
+                checkInId: checkIn.id,
+                uploadedDocuments: uploadedResults,
+            },
+            { status: 200 }
+        );
+    } catch (error) {
+        console.error("Error processing online check-in upload:", error);
+        return NextResponse.json(
+            { success: false, error: "Internal server error" },
+            { status: 500 }
+        );
+    }
+}

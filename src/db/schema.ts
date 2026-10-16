@@ -1,104 +1,104 @@
 import {
-    pgTable,
-    pgSchema,
-    uuid,
-    text,
-    timestamp,
-    date,
-    jsonb,
-    boolean,
-    numeric,
-    integer,
-    time,
+  pgTable,
+  pgSchema,
+  uuid,
+  text,
+  timestamp,
+  date,
+  jsonb,
+  boolean,
+  numeric,
+  integer,
+  time,
 } from "drizzle-orm/pg-core";
 
 
 type LocalizedText = {
-    en: string;
-    fr: string;
-    ru: string;
-  };
+  en: string;
+  fr: string;
+  ru: string;
+};
 
-  
+
 const neonAuth = pgSchema('neon_auth');
 
 export const neonAuthUsers = neonAuth.table('user', {
-    id: uuid('id').primaryKey(),
-    email: text('email').notNull(),
-  });
+  id: uuid('id').primaryKey(),
+  email: text('email').notNull(),
+});
 
 export const customerProfiles = pgTable("customer_profiles", {
-    id: uuid("id").defaultRandom().primaryKey(),
+  id: uuid("id").defaultRandom().primaryKey(),
 
-    authUserId: text("auth_user_id").notNull().unique(),
-    hq_id: numeric("hq_id"),
+  authUserId: text("auth_user_id").notNull().unique(),
+  hq_id: numeric("hq_id"),
 
-    firstName: text("first_name").notNull(),
-    lastName: text("last_name").notNull(),
+  firstName: text("first_name").notNull(),
+  lastName: text("last_name").notNull(),
 
-    dateOfBirth: date("date_of_birth", {
-        mode: "string",
-      }).notNull(),
+  dateOfBirth: date("date_of_birth", {
+    mode: "string",
+  }).notNull(),
 
-    phone: text("phone").notNull(),
+  phone: text("phone").notNull(),
 
-    createdAt: timestamp("created_at")
+  createdAt: timestamp("created_at")
     .defaultNow()
     .notNull(),
 
 });
 
 export const billingAddresses = pgTable("billing_addresses", {
-    id: uuid("id").defaultRandom().primaryKey(),
-    
-    customerId: uuid("user_id").notNull().references(() => customerProfiles.id),
+  id: uuid("id").defaultRandom().primaryKey(),
 
-    country: text("country").notNull(),
-    address: text("address").notNull(),
-    addressSecondary: text("address_secondary"),
-    city: text("city").notNull(),
-    state: text("state").notNull(),
-    zip: text("zip").notNull(),
-    companyName: text("company_name"),
-    hqId: text("hq_id"),
+  customerId: uuid("user_id").notNull().references(() => customerProfiles.id),
 
-    createdAt: timestamp("created_at")
+  country: text("country").notNull(),
+  address: text("address").notNull(),
+  addressSecondary: text("address_secondary"),
+  city: text("city").notNull(),
+  state: text("state").notNull(),
+  zip: text("zip").notNull(),
+  companyName: text("company_name"),
+  hqId: text("hq_id"),
+
+  createdAt: timestamp("created_at")
     .defaultNow()
     .notNull(),
 
 });
 
 export const offers = pgTable("offers", {
-    id: uuid("id").defaultRandom().primaryKey(),
+  id: uuid("id").defaultRandom().primaryKey(),
 
-    offerTitle: jsonb("offer_title")
+  offerTitle: jsonb("offer_title")
     .$type<LocalizedText>()
     .notNull(),
-    offerDescription: jsonb("offer_description")
+  offerDescription: jsonb("offer_description")
     .$type<LocalizedText>()
     .notNull(),
 
-    offerEyebrowTag: jsonb("offer_eyebrow_tag")
+  offerEyebrowTag: jsonb("offer_eyebrow_tag")
     .$type<LocalizedText>()
     .notNull(),
-    
-    offerValue: text("offer_value"),
 
-    bannerImage: text("banner_image"),
+  offerValue: text("offer_value"),
 
-    externalLink: text("external_link"),
+  bannerImage: text("banner_image"),
 
-    featured: boolean("featured"),
+  externalLink: text("external_link"),
 
-    order: numeric("order"),
+  featured: boolean("featured"),
 
-    startDate: timestamp("start_date")
+  order: numeric("order"),
+
+  startDate: timestamp("start_date")
     .defaultNow()
     .notNull(),
 
-    endDate: timestamp("end_date"),
+  endDate: timestamp("end_date"),
 
-    createdAt: timestamp("created_at")
+  createdAt: timestamp("created_at")
     .defaultNow()
     .notNull(),
 
@@ -108,51 +108,51 @@ export const offers = pgTable("offers", {
 export const faqs = pgTable("faqs", {
   id: uuid("id").defaultRandom().primaryKey(),
   faqTitle: jsonb("faq_title")
-  .$type<LocalizedText>()
-  .notNull(),
+    .$type<LocalizedText>()
+    .notNull(),
   faqDescription: jsonb("faq_description")
-  .$type<LocalizedText>()
-  .notNull(),
+    .$type<LocalizedText>()
+    .notNull(),
 
   createdAt: timestamp("created_at")
-  .defaultNow()
-  .notNull(),
+    .defaultNow()
+    .notNull(),
 })
 
-export const blogs = pgTable ("blogs", {
+export const blogs = pgTable("blogs", {
 
-    id: uuid("id").defaultRandom().primaryKey(),
+  id: uuid("id").defaultRandom().primaryKey(),
 
-    blogTitle: jsonb("blog_title")
+  blogTitle: jsonb("blog_title")
     .$type<LocalizedText>()
     .notNull(),
-    blogDescription: jsonb("blog_description")
-    .$type<LocalizedText>()
-    .notNull(),
-
-    blogSlug: text("blog_slug").notNull(),
-
-    blogShortDescription: jsonb("blog_short_description")
-    .$type<LocalizedText>()
-    .notNull(),
-    category: text("category"),
-
-    hidden: boolean("hidden").default(false),
-
-    scheduledFor: timestamp("scheduled_for"),
-
-    bannerImage: text("banner_image"),
-
-    ctaLink: text("cta_link"),
-    ctaButtonText: jsonb("cta_button_text")
+  blogDescription: jsonb("blog_description")
     .$type<LocalizedText>()
     .notNull(),
 
-    updatedAt: timestamp("updated_at")
+  blogSlug: text("blog_slug").notNull(),
+
+  blogShortDescription: jsonb("blog_short_description")
+    .$type<LocalizedText>()
+    .notNull(),
+  category: text("category"),
+
+  hidden: boolean("hidden").default(false),
+
+  scheduledFor: timestamp("scheduled_for"),
+
+  bannerImage: text("banner_image"),
+
+  ctaLink: text("cta_link"),
+  ctaButtonText: jsonb("cta_button_text")
+    .$type<LocalizedText>()
+    .notNull(),
+
+  updatedAt: timestamp("updated_at")
     .defaultNow()
     .notNull(),
 
-    createdAt: timestamp("created_at")
+  createdAt: timestamp("created_at")
     .defaultNow()
     .notNull(),
 
@@ -160,31 +160,31 @@ export const blogs = pgTable ("blogs", {
 })
 
 export const savedCarts = pgTable("saved_carts", {
-    id: uuid("id").defaultRandom().primaryKey(),
+  id: uuid("id").defaultRandom().primaryKey(),
 
-    customerId: uuid("user_id").references(() => customerProfiles.id),
+  customerId: uuid("user_id").references(() => customerProfiles.id),
 
-    pickUpDate: date("pick_up_date").notNull(),
-    pickUpTime: time("pick_up_time").notNull(),
+  pickUpDate: date("pick_up_date").notNull(),
+  pickUpTime: time("pick_up_time").notNull(),
 
-    returnDate: date("return_date").notNull(),
-    returnTime: time("return_time").notNull(),
+  returnDate: date("return_date").notNull(),
+  returnTime: time("return_time").notNull(),
 
-    pickUpLocation: integer("pick_up_location").notNull(),
-    returnLocation: integer("return_location").notNull(),
+  pickUpLocation: integer("pick_up_location").notNull(),
+  returnLocation: integer("return_location").notNull(),
 
-    brandId: integer("brand_id").notNull(),
-    vehicleClassId: integer("vehicle_class_id").notNull(),
+  brandId: integer("brand_id").notNull(),
+  vehicleClassId: integer("vehicle_class_id").notNull(),
 
-    couponCode: text("coupon_code"),
-    manualDiscount: numeric("manual_discount"),
-    manualDiscountIsPercentage: boolean("manual_discount_is_percentae").default(false),
+  couponCode: text("coupon_code"),
+  manualDiscount: numeric("manual_discount"),
+  manualDiscountIsPercentage: boolean("manual_discount_is_percentae").default(false),
 
-    transactionId: uuid("transaction_id").references(() => transactions.id),
+  transactionId: uuid("transaction_id").references(() => transactions.id),
 
-    createdAt: timestamp("created_at")
-        .defaultNow()
-        .notNull(),
+  createdAt: timestamp("created_at")
+    .defaultNow()
+    .notNull(),
 
 })
 
@@ -203,47 +203,85 @@ export const transactions = pgTable("transactions", {
   status: text("status").notNull().default("pending"),
 
   createdAt: timestamp("created_at")
-      .defaultNow()
-      .notNull(),
+    .defaultNow()
+    .notNull(),
 
 
 
 })
 
 export const cartAdditionalCharges = pgTable("cart_additional_charges", {
-    id: uuid("id").defaultRandom().primaryKey(),
-  
-    cartId: uuid("cart_id")
-      .notNull()
-      .references(() => savedCarts.id),
-  
-    additionalChargeId: integer("additional_charge_id")
-      .notNull(),
-  
-    quantity: integer("quantity")
-      .notNull()
-      .default(1),
-  });
+  id: uuid("id").defaultRandom().primaryKey(),
+
+  cartId: uuid("cart_id")
+    .notNull()
+    .references(() => savedCarts.id),
+
+  additionalChargeId: integer("additional_charge_id")
+    .notNull(),
+
+  quantity: integer("quantity")
+    .notNull()
+    .default(1),
+});
 
 export const bookings = pgTable("bookings", {
-    id: uuid("id").defaultRandom().primaryKey(),
+  id: uuid("id").defaultRandom().primaryKey(),
 
-    cartId: uuid("cart_id")
-      .notNull()
-      .references(() => savedCarts.id),
-    
-    hq_id: numeric("hq_id"),
+  cartId: uuid("cart_id")
+    .notNull()
+    .references(() => savedCarts.id),
 
-    status: text("status").default("draft"),
+  hq_id: numeric("hq_id"),
 
-    billingAddress: uuid("billing_address_id").references(() => billingAddresses.id),
+  status: text("status").default("draft"),
 
-    platform: text("platform").notNull().default("rcsl_web"),
+  billingAddress: uuid("billing_address_id").references(() => billingAddresses.id),
 
-    bookingSeq: integer("booking_seq").generatedAlwaysAsIdentity(),
+  platform: text("platform").notNull().default("rcsl_web"),
 
-    bookingNumber: text("booking_number")
-    
+  bookingSeq: integer("booking_seq").generatedAlwaysAsIdentity(),
+
+  bookingNumber: text("booking_number"),
+
+  createdAt: timestamp("created_at")
+    .defaultNow()
+    .notNull(),
+
+})
+
+export const onlineCheckIns = pgTable("online_check_ins", {
+  id: uuid("id").defaultRandom().primaryKey(),
+
+  bookingId: uuid("booking_id").references(() => bookings.id),
+
+  status: text("status").default("pending").notNull(),
+
+  createdAt: timestamp("created_at")
+    .defaultNow()
+    .notNull(),
+
+})
+
+export const onlineCheckInDocuments = pgTable("online_check_in_documents", {
+  id: uuid("id").defaultRandom().primaryKey(),
+
+  onlineCheckInId: uuid("online_check_in_id").references(() => onlineCheckIns.id),
+
+  documentType: text("document_type").notNull(),
+
+  hqId: numeric("hq_id"),
+
+  publicLink: text("public_link"),
+
+  status: text("status").default("pending").notNull(),
+  rejectedReason: text("rejected_reason"),
+  approvedAt: timestamp("approved_at"),
+  rejectedAt: timestamp("rejected_at"),
+
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().notNull(),
+
 })
 
 export const packages = pgTable("packages", {
@@ -265,8 +303,8 @@ export const packageFeatures = pgTable("package_feature", {
   featureName: text("feature_name").notNull(),
 
   featureDescription: jsonb("feature_desciption")
-  .$type<LocalizedText>()
-  .notNull(),
+    .$type<LocalizedText>()
+    .notNull(),
 
   packageId: uuid("package_id").references(() => packages.id),
 

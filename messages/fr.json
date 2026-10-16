@@ -641,6 +641,8 @@
             "subtitle": "Préparez votre prochaine location"
         },
 
+        "upcoming": "À venir",
+
         "past_bookings": {
             "title": "Réservations passées",
             "subtitle": "Vos derniers voyages avec Rental Cars Sri Lanka",
@@ -687,5 +689,46 @@
         "total_amount": "Montant total",
         "paid": "Payé",
         "outstanding_balance": "Solde restant"
+    },
+    "online_check_in_page": {
+        "title": "Enregistrement en ligne pour la réservation — Rental Cars Sri Lanka",
+        "description": "Téléchargez vos documents pour réduire le temps d'attente à la prise en charge",
+        "check_in": "Enregistrement",
+        "upload_docs": "Téléchargez vos documents pertinents pour compléter l'enregistrement en ligne",
+        "drivers_license_front": "Permis de conduire — recto",
+        "drivers_license_back": "Permis de conduire — verso",
+        "international_driving_permit": "Permis de conduire international",
+        "passport_copy": "Copie de votre passeport",
+        "photograph": "Photo d'identité",
+        "select_doc_type": "Sélectionnez le type de document",
+        "approved": "Approuvé",
+        "rejected": "Rejeté",
+        "important": "Important !",
+        "notice": "Veuillez vous assurer d'apporter les documents suivants lors de votre voyage au Sri Lanka. Ces documents sont nécessaires pour obtenir votre permis de conduire temporaire sri-lankais, indispensable pour conduire votre véhicule de location.",
+        "notice_doc_idp": "Permis de conduire international (PCI)",
+        "notice_doc_passport": "Copie de votre passeport",
+        "notice_doc_photograph": "Photo d'identité récente (format passeport)",
+        "notice_doc_license": "Copie de votre permis de conduire national",
+        "notice_secondary": "Veuillez vous assurer de disposer de ces documents à votre arrivée au Sri Lanka afin d'éviter tout retard lors de la récupération de votre véhicule de location.",
+        "complete_checkin": "Compléter l'enregistrement",
+        "back_to_booking": "Retour à la réservation",
+        "secured": "Votre document est stocké de manière sécurisée et utilisé uniquement pour vérifier votre réservation",
+        "sizes": "JPG, PNG ou PDF. 10 Mo max par fichier",
+        "choose_file": "Choisir un fichier",
+        "need_help": "Besoin d'aide ?",
+        "contact_us": "Contactez-nous",
+        "remove_document": "Supprimer",
+        "preview_document": "Aperçu",
+        "replace_document": "Remplacer",
+        "min_document_required": "Veuillez télécharger au moins 1 document pour finaliser l'enregistrement.",
+        "checkin_submitted_title": "Enregistrement envoyé avec succès !",
+        "checkin_submitted_desc": "Vos documents ont été reçus et sont en cours de vérification.",
+        "documents_uploaded_count": "Documents joints ({count})",
+        "drop_file_here": "Glissez-déposez votre fichier ici, ou cliquez pour parcourir",
+        "please_select_type": "Veuillez d'abord sélectionner un type de document",
+        "file_too_large": "La taille du fichier dépasse la limite de 10 Mo.",
+        "invalid_file_type": "Format de fichier non valide. Veuillez télécharger un fichier JPG, PNG ou PDF.",
+        "ready_to_upload": "Prêt pour l'envoi",
+        "already_added": "Déjà ajouté"
     }
 }
