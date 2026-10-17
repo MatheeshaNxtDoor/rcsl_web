@@ -6,6 +6,7 @@ import { db } from "@/db/index";
 import {
     billingAddresses,
     customerProfiles,
+    neonAuthUsers,
     savedCarts,
 } from "@/db/schema";
 import {
@@ -15,8 +16,8 @@ import {
 
 /**
  * Booking initiation (Continue to Payment):
- *  1. Resolve the local customer profile (session user, existing guest
- *     profile by email, or create a new guest profile).
+ *  1. Resolve the local customer profile (logged-in user, or a guest
+ *     Neon auth user looked up — or force-created — by email).
  *  2. Save the billing address (insert or update the latest one).
  *  3. Ensure the customer exists on HQ (lookup by email, else register)
  *     and store the HQ id on the profile.
@@ -132,30 +133,101 @@ export async function POST(request: NextRequest) {
                 }
             }
         } else {
-            // Guest: profiles are keyed by email so repeat guests bind
-            // to the same record instead of creating duplicates.
+            // Guest: force-create a Neon auth user so the profile is
+            // keyed by the real auth id (not the email) and the guest
+            // can sign in with this account later.
+            let guestAuthUserId: string | null = null;
+
+            // Repeat guest (or an email that already registered): reuse
+            // the existing Neon user instead of failing the create call.
+            const [existingNeonUser] = await db
+                .select({ id: neonAuthUsers.id })
+                .from(neonAuthUsers)
+                .where(eq(neonAuthUsers.email, normalizedEmail))
+                .limit(1);
+
+            if (existingNeonUser) {
+                guestAuthUserId = existingNeonUser.id;
+            } else {
+                const createRes = await fetch(
+                    `${request.nextUrl.origin}/api/auth/admin-create-user`,
+                    {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json",
+                        },
+                        body: JSON.stringify({
+                            email: normalizedEmail,
+                            firstName: firstName.trim(),
+                            lastName: lastName.trim(),
+                        }),
+                    }
+                );
+
+                const createData = await createRes
+                    .json()
+                    .catch(() => null);
+
+                if (!createRes.ok || !createData?.user?.id) {
+                    return NextResponse.json(
+                        {
+                            error: "Failed to create guest account",
+                            details: createData,
+                        },
+                        { status: 500 }
+                    );
+                }
+
+                guestAuthUserId = String(createData.user.id);
+            }
+
             const [existingProfile] = await db
                 .select()
                 .from(customerProfiles)
-                .where(eq(customerProfiles.authUserId, normalizedEmail))
+                .where(eq(customerProfiles.authUserId, guestAuthUserId))
                 .limit(1);
 
             if (existingProfile) {
                 profileId = existingProfile.id;
                 profileHqId = existingProfile.hq_id;
             } else {
-                const [createdProfile] = await db
-                    .insert(customerProfiles)
-                    .values({
-                        authUserId: normalizedEmail,
-                        firstName: firstName.trim(),
-                        lastName: lastName.trim(),
-                        dateOfBirth: String(dateOfBirth),
-                        phone: phone.trim(),
-                    })
-                    .returning();
+                // Legacy rows (old guest checkout, HQ webhook) are keyed
+                // by email — claim one instead of creating a duplicate.
+                const [legacyProfile] = await db
+                    .select()
+                    .from(customerProfiles)
+                    .where(eq(customerProfiles.authUserId, normalizedEmail))
+                    .limit(1);
 
-                profileId = createdProfile.id;
+                if (legacyProfile) {
+                    const [claimedProfile] = await db
+                        .update(customerProfiles)
+                        .set({
+                            authUserId: guestAuthUserId,
+                            firstName: firstName.trim(),
+                            lastName: lastName.trim(),
+                            dateOfBirth: String(dateOfBirth),
+                            phone: phone.trim(),
+                        })
+                        .where(eq(customerProfiles.id, legacyProfile.id))
+                        .returning();
+
+                    profileId = claimedProfile.id;
+                    profileHqId = claimedProfile.hq_id;
+                } else {
+                    const [createdProfile] = await db
+                        .insert(customerProfiles)
+                        .values({
+                            authUserId: guestAuthUserId,
+                            firstName: firstName.trim(),
+                            lastName: lastName.trim(),
+                            dateOfBirth: String(dateOfBirth),
+                            phone: phone.trim(),
+                        })
+                        .returning();
+
+                    profileId = createdProfile.id;
+                }
             }
         }
 

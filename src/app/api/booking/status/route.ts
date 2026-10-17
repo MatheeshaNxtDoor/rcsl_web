@@ -5,12 +5,16 @@ import { db } from "@/db/index";
 import {
     bookings,
     customerProfiles,
+    neonAuthUsers,
     savedCarts,
     transactions,
 } from "@/db/schema";
 
 const HQ_URL = process.env.RESERVATION_API_URL!;
 const HQ_KEY = process.env.RESERVATION_API_KEY!;
+
+const UUID_RE =
+    /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 /**
  * GET /api/booking/status?cart=<id>
@@ -62,7 +66,10 @@ export async function GET(request: NextRequest) {
             .where(eq(bookings.cartId, cart.id))
             .limit(1);
 
-        // ---- Customer email (guest profiles are keyed by email) ---------
+        // ---- Customer email ----------------------------------------------
+        // Profiles used to be keyed by email; guest profiles now hold the
+        // Neon auth user id, so resolve the email from the auth users
+        // table when the key is a UUID (legacy rows keep the raw email).
         let customerEmail: string | null = null;
 
         if (cart.customerId) {
@@ -73,6 +80,16 @@ export async function GET(request: NextRequest) {
                 .limit(1);
 
             customerEmail = profile?.authUserId ?? null;
+
+            if (customerEmail && UUID_RE.test(customerEmail)) {
+                const [neonUser] = await db
+                    .select({ email: neonAuthUsers.email })
+                    .from(neonAuthUsers)
+                    .where(eq(neonAuthUsers.id, customerEmail))
+                    .limit(1);
+
+                customerEmail = neonUser?.email ?? null;
+            }
         }
 
         // ---- Verify the payment with HQ --------------------------------
