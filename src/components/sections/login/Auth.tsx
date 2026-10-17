@@ -160,6 +160,7 @@ export default function AuthFlow({ onSuccess, returnTo }: AuthFlowProps) {
         }
     
         setEmail(normalizedEmail);
+        setLoading(true);
         const response = await fetch('/api/auth/check-email', {
             method: 'POST',
             headers: {
@@ -168,9 +169,19 @@ export default function AuthFlow({ onSuccess, returnTo }: AuthFlowProps) {
             body: JSON.stringify({
               email,
             }),
-          });
+          }).catch(() => null);
           
-          const result = await response.json();
+          const result = response
+            ? await response.json().catch(() => null)
+            : null;
+
+          setLoading(false);
+
+          if (!result) {
+            setError('Unable to check the email address. Please try again.');
+            return;
+          }
+
           setForgotFlow(false);
 
           if (result.exists && result.accountClaimed === false) {
@@ -338,14 +349,16 @@ export default function AuthFlow({ onSuccess, returnTo }: AuthFlowProps) {
             dateOfBirth,
             phone: `${selectedCountry.dial}${phone}`,
           }),
-        });
+        }).catch(() => null);
 
-        const result = await profileResponse.json();
+        const result = profileResponse
+          ? await profileResponse.json().catch(() => null)
+          : null;
     
         setLoading(false);
     
-        if (!profileResponse.ok) {
-            setError(result.error ?? 'Unable to save your profile.');
+        if (!result || !profileResponse?.ok) {
+            setError(result?.error ?? 'Unable to save your profile.');
             return;
           }
     
@@ -444,7 +457,7 @@ export default function AuthFlow({ onSuccess, returnTo }: AuthFlowProps) {
         // The account now has a password — close the pending claim.
         await fetch('/api/auth/claim-account', {
           method: 'POST',
-        });
+        }).catch(() => {});
 
         setLoading(false);
 
@@ -604,7 +617,7 @@ export default function AuthFlow({ onSuccess, returnTo }: AuthFlowProps) {
                                 className="w-[21.875rem] relative h-[2.625rem] p-[0.625rem] rounded-[0.3125rem] border border-[#D9D9D9]"
                                 />
                             </label>
-                            <Button variant="primary" className="!w-full !max-w-[21.875rem]" type="submit">{t('common.cta_continue')}</Button>
+                            <Button variant="primary" className="!w-full !max-w-[21.875rem] disabled:opacity-50 disabled:cursor-not-allowed" type="submit" disabled={loading}>{loading ? t('common.please_wait') : t('common.cta_continue')}</Button>
 
                             <div className="max-w-[21.875rem] w-full relative flex flex-row items-center justify-center gap-[0.625rem]">
                                 <div className="w-full h-[0.0625rem] bg-[#D9D9D9]"></div>
@@ -641,7 +654,7 @@ export default function AuthFlow({ onSuccess, returnTo }: AuthFlowProps) {
                             className="w-[21.875rem] relative h-[2.625rem] p-[0.625rem] rounded-[0.3125rem] border border-[#D9D9D9]"
                             />
                         </label>
-                        <Button variant="primary" className="!w-full !max-w-[21.875rem]" type="submit">{t('common.cta_continue')}</Button>
+                        <Button variant="primary" className="!w-full !max-w-[21.875rem] disabled:opacity-50 disabled:cursor-not-allowed" type="submit" disabled={loading}>{loading ? t('common.please_wait') : t('common.cta_continue')}</Button>
 
                         <button
                             type="button"
@@ -683,7 +696,7 @@ export default function AuthFlow({ onSuccess, returnTo }: AuthFlowProps) {
                             className="w-[21.875rem] relative h-[2.625rem] p-[0.625rem] rounded-[0.3125rem] border border-[#D9D9D9]"
                             />
                         </label>
-                        <Button variant="primary" className="!w-full !max-w-[21.875rem]" type="submit">{t('common.cta_continue')}</Button>
+                        <Button variant="primary" className="!w-full !max-w-[21.875rem] disabled:opacity-50 disabled:cursor-not-allowed" type="submit" disabled={loading}>{loading ? t('common.please_wait') : t('common.cta_continue')}</Button>
 
                 </form>
             </>
@@ -708,7 +721,7 @@ export default function AuthFlow({ onSuccess, returnTo }: AuthFlowProps) {
                             className="w-[21.875rem] relative h-[2.625rem] p-[0.625rem] rounded-[0.3125rem] border border-[#D9D9D9]"
                             />
                         </label>
-                        <Button variant="primary" className="!w-full !max-w-[21.875rem]" type="submit">{t('common.cta_continue')}</Button>
+                        <Button variant="primary" className="!w-full !max-w-[21.875rem] disabled:opacity-50 disabled:cursor-not-allowed" type="submit" disabled={loading}>{loading ? t('common.please_wait') : t('common.cta_continue')}</Button>
 
                         <p className="text-center text-black">
                             {t.rich('login_page.account_verification.resend_otp', {
@@ -752,7 +765,7 @@ export default function AuthFlow({ onSuccess, returnTo }: AuthFlowProps) {
                             className="w-[21.875rem] relative h-[2.625rem] p-[0.625rem] rounded-[0.3125rem] border border-[#D9D9D9]"
                             />
                         </label>
-                        <Button variant="primary" className="!w-full !max-w-[21.875rem]" type="submit">{t('common.cta_continue')}</Button>
+                        <Button variant="primary" className="!w-full !max-w-[21.875rem] disabled:opacity-50 disabled:cursor-not-allowed" type="submit" disabled={loading}>{loading ? t('common.please_wait') : t('common.cta_continue')}</Button>
 
                         <p className="text-center text-black">
                             {t.rich('login_page.account_verification.resend_otp', {
@@ -803,7 +816,7 @@ export default function AuthFlow({ onSuccess, returnTo }: AuthFlowProps) {
                             className="w-[21.875rem] relative h-[2.625rem] p-[0.625rem] rounded-[0.3125rem] border border-[#D9D9D9]"
                             />
                         </label>
-                        <Button variant="primary" className="!w-full !max-w-[21.875rem]" type="submit">{t('common.cta_continue')}</Button>
+                        <Button variant="primary" className="!w-full !max-w-[21.875rem] disabled:opacity-50 disabled:cursor-not-allowed" type="submit" disabled={loading}>{loading ? t('common.please_wait') : t('common.cta_continue')}</Button>
 
                 </form>
                 </>
@@ -934,7 +947,7 @@ export default function AuthFlow({ onSuccess, returnTo }: AuthFlowProps) {
                                 className="flex-1 min-w-0 h-[2.625rem] p-[0.625rem] rounded-[0.3125rem] border border-[#D9D9D9]"
                             />
                         </div>
-                        <Button variant="primary" className="!w-full !max-w-[21.875rem]" type="submit">{t('common.cta_continue')}</Button>
+                        <Button variant="primary" className="!w-full !max-w-[21.875rem] disabled:opacity-50 disabled:cursor-not-allowed" type="submit" disabled={loading}>{loading ? t('common.please_wait') : t('common.cta_continue')}</Button>
                     </div>
 
                 </form>
