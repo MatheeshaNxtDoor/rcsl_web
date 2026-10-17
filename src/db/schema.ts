@@ -384,4 +384,71 @@ export const quotationRequests = pgTable("quotation_requests", {
 
 })
 
+export const reservatonsCancellations = pgTable("reservation_cancellations", {
+  id: uuid("id").defaultRandom().primaryKey(),
+
+  bookingId: uuid("booking_id").references(() => bookings.id),
+
+  cancellationReason: text("cancellation_reason").notNull(),
+
+  createdAt: timestamp("created_at")
+    .notNull()
+    .defaultNow()
+
+})
+
+export const reservationModifications = pgTable("reservation_modifications", {
+  id: uuid("id").defaultRandom().primaryKey(),
+
+  bookingId: uuid("booking_id").references(() => bookings.id),
+
+  pickUpTime: time("pick_up_time").notNull(),
+  returnTime: time("return_time").notNull(),
+
+  pickUpDate: date("pick_up_date").notNull(),
+  returnDate: date("return_date").notNull(),
+
+  pickUpLocation: integer("pick_up_location").notNull(),
+  returnLocation: integer("return_location").notNull(),
+
+  vehicleId: integer("vehicle_id").notNull(),
+
+  createdAt: timestamp("created_at")
+    .notNull()
+    .defaultNow()
+
+})
+
+export const reservationAdditionalCharges = pgTable("reservation_additional_charges", {
+  id: uuid("id").defaultRandom().primaryKey(),
+
+  reservationModificationId: uuid("reservation_modification_id").references(() => reservationModifications.id),
+
+  additionalChargeId: integer("additional_charge_id").notNull(),
+  quantity: integer("quantity").notNull().default(1),
+  addOrRemove: text("add_or_remove").notNull(),
+
+  createdAt: timestamp("created_at")
+    .notNull()
+    .defaultNow()
+})
+
+
+export const claimAccount = pgTable("claim_account", {
+  id: uuid("id").defaultRandom().primaryKey(),
+
+  neonAuthUserId: text("neon_auth_user_id").notNull(),
+
+  resetToken: text("reset_token").notNull(),
+  email: text("email").notNull(),
+
+
+  status: text("status").notNull().default("pending"),
+
+  createdAt: timestamp("created_at")
+    .notNull()
+    .defaultNow()
+
+})
+
 

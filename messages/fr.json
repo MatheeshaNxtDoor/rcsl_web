@@ -729,6 +729,11 @@
         "file_too_large": "La taille du fichier dépasse la limite de 10 Mo.",
         "invalid_file_type": "Format de fichier non valide. Veuillez télécharger un fichier JPG, PNG ou PDF.",
         "ready_to_upload": "Prêt pour l'envoi",
-        "already_added": "Déjà ajouté"
+        "already_added": "Déjà ajouté",
+        "pending": "En attente de vérification",
+        "previously_uploaded": "Documents précédemment téléchargés",
+        "rejection_reason": "Motif du refus",
+        "view_document": "Afficher le document",
+        "checkin_status": "Statut de l'enregistrement"
     }
 }

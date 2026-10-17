@@ -669,6 +669,11 @@
         "file_too_large": "File size exceeds the 10MB limit.",
         "invalid_file_type": "Invalid file format. Please upload JPG, PNG, or PDF.",
         "ready_to_upload": "Ready for upload",
-        "already_added": "Already added"
+        "already_added": "Already added",
+        "pending": "Pending Review",
+        "previously_uploaded": "Previously Uploaded Documents",
+        "rejection_reason": "Reason for Rejection",
+        "view_document": "View Document",
+        "checkin_status": "Check-In Status"
     }
 }

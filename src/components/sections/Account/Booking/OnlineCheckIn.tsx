@@ -15,7 +15,10 @@ import {
     AlertCircle,
     ArrowLeft,
     Check,
-    ExternalLink
+    ExternalLink,
+    XCircle,
+    Clock,
+    FileCheck2
 } from "lucide-react";
 import type { Profile } from '@/components/sections/Account/types';
 import type { ApiBookingResponse, ApiUnauthBookingResponse } from "./types";
@@ -55,6 +58,33 @@ export interface UploadedDoc {
     isPdf: boolean;
 }
 
+export interface ExistingCheckIn {
+    id: string;
+    status: string;
+    createdAt: string;
+}
+
+export interface PreviousDocument {
+    id: string;
+    documentType: string;
+    hqId: string | null;
+    publicLink: string | null;
+    status: string; // 'pending' | 'approved' | 'rejected'
+    rejectedReason: string | null;
+    approvedAt: string | null;
+    rejectedAt: string | null;
+    createdAt: string;
+    updatedAt: string;
+}
+
+export interface ModalPreviewData {
+    id?: string;
+    title: string;
+    subtitle?: string;
+    url: string;
+    isPdf: boolean;
+}
+
 interface OnlineCheckInClientProps {
     bookingId: string;
 }
@@ -63,6 +93,12 @@ function formatFileSize(bytes: number): string {
     if (bytes < 1024) return `${bytes} B`;
     if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
     return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+}
+
+function isPdfUrl(url: string | null | undefined): boolean {
+    if (!url) return false;
+    const cleanUrl = url.toLowerCase().split('?')[0].split('#')[0];
+    return cleanUrl.endsWith('.pdf');
 }
 
 export default function OnlineCheckIn({ bookingId }: OnlineCheckInClientProps) {
@@ -78,12 +114,16 @@ export default function OnlineCheckIn({ bookingId }: OnlineCheckInClientProps) {
     const [unAuthBookingData, setUnAuthBookingData] = useState<ApiUnauthBookingResponse | null>(null);
     const [isAuthenticated, setIsAuthenticated] = useState(false);
 
+    // Existing check-in data from database
+    const [existingCheckIn, setExistingCheckIn] = useState<ExistingCheckIn | null>(null);
+    const [previousDocuments, setPreviousDocuments] = useState<PreviousDocument[]>([]);
+
     // Document upload state
     const [selectedDocType, setSelectedDocType] = useState<AllowedDocumentType | ''>('');
     const [uploadedFiles, setUploadedFiles] = useState<UploadedDoc[]>([]);
     const [uploadError, setUploadError] = useState<string | null>(null);
     const [validationError, setValidationError] = useState<string | null>(null);
-    const [previewModalDoc, setPreviewModalDoc] = useState<UploadedDoc | null>(null);
+    const [modalPreview, setModalPreview] = useState<ModalPreviewData | null>(null);
     const [isDragging, setIsDragging] = useState(false);
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [isSubmitted, setIsSubmitted] = useState(false);
@@ -103,28 +143,42 @@ export default function OnlineCheckIn({ bookingId }: OnlineCheckInClientProps) {
 
     // Close preview modal on escape key
     useEffect(() => {
-        if (!previewModalDoc) return;
+        if (!modalPreview) return;
         const handleKeyDown = (e: KeyboardEvent) => {
             if (e.key === 'Escape') {
-                setPreviewModalDoc(null);
+                setModalPreview(null);
             }
         };
         document.addEventListener('keydown', handleKeyDown);
         return () => document.removeEventListener('keydown', handleKeyDown);
-    }, [previewModalDoc]);
+    }, [modalPreview]);
 
     useEffect(() => {
         let cancelled = false;
 
         async function load() {
             try {
-                const [meResponse] = await Promise.all([
+                const [meResponse, checkInResponse] = await Promise.all([
                     fetch('/api/auth/me'),
+                    fetch(`/api/bookings/${bookingId}/check-in`),
                 ]);
 
                 const meData = await meResponse.json();
 
                 if (cancelled) return;
+
+                // Load existing check-in data if created before
+                if (checkInResponse.ok) {
+                    try {
+                        const checkInData = await checkInResponse.json();
+                        if (checkInData.success && checkInData.exists) {
+                            setExistingCheckIn(checkInData.checkIn ?? null);
+                            setPreviousDocuments(checkInData.documents ?? []);
+                        }
+                    } catch (checkInErr) {
+                        console.error("Error parsing check-in response:", checkInErr);
+                    }
+                }
 
                 if (!meResponse.ok) {
                     setIsAuthenticated(false);
@@ -281,8 +335,8 @@ export default function OnlineCheckIn({ bookingId }: OnlineCheckInClientProps) {
             return prev.filter((f) => f.id !== id);
         });
 
-        if (previewModalDoc?.id === id) {
-            setPreviewModalDoc(null);
+        if (modalPreview && modalPreview.id === id) {
+            setModalPreview(null);
         }
     };
 
@@ -390,6 +444,201 @@ export default function OnlineCheckIn({ bookingId }: OnlineCheckInClientProps) {
                             </p>
                         </div>
 
+                        {/* Previously Uploaded Documents Section (if check-in already created) */}
+                        {existingCheckIn && previousDocuments.length > 0 && (
+                            <div className="w-full flex flex-col gap-[1rem] p-[1.25rem] border border-[#E5E5E5] rounded-[0.625rem] bg-[#FAFAFA]">
+                                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E5E5] pb-3">
+                                    <div className="flex items-center gap-2">
+                                        <FileCheck2 size={20} className="text-[#601B59]" />
+                                        <h5 className="text-[1.0625rem] font-semibold text-black">
+                                            {t('online_check_in_page.previously_uploaded')}
+                                        </h5>
+                                    </div>
+                                    <div className="flex items-center gap-2">
+                                        <span className="text-[0.8125rem] text-[#6B6B6B]">
+                                            {t('online_check_in_page.checkin_status')}:
+                                        </span>
+                                        <span className={`text-[0.75rem] font-semibold px-2.5 py-0.5 rounded-full border capitalize ${existingCheckIn.status === 'approved'
+                                                ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                                                : existingCheckIn.status === 'rejected'
+                                                    ? 'bg-rose-50 text-rose-700 border-rose-200'
+                                                    : 'bg-amber-50 text-amber-700 border-amber-200'
+                                            }`}>
+                                            {existingCheckIn.status === 'approved'
+                                                ? t('online_check_in_page.approved')
+                                                : existingCheckIn.status === 'rejected'
+                                                    ? t('online_check_in_page.rejected')
+                                                    : t('online_check_in_page.pending')}
+                                        </span>
+                                    </div>
+                                </div>
+
+                                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    {previousDocuments.map((doc) => {
+                                        const docConfig = DOCUMENT_TYPE_OPTIONS.find((opt) => opt.key === doc.documentType);
+                                        const docLabel = docConfig ? t(docConfig.labelKey) : doc.documentType;
+                                        const isPdf = isPdfUrl(doc.publicLink);
+
+                                        // Status styling
+                                        const isApproved = doc.status === 'approved';
+                                        const isRejected = doc.status === 'rejected';
+                                        const isPending = !isApproved && !isRejected;
+
+                                        const statusBg = isApproved
+                                            ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                                            : isRejected
+                                                ? 'bg-rose-50 text-rose-700 border-rose-200'
+                                                : 'bg-amber-50 text-amber-700 border-amber-200';
+
+                                        const statusLabel = isApproved
+                                            ? t('online_check_in_page.approved')
+                                            : isRejected
+                                                ? t('online_check_in_page.rejected')
+                                                : t('online_check_in_page.pending');
+
+                                        return (
+                                            <div
+                                                key={doc.id}
+                                                className={`flex flex-col justify-between p-3 border rounded-[0.5rem] bg-white transition-all shadow-sm ${isRejected
+                                                        ? 'border-rose-200 hover:border-rose-300'
+                                                        : isApproved
+                                                            ? 'border-emerald-200 hover:border-emerald-300'
+                                                            : 'border-[#E5E5E5] hover:border-[#601B59]/40'
+                                                    }`}
+                                            >
+                                                <div className="flex items-start gap-3">
+                                                    {/* Thumbnail Preview */}
+                                                    <div
+                                                        onClick={() => {
+                                                            if (doc.publicLink) {
+                                                                setModalPreview({
+                                                                    id: doc.id,
+                                                                    title: docLabel,
+                                                                    subtitle: doc.createdAt
+                                                                        ? new Date(doc.createdAt).toLocaleDateString('en-GB', {
+                                                                            day: 'numeric',
+                                                                            month: 'short',
+                                                                            year: 'numeric',
+                                                                        })
+                                                                        : undefined,
+                                                                    url: doc.publicLink,
+                                                                    isPdf,
+                                                                });
+                                                            }
+                                                        }}
+                                                        className="w-16 h-16 rounded-[0.375rem] border border-[#E5E5E5] overflow-hidden bg-[#F9F9F9] shrink-0 cursor-pointer flex items-center justify-center group relative"
+                                                        title={t('online_check_in_page.preview_document')}
+                                                    >
+                                                        {isPdf ? (
+                                                            <div className="flex flex-col items-center justify-center w-full h-full bg-red-50 text-red-600">
+                                                                <FileText size={24} />
+                                                                <span className="text-[0.625rem] font-bold mt-0.5">PDF</span>
+                                                            </div>
+                                                        ) : doc.publicLink ? (
+                                                            <img
+                                                                src={doc.publicLink}
+                                                                alt={docLabel}
+                                                                className="w-full h-full object-cover group-hover:scale-105 transition-transform"
+                                                            />
+                                                        ) : (
+                                                            <FileText size={24} className="text-gray-400" />
+                                                        )}
+                                                        {doc.publicLink && (
+                                                            <div className="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 flex items-center justify-center text-white transition-opacity">
+                                                                <Eye size={18} />
+                                                            </div>
+                                                        )}
+                                                    </div>
+
+                                                    {/* Document Info */}
+                                                    <div className="flex flex-col min-w-0 flex-1">
+                                                        <p className="text-[0.9375rem] font-semibold text-black truncate">
+                                                            {docLabel}
+                                                        </p>
+
+                                                        {/* Status Badge in Colors */}
+                                                        <div className="mt-1">
+                                                            <span className={`inline-flex items-center gap-1 text-[0.75rem] font-medium px-2 py-0.5 rounded-full border ${statusBg}`}>
+                                                                {isApproved && <CheckCircle2 size={12} />}
+                                                                {isRejected && <XCircle size={12} />}
+                                                                {isPending && <Clock size={12} />}
+                                                                <span>{statusLabel}</span>
+                                                            </span>
+                                                        </div>
+
+                                                        {doc.createdAt && (
+                                                            <p className="text-[0.75rem] text-[#8C8C8C] mt-1">
+                                                                {new Date(doc.createdAt).toLocaleDateString('en-GB', {
+                                                                    day: 'numeric',
+                                                                    month: 'short',
+                                                                    year: 'numeric',
+                                                                })}
+                                                            </p>
+                                                        )}
+                                                    </div>
+                                                </div>
+
+                                                {/* If rejected, show reason */}
+                                                {isRejected && doc.rejectedReason && (
+                                                    <div className="mt-2.5 p-2.5 bg-rose-50 border border-rose-200 rounded-[0.375rem] text-[0.8125rem] text-rose-900 flex flex-col gap-1">
+                                                        <div className="flex items-center gap-1.5 font-semibold text-rose-800">
+                                                            <AlertCircle size={14} className="shrink-0 text-rose-600" />
+                                                            <span>{t('online_check_in_page.rejection_reason')}:</span>
+                                                        </div>
+                                                        <p className="text-rose-700 leading-snug pl-5">
+                                                            {doc.rejectedReason}
+                                                        </p>
+                                                    </div>
+                                                )}
+
+                                                {/* Action buttons on card */}
+                                                <div className="flex items-center justify-end gap-2 mt-3 pt-2 border-t border-[#F0F0F0]">
+                                                    {doc.publicLink && (
+                                                        <button
+                                                            type="button"
+                                                            onClick={() => {
+                                                                setModalPreview({
+                                                                    id: doc.id,
+                                                                    title: docLabel,
+                                                                    subtitle: doc.createdAt
+                                                                        ? new Date(doc.createdAt).toLocaleDateString('en-GB', {
+                                                                            day: 'numeric',
+                                                                            month: 'short',
+                                                                            year: 'numeric',
+                                                                        })
+                                                                        : undefined,
+                                                                    url: doc.publicLink!,
+                                                                    isPdf,
+                                                                });
+                                                            }}
+                                                            className="inline-flex items-center gap-1 text-[0.8125rem] text-[#601B59] hover:underline font-medium px-2 py-1"
+                                                        >
+                                                            <Eye size={14} />
+                                                            {t('online_check_in_page.preview_document')}
+                                                        </button>
+                                                    )}
+
+                                                    {/* If rejected, allow quick re-upload for this doc type */}
+                                                    {isRejected && (
+                                                        <button
+                                                            type="button"
+                                                            onClick={() => {
+                                                                setSelectedDocType(doc.documentType as AllowedDocumentType);
+                                                                fileInputRef.current?.click();
+                                                            }}
+                                                            className="inline-flex items-center gap-1 text-[0.8125rem] text-rose-700 hover:text-rose-900 font-medium px-2 py-1"
+                                                        >
+                                                            {t('online_check_in_page.replace_document')}
+                                                        </button>
+                                                    )}
+                                                </div>
+                                            </div>
+                                        );
+                                    })}
+                                </div>
+                            </div>
+                        )}
+
                         {/* Submission Successful Screen */}
                         {isSubmitted ? (
                             <div className="flex flex-col items-center justify-center p-[2.5rem] bg-emerald-50/60 border border-emerald-200 rounded-[0.625rem] text-center gap-4">
@@ -474,10 +723,21 @@ export default function OnlineCheckIn({ bookingId }: OnlineCheckInClientProps) {
                                             >
                                                 <option value="">-- {t('online_check_in_page.select_doc_type')} --</option>
                                                 {DOCUMENT_TYPE_OPTIONS.map((item) => {
-                                                    const isUploaded = uploadedFiles.some((f) => f.type === item.key);
+                                                    const isLocallyStaged = uploadedFiles.some((f) => f.type === item.key);
+                                                    const previousDoc = previousDocuments.find((p) => p.documentType === item.key);
+
+                                                    let badge = '';
+                                                    if (isLocallyStaged) {
+                                                        badge = `✓ (${t('online_check_in_page.already_added')})`;
+                                                    } else if (previousDoc) {
+                                                        if (previousDoc.status === 'approved') badge = `✓ (Approved)`;
+                                                        else if (previousDoc.status === 'rejected') badge = `⚠ (Rejected - Re-upload required)`;
+                                                        else badge = `⏳ (Pending)`;
+                                                    }
+
                                                     return (
                                                         <option key={item.key} value={item.key}>
-                                                            {t(item.labelKey)} {isUploaded ? `✓ (${t('online_check_in_page.already_added')})` : ''}
+                                                            {t(item.labelKey)} {badge}
                                                         </option>
                                                     );
                                                 })}
@@ -500,8 +760,8 @@ export default function OnlineCheckIn({ bookingId }: OnlineCheckInClientProps) {
                                             onDragLeave={handleDragLeave}
                                             onClick={handleTriggerChooseFile}
                                             className={`relative flex flex-col items-center justify-center p-[1.875rem] border-2 border-dashed rounded-[0.5rem] bg-white cursor-pointer transition-all duration-200 text-center ${isDragging
-                                                ? "border-[#601B59] bg-[#601B59]/5 scale-[0.99]"
-                                                : "border-[#D9D9D9] hover:border-[#601B59]/70 hover:bg-neutral-50/80"
+                                                    ? "border-[#601B59] bg-[#601B59]/5 scale-[0.99]"
+                                                    : "border-[#D9D9D9] hover:border-[#601B59]/70 hover:bg-neutral-50/80"
                                                 }`}
                                         >
                                             <div className="w-12 h-12 rounded-full bg-[#601B59]/10 text-[#601B59] flex items-center justify-center mb-3">
@@ -571,7 +831,15 @@ export default function OnlineCheckIn({ bookingId }: OnlineCheckInClientProps) {
                                                             <div className="flex items-start gap-3">
                                                                 {/* Thumbnail Preview */}
                                                                 <div
-                                                                    onClick={() => setPreviewModalDoc(doc)}
+                                                                    onClick={() => {
+                                                                        setModalPreview({
+                                                                            id: doc.id,
+                                                                            title: docLabel,
+                                                                            subtitle: `${doc.fileName} • ${formatFileSize(doc.fileSize)}`,
+                                                                            url: doc.previewUrl,
+                                                                            isPdf: doc.isPdf,
+                                                                        });
+                                                                    }}
                                                                     className="w-16 h-16 rounded-[0.375rem] border border-[#E5E5E5] overflow-hidden bg-[#F9F9F9] shrink-0 cursor-pointer flex items-center justify-center group relative"
                                                                     title={t('online_check_in_page.preview_document')}
                                                                 >
@@ -624,7 +892,15 @@ export default function OnlineCheckIn({ bookingId }: OnlineCheckInClientProps) {
                                                             <div className="flex items-center justify-end gap-2 mt-3 pt-2 border-t border-[#F0F0F0]">
                                                                 <button
                                                                     type="button"
-                                                                    onClick={() => setPreviewModalDoc(doc)}
+                                                                    onClick={() => {
+                                                                        setModalPreview({
+                                                                            id: doc.id,
+                                                                            title: docLabel,
+                                                                            subtitle: `${doc.fileName} • ${formatFileSize(doc.fileSize)}`,
+                                                                            url: doc.previewUrl,
+                                                                            isPdf: doc.isPdf,
+                                                                        });
+                                                                    }}
                                                                     className="inline-flex items-center gap-1 text-[0.8125rem] text-[#601B59] hover:underline font-medium px-2 py-1"
                                                                 >
                                                                     <Eye size={14} />
@@ -681,8 +957,8 @@ export default function OnlineCheckIn({ bookingId }: OnlineCheckInClientProps) {
                                             disabled={uploadedFiles.length === 0 || isSubmitting}
                                             onClick={handleFileUpload}
                                             className={`${uploadedFiles.length === 0 || isSubmitting
-                                                ? "!opacity-50 !cursor-not-allowed"
-                                                : ""
+                                                    ? "!opacity-50 !cursor-not-allowed"
+                                                    : ""
                                                 }`}
                                         >
                                             {isSubmitting ? (
@@ -729,13 +1005,13 @@ export default function OnlineCheckIn({ bookingId }: OnlineCheckInClientProps) {
                 </div>
             </div>
 
-            {/* Preview Modal for Uploaded Document */}
-            {previewModalDoc && (
+            {/* Preview Modal for Uploaded / Previous Document */}
+            {modalPreview && (
                 <div
                     role="dialog"
                     aria-modal="true"
                     className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm"
-                    onClick={() => setPreviewModalDoc(null)}
+                    onClick={() => setModalPreview(null)}
                 >
                     <div
                         className="relative w-full max-w-[48rem] max-h-[90vh] bg-white rounded-[0.75rem] shadow-2xl overflow-hidden flex flex-col"
@@ -745,17 +1021,17 @@ export default function OnlineCheckIn({ bookingId }: OnlineCheckInClientProps) {
                         <div className="flex items-center justify-between p-4 border-b border-[#E5E5E5] bg-[#FAFAFA]">
                             <div className="flex flex-col min-w-0 pr-4">
                                 <h5 className="truncate">
-                                    {t(
-                                        DOCUMENT_TYPE_OPTIONS.find((opt) => opt.key === previewModalDoc.type)?.labelKey || ''
-                                    )}
+                                    {modalPreview.title}
                                 </h5>
-                                <p className="text-[0.8125rem] text-[#6B6B6B] truncate">
-                                    {previewModalDoc.fileName} • {formatFileSize(previewModalDoc.fileSize)}
-                                </p>
+                                {modalPreview.subtitle && (
+                                    <p className="text-[0.8125rem] text-[#6B6B6B] truncate">
+                                        {modalPreview.subtitle}
+                                    </p>
+                                )}
                             </div>
                             <button
                                 type="button"
-                                onClick={() => setPreviewModalDoc(null)}
+                                onClick={() => setModalPreview(null)}
                                 className="p-2 text-gray-500 hover:text-black hover:bg-gray-100 rounded-full transition-colors"
                             >
                                 <X size={20} />
@@ -764,16 +1040,16 @@ export default function OnlineCheckIn({ bookingId }: OnlineCheckInClientProps) {
 
                         {/* Modal Body Preview */}
                         <div className="p-4 overflow-auto flex items-center justify-center min-h-[16rem] max-h-[70vh] bg-neutral-100/60">
-                            {previewModalDoc.isPdf ? (
+                            {modalPreview.isPdf ? (
                                 <div className="w-full h-[65vh] flex flex-col items-center justify-center bg-white rounded border border-gray-200">
                                     <iframe
-                                        src={previewModalDoc.previewUrl}
-                                        title={previewModalDoc.fileName}
+                                        src={modalPreview.url}
+                                        title={modalPreview.title}
                                         className="w-full h-full rounded"
                                     />
                                     <div className="p-2 w-full flex justify-end bg-gray-50 border-t">
                                         <a
-                                            href={previewModalDoc.previewUrl}
+                                            href={modalPreview.url}
                                             target="_blank"
                                             rel="noopener noreferrer"
                                             className="inline-flex items-center gap-1 text-[0.8125rem] text-[#601B59] hover:underline font-medium"
@@ -785,8 +1061,8 @@ export default function OnlineCheckIn({ bookingId }: OnlineCheckInClientProps) {
                                 </div>
                             ) : (
                                 <img
-                                    src={previewModalDoc.previewUrl}
-                                    alt={previewModalDoc.fileName}
+                                    src={modalPreview.url}
+                                    alt={modalPreview.title}
                                     className="max-h-[65vh] max-w-full object-contain rounded shadow-sm"
                                 />
                             )}
@@ -794,13 +1070,19 @@ export default function OnlineCheckIn({ bookingId }: OnlineCheckInClientProps) {
 
                         {/* Modal Footer */}
                         <div className="flex items-center justify-between p-3 border-t border-[#E5E5E5] bg-white">
-                            <span className="text-[0.8125rem] text-[#6B6B6B]">
-                                Document verification pending upload
-                            </span>
+                            <a
+                                href={modalPreview.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-1 text-[0.8125rem] text-[#601B59] hover:underline font-medium"
+                            >
+                                <ExternalLink size={14} />
+                                {t('online_check_in_page.view_document')}
+                            </a>
                             <Button
                                 variant="secondary"
                                 type="button"
-                                onClick={() => setPreviewModalDoc(null)}
+                                onClick={() => setModalPreview(null)}
                             >
                                 Close
                             </Button>

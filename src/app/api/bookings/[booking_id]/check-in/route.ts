@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { eq } from "drizzle-orm";
+import { eq, desc } from "drizzle-orm";
 
 import { db } from "@/db/index";
 import {
@@ -226,3 +226,81 @@ export async function POST(
         );
     }
 }
+
+/**
+ * GET /api/bookings/[booking_id]/check-in
+ *
+ * Retrieves the existing online check-in record and all uploaded documents
+ * with their approval/rejection status, rejected reason, and public links.
+ */
+export async function GET(
+    request: NextRequest,
+    { params }: { params: Promise<{ booking_id: string }> }
+) {
+    try {
+        const { booking_id } = await params;
+
+        if (!UUID_RE.test(booking_id)) {
+            return NextResponse.json(
+                { success: false, error: "Booking not found" },
+                { status: 404 }
+            );
+        }
+
+        const [checkIn] = await db
+            .select()
+            .from(onlineCheckIns)
+            .where(eq(onlineCheckIns.bookingId, booking_id))
+            .limit(1);
+
+        if (!checkIn) {
+            return NextResponse.json(
+                {
+                    success: true,
+                    exists: false,
+                    checkIn: null,
+                    documents: [],
+                },
+                { status: 200 }
+            );
+        }
+
+        const documents = await db
+            .select()
+            .from(onlineCheckInDocuments)
+            .where(eq(onlineCheckInDocuments.onlineCheckInId, checkIn.id))
+            .orderBy(desc(onlineCheckInDocuments.createdAt));
+
+        return NextResponse.json(
+            {
+                success: true,
+                exists: true,
+                checkIn: {
+                    id: checkIn.id,
+                    status: checkIn.status,
+                    createdAt: checkIn.createdAt,
+                },
+                documents: documents.map((doc) => ({
+                    id: doc.id,
+                    documentType: doc.documentType,
+                    hqId: doc.hqId,
+                    publicLink: doc.publicLink,
+                    status: doc.status,
+                    rejectedReason: doc.rejectedReason,
+                    approvedAt: doc.approvedAt,
+                    rejectedAt: doc.rejectedAt,
+                    createdAt: doc.createdAt,
+                    updatedAt: doc.updatedAt,
+                })),
+            },
+            { status: 200 }
+        );
+    } catch (error) {
+        console.error("Error fetching check-in documents:", error);
+        return NextResponse.json(
+            { success: false, error: "Failed to fetch check-in data" },
+            { status: 500 }
+        );
+    }
+}
+

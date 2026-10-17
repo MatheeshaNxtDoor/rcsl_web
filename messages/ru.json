@@ -687,6 +687,11 @@
         "file_too_large": "Размер файла превышает лимит 10 МБ.",
         "invalid_file_type": "Неверный формат файла. Пожалуйста, загрузите JPG, PNG или PDF.",
         "ready_to_upload": "Готово к загрузке",
-        "already_added": "Уже добавлено"
+        "already_added": "Уже добавлено",
+        "pending": "На рассмотрении",
+        "previously_uploaded": "Ранее загруженные документы",
+        "rejection_reason": "Причина отклонения",
+        "view_document": "Посмотреть документ",
+        "checkin_status": "Статус регистрации"
     }
 }
