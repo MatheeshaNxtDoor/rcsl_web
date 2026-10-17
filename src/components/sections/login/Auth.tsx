@@ -14,14 +14,16 @@ import DatePicker from "@/components/common/DatePicker";
 
 
 
-type Mode = 'index' | 'sign-in' | 'sign-up';
+type Mode = 'index' | 'sign-in' | 'sign-up' | 'claim';
 
 type Step =
     | 'email'
     | 'password'
     | 'create-password'
     | 'otp'
-    | 'profile';
+    | 'profile'
+    | 'claim-otp'
+    | 'claim-password';
 
 type AuthFlowProps = {
     /** Called instead of navigating away on successful auth (modal usage). */
@@ -38,6 +40,11 @@ export default function AuthFlow({ onSuccess, returnTo }: AuthFlowProps) {
 
     const [mode, setMode] = useState<Mode>('index');
     const [step, setStep] = useState<Step>('email');
+
+    // True when the claim screens are entered via "Forgot password?"
+    // (password reset) rather than a first-time account claim — only
+    // the copy differs.
+    const [forgotFlow, setForgotFlow] = useState(false);
 
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
@@ -164,8 +171,16 @@ export default function AuthFlow({ onSuccess, returnTo }: AuthFlowProps) {
           });
           
           const result = await response.json();
-          
-          if (result.exists) {
+          setForgotFlow(false);
+
+          if (result.exists && result.accountClaimed === false) {
+            // Force-created account (guest checkout / HQ webhook) with no
+            // password yet — claim it: an OTP proves email ownership, then
+            // the user creates a password. The OTP is sent right away.
+            setMode('claim');
+            setStep('claim-otp');
+            await sendClaimOtp();
+          } else if (result.exists) {
             // Existing account
             setMode('sign-in')
             setStep('password');
@@ -343,6 +358,116 @@ export default function AuthFlow({ onSuccess, returnTo }: AuthFlowProps) {
         router.refresh();
       }
 
+    // Sends the OTP that lets a force-created user claim their account.
+    // Also used as the resend action on the claim screen.
+    async function sendClaimOtp() {
+        setLoading(true);
+
+        const {error: otpError} = await authClient.forgetPassword.emailOtp({
+          email,
+        });
+
+        setLoading(false);
+        setResendCooldown(60);
+
+        if (otpError) {
+          setError(otpError.message || 'Unable to send the verification code.');
+        }
+    }
+
+    async function handleClaimOtpSubmit(event: FormEvent<HTMLFormElement>) {
+        event.preventDefault();
+        clearError();
+        setLoading(true);
+
+        // Validate the code before showing the password step, so a wrong
+        // code fails early instead of after the user typed a password.
+        const {error} = await authClient.emailOtp.checkVerificationOtp({
+          email,
+          otp,
+          type: 'forget-password',
+        });
+
+        setLoading(false);
+
+        if (error) {
+          setError(error.message || 'The verification code is invalid.');
+          return;
+        }
+
+        setStep('claim-password');
+    }
+
+    async function handleClaimPasswordSubmit(event: FormEvent<HTMLFormElement>) {
+        event.preventDefault();
+        clearError();
+
+        if (password.length < 8) {
+          setError('Password must contain at least 8 characters.');
+          return;
+        }
+
+        if (password !== confirmPassword) {
+          setError('Passwords do not match.');
+          return;
+        }
+
+        setLoading(true);
+
+        const {error: resetError} = await authClient.emailOtp.resetPassword({
+          email,
+          otp,
+          password,
+        });
+
+        if (resetError) {
+          setLoading(false);
+          setError(resetError.message || 'Unable to set your password.');
+          return;
+        }
+
+        // Sign in right away with the password that was just created.
+        const {error: signInError} = await authClient.signIn.email({
+          email,
+          password,
+        });
+
+        if (signInError) {
+          setLoading(false);
+          setError(
+            signInError.message ||
+              'Password set, but sign-in failed. Please sign in.',
+          );
+          return;
+        }
+
+        // The account now has a password — close the pending claim.
+        await fetch('/api/auth/claim-account', {
+          method: 'POST',
+        });
+
+        setLoading(false);
+
+        if (onSuccess) {
+          onSuccess();
+          return;
+        }
+
+        router.push('/account');
+        router.refresh();
+    }
+
+    // Forgot-password flow for accounts that already have a password.
+    // Neon Auth only offers the OTP-based reset (no email-link flow),
+    // so this reuses the claim screens with password-reset copy.
+    async function handleForgotPassword() {
+        clearError();
+        setForgotFlow(true);
+        setMode('claim');
+        setStep('claim-otp');
+        await sendClaimOtp();
+    }
+
 
       async function handleGoogleSignIn() {
         clearError();
@@ -518,6 +643,15 @@ export default function AuthFlow({ onSuccess, returnTo }: AuthFlowProps) {
                         </label>
                         <Button variant="primary" className="!w-full !max-w-[21.875rem]" type="submit">{t('common.cta_continue')}</Button>
 
+                        <button
+                            type="button"
+                            onClick={handleForgotPassword}
+                            disabled={loading}
+                            className="underline font-medium disabled:no-underline disabled:opacity-50 disabled:cursor-not-allowed"
+                        >
+                            {t('login_page.password_page.forgot_password')}
+                        </button>
+
                 </form>
             </>
             )}
@@ -599,6 +733,82 @@ export default function AuthFlow({ onSuccess, returnTo }: AuthFlowProps) {
                 </form>
             </>
             )}
+
+            {step === 'claim-otp' && mode === 'claim' && (
+                <>
+                <form onSubmit={handleClaimOtpSubmit} className="gap-[0.9375rem] relative flex flex-col items-center justify-center">
+                    <h3 className="text-center text-black">{forgotFlow ? t("login_page.reset_password.otp_title") : t("login_page.claim_account.title")}</h3>
+                    <p className="text-center text-black max-w-[21rem]">{forgotFlow ? t("login_page.reset_password.otp_description", {email}) : t("login_page.claim_account.description", {email})}</p>
+                        <label className='block relative relative pt-[0.9375rem]'>
+                            <input type="text"
+                            value={otp}
+                            onChange={(event) => setOtp(event.target.value)}
+                            required
+                            inputMode="numeric"
+                            pattern="[0-9]*"
+                            maxLength={6}
+                            autoComplete="one-time-code"
+                            placeholder={t('login_page.account_verification.otp_code')}
+                            className="w-[21.875rem] relative h-[2.625rem] p-[0.625rem] rounded-[0.3125rem] border border-[#D9D9D9]"
+                            />
+                        </label>
+                        <Button variant="primary" className="!w-full !max-w-[21.875rem]" type="submit">{t('common.cta_continue')}</Button>
+
+                        <p className="text-center text-black">
+                            {t.rich('login_page.account_verification.resend_otp', {
+                                resend_trigger: (chunks) => (
+                                    <button
+                                        type="button"
+                                        onClick={sendClaimOtp}
+                                        disabled={loading || resendCooldown > 0}
+                                        className="underline font-medium disabled:no-underline disabled:opacity-50 disabled:cursor-not-allowed"
+                                    >
+                                        {chunks}
+                                    </button>
+                                ),
+                            })}
+                        </p>
+                        {resendCooldown > 0 && (
+                            <p className="text-center text-black text-sm opacity-60">
+                                {t('login_page.account_verification.resend_cooldown', {seconds: resendCooldown})}
+                            </p>
+                        )}
+
+                </form>
+                </>
+            )}
+
+            {step === 'claim-password' && mode === 'claim' && (
+                <>
+                <form onSubmit={handleClaimPasswordSubmit} className="gap-[0.9375rem] relative flex flex-col items-center justify-center">
+                    <h3 className="text-center text-black">{forgotFlow ? t("login_page.reset_password.new_password_title") : t("login_page.claim_account.password_title")}</h3>
+                    <p className="text-center text-black max-w-[21rem]">{forgotFlow ? t("login_page.reset_password.new_password_description") : t("login_page.claim_account.password_description")}</p>
+                        <label className='block relative relative pt-[0.9375rem]'>
+                            <input type="password"
+                            value={password}
+                            onChange={(event) => setPassword(event.target.value)}
+                            required
+                            autoComplete="new-password"
+                            placeholder={t('common.password')}
+                            className="w-[21.875rem] relative h-[2.625rem] p-[0.625rem] rounded-[0.3125rem] border border-[#D9D9D9]"
+                            />
+                        </label>
+                        <label className='block relative relative pt-[0.9375rem]'>
+                            <input type="password"
+                            value={confirmPassword}
+                            onChange={(event) => setConfirmPassword(event.target.value)}
+                            required
+                            autoComplete="new-password"
+                            placeholder={t('login_page.create_password.confirm_password')}
+                            className="w-[21.875rem] relative h-[2.625rem] p-[0.625rem] rounded-[0.3125rem] border border-[#D9D9D9]"
+                            />
+                        </label>
+                        <Button variant="primary" className="!w-full !max-w-[21.875rem]" type="submit">{t('common.cta_continue')}</Button>
+
+                </form>
+                </>
+            )}
+
             {step === 'profile' && mode === 'sign-up' && (
                 <>
                 <form onSubmit={handleProfileSubmit} className="gap-[0.9375rem] relative flex flex-col items-center justify-center">

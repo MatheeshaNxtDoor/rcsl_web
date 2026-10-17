@@ -86,51 +86,18 @@ export async function POST(request: NextRequest) {
                 profileId = profile.id;
                 profileHqId = profile.hq_id;
             } else {
-                // No account profile yet. If this email was used for a guest
-                // checkout, claim that row so its history (hq_id, carts,
-                // bookings) attaches to the account instead of splitting
-                // into a second profile.
-                const sessionEmail = String(session.user.email ?? "")
-                    .trim()
-                    .toLowerCase();
+                const [createdProfile] = await db
+                    .insert(customerProfiles)
+                    .values({
+                        authUserId: session.user.id,
+                        firstName: firstName.trim(),
+                        lastName: lastName.trim(),
+                        dateOfBirth: String(dateOfBirth),
+                        phone: phone.trim(),
+                    })
+                    .returning();
 
-                const [guestProfile] = sessionEmail
-                    ? await db
-                          .select()
-                          .from(customerProfiles)
-                          .where(eq(customerProfiles.authUserId, sessionEmail))
-                          .limit(1)
-                    : [undefined];
-
-                if (guestProfile) {
-                    const [claimedProfile] = await db
-                        .update(customerProfiles)
-                        .set({
-                            authUserId: session.user.id,
-                            firstName: firstName.trim(),
-                            lastName: lastName.trim(),
-                            dateOfBirth: String(dateOfBirth),
-                            phone: phone.trim(),
-                        })
-                        .where(eq(customerProfiles.id, guestProfile.id))
-                        .returning();
-
-                    profileId = claimedProfile.id;
-                    profileHqId = claimedProfile.hq_id;
-                } else {
-                    const [createdProfile] = await db
-                        .insert(customerProfiles)
-                        .values({
-                            authUserId: session.user.id,
-                            firstName: firstName.trim(),
-                            lastName: lastName.trim(),
-                            dateOfBirth: String(dateOfBirth),
-                            phone: phone.trim(),
-                        })
-                        .returning();
-
-                    profileId = createdProfile.id;
-                }
+                profileId = createdProfile.id;
             }
         } else {
             // Guest: force-create a Neon auth user so the profile is
@@ -191,43 +158,18 @@ export async function POST(request: NextRequest) {
                 profileId = existingProfile.id;
                 profileHqId = existingProfile.hq_id;
             } else {
-                // Legacy rows (old guest checkout, HQ webhook) are keyed
-                // by email — claim one instead of creating a duplicate.
-                const [legacyProfile] = await db
-                    .select()
-                    .from(customerProfiles)
-                    .where(eq(customerProfiles.authUserId, normalizedEmail))
-                    .limit(1);
+                const [createdProfile] = await db
+                    .insert(customerProfiles)
+                    .values({
+                        authUserId: guestAuthUserId,
+                        firstName: firstName.trim(),
+                        lastName: lastName.trim(),
+                        dateOfBirth: String(dateOfBirth),
+                        phone: phone.trim(),
+                    })
+                    .returning();
 
-                if (legacyProfile) {
-                    const [claimedProfile] = await db
-                        .update(customerProfiles)
-                        .set({
-                            authUserId: guestAuthUserId,
-                            firstName: firstName.trim(),
-                            lastName: lastName.trim(),
-                            dateOfBirth: String(dateOfBirth),
-                            phone: phone.trim(),
-                        })
-                        .where(eq(customerProfiles.id, legacyProfile.id))
-                        .returning();
-
-                    profileId = claimedProfile.id;
-                    profileHqId = claimedProfile.hq_id;
-                } else {
-                    const [createdProfile] = await db
-                        .insert(customerProfiles)
-                        .values({
-                            authUserId: guestAuthUserId,
-                            firstName: firstName.trim(),
-                            lastName: lastName.trim(),
-                            dateOfBirth: String(dateOfBirth),
-                            phone: phone.trim(),
-                        })
-                        .returning();
-
-                    profileId = createdProfile.id;
-                }
+                profileId = createdProfile.id;
             }
         }
 

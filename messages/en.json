@@ -6,7 +6,7 @@
         "seo_description": "Best Rental Cars Company in Sri Lanka",
         "hero_section": {
             "title": "Book Direct & Save up to 40% on Car rentals",
-            "description": "Cheaper than Online Travel Agencies — No Hidden Fees."
+            "description": "Stress-free, Trustworthy and No hidden costs"
         },
         "offers_section": {
             "title": "Travel More, Spend Less",
@@ -133,11 +133,16 @@
         },
         "password_page": {
             "title": "Confirm It's You",
-            "description": "Please enter your password. Dont Remember? Reset Here"
+            "description": "Please enter your password. Dont Remember? Reset Here",
+            "forgot_password": "Forgot password?"
         },
         "reset_password": {
             "title": "Reset Password",
-            "description": "Please enter your email, then we will send you a recovery link to set your new password"
+            "description": "Please enter your email, then we will send you a recovery link to set your new password",
+            "otp_title": "Reset Your Password",
+            "otp_description": "We sent a 6 Digit Verification Code to {email}. Please enter it below to set a new password.",
+            "new_password_title": "Create a New Password",
+            "new_password_description": "Choose a new password for your account."
         },
         "create_password": {
             "title": "Create your Password",
@@ -145,6 +150,12 @@
             "password": "Password",
             "confirm_password": "Confirm Password",
             "cta_button": "Continue"
+        },
+        "claim_account": {
+            "title": "Claim Your Account",
+            "description": "We sent a 6 Digit Verification Code to {email}. Please enter it below to set your password and activate your account.",
+            "password_title": "Create your Password",
+            "password_description": "Choose a secure password to finish activating your account."
         },
         "account_verification": {
             "title": "Let's get you verified",

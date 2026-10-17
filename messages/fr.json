@@ -6,8 +6,8 @@
         "seo_description": "Meilleure société de location de voitures au Sri Lanka",
 
         "hero_section": {
-            "title": "Votre plus beau voyage au Sri Lanka commence ici",
-            "description": "Explorez le Sri Lanka avec des voitures fiables, une réservation facile et des voyages conçus pour des aventures inoubliables."
+            "title": "Réservez en direct et économisez jusqu'à 40 % sur la location de voiture",
+            "description": "Sans stress, digne de confiance et sans frais cachés"
         },
         "offers_section": {
             "title": "Voyagez plus, dépensez moins",
@@ -139,11 +139,16 @@
         },
         "password_page" : {
             "title" : "Confirmez votre identité",
-            "description" : "Veuillez saisir votre mot de passe. Vous ne vous en souvenez pas ? <reset>Réinitialisez-le ici</reset>"
+            "description" : "Veuillez saisir votre mot de passe. Vous ne vous en souvenez pas ? <reset>Réinitialisez-le ici</reset>",
+            "forgot_password" : "Mot de passe oublié ?"
         },
         "reset_password" : {
             "title" : "Réinitialiser le mot de passe",
-            "description" : "Veuillez saisir votre e-mail et nous vous enverrons un lien de récupération pour définir votre nouveau mot de passe"
+            "description" : "Veuillez saisir votre e-mail et nous vous enverrons un lien de récupération pour définir votre nouveau mot de passe",
+            "otp_title" : "Réinitialisez votre mot de passe",
+            "otp_description" : "Nous avons envoyé un code de vérification à 6 chiffres à {email}. Veuillez le saisir ci-dessous pour définir un nouveau mot de passe.",
+            "new_password_title" : "Créez un nouveau mot de passe",
+            "new_password_description" : "Choisissez un nouveau mot de passe pour votre compte."
         },
         "create_password" : {
             "title" : "Créez votre mot de passe",
@@ -151,6 +156,12 @@
             "password" : "Mot de passe",
             "confirm_password" : "Confirmer le mot de passe",
             "cta_button" : "Continuer"
+        },
+        "claim_account" : {
+            "title" : "Réclamez votre compte",
+            "description" : "Nous avons envoyé un code de vérification à 6 chiffres à {email}. Veuillez le saisir ci-dessous pour définir votre mot de passe et activer votre compte.",
+            "password_title" : "Créez votre mot de passe",
+            "password_description" : "Choisissez un mot de passe sécurisé pour terminer l'activation de votre compte."
         },
         "account_verification" : {
             "title" : "Procédons à votre vérification",

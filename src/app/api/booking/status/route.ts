@@ -67,9 +67,9 @@ export async function GET(request: NextRequest) {
             .limit(1);
 
         // ---- Customer email ----------------------------------------------
-        // Profiles used to be keyed by email; guest profiles now hold the
-        // Neon auth user id, so resolve the email from the auth users
-        // table when the key is a UUID (legacy rows keep the raw email).
+        // Profiles are keyed by the Neon auth user id — resolve the
+        // email from the auth users table. Unlinked- rows (emailless
+        // HQ customers) have no email and yield null.
         let customerEmail: string | null = null;
 
         if (cart.customerId) {
@@ -79,13 +79,13 @@ export async function GET(request: NextRequest) {
                 .where(eq(customerProfiles.id, cart.customerId))
                 .limit(1);
 
-            customerEmail = profile?.authUserId ?? null;
+            const authUserId = profile?.authUserId ?? null;
 
-            if (customerEmail && UUID_RE.test(customerEmail)) {
+            if (authUserId && UUID_RE.test(authUserId)) {
                 const [neonUser] = await db
                     .select({ email: neonAuthUsers.email })
                     .from(neonAuthUsers)
-                    .where(eq(neonAuthUsers.id, customerEmail))
+                    .where(eq(neonAuthUsers.id, authUserId))
                     .limit(1);
 
                 customerEmail = neonUser?.email ?? null;

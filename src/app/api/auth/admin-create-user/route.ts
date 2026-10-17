@@ -1,3 +1,5 @@
+import { db } from "@/db/index";
+import { claimAccount } from "@/db/schema";
 import { NextRequest, NextResponse } from "next/server";
 
 export async function POST(request: NextRequest) {
@@ -68,6 +70,30 @@ export async function POST(request: NextRequest) {
                 { status: neonRes.status }
             );
         }
+
+        // claimAccount record
+        // Generate a random Token
+        const token = crypto.randomUUID();
+
+        const insertClaimAccount = await db
+            .insert(claimAccount)
+            .values({
+                neonAuthUserId: neonData?.id,
+                email: email,
+                resetToken: token,
+            })
+            .returning()
+
+        const claimAccountRecord = insertClaimAccount[0];
+
+        if (!claimAccountRecord) {
+            return NextResponse.json(
+                { error: "Failed to create claim account record" },
+                { status: 500 }
+            );
+        }
+
+
 
         return NextResponse.json(
             {

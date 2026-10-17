@@ -1,5 +1,5 @@
 import { after, NextRequest, NextResponse } from "next/server";
-import { eq, inArray } from "drizzle-orm";
+import { and, eq, inArray, isNull } from "drizzle-orm";
 
 import { db } from "@/db/index";
 import {
@@ -7,6 +7,7 @@ import {
   bookings,
   cartAdditionalCharges,
   customerProfiles,
+  neonAuthUsers,
   savedCarts,
   transactions,
 } from "@/db/schema";
@@ -45,9 +46,13 @@ export async function POST(request: NextRequest) {
     );
   }
 
+  // Captured before the response returns: processReservation runs inside
+  // after() and needs an absolute origin for the internal auth call.
+  const origin = request.nextUrl.origin;
+
   after(async () => {
     try {
-      await processReservation(body);
+      await processReservation(body, origin);
     } catch (error) {
       console.error("Background reservation processing failed:", error);
     }
@@ -142,7 +147,7 @@ async function deleteReservation(id: number) {
   });
 }
 
-async function processReservation(body: any) {
+async function processReservation(body: any, origin: string) {
   try {
     const action = body?.action;
     const id = Number(body?.data?.id);
@@ -247,13 +252,98 @@ async function processReservation(body: any) {
     // This must be === 0, not < 0. Array.length can never be negative.
     let customerProfile = existingCustomer[0];
     let billingAddressId: string | null = null;
+    let authUserId: string | null = null;
+
+    if (!customerProfile) {
+      // Key the profile by a real Neon auth user id (never the email)
+      // so this HQ customer can sign in with the website later. HQ
+      // customers without an email keep the Unlinked- placeholder.
+      const email = String(customer.email ?? "")
+        .trim()
+        .toLowerCase();
+
+      if (email) {
+        // Registered or force-created earlier? Reuse that user.
+        const [existingNeonUser] = await db
+          .select({ id: neonAuthUsers.id })
+          .from(neonAuthUsers)
+          .where(eq(neonAuthUsers.email, email))
+          .limit(1);
+
+        if (existingNeonUser) {
+          authUserId = existingNeonUser.id;
+        } else {
+          // Force-create the auth user. Never fail the reservation
+          // import over the auth service: on failure just fall back.
+          let createOk = false;
+          let createData: any = null;
+
+          try {
+            const createRes = await fetch(
+              `${origin}/api/auth/admin-create-user`,
+              {
+                method: "POST",
+                headers: {
+                  "Content-Type": "application/json",
+                },
+                body: JSON.stringify({
+                  email,
+                  firstName: customer.first_name ?? "",
+                  lastName: customer.last_name ?? "",
+                }),
+              },
+            );
+
+            createData = await createRes.json().catch(() => null);
+            createOk = createRes.ok;
+          } catch {
+            createOk = false;
+          }
+
+          if (createOk && createData?.user?.id) {
+            authUserId = String(createData.user.id);
+          } else {
+            // Lost a race (created moments ago)? Re-check before
+            // falling back.
+            const [racedUser] = await db
+              .select({ id: neonAuthUsers.id })
+              .from(neonAuthUsers)
+              .where(eq(neonAuthUsers.email, email))
+              .limit(1);
+
+            authUserId = racedUser?.id ?? null;
+          }
+        }
+
+        // The person may already have a website profile (e.g. signed
+        // up but never booked). Link it to this HQ customer instead of
+        // violating the auth_user_id unique constraint — but only if
+        // it is not already bound to a different HQ customer.
+        if (authUserId) {
+          const [linkedProfile] = await db
+            .update(customerProfiles)
+            .set({ hq_id: String(customer.id) })
+            .where(
+              and(
+                eq(customerProfiles.authUserId, authUserId),
+                isNull(customerProfiles.hq_id),
+              ),
+            )
+            .returning();
+
+          if (linkedProfile) {
+            customerProfile = linkedProfile;
+          }
+        }
+      }
+    }
 
     if (!customerProfile) {
       const insertedCustomer = await db
         .insert(customerProfiles)
         .values({
           hq_id: String(customer.id),
-          authUserId: customer.email || `Unlinked-${customer.id}`,
+          authUserId: authUserId ?? `Unlinked-${customer.id}`,
           firstName: customer.first_name ?? "",
           lastName: customer.last_name ?? "",
           dateOfBirth: customer.birthdate ?? null,
