@@ -1,9 +1,9 @@
 import { NextResponse } from "next/server";
-import { and, desc, eq } from "drizzle-orm";
+import { and, desc, eq, inArray } from "drizzle-orm";
 
 import { auth } from "@/lib/auth/server";
 import { db } from "@/db/index";
-import { bookings, customerProfiles, savedCarts } from "@/db/schema";
+import { bookings, customerProfiles, onlineCheckIns, savedCarts } from "@/db/schema";
 
 const HQ_URL = process.env.RESERVATION_API_URL!;
 const HQ_KEY = process.env.RESERVATION_API_KEY!;
@@ -33,10 +33,12 @@ type HqReservationResponse = {
 /**
  * GET /api/bookings
  *
- * Lists the session user's confirmed bookings. Each local booking only holds
- * the HQ reservation id, so every booking is enriched with its HQ reservation
- * (vehicle, location, dates, status) per docs/accounts.md. A booking whose HQ
- * fetch fails still appears, falling back to the saved cart data.
+ * Lists the session user's bookings — confirmed ones plus cancelled ones
+ * (which the account page shows under Past Bookings). Each local booking
+ * only holds the HQ reservation id, so every booking is enriched with its
+ * HQ reservation (vehicle, location, dates, status) per docs/accounts.md.
+ * A booking whose HQ fetch fails still appears, falling back to the saved
+ * cart data.
  */
 export async function GET() {
     try {
@@ -69,10 +71,27 @@ export async function GET() {
             .where(
                 and(
                     eq(savedCarts.customerId, profile.id),
-                    eq(bookings.status, "confirmed")
+                    inArray(bookings.status, ["confirmed", "cancelled"])
                 )
             )
             .orderBy(desc(savedCarts.pickUpDate));
+
+        // Online check-in status per booking — null when none exists.
+        const bookingIds = rows.map(({ booking }) => booking.id);
+
+        const checkIns = bookingIds.length
+            ? await db
+                  .select({
+                      bookingId: onlineCheckIns.bookingId,
+                      status: onlineCheckIns.status,
+                  })
+                  .from(onlineCheckIns)
+                  .where(inArray(onlineCheckIns.bookingId, bookingIds))
+            : [];
+
+        const checkInByBooking = new Map(
+            checkIns.map((checkIn) => [checkIn.bookingId, checkIn.status])
+        );
 
         const enriched = await Promise.all(
             rows.map(async ({ booking, cart }) => {
@@ -80,6 +99,7 @@ export async function GET() {
                     id: booking.id,
                     bookingNumber: booking.bookingNumber ?? null,
                     status: booking.status ?? "confirmed",
+                    checkInStatus: checkInByBooking.get(booking.id) ?? null,
                     vehicleName: null as string | null,
                     vehicleImage: null as string | null,
                     pickUpLocation: null as string | null,

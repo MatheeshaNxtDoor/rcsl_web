@@ -6,6 +6,7 @@ import {
   billingAddresses,
   bookings,
   cartAdditionalCharges,
+  cnacellationPolicies,
   customerProfiles,
   neonAuthUsers,
   onlineCheckInDocuments,
@@ -20,11 +21,16 @@ import { getPurchaseOrder } from "@/lib/hq-api/get-purchase-order";
 
 type ChargeInput = {
   id: number;
+  selected?: boolean;
   selected_quantity: number;
   additional_charge_category?: {
     id?: number;
   };
 };
+
+// HQ additional-charge category for rental plans (Standard / Plus /
+// Premium).
+const RENTAL_PACKAGE_CATEGORY_ID = 5;
 
 function splitDateTime(value: unknown, fieldName: string) {
   if (typeof value !== "string" || value.trim() === "") {
@@ -202,7 +208,7 @@ async function deleteReservation(id: number) {
 async function updateReservation(id: number) {
   // Find the local booking + cart for this HQ reservation.
   const [row] = await db
-    .select({ cart: savedCarts })
+    .select({ bookingId: bookings.id, cart: savedCarts })
     .from(bookings)
     .innerJoin(savedCarts, eq(bookings.cartId, savedCarts.id))
     .where(eq(bookings.hq_id, String(id)))
@@ -250,6 +256,78 @@ async function updateReservation(id: number) {
     throw new Error(
       `HQ response for reservation ${id} is missing reservation data`,
     );
+  }
+
+  // ---- HQ-side cancellation -------------------------------------------
+  // HQ reports cancellations through the updated action via
+  // cancellation_date. Log it locally and stop — nothing else on a
+  // cancelled reservation is worth syncing.
+  if (reservation.cancellation_date) {
+    const [existingCancellation] = await db
+      .select({ id: reservatonsCancellations.id })
+      .from(reservatonsCancellations)
+      .where(eq(reservatonsCancellations.bookingId, row.bookingId))
+      .limit(1);
+
+    if (existingCancellation) {
+      console.log("Cancellation already logged for updated reservation", {
+        reservationId: id,
+      });
+      return;
+    }
+
+    // Resolve the plan's cancellation policy where possible so the
+    // record matches the self-service flow.
+    const charges = Array.isArray(data?.selected_additional_charges)
+      ? data.selected_additional_charges
+      : [];
+
+    const packageCharges = charges.filter(
+      (charge: ChargeInput) =>
+        charge.additional_charge_category?.id ===
+        RENTAL_PACKAGE_CATEGORY_ID,
+    );
+
+    const planCharge =
+      packageCharges.find((charge: ChargeInput) => charge.selected === true) ??
+      packageCharges[0];
+
+    let policyId: string | null = null;
+
+    if (planCharge?.label) {
+      const [policy] = await db
+        .select({ id: cnacellationPolicies.id })
+        .from(cnacellationPolicies)
+        .where(eq(cnacellationPolicies.planKey, planCharge.label))
+        .limit(1);
+
+      policyId = policy?.id ?? null;
+    }
+
+    const reason =
+      typeof reservation.cancellation_comments === "string" &&
+      reservation.cancellation_comments.trim()
+        ? reservation.cancellation_comments.trim()
+        : "Cancelled on HQ";
+
+    await db.insert(reservatonsCancellations).values({
+      bookingId: row.bookingId,
+      policyId,
+      cancellationReason: reason,
+    });
+
+    // Keep the local booking consistent with the self-service flow.
+    await db
+      .update(bookings)
+      .set({ status: "cancelled" })
+      .where(eq(bookings.id, row.bookingId));
+
+    console.log("Logged HQ-side cancellation for reservation", {
+      reservationId: id,
+      bookingId: row.bookingId,
+    });
+
+    return;
   }
 
   const { date: pickUpDate, time: pickUpTime } = splitDateTime(

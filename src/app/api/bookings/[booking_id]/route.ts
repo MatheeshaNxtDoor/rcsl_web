@@ -7,6 +7,7 @@ import {
     bookings,
     cartAdditionalCharges,
     customerProfiles,
+    onlineCheckIns,
     savedCarts,
     whitelistPackageCategories,
 } from "@/db/schema";
@@ -246,6 +247,14 @@ export async function GET(
             totalAmount: tax.total_amount ?? null,
         }));
 
+        // Online check-in status for this booking — null when no
+        // check-in has been started yet.
+        const [checkIn] = await db
+            .select({ status: onlineCheckIns.status })
+            .from(onlineCheckIns)
+            .where(eq(onlineCheckIns.bookingId, booking.id))
+            .limit(1);
+
         return NextResponse.json(
             {
                 success: true,
@@ -254,6 +263,7 @@ export async function GET(
                     bookingNumber: booking.bookingNumber ?? null,
                     status: reservation?.status ?? booking.status ?? "confirmed",
                     platform: booking.platform ?? "rcsl_web",
+                    checkInStatus: checkIn?.status ?? null,
                     vehicleName: vehicleClass?.label ?? null,
                     vehicleImage: vehicleClass?.image ?? null,
                     vehicleDescription:

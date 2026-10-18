@@ -699,7 +699,24 @@
         "ota_management": "Vous avez réservé ce véhicule via la plateforme {platform}. Veuillez vous connecter à la plateforme concernée pour modifier votre réservation.",
         "total_amount": "Montant total",
         "paid": "Payé",
-        "outstanding_balance": "Solde restant"
+        "outstanding_balance": "Solde restant",
+        "cancellation_modal" : {
+            "title" : "Annulez votre réservation",
+            "refund_notice" : "Si vous annulez cette réservation, le remboursement sera de {refund}. Les remboursements peuvent prendre de 2 à 5 jours.",
+            "refund_full" : "100% (remboursement intégral)",
+            "refund_none" : "0% (aucun remboursement)",
+            "refund_partial" : "{percentage} % du montant payé",
+            "booking_number" : "Numéro de réservation",
+            "confirm_prompt" : "Saisissez votre numéro de réservation pour confirmer l'annulation",
+            "booking_number_placeholder" : "Numéro de réservation",
+            "confirm" : "Confirmer l'annulation",
+            "keep_booking" : "Conserver ma réservation",
+            "load_failed" : "Impossible de vérifier les conditions d'annulation. Veuillez réessayer.",
+            "error" : "Impossible d'annuler votre réservation. Veuillez réessayer.",
+            "success_title" : "Réservation annulée",
+            "success_description" : "Votre réservation a été annulée. Tout remboursement sera traité sous 2 à 5 jours.",
+            "back_to_bookings" : "Retour à mes réservations"
+        }
     },
     "online_check_in_page": {
         "title": "Enregistrement en ligne pour la réservation — Rental Cars Sri Lanka",

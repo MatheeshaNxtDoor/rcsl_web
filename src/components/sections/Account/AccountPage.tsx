@@ -16,6 +16,7 @@ type BookingEntry = {
   id: string;
   bookingNumber: string | null;
   status: string;
+  checkInStatus: string | null;
   vehicleName: string | null;
   vehicleImage: string | null;
   pickUpLocation: string | null;
@@ -162,9 +163,11 @@ export default function AccountPage() {
                       </div>
 
                       <div className="mt-[0.625rem] w-fit">
-                        <Button variant="secondary" type="button">
-                          {t('account_page.manage_booking')}
-                        </Button>
+                        <Link href={`/account/booking/${booking.id}`}>
+                          <Button variant="secondary" type="button">
+                            {t('account_page.manage_booking')}
+                          </Button>
+                        </Link>
                       </div>
                     </div>
 
@@ -221,15 +224,20 @@ export default function AccountPage() {
                         </p>
                       </div>
 
-                      {/* Buttons are visual only for now — not wired to a flow */}
                       <div className="mt-[0.625rem] flex flex-wrap gap-[0.625rem]">
-                        <Button variant="primary" type="button">
-                          {t('account_page.check_in')}
-                        </Button>
+                        {booking.checkInStatus !== "approved" && (
+                          <Link href={`/booking/online-check-in/${booking.id}`}>
+                            <Button variant="primary" type="button">
+                              {t('account_page.check_in')}
+                            </Button>
+                          </Link>
+                        )}
 
-                        <Button variant="secondary" type="button">
-                          {t('account_page.manage_booking')}
-                        </Button>
+                        <Link href={`/account/booking/${booking.id}`}>
+                          <Button variant="secondary" type="button">
+                            {t('account_page.manage_booking')}
+                          </Button>
+                        </Link>
                       </div>
                     </div>
 
@@ -306,17 +314,14 @@ export default function AccountPage() {
 
                       <p className="!font-semibold">{statusLabel(booking.status)}</p>
 
-                      {booking.publicLink && (
-                        <Link
-                          href={booking.publicLink}
-                          target="_blank"
-                          className="mt-[0.625rem] w-fit"
-                        >
-                          <Button variant="secondary" type="button">
-                            {t('account_page.manage_booking')}
-                          </Button>
-                        </Link>
-                      )}
+                      <Link
+                        href={`/account/booking/${booking.id}`}
+                        className="mt-[0.625rem] w-fit"
+                      >
+                        <Button variant="secondary" type="button">
+                          {t('account_page.manage_booking')}
+                        </Button>
+                      </Link>
                     </div>
 
                     {/* Vehicle image */}

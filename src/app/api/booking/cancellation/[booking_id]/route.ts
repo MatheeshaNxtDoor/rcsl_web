@@ -319,7 +319,7 @@ export async function GET(request: NextRequest,
 
         if (!loaded.context.lateCancellation) {
             return NextResponse.json(
-                { cancellation: "true" },
+                { cancellation: "true", refundPercentage: 100 },
                 { status: 200 }
             )
         }
@@ -408,6 +408,13 @@ export async function POST(request: NextRequest,
                 cancellationReason: reason,
             })
             .returning()
+
+        // Reflect the cancellation on the local booking so it stops
+        // appearing in the confirmed bookings list.
+        await db
+            .update(bookings)
+            .set({ status: "cancelled" })
+            .where(eq(bookings.id, context.bookingId))
 
         return NextResponse.json(
             {

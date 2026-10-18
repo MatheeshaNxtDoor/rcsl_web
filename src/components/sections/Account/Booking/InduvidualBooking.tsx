@@ -1,19 +1,26 @@
 'use client';
 
 import { useTranslations } from "next-intl";
+import { useRouter } from "next/navigation";
 import { useState, useEffect } from "react";
 import type { Profile } from '@/components/sections/Account/types';
 import type { ApiBookingResponse } from "./types";
 import LoadingOverlay from '@/components/common/LoadingOverlay';
+import Button from '@/components/common/Button';
 import WelcomeCard from "../WelcomeCard";
 import ProfileNavCard from "../ProfileNavCard";
 import SecurityNavCard from "../SecurityNavCard";
-import { CarFront, CalendarDays, MapPin, Shield, Globe, Gift, BadgeDollarSign } from 'lucide-react';
+import { CarFront, CalendarDays, MapPin, Shield, Globe, Gift, BadgeDollarSign, X } from 'lucide-react';
 
 
 interface BookingClientViewProps {
     bookingId: string;
 }
+
+type CancellationInfo = {
+    cancellation: string;
+    refundPercentage: number;
+};
 
 export function formatDate(date: string | null | undefined): string {
     if (!date) return '';
@@ -45,6 +52,8 @@ export default function InduvidualBooking({ bookingId }: BookingClientViewProps)
 
     const t = useTranslations('')
 
+    const router = useRouter();
+
     const [profile, setProfile] = useState<Profile | null>(null);
     const [userEmail, setUserEmail] = useState('');
     const [error, setError] = useState(false);
@@ -52,6 +61,14 @@ export default function InduvidualBooking({ bookingId }: BookingClientViewProps)
     const [isLoading, setIsLoading] = useState(true);
 
     const [bookingData, setBookingData] = useState<ApiBookingResponse | null>(null);
+
+    const [cancelModalOpen, setCancelModalOpen] = useState(false);
+    const [cancelInfo, setCancelInfo] = useState<CancellationInfo | null>(null);
+    const [cancelLoading, setCancelLoading] = useState(false);
+    const [confirmInput, setConfirmInput] = useState('');
+    const [confirmLoading, setConfirmLoading] = useState(false);
+    const [cancelError, setCancelError] = useState('');
+    const [cancelSuccess, setCancelSuccess] = useState(false);
 
     const RENTAL_PACKAGE_CATEGORY_ID = 5;
 
@@ -95,6 +112,87 @@ export default function InduvidualBooking({ bookingId }: BookingClientViewProps)
         };
     }, [bookingId]);
 
+    function closeCancelModal() {
+        setCancelModalOpen(false);
+    }
+
+    // Loads the refund percentage the user would get right now, then
+    // opens the confirmation modal.
+    async function openCancelModal() {
+        setConfirmInput('');
+        setCancelError('');
+        setCancelSuccess(false);
+        setCancelInfo(null);
+        setCancelModalOpen(true);
+        setCancelLoading(true);
+
+        try {
+            const response = await fetch(`/api/booking/cancellation/${bookingId}`);
+            const data = (await response
+                .json()
+                .catch(() => null)) as (CancellationInfo & { error?: string }) | null;
+
+            if (!response.ok || !data) {
+                setCancelError(
+                    data?.error ??
+                    t('induvidual_booking_page.cancellation_modal.load_failed')
+                );
+                return;
+            }
+
+            setCancelInfo(data);
+        } catch {
+            setCancelError(t('induvidual_booking_page.cancellation_modal.load_failed'));
+        } finally {
+            setCancelLoading(false);
+        }
+    }
+
+    async function handleConfirmCancellation() {
+        setCancelError('');
+        setConfirmLoading(true);
+
+        try {
+            const response = await fetch(`/api/booking/cancellation/${bookingId}`, {
+                method: 'POST',
+            });
+            const data = await response.json().catch(() => null);
+
+            if (!response.ok) {
+                setCancelError(
+                    data?.error ??
+                    t('induvidual_booking_page.cancellation_modal.error')
+                );
+                return;
+            }
+
+            setCancelSuccess(true);
+        } catch {
+            setCancelError(t('induvidual_booking_page.cancellation_modal.error'));
+        } finally {
+            setConfirmLoading(false);
+        }
+    }
+
+    // Close on Escape and lock body scroll while the modal is open.
+    useEffect(() => {
+        if (!cancelModalOpen) return;
+
+        function handleEscape(event: KeyboardEvent) {
+            if (event.key === 'Escape') closeCancelModal();
+        }
+
+        document.addEventListener('keydown', handleEscape);
+
+        const previousOverflow = document.body.style.overflow;
+        document.body.style.overflow = 'hidden';
+
+        return () => {
+            document.removeEventListener('keydown', handleEscape);
+            document.body.style.overflow = previousOverflow;
+        };
+    }, [cancelModalOpen]);
+
     const allCharges = bookingData?.additionalCharges ?? [];
 
     const taxes = bookingData?.applicableTaxes ?? [];
@@ -114,6 +212,33 @@ export default function InduvidualBooking({ bookingId }: BookingClientViewProps)
     const hasOutstanding =
         bookingData?.outstandingBalance != null &&
         Number(bookingData.outstandingBalance.amount) !== 0;
+
+    // Cancellations are self-service only for upcoming website bookings.
+    const canCancel =
+        bookingData?.platform === "rcsl_web" &&
+        bookingData?.status === "open";
+
+    // Online check-in stays available until it has been approved —
+    // including when no check-in has been started yet (null).
+    const showCheckIn = bookingData?.checkInStatus !== "approved";
+
+    // The confirmation button unlocks only when the typed reference
+    // matches the booking number exactly.
+    const confirmMatches =
+        Boolean(bookingData?.bookingNumber) &&
+        confirmInput.trim() === bookingData?.bookingNumber;
+
+    // Refund wording: "Full Refund" at 100%, "No Refund" at 0%, the raw
+    // percentage for anything in between.
+    const refundPhrase = cancelInfo
+        ? cancelInfo.refundPercentage === 100
+            ? t('induvidual_booking_page.cancellation_modal.refund_full')
+            : cancelInfo.refundPercentage === 0
+                ? t('induvidual_booking_page.cancellation_modal.refund_none')
+                : t('induvidual_booking_page.cancellation_modal.refund_partial', {
+                    percentage: cancelInfo.refundPercentage,
+                })
+        : '';
 
     return (
         <div className="section relative">
@@ -145,6 +270,8 @@ export default function InduvidualBooking({ bookingId }: BookingClientViewProps)
                                 {bookingData?.status == "rental" && (
                                     <p>{t('account_page.on_the_road.title')}</p>
                                 )}
+
+
 
                             </div>
                         </div>
@@ -385,6 +512,29 @@ export default function InduvidualBooking({ bookingId }: BookingClientViewProps)
                             </div>
                         )}
 
+                        <div className="w-full flex flex-row gap-[1.5652rem]">
+                            {showCheckIn && (
+                                <Button
+                                    variant="primary"
+                                    type="button"
+                                    onClick={() => router.push(`/booking/online-check-in/${bookingId}`)}
+                                    className="!w-full"
+                                >
+                                    {t('induvidual_booking_page.online_checkin')}
+                                </Button>
+                            )}
+
+                            {canCancel && (
+                                <button
+                                    type="button"
+                                    onClick={openCancelModal}
+                                    className="min-h-[2.8125rem] w-full whitespace-nowrap rounded-[0.625rem] border border-red-600 bg-white px-[1.875rem] text-[1rem] font-medium text-red-600 transition-colors duration-300 hover:bg-red-600 hover:text-white"
+                                >
+                                    {t('induvidual_booking_page.cancel_booking')}
+                                </button>
+                            )}
+                        </div>
+
 
 
 
@@ -394,6 +544,102 @@ export default function InduvidualBooking({ bookingId }: BookingClientViewProps)
                     </div>
                 </div>
             </div>
+
+            {cancelModalOpen && (
+                <div
+                    className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-[1.25rem]"
+                    onClick={closeCancelModal}
+                >
+                    <div
+                        className="relative w-full max-w-[28rem] rounded-[0.625rem] bg-white p-[2.1875rem]"
+                        onClick={(event) => event.stopPropagation()}
+                    >
+                        <button
+                            type="button"
+                            onClick={closeCancelModal}
+                            aria-label="Close"
+                            className="absolute right-[1.25rem] top-[1.25rem] text-[#666] transition-colors hover:text-black"
+                        >
+                            <X size={20} strokeWidth={2} />
+                        </button>
+
+                        {cancelSuccess ? (
+                            <div className="flex flex-col items-center gap-[0.9375rem] text-center">
+                                <h4>{t('induvidual_booking_page.cancellation_modal.success_title')}</h4>
+                                <p className="max-w-[21rem]">{t('induvidual_booking_page.cancellation_modal.success_description')}</p>
+                                <button
+                                    type="button"
+                                    onClick={() => router.push('/account')}
+                                    className="min-h-[2.8125rem] w-fit whitespace-nowrap rounded-[0.625rem] border border-red-600 bg-white px-[1.875rem] text-[1rem] font-medium text-red-600 transition-colors duration-300 hover:bg-red-600 hover:text-white"
+                                >
+                                    {t('induvidual_booking_page.cancellation_modal.back_to_bookings')}
+                                </button>
+                            </div>
+                        ) : (
+                            <div className="flex w-full flex-col gap-[0.9375rem]">
+                                <h4>{t('induvidual_booking_page.cancellation_modal.title')}</h4>
+
+                                {cancelLoading && (
+                                    <p>{t('common.please_wait')}</p>
+                                )}
+
+                                {!cancelLoading && cancelError && !cancelInfo && (
+                                    <p className="text-red-600">{cancelError}</p>
+                                )}
+
+                                {!cancelLoading && cancelInfo && (
+                                    <>
+                                        <p className="max-w-[21rem]">
+                                            {t('induvidual_booking_page.cancellation_modal.refund_notice', {
+                                                refund: refundPhrase,
+                                            })}
+                                        </p>
+
+                                        <div className="flex flex-col gap-[0.3125rem]">
+                                            <p className="!text-[0.8125rem]">{t('induvidual_booking_page.cancellation_modal.booking_number')}</p>
+                                            <p className="!font-medium">{bookingData?.bookingNumber}</p>
+                                        </div>
+
+                                        <p className="!text-[0.8125rem]">{t('induvidual_booking_page.cancellation_modal.confirm_prompt')}</p>
+
+                                        <input
+                                            type="text"
+                                            value={confirmInput}
+                                            onChange={(event) => setConfirmInput(event.target.value)}
+                                            placeholder={t('induvidual_booking_page.cancellation_modal.booking_number_placeholder')}
+                                            className="h-[2.625rem] w-full rounded-[0.3125rem] border border-[#D9D9D9] p-[0.625rem]"
+                                        />
+
+                                        {cancelError && (
+                                            <p className="text-red-600">{cancelError}</p>
+                                        )}
+
+                                        <button
+                                            type="button"
+                                            onClick={handleConfirmCancellation}
+                                            disabled={!confirmMatches || confirmLoading}
+                                            className="min-h-[2.8125rem] rounded-[0.625rem] border border-red-600 bg-red-600 px-[1.875rem] text-[1rem] font-medium text-white transition-colors duration-300 hover:bg-white hover:text-red-600 disabled:cursor-not-allowed disabled:opacity-50"
+                                        >
+                                            {confirmLoading
+                                                ? t('common.please_wait')
+                                                : t('induvidual_booking_page.cancellation_modal.confirm')}
+                                        </button>
+
+                                        <button
+                                            type="button"
+                                            onClick={closeCancelModal}
+                                            disabled={confirmLoading}
+                                            className="min-h-[2.8125rem] rounded-[0.625rem] border border-[#D9D9D9] bg-white px-[1.875rem] text-[1rem] font-medium text-black transition-colors duration-300 hover:bg-[#F5F5F5] disabled:cursor-not-allowed disabled:opacity-50"
+                                        >
+                                            {t('induvidual_booking_page.cancellation_modal.keep_booking')}
+                                        </button>
+                                    </>
+                                )}
+                            </div>
+                        )}
+                    </div>
+                </div>
+            )}
 
         </div>
     )

@@ -639,7 +639,24 @@
         "ota_management": "You booked this vehicle through {platform}. Please log in to the relevant platform to modify your booking.",
         "total_amount": "Total Amount",
         "paid": "Paid",
-        "outstanding_balance": "Outstanding Balance"
+        "outstanding_balance": "Outstanding Balance",
+        "cancellation_modal": {
+            "title": "Cancel Your Booking",
+            "refund_notice": "If you cancel this reservation, you will get {refund}. Refunds may take 2 to 5 days to process.",
+            "refund_full": "a Full Refund",
+            "refund_none": "No Refund",
+            "refund_partial": "a {percentage}% refund",
+            "booking_number": "Booking Number",
+            "confirm_prompt": "Type your booking number to confirm the cancellation",
+            "booking_number_placeholder": "Booking Number",
+            "confirm": "Confirm Cancellation",
+            "keep_booking": "Keep My Booking",
+            "load_failed": "Unable to check the cancellation policy. Please try again.",
+            "error": "Unable to cancel your booking. Please try again.",
+            "success_title": "Booking Cancelled",
+            "success_description": "Your booking has been cancelled. Any refund will be processed within 2 to 5 days.",
+            "back_to_bookings": "Back to My Bookings"
+        }
     },
     "online_check_in_page": {
         "title": "Online Check In For Reservation - Rental Cars Sri Lanka",

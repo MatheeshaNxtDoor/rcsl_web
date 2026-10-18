@@ -32,6 +32,7 @@ export type ApiBookingResponse = {
     bookingNumber: string | null;
     platform: string;
     status: string;
+    checkInStatus: string | null;
     vehicleName: string;
     vehicleImage: string;
     vehicleDescription: string | null;
