@@ -11,6 +11,7 @@ import {
   neonAuthUsers,
   onlineCheckInDocuments,
   onlineCheckIns,
+  reservationAdditionalCharges,
   reservationModifications,
   reservatonsCancellations,
   savedCarts,
@@ -186,6 +187,26 @@ async function deleteReservation(id: number) {
   await db
     .delete(reservatonsCancellations)
     .where(inArray(reservatonsCancellations.bookingId, bookingIds));
+
+  // Modification charges reference the modification records — drop
+  // them before the modifications themselves.
+  const modificationRows = await db
+    .select({ id: reservationModifications.id })
+    .from(reservationModifications)
+    .where(inArray(reservationModifications.bookingId, bookingIds));
+
+  const modificationIds = modificationRows.map(({ id }) => id);
+
+  if (modificationIds.length > 0) {
+    await db
+      .delete(reservationAdditionalCharges)
+      .where(
+        inArray(
+          reservationAdditionalCharges.reservationModificationId,
+          modificationIds
+        )
+      );
+  }
 
   await db
     .delete(reservationModifications)
