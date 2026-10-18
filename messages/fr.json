@@ -718,6 +718,17 @@
             "back_to_bookings" : "Retour à mes réservations"
         }
     },
+    "reservation_update" : {
+        "heading" : "Vous modifiez {bookingNumber}",
+        "current_vehicle" : "Véhicule actuel",
+        "not_available_title" : "Indisponible pour ces dates",
+        "not_available_dates" : "Indisponible du {pickUpDate} au {returnDate}",
+        "modify_booking" : "Modifier la réservation",
+        "modify_failed" : "Impossible de modifier votre réservation. Veuillez réessayer.",
+        "modal_title" : "Réservation modifiée",
+        "modal_description" : "Votre réservation a été modifiée. Vous devrez régler le solde restant, ou tout ajustement de solde sera effectué au moment de la prise en charge.",
+        "back_to_booking" : "Retour à ma réservation"
+    },
     "online_check_in_page": {
         "title": "Enregistrement en ligne pour la réservation — Rental Cars Sri Lanka",
         "description": "Téléchargez vos documents pour réduire le temps d'attente à la prise en charge",

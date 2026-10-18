@@ -1,0 +1,1057 @@
+'use client';
+
+import { useRouter, useSearchParams } from 'next/navigation';
+import { useState, useEffect, useMemo, useRef } from 'react';
+import { useTranslations } from 'next-intl';
+import { X } from 'lucide-react';
+
+import FiltersCard from '../Reservation/FiltersCard';
+import VehiclesCategory from '../Reservation/VehiclesCategory';
+import PlansSection from '../Reservation/PlansSection';
+import ExtrasSection from '../Reservation/ExtrasSection';
+import ModificationEngine from './ModificationForm';
+import StepsWidget from './StepsWidget';
+import VehiclesList from './VehiclesList';
+import SummaryCard from './SummaryCard';
+import LoadingOverlay from '@/components/common/LoadingOverlay';
+
+import { CAR_CATEGORY_SIPP_CODES } from '../Reservation/constants';
+import type { FleetLocation } from '@/lib/hq-api/location-fetcher';
+import type {
+  ExtrasCharge,
+  Filters,
+  RentalPackage,
+  SelectedPlanPricing,
+  SummaryExtraRow,
+  SummaryTaxRow,
+  TaxDetail,
+  UpdateStep,
+  UpdateVehicle,
+} from './types';
+
+/* -------------------------------------------------------------------------- */
+
+const initialFilters: Filters = {
+  transmission: [],
+  fuelType: [],
+  luggage: null,
+  carCategory: [],
+  minPricePerDay: null,
+  maxPricePerDay: null,
+  minSeats: null,
+  maxSeats: null,
+  distanceLimit: 'all',
+  minDistanceLimit: null,
+  maxDistanceLimit: null,
+  airConditioning: false,
+};
+
+// HQ additional-charge category for rental plans (Standard / Plus /
+// Premium) — the charge label doubles as the plan key.
+const RENTAL_PACKAGE_CATEGORY_ID = 5;
+
+type ReservationUpdateFlowProps = {
+  bookingId: string;
+};
+
+export default function ReservationUpdateFlow({ bookingId }: ReservationUpdateFlowProps) {
+  const t = useTranslations('');
+
+  const router = useRouter();
+  const searchParams = useSearchParams();
+
+  /* ------------------------- Step navigation state ------------------------ */
+
+  const [step, setStep] = useState<UpdateStep>('date-selection');
+
+  /* --------------------------- Booking (source) --------------------------- */
+
+  const [loadingBooking, setLoadingBooking] = useState(true);
+  const [bookingNumber, setBookingNumber] = useState<string | null>(null);
+  const [currentVehicleClassId, setCurrentVehicleClassId] = useState<
+    number | null
+  >(null);
+
+  // The booking's original rental dates — the current vehicle stays
+  // selectable when the selected dates still match these.
+  const [bookedPickUpDate, setBookedPickUpDate] = useState('');
+  const [bookedReturnDate, setBookedReturnDate] = useState('');
+
+  // Current selections on the booking — used once to prefill the extras
+  // step the first time it loads.
+  const currentPlanIdRef = useRef<number | null>(null);
+  const currentExtrasRef = useRef<Record<number, number>>({});
+  const extrasPrefillApplied = useRef(false);
+
+  /* --------------- Reservation criteria (booking or URL query) ------------ */
+
+  const [pickUpLocation, setPickUpLocation] = useState('');
+  const [dropOffLocation, setDropOffLocation] = useState('');
+  const [pickUpDate, setPickUpDate] = useState('');
+  const [dropOffDate, setDropOffDate] = useState('');
+  const [pickUpTime, setPickUpTime] = useState('');
+  const [dropOffTime, setDropOffTime] = useState('');
+  const [driverAge, setDriverAge] = useState('21');
+
+  // All fleet locations (fetched once) so location ids can be shown as names
+  const [locations, setLocations] = useState<FleetLocation[]>([]);
+
+  // When "same return location" is checked, the form omits drop_off_location
+  // from the URL — fall back to the pickup location so the API always gets one.
+  const sameReturnLocation =
+    searchParams.get('same_return_location') === 'true';
+  const effectiveDropOffLocation = sameReturnLocation
+    ? pickUpLocation
+    : dropOffLocation;
+
+  // The current vehicle's OTA "unavailability" is just the user's own
+  // booking holding the unit — so it stays selectable as long as the
+  // rental dates are unchanged.
+  const allowCurrentVehicle =
+    Boolean(bookedPickUpDate) &&
+    pickUpDate === bookedPickUpDate &&
+    dropOffDate === bookedReturnDate;
+
+  /* ------------------- Fetch fleet locations (once, on mount) ------------- */
+
+  useEffect(() => {
+    async function fetchLocations() {
+      try {
+        const response = await fetch('/api/locations');
+        const data = await response.json();
+
+        if (!response.ok) {
+          throw new Error(data.error || 'Locations API failed');
+        }
+
+        setLocations(data.locations ?? []);
+      } catch (error) {
+        console.error(error);
+      }
+    }
+
+    fetchLocations();
+  }, []);
+
+  /* ---------------- Load the booking and prefill its criteria ------------ */
+
+  useEffect(() => {
+    let cancelled = false;
+
+    async function loadBooking() {
+      try {
+        const response = await fetch(`/api/bookings/${bookingId}`);
+        const data = await response.json();
+
+        if (cancelled) return;
+
+        if (!response.ok) {
+          throw new Error(data.error || 'Booking API failed');
+        }
+
+        const booking = data.booking;
+        const cart = data.cart;
+
+        setBookingNumber(booking?.bookingNumber ?? null);
+        setCurrentVehicleClassId(
+          cart?.vehicleClassId != null ? Number(cart.vehicleClassId) : null
+        );
+        setBookedPickUpDate(String(cart?.pickUpDate ?? ''));
+        setBookedReturnDate(String(cart?.returnDate ?? ''));
+
+        // Current plan (category 5) and the rest of the booked charges.
+        const charges: { id: number; quantity: number; categoryId: number | null }[] =
+          booking?.additionalCharges ?? [];
+
+        const currentPlan = charges.find(
+          (charge) => charge.categoryId === RENTAL_PACKAGE_CATEGORY_ID
+        );
+
+        currentPlanIdRef.current = currentPlan ? currentPlan.id : null;
+
+        const currentExtras: Record<number, number> = {};
+
+        for (const charge of charges) {
+          if (charge.categoryId !== RENTAL_PACKAGE_CATEGORY_ID) {
+            currentExtras[charge.id] = charge.quantity;
+          }
+        }
+
+        currentExtrasRef.current = currentExtras;
+
+        // Prefill the dates step with the booked values.
+        setPickUpLocation(String(cart?.pickUpLocation ?? ''));
+        setDropOffLocation(String(cart?.returnLocation ?? ''));
+        setPickUpDate(String(cart?.pickUpDate ?? ''));
+        setDropOffDate(String(cart?.returnDate ?? ''));
+        setPickUpTime(toHoursAndMinutes(String(cart?.pickUpTime ?? '')));
+        setDropOffTime(toHoursAndMinutes(String(cart?.returnTime ?? '')));
+      } catch (error) {
+        console.error('Could not load the booking:', error);
+      } finally {
+        if (!cancelled) setLoadingBooking(false);
+      }
+    }
+
+    loadBooking();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [bookingId]);
+
+  /* --- Apply criteria from the URL when the dates form re-submits --------- */
+
+  const hasUrlCriteria = Boolean(
+    searchParams.get('pick_up_location') &&
+      (searchParams.get('same_return_location') === 'true'
+        ? searchParams.get('pick_up_location')
+        : searchParams.get('drop_off_location')) &&
+      searchParams.get('pick_up_time') &&
+      searchParams.get('drop_off_time')
+  );
+
+  // Only criteria params reset the flow — other params must not.
+  const criteriaSignature = [
+    searchParams.get('pick_up_location') ?? '',
+    searchParams.get('drop_off_location') ?? '',
+    searchParams.get('same_return_location') ?? '',
+    searchParams.get('pick_up_date') ?? '',
+    searchParams.get('drop_off_date') ?? '',
+    searchParams.get('pick_up_time') ?? '',
+    searchParams.get('drop_off_time') ?? '',
+    searchParams.get('driver_age') ?? '',
+  ].join('|');
+
+  useEffect(() => {
+    if (!hasUrlCriteria) return;
+
+    setPickUpLocation(searchParams.get('pick_up_location') ?? '');
+    setDropOffLocation(searchParams.get('drop_off_location') ?? '');
+    setPickUpDate(searchParams.get('pick_up_date') ?? '');
+    setDropOffDate(searchParams.get('drop_off_date') ?? '');
+    setPickUpTime(searchParams.get('pick_up_time') ?? '');
+    setDropOffTime(searchParams.get('drop_off_time') ?? '');
+    setDriverAge(searchParams.get('driver_age') ?? '21');
+
+    // New criteria invalidate everything chosen downstream
+    setSelectedVehicle(null);
+    setSelectedPackageId(null);
+    setSelectedPlanPricing(null);
+    setSelectedExtras({});
+    setStep('select-vehicle');
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [criteriaSignature]);
+
+  /* ----------------------- Vehicle selection & filters -------------------- */
+
+  const [selectedVehicle, setSelectedVehicle] =
+    useState<UpdateVehicle | null>(null);
+  const [filters, setFilters] = useState<Filters>(initialFilters);
+
+  const [vehicles, setVehicles] = useState<UpdateVehicle[]>([]);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState('');
+
+  /* --------------------- Plans & extras (extras step) --------------------- */
+
+  const [rentalPackages, setRentalPackages] = useState<RentalPackage[]>([]);
+  const [additionalCharges, setAdditionalCharges] = useState<ExtrasCharge[]>(
+    []
+  );
+  const [taxDetails, setTaxDetails] = useState<TaxDetail[]>([]);
+  const [packagesLoading, setPackagesLoading] = useState(false);
+  const [packagesError, setPackagesError] = useState('');
+  const [selectedPackageId, setSelectedPackageId] = useState<number | null>(
+    null
+  );
+  const [selectedPlanPricing, setSelectedPlanPricing] =
+    useState<SelectedPlanPricing | null>(null);
+
+  // Addons (baby seat, GPS, ...): chargeId -> quantity. 0/absent = not selected
+  const [selectedExtras, setSelectedExtras] = useState<Record<number, number>>(
+    {}
+  );
+
+  /* ----------------------------- Modification ----------------------------- */
+
+  const [modificationSubmitting, setModificationSubmitting] =
+    useState(false);
+  const [modificationError, setModificationError] = useState('');
+  const [modificationSuccess, setModificationSuccess] = useState(false);
+
+  /* ------- Fetch the vehicle list whenever the select-vehicle step shows -- */
+
+  useEffect(() => {
+    async function fetchVehicles() {
+      try {
+        setLoading(true);
+        setError('');
+
+        const response = await fetch('/api/booking/modification/vehicles', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            pick_up_date: pickUpDate,
+            drop_off_date: dropOffDate,
+            pick_up_time: toHoursAndMinutes(pickUpTime),
+            drop_off_time: toHoursAndMinutes(dropOffTime),
+            pick_up_location: pickUpLocation,
+            drop_off_location: effectiveDropOffLocation,
+          }),
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+          throw new Error(
+            data.error || `Vehicles API returned ${response.status}`
+          );
+        }
+
+        setVehicles(data.vehicles ?? []);
+      } catch (fetchError) {
+        console.error(fetchError);
+        setError('Could not load vehicles');
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    if (
+      step === 'select-vehicle' &&
+      pickUpLocation &&
+      effectiveDropOffLocation &&
+      pickUpDate &&
+      dropOffDate &&
+      pickUpTime &&
+      dropOffTime
+    ) {
+      fetchVehicles();
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [
+    step,
+    pickUpLocation,
+    effectiveDropOffLocation,
+    pickUpDate,
+    dropOffDate,
+    pickUpTime,
+    dropOffTime,
+  ]);
+
+  /* ------- Fetch plans & charges when the extras step becomes active ------ */
+
+  useEffect(() => {
+    if (step !== 'extras' || !selectedVehicle) return;
+
+    async function fetchPackagesAndExtras() {
+      try {
+        setPackagesLoading(true);
+        setPackagesError('');
+
+        const [packagesResponse, extrasResponse] = await Promise.all([
+          fetch('/api/packages'),
+          fetch('/api/extras', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+              pick_up_date: pickUpDate,
+              drop_off_date: dropOffDate,
+              pick_up_time: toHoursAndMinutes(pickUpTime),
+              drop_off_time: toHoursAndMinutes(dropOffTime),
+              pick_up_location: pickUpLocation,
+              drop_off_location: effectiveDropOffLocation,
+              vehicle_class_id: selectedVehicle!.id,
+            }),
+          }),
+        ]);
+
+        const packagesData = await packagesResponse.json();
+        const extrasData = await extrasResponse.json();
+
+        if (!packagesResponse.ok) {
+          throw new Error(packagesData.error || 'Packages API failed');
+        }
+
+        if (!extrasResponse.ok) {
+          throw new Error(extrasData.error || 'Extras API failed');
+        }
+
+        const charges: ExtrasCharge[] =
+          extrasData.additionalChargesDetails ?? [];
+
+        setRentalPackages(packagesData.packages ?? []);
+        setAdditionalCharges(charges);
+        setTaxDetails(extrasData.taxesDetails ?? []);
+
+        // Plan charge ids are managed by the plans section.
+        const planChargeIds = new Set(
+          (packagesData.packages ?? []).map(
+            (pkg: { packageId: number }) => pkg.packageId
+          )
+        );
+
+        // Prefill the extras the booking already has on the first extras
+        // load. The decision is made OUTSIDE the state updater so the
+        // updater stays pure — React may invoke it more than once, and a
+        // flag flipped inside it would skip the prefill on the second
+        // invocation.
+        const shouldPrefillExtras = !extrasPrefillApplied.current;
+        extrasPrefillApplied.current = true;
+
+        setSelectedExtras((currentExtras) => {
+          // Base: the booked extras on the first load, the current
+          // selection on every later load.
+          let nextExtras = shouldPrefillExtras
+            ? { ...currentExtrasRef.current }
+            : currentExtras;
+
+          // Mandatory addons are always selected and can't be removed.
+          for (const charge of charges) {
+            if (
+              charge.mandatory &&
+              !planChargeIds.has(charge.id) &&
+              !nextExtras[charge.id]
+            ) {
+              if (nextExtras === currentExtras) {
+                nextExtras = { ...currentExtras };
+              }
+
+              nextExtras[charge.id] = 1;
+            }
+          }
+
+          return nextExtras;
+        });
+
+        // Keep the booked plan when it still exists; otherwise take the
+        // plan HQ marks as selected. Never override the user's own pick.
+        setSelectedPackageId((currentPackageId) => {
+          if (currentPackageId !== null) return currentPackageId;
+
+          const bookedPlanId = currentPlanIdRef.current;
+
+          if (
+            bookedPlanId !== null &&
+            charges.some((charge) => charge.id === bookedPlanId)
+          ) {
+            return bookedPlanId;
+          }
+
+          const preSelected = charges.find((charge) => charge.selected);
+          return preSelected ? preSelected.id : null;
+        });
+      } catch (fetchError) {
+        console.error(fetchError);
+        setPackagesError('Could not load plans');
+      } finally {
+        setPackagesLoading(false);
+      }
+    }
+
+    fetchPackagesAndExtras();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [
+    step,
+    selectedVehicle,
+    pickUpLocation,
+    effectiveDropOffLocation,
+    pickUpDate,
+    dropOffDate,
+    pickUpTime,
+    dropOffTime,
+  ]);
+
+  /* -- Keep the selected plan's pricing snapshot in sync with the charges -- */
+
+  useEffect(() => {
+    const selectedCharge =
+      additionalCharges.find((charge) => charge.id === selectedPackageId) ??
+      null;
+
+    const selectedPackage =
+      rentalPackages.find((pkg) => pkg.packageId === selectedPackageId) ?? null;
+
+    setSelectedPlanPricing(
+      selectedCharge
+        ? {
+            packageKey: selectedPackage?.packageKey ?? null,
+            totalPrice: selectedCharge.totalPrice,
+            basePrice: selectedCharge.basePrice,
+          }
+        : null
+    );
+  }, [selectedPackageId, additionalCharges, rentalPackages]);
+
+  /* ----------------- Client-side filtering of the vehicles ---------------- */
+
+  const filteredVehicles = useMemo(() => {
+    return vehicles.filter((vehicle) => {
+      const matchesTransmission =
+        filters.transmission.length === 0 ||
+        filters.transmission.includes(vehicle.transmission);
+
+      const matchesFuelType =
+        filters.fuelType.length === 0 ||
+        filters.fuelType.includes(vehicle.fuelType);
+
+      const matchesCarCategory =
+        filters.carCategory.length === 0 ||
+        filters.carCategory.some((category) =>
+          CAR_CATEGORY_SIPP_CODES[category].includes(vehicle.sippCode)
+        );
+
+      const matchesAirConditioning =
+        !filters.airConditioning || vehicle.airConditioning;
+
+      const matchesLuggage =
+        filters.luggage === null || vehicle.luggageCapacity >= filters.luggage;
+
+      const matchesMinPrice =
+        filters.minPricePerDay === null ||
+        vehicle.baseDailyPrice >= filters.minPricePerDay;
+
+      const matchesMaxPrice =
+        filters.maxPricePerDay === null ||
+        vehicle.baseDailyPrice <= filters.maxPricePerDay;
+
+      const matchesMinSeats =
+        filters.minSeats === null || vehicle.seats >= filters.minSeats;
+
+      const matchesMaxSeats =
+        filters.maxSeats === null || vehicle.seats <= filters.maxSeats;
+
+      const distanceFilterActive =
+        filters.distanceLimit === 'per_day' ||
+        filters.distanceLimit === 'per_week' ||
+        filters.distanceLimit === 'per_month';
+
+      const distancePeriodMultiplier =
+        filters.distanceLimit === 'per_week'
+          ? 7
+          : filters.distanceLimit === 'per_month'
+            ? 30
+            : 1;
+
+      const vehicleDistanceLimit =
+        vehicle.dailyDistanceLimit * distancePeriodMultiplier;
+
+      const matchesMinDistance =
+        !distanceFilterActive ||
+        filters.minDistanceLimit === null ||
+        vehicleDistanceLimit >= filters.minDistanceLimit;
+
+      const matchesMaxDistance =
+        !distanceFilterActive ||
+        filters.maxDistanceLimit === null ||
+        vehicleDistanceLimit <= filters.maxDistanceLimit;
+
+      return (
+        matchesTransmission &&
+        matchesFuelType &&
+        matchesCarCategory &&
+        matchesAirConditioning &&
+        matchesLuggage &&
+        matchesMinPrice &&
+        matchesMaxPrice &&
+        matchesMinSeats &&
+        matchesMaxSeats &&
+        matchesMinDistance &&
+        matchesMaxDistance
+      );
+    });
+  }, [vehicles, filters]);
+
+  /* -------------------------------- Helpers ------------------------------- */
+
+  // "14:01:00" -> "14:01" (API expects HH:mm)
+  function toHoursAndMinutes(time: string) {
+    return time.split(':').slice(0, 2).join(':');
+  }
+
+  // Adds/removes a value in a multi-value filter (transmission, fuel, category)
+  function toggleFilter(
+    key: 'transmission' | 'fuelType' | 'carCategory',
+    value: string
+  ) {
+    setFilters((currentFilters) => {
+      const selectedValues = currentFilters[key] as string[];
+
+      const alreadySelected = selectedValues.includes(value);
+
+      return {
+        ...currentFilters,
+        [key]: alreadySelected
+          ? selectedValues.filter((item) => item !== value)
+          : [...selectedValues, value],
+      };
+    });
+  }
+
+  function updateFilter<K extends keyof Filters>(key: K, value: Filters[K]) {
+    setFilters((currentFilters) => ({
+      ...currentFilters,
+      [key]: value,
+    }));
+  }
+
+  function resetFilters() {
+    setFilters(initialFilters);
+  }
+
+  // Stores the picked vehicle and advances to the plans & extras step
+  function handleSelectVehicle(vehicle: UpdateVehicle) {
+    setSelectedVehicle(vehicle);
+    setStep('extras');
+  }
+
+  // Steps widget: navigates back to an earlier step (selections are kept)
+  function handleNavigateToStep(nextStep: UpdateStep) {
+    setStep(nextStep);
+  }
+
+  // Summary card: submit the modification to HQ
+  async function handleModifyBooking() {
+    if (!selectedVehicle || modificationSubmitting) return;
+
+    setModificationError('');
+    setModificationSubmitting(true);
+
+    try {
+      const response = await fetch(
+        `/api/booking/modification/${bookingId}`,
+        {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            pick_up_date: pickUpDate,
+            pick_up_time: toHoursAndMinutes(pickUpTime),
+            return_date: dropOffDate,
+            return_time: toHoursAndMinutes(dropOffTime),
+            pick_up_location: pickUpLocation,
+            drop_off_location: effectiveDropOffLocation,
+            vehicle_class_id: selectedVehicle.id,
+            plan_id: selectedPackageId,
+            additional_charges: Object.entries(selectedExtras).map(
+              ([chargeId, quantity]) => ({
+                id: Number(chargeId),
+                quantity,
+              })
+            ),
+          }),
+        }
+      );
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.error || 'Booking modification failed');
+      }
+
+      setModificationSuccess(true);
+    } catch (modifyError) {
+      console.error('Modify booking failed:', modifyError);
+      setModificationError(t('reservation_update.modify_failed'));
+    } finally {
+      setModificationSubmitting(false);
+    }
+  }
+
+  /* ------------------------- Rental duration (days) ----------------------- */
+
+  const rentalDays = useMemo(() => {
+    if (!pickUpDate || !dropOffDate) return 0;
+
+    const msPerDay = 24 * 60 * 60 * 1000;
+    const diff = new Date(dropOffDate).getTime() - new Date(pickUpDate).getTime();
+
+    return Math.max(1, Math.round(diff / msPerDay));
+  }, [pickUpDate, dropOffDate]);
+
+  /* ------- Addons: whitelisted charges without a package (plan) record ---- */
+
+  const addonCharges = useMemo(() => {
+    const packageIds = new Set(rentalPackages.map((pkg) => pkg.packageId));
+
+    return additionalCharges.filter((charge) => !packageIds.has(charge.id));
+  }, [additionalCharges, rentalPackages]);
+
+  // Toggling a card selects it with quantity 1; quantity 0 deselects it.
+  // Mandatory addons stay selected.
+  function handleToggleExtra(chargeId: number) {
+    const charge = additionalCharges.find((item) => item.id === chargeId);
+
+    if (charge?.mandatory && selectedExtras[chargeId]) return;
+
+    setSelectedExtras((currentExtras) => {
+      const nextExtras = { ...currentExtras };
+
+      if (nextExtras[chargeId]) {
+        delete nextExtras[chargeId];
+      } else {
+        nextExtras[chargeId] = 1;
+      }
+
+      return nextExtras;
+    });
+  }
+
+  function handleExtraQuantityChange(chargeId: number, quantity: number) {
+    const charge = additionalCharges.find((item) => item.id === chargeId);
+
+    // Mandatory addons can't drop below one
+    if (charge?.mandatory && quantity < 1) return;
+
+    setSelectedExtras((currentExtras) => {
+      const nextExtras = { ...currentExtras };
+
+      if (quantity <= 0) {
+        delete nextExtras[chargeId];
+      } else {
+        nextExtras[chargeId] = quantity;
+      }
+
+      return nextExtras;
+    });
+  }
+
+  /* ---------------------- Summary card derived totals --------------------- */
+
+  // Subtotal: vehicle (excl. taxes) + selected plan (excl. taxes)
+  const summaryVehicleSubtotal = selectedVehicle?.totalPriceWithoutTaxes ?? 0;
+  const summaryPlanSubtotal = selectedPlanPricing
+    ? parseFloat(selectedPlanPricing.totalPrice.withoutTaxes.amount)
+    : 0;
+  const summaryExtrasSubtotal = Object.entries(selectedExtras).reduce(
+    (sum, [chargeId, quantity]) => {
+      const charge = additionalCharges.find(
+        (item) => item.id === Number(chargeId)
+      );
+
+      if (!charge) return sum;
+
+      return (
+        sum + quantity * parseFloat(charge.totalPrice.withoutTaxes.amount)
+      );
+    },
+    0
+  );
+
+  const summarySubtotal =
+    summaryVehicleSubtotal + summaryPlanSubtotal + summaryExtrasSubtotal;
+
+  // Tax = (incl. taxes − excl. taxes) of vehicle + selected plan, so the row
+  // always reconciles with the prices shown. The label comes from the API.
+  const summaryVehicleTax = selectedVehicle
+    ? selectedVehicle.totalPrice - selectedVehicle.totalPriceWithoutTaxes
+    : 0;
+  const summaryPlanTax = selectedPlanPricing
+    ? parseFloat(selectedPlanPricing.totalPrice.withTaxes.amount) -
+      parseFloat(selectedPlanPricing.totalPrice.withoutTaxes.amount)
+    : 0;
+  const summaryExtrasTax = Object.entries(selectedExtras).reduce(
+    (sum, [chargeId, quantity]) => {
+      const charge = additionalCharges.find(
+        (item) => item.id === Number(chargeId)
+      );
+
+      if (!charge) return sum;
+
+      return (
+        sum +
+        quantity *
+          (parseFloat(charge.totalPrice.withTaxes.amount) -
+            parseFloat(charge.totalPrice.withoutTaxes.amount))
+      );
+    },
+    0
+  );
+
+  const summaryTaxTotal = summaryVehicleTax + summaryPlanTax + summaryExtrasTax;
+
+  const summaryTaxes: SummaryTaxRow[] =
+    summaryTaxTotal > 0
+      ? [
+          {
+            name:
+              taxDetails.map((tax) => tax.name).join(' + ') || 'Taxes',
+            currency: taxDetails[0]?.totalAmount.currency ?? 'usd',
+            amount: summaryTaxTotal,
+          },
+        ]
+      : [];
+
+  const summaryTotalPrice = summarySubtotal + summaryTaxTotal;
+
+  // Selected addons as summary rows ("2x Baby Seat — USD 200.00")
+  const summaryExtras: SummaryExtraRow[] = Object.entries(selectedExtras).flatMap(
+    ([chargeId, quantity]) => {
+      const charge = additionalCharges.find(
+        (item) => item.id === Number(chargeId)
+      );
+
+      if (!charge) return [];
+
+      return [
+        {
+          id: charge.id,
+          label: charge.label,
+          quantity,
+          currency: charge.totalPrice.withoutTaxes.currency,
+          amount: quantity * parseFloat(charge.totalPrice.withoutTaxes.amount),
+        },
+      ];
+    }
+  );
+
+  /* --------------------- Steps widget derived values ---------------------- */
+
+  const pickUpLocationDetails =
+    locations.find((location) => location.id === pickUpLocation) ?? null;
+  const dropOffLocationDetails =
+    locations.find((location) => location.id === effectiveDropOffLocation) ??
+    null;
+
+  // "2026-10-15 14:01" style labels for the location & dates card
+  const pickUpDateTime =
+    pickUpDate && pickUpTime
+      ? `${pickUpDate} ${toHoursAndMinutes(pickUpTime)}`
+      : '';
+  const dropOffDateTime =
+    dropOffDate && dropOffTime
+      ? `${dropOffDate} ${toHoursAndMinutes(dropOffTime)}`
+      : '';
+
+  const selectedExtrasQuantity = Object.values(selectedExtras).reduce(
+    (sum, quantity) => sum + quantity,
+    0
+  );
+
+  // Incl.-taxes figures so the widget cards visibly sum to the total
+  const vehicleTotalInclTaxes = selectedVehicle?.totalPrice ?? null;
+
+  const planTotalInclTaxes = selectedPlanPricing
+    ? parseFloat(selectedPlanPricing.totalPrice.withTaxes.amount)
+    : null;
+
+  const extrasTotalInclTaxes = Object.entries(selectedExtras).reduce(
+    (sum, [chargeId, quantity]) => {
+      const charge = additionalCharges.find(
+        (item) => item.id === Number(chargeId)
+      );
+
+      if (!charge) return sum;
+
+      return sum + quantity * parseFloat(charge.totalPrice.withTaxes.amount);
+    },
+    0
+  );
+
+  /* --------------------- Success modal lifecycle -------------------------- */
+
+  useEffect(() => {
+    if (!modificationSuccess) return;
+
+    function handleEscape(event: KeyboardEvent) {
+      if (event.key === 'Escape') setModificationSuccess(false);
+    }
+
+    document.addEventListener('keydown', handleEscape);
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    return () => {
+      document.removeEventListener('keydown', handleEscape);
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [modificationSuccess]);
+
+  /* --------------------------------- Render ------------------------------- */
+
+  return (
+    <div className="section relative">
+      <div className="content-wrapper relative z-10 flex flex-col items-center justify-center gap-[1.5652rem] !pt-[5rem]">
+        {/* Modification heading */}
+        <div className="w-full flex flex-col gap-[0.3125rem]">
+          <h3>
+            {t('reservation_update.heading', {
+              bookingNumber: bookingNumber ?? '',
+            })}
+          </h3>
+        </div>
+
+        <div className="w-full relative flex">
+          <StepsWidget
+            currentStep={step}
+            pickUpLocationName={pickUpLocationDetails?.name ?? null}
+            dropOffLocationName={dropOffLocationDetails?.name ?? null}
+            pickUpDateTime={pickUpDateTime}
+            dropOffDateTime={dropOffDateTime}
+            vehicleName={selectedVehicle?.name ?? null}
+            vehicleTotalPrice={vehicleTotalInclTaxes}
+            selectedPackageKey={selectedPlanPricing?.packageKey ?? null}
+            planTotalPrice={planTotalInclTaxes}
+            extrasQuantity={selectedExtrasQuantity}
+            extrasTotalPrice={extrasTotalInclTaxes}
+            grandTotalPrice={summaryTotalPrice}
+            onNavigate={handleNavigateToStep}
+          />
+        </div>
+
+        {/* ----------------- STEP: rental location and dates ----------------- */}
+        {/* Rendered only after the booking has loaded so the form mounts
+            with the booked values as initial state. */}
+        {step == 'date-selection' && !loadingBooking && (
+          <div className="w-full flex justify-center">
+            <ModificationEngine
+              bookingId={bookingId}
+              locations={locations}
+              initialValues={{
+                pickupLocation: pickUpLocation,
+                dropoffLocation: dropOffLocation,
+                sameReturnLocation:
+                  dropOffLocation === '' ||
+                  dropOffLocation === pickUpLocation,
+                pickupDate: pickUpDate,
+                dropoffDate: dropOffDate,
+                pickupTime: toHoursAndMinutes(pickUpTime),
+                dropoffTime: toHoursAndMinutes(dropOffTime),
+                age: driverAge || undefined,
+                country:
+                  searchParams.get('driver_live_in_country') || undefined,
+              }}
+            />
+          </div>
+        )}
+
+        {/* ---------------------- STEP: select a vehicle --------------------- */}
+        {step == 'select-vehicle' && (
+          <div className="grid grid-cols-4 relative gap-[0.625rem] w-full">
+            <div className="relative col-span-1">
+              <FiltersCard
+                filters={filters}
+                onToggleFilter={toggleFilter}
+                onUpdateFilter={updateFilter}
+                onReset={resetFilters}
+              />
+            </div>
+
+            <div className="relative col-span-3 w-full px-[1.5625rem]">
+              <VehiclesCategory
+                filters={filters}
+                onToggleFilter={toggleFilter}
+                onUpdateFilter={updateFilter}
+                onReset={resetFilters}
+              />
+              <VehiclesList
+                vehicles={filteredVehicles}
+                loading={loading}
+                error={error}
+                onSelectVehicle={handleSelectVehicle}
+                driverAge={Number(driverAge)}
+                currentVehicleClassId={currentVehicleClassId}
+                allowCurrentVehicle={allowCurrentVehicle}
+                pickUpDate={pickUpDate}
+                returnDate={dropOffDate}
+              />
+            </div>
+          </div>
+        )}
+
+        {/* --------------------- STEP: plans & extras ------------------------ */}
+        {step == 'extras' && (
+          <div className="grid grid-cols-6 relative gap-[1.5625rem] w-full min-h-[100px]">
+            <div className="col-span-4 w-full flex flex-col gap-[1.5625rem]">
+              <div className="w-full flex flex-col gap-[0.625rem]">
+                <h3>{t('reservation_page.plans_and_extras.title')}</h3>
+                <p>{t('reservation_page.plans_and_extras.description')}</p>
+              </div>
+
+              <div className="w-full flex flex-col gap-[0.625rem]">
+                <h5>{t('reservation_page.plans_and_extras.plans')}</h5>
+
+                <PlansSection
+                  packages={rentalPackages}
+                  additionalCharges={additionalCharges}
+                  loading={packagesLoading}
+                  error={packagesError}
+                  selectedPackageId={selectedPackageId}
+                  securityDeposits={selectedVehicle?.security_deposits}
+                  onSelectPackage={setSelectedPackageId}
+                />
+              </div>
+
+              {!packagesLoading && !packagesError && addonCharges.length > 0 && (
+                <div className="w-full flex flex-col gap-[0.625rem]">
+                  <h5>{t('reservation_page.plans_and_extras.extras')}</h5>
+
+                  <ExtrasSection
+                    addons={addonCharges}
+                    selectedExtras={selectedExtras}
+                    onToggleExtra={handleToggleExtra}
+                    onQuantityChange={handleExtraQuantityChange}
+                  />
+                </div>
+              )}
+            </div>
+
+            <SummaryCard
+              vehicle={selectedVehicle}
+              planPricing={selectedPlanPricing}
+              taxes={summaryTaxes}
+              totalPrice={summaryTotalPrice}
+              rentalDays={rentalDays}
+              extras={summaryExtras}
+              onContinue={handleModifyBooking}
+              submitting={modificationSubmitting}
+              error={modificationError}
+            />
+          </div>
+        )}
+
+        {/* Full-screen "Please Wait" overlay while the booking loads */}
+        <LoadingOverlay show={loadingBooking} />
+      </div>
+
+      {/* ------------------- Success modal: booking modified ------------------ */}
+      {modificationSuccess && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-[1.25rem]">
+          <div className="relative w-full max-w-[28rem] rounded-[0.625rem] bg-white p-[2.1875rem]">
+            <button
+              type="button"
+              onClick={() => setModificationSuccess(false)}
+              aria-label="Close"
+              className="absolute right-[1.25rem] top-[1.25rem] text-[#666] transition-colors hover:text-black"
+            >
+              <X size={20} strokeWidth={2} />
+            </button>
+
+            <div className="flex flex-col items-center gap-[0.9375rem] text-center">
+              <h4>{t('reservation_update.modal_title')}</h4>
+              <p className="max-w-[21rem]">
+                {t('reservation_update.modal_description')}
+              </p>
+              <button
+                type="button"
+                onClick={() =>
+                  router.push(`/account/booking/${bookingId}`)
+                }
+                className="min-h-[2.8125rem] w-fit whitespace-nowrap rounded-[0.625rem] border border-[#601B59] bg-[#601B59] px-[1.875rem] text-[1rem] font-medium text-white transition-colors duration-300 hover:bg-white hover:text-black"
+              >
+                {t('reservation_update.back_to_booking')}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}

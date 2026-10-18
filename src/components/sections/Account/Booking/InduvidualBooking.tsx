@@ -7,6 +7,7 @@ import type { Profile } from '@/components/sections/Account/types';
 import type { ApiBookingResponse } from "./types";
 import LoadingOverlay from '@/components/common/LoadingOverlay';
 import Button from '@/components/common/Button';
+import { isModificationBlocked } from '@/lib/booking/cutoff';
 import WelcomeCard from "../WelcomeCard";
 import ProfileNavCard from "../ProfileNavCard";
 import SecurityNavCard from "../SecurityNavCard";
@@ -217,6 +218,15 @@ export default function InduvidualBooking({ bookingId }: BookingClientViewProps)
     const canCancel =
         bookingData?.platform === "rcsl_web" &&
         bookingData?.status === "open";
+
+    // Modifications are available for the same set of bookings, but
+    // close 48 hours before the pickup.
+    const canModify =
+        canCancel &&
+        !isModificationBlocked(
+            bookingData?.pickUpDate ?? '',
+            bookingData?.pickUpTime ?? ''
+        );
 
     // Online check-in stays available until it has been approved —
     // including when no check-in has been started yet (null) — but never
@@ -526,6 +536,17 @@ export default function InduvidualBooking({ bookingId }: BookingClientViewProps)
                                     className="!w-full"
                                 >
                                     {t('induvidual_booking_page.online_checkin')}
+                                </Button>
+                            )}
+
+                            {canModify && (
+                                <Button
+                                    variant="secondary"
+                                    type="button"
+                                    onClick={() => router.push(`/account/booking/${bookingId}/modify`)}
+                                    className="!w-full"
+                                >
+                                    {t('induvidual_booking_page.modify_booking')}
                                 </Button>
                             )}
 

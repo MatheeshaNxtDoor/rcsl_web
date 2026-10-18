@@ -1,0 +1,198 @@
+import { useTranslations } from 'next-intl';
+
+import { formatPrice } from '@/lib/format-price';
+import type { UpdateStep } from './types';
+
+type StepsWidgetProps = {
+  currentStep: UpdateStep;
+  pickUpLocationName: string | null;
+  dropOffLocationName: string | null;
+  pickUpDateTime: string;
+  dropOffDateTime: string;
+  vehicleName: string | null;
+  vehicleTotalPrice: number | null;
+  selectedPackageKey: string | null;
+  planTotalPrice: number | null;
+  extrasQuantity: number;
+  extrasTotalPrice: number;
+  grandTotalPrice: number;
+  onNavigate: (step: UpdateStep) => void;
+};
+
+// Card number -> the flow step it navigates to
+const CARD_STEPS: Record<number, UpdateStep> = {
+  1: 'date-selection',
+  2: 'select-vehicle',
+  3: 'extras',
+};
+
+// Maps the flow's step to the widget's 1-3 card numbering
+function activeCardNumber(step: UpdateStep): number {
+  switch (step) {
+    case 'date-selection':
+      return 1;
+    case 'select-vehicle':
+      return 2;
+    case 'extras':
+      return 3;
+  }
+}
+
+function StepBadge({ number, isActive }: { number: number; isActive: boolean }) {
+  return (
+    <div
+      className={`min-h-[1.1875rem] min-w-[1.1875rem] flex items-center justify-center rounded-[0.25rem] ${
+        isActive ? 'bg-[#761B6F]' : 'bg-[#B1B1B1]'
+      }`}
+    >
+      <p className="!font-medium !text-white">{number}</p>
+    </div>
+  );
+}
+
+export default function StepsWidget({
+  currentStep,
+  pickUpLocationName,
+  dropOffLocationName,
+  pickUpDateTime,
+  dropOffDateTime,
+  vehicleName,
+  vehicleTotalPrice,
+  selectedPackageKey,
+  planTotalPrice,
+  extrasQuantity,
+  extrasTotalPrice,
+  grandTotalPrice,
+  onNavigate,
+}: StepsWidgetProps) {
+  const t = useTranslations('');
+  const activeCard = activeCardNumber(currentStep);
+
+  // A card is clickable only when it points to a PREVIOUS step
+  const isNavigable = (cardNumber: number) => cardNumber < activeCard;
+
+  const cardClassName = (cardNumber: number) =>
+    `rounded-[0.625rem] border flex flex-col justify-between gap-[1.25rem] p-[0.625rem] transition-colors ${
+      isNavigable(cardNumber)
+        ? 'cursor-pointer border-[#D9D9D9] hover:border-[#761B6F]/60'
+        : 'border-[#D9D9D9]'
+    }`;
+
+  return (
+    <div className="w-full min-h-[9.375rem] grid grid-cols-12 gap-[1.5652rem]">
+      {/* 1 — Rental Location And Dates */}
+      <div
+        onClick={() => isNavigable(1) && onNavigate(CARD_STEPS[1])}
+        className={`col-span-4 ${cardClassName(1)}`}
+      >
+        <div className="flex items-center gap-[0.625rem]">
+          <StepBadge number={1} isActive={activeCard === 1} />
+          <p className="!font-medium">
+            {t('reservation_page.reservation_widget.rental_location_and_dates.title')}
+          </p>
+        </div>
+
+        <div className="flex gap-[1.25rem]">
+          <div className="flex min-w-0 flex-1 flex-col">
+            <p className="!text-[0.8125rem] text-[#6B6B6B]">
+              {t('reservation_page.reservation_widget.rental_location_and_dates.pick_up')}
+            </p>
+            <p className="!font-medium truncate">{pickUpLocationName}</p>
+            <p className="!text-[0.8125rem] text-[#6B6B6B]">{pickUpDateTime}</p>
+          </div>
+
+          <div className="flex min-w-0 flex-1 flex-col">
+            <p className="!text-[0.8125rem] text-[#6B6B6B]">
+              {t('reservation_page.reservation_widget.rental_location_and_dates.drop_off')}
+            </p>
+            <p className="!font-medium truncate">{dropOffLocationName}</p>
+            <p className="!text-[0.8125rem] text-[#6B6B6B]">{dropOffDateTime}</p>
+          </div>
+        </div>
+      </div>
+
+      {/* 2 — Vehicle */}
+      <div
+        onClick={() => isNavigable(2) && onNavigate(CARD_STEPS[2])}
+        className={`col-span-4 ${cardClassName(2)}`}
+      >
+        <div className="flex items-center gap-[0.625rem]">
+          <StepBadge number={2} isActive={activeCard === 2} />
+          <p className="!font-medium">
+            {t('reservation_page.reservation_widget.vehicle.title')}
+          </p>
+        </div>
+
+        {vehicleName ? (
+          <div className="flex flex-col">
+            <p className="!font-medium">{vehicleName}</p>
+            {vehicleTotalPrice !== null && (
+              <p className="!text-[0.95rem] text-[#6B6B6B]">
+                USD {formatPrice(vehicleTotalPrice)}
+              </p>
+            )}
+          </div>
+        ) : (
+          <div>
+            <p>{t('reservation_page.reservation_widget.vehicle.description')}</p>
+          </div>
+        )}
+      </div>
+
+      {/* 3 — Plan and Extras (with the grand total) */}
+      <div
+        onClick={() => isNavigable(3) && onNavigate(CARD_STEPS[3])}
+        className={`col-span-4 ${cardClassName(3)}`}
+      >
+        <div className="flex items-center gap-[0.625rem]">
+          <StepBadge number={3} isActive={activeCard === 3} />
+          <p className="!font-medium">
+            {t('reservation_page.reservation_widget.insuarance_and_extras.title')}
+          </p>
+        </div>
+
+        {selectedPackageKey ? (
+          <div className="flex gap-[1.25rem]">
+            <div className="flex min-w-0 flex-1 flex-col">
+              <p className="!font-medium truncate">
+                {t(
+                  `reservation_page.plans_and_extras.plan_names.${selectedPackageKey}`
+                )}
+              </p>
+              {planTotalPrice !== null && (
+                <p className="!text-[0.95rem] text-[#6B6B6B]">
+                  USD {formatPrice(planTotalPrice)}
+                </p>
+              )}
+              <p className="!text-[0.8125rem] text-[#6B6B6B]">
+                {t('reservation_page.total_price')}
+              </p>
+              <p className="!font-medium">USD {formatPrice(grandTotalPrice)}</p>
+            </div>
+
+            {extrasQuantity > 0 && (
+              <div className="flex min-w-0 flex-1 flex-col">
+                <p className="!font-medium">
+                  {t('reservation_page.extras_count', {
+                    count: extrasQuantity,
+                  })}
+                </p>
+                <p className="!text-[0.95rem] text-[#6B6B6B]">
+                  USD {formatPrice(extrasTotalPrice)}
+                </p>
+              </div>
+            )}
+          </div>
+        ) : (
+          <div>
+            <p>
+              {t(
+                'reservation_page.reservation_widget.insuarance_and_extras.description'
+              )}
+            </p>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
