@@ -219,8 +219,13 @@ export default function InduvidualBooking({ bookingId }: BookingClientViewProps)
         bookingData?.status === "open";
 
     // Online check-in stays available until it has been approved —
-    // including when no check-in has been started yet (null).
-    const showCheckIn = bookingData?.checkInStatus !== "approved";
+    // including when no check-in has been started yet (null) — but never
+    // for cancelled bookings.
+    const isCancelled =
+        bookingData?.status?.toLowerCase().startsWith("cancel") ?? false;
+
+    const showCheckIn =
+        bookingData?.checkInStatus !== "approved" && !isCancelled;
 
     // The confirmation button unlocks only when the typed reference
     // matches the booking number exactly.
