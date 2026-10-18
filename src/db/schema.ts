@@ -389,6 +389,8 @@ export const reservatonsCancellations = pgTable("reservation_cancellations", {
 
   bookingId: uuid("booking_id").references(() => bookings.id),
 
+  policyId: uuid("policy_id").references(() => cnacellationPolicies.id),
+
   cancellationReason: text("cancellation_reason").notNull(),
 
   createdAt: timestamp("created_at")
@@ -444,6 +446,20 @@ export const claimAccount = pgTable("claim_account", {
 
 
   status: text("status").notNull().default("pending"),
+
+  createdAt: timestamp("created_at")
+    .notNull()
+    .defaultNow()
+
+})
+
+
+export const cnacellationPolicies = pgTable("cancellation_policy", {
+  id: uuid("id").defaultRandom().primaryKey(),
+
+  planKey: text("plan_key").notNull(),
+  cancellationBefore: numeric("cancellation_before").notNull(),
+  lateCancellationRefund: numeric("late_cancellation_refund").notNull(),
 
   createdAt: timestamp("created_at")
     .notNull()

@@ -1,5 +1,5 @@
 import { after, NextRequest, NextResponse } from "next/server";
-import { and, eq, inArray, isNull } from "drizzle-orm";
+import { and, eq, inArray, isNull, ne } from "drizzle-orm";
 
 import { db } from "@/db/index";
 import {
@@ -8,14 +8,22 @@ import {
   cartAdditionalCharges,
   customerProfiles,
   neonAuthUsers,
+  onlineCheckInDocuments,
+  onlineCheckIns,
+  reservationModifications,
+  reservatonsCancellations,
   savedCarts,
   transactions,
+  whitelistPackageCategories,
 } from "@/db/schema";
 import { getPurchaseOrder } from "@/lib/hq-api/get-purchase-order";
 
 type ChargeInput = {
   id: number;
   selected_quantity: number;
+  additional_charge_category?: {
+    id?: number;
+  };
 };
 
 function splitDateTime(value: unknown, fieldName: string) {
@@ -30,6 +38,19 @@ function splitDateTime(value: unknown, fieldName: string) {
   }
 
   return { date, time };
+}
+
+async function getWhitelistedCategoryIds(): Promise<Set<number>> {
+  const whitelistedRows = await db
+    .select({
+      categoryId: whitelistPackageCategories.categoryId,
+    })
+    .from(whitelistPackageCategories)
+    .where(ne(whitelistPackageCategories.whitelistInactive, true));
+
+  return new Set(
+    whitelistedRows.map((entry) => Number(entry.categoryId)),
+  );
 }
 
 export async function POST(request: NextRequest) {
@@ -83,6 +104,8 @@ async function deleteReservation(id: number) {
     return;
   }
 
+  // Delete cancellations first
+
   const cartIds = [
     ...new Set(
       reservationBookings
@@ -93,12 +116,12 @@ async function deleteReservation(id: number) {
 
   const cartRows = cartIds.length
     ? await db
-        .select({
-          id: savedCarts.id,
-          transactionId: savedCarts.transactionId,
-        })
-        .from(savedCarts)
-        .where(inArray(savedCarts.id, cartIds))
+      .select({
+        id: savedCarts.id,
+        transactionId: savedCarts.transactionId,
+      })
+      .from(savedCarts)
+      .where(inArray(savedCarts.id, cartIds))
     : [];
 
   const transactionIds = [
@@ -133,6 +156,35 @@ async function deleteReservation(id: number) {
       .where(inArray(cartAdditionalCharges.cartId, cartIds));
   }
 
+  const bookingIds = reservationBookings.map(({ bookingId }) => bookingId);
+
+  // Delete the records that reference the bookings before the bookings
+  // themselves — their foreign keys would otherwise block the delete.
+  const checkIns = await db
+    .select({ id: onlineCheckIns.id })
+    .from(onlineCheckIns)
+    .where(inArray(onlineCheckIns.bookingId, bookingIds));
+
+  const checkInIds = checkIns.map(({ id }) => id);
+
+  if (checkInIds.length > 0) {
+    await db
+      .delete(onlineCheckInDocuments)
+      .where(inArray(onlineCheckInDocuments.onlineCheckInId, checkInIds));
+  }
+
+  await db
+    .delete(onlineCheckIns)
+    .where(inArray(onlineCheckIns.bookingId, bookingIds));
+
+  await db
+    .delete(reservatonsCancellations)
+    .where(inArray(reservatonsCancellations.bookingId, bookingIds));
+
+  await db
+    .delete(reservationModifications)
+    .where(inArray(reservationModifications.bookingId, bookingIds));
+
   await db.delete(bookings).where(eq(bookings.hq_id, String(id)));
 
   if (cartIds.length > 0) {
@@ -144,6 +196,152 @@ async function deleteReservation(id: number) {
     bookingCount: reservationBookings.length,
     cartCount: cartIds.length,
     transactionCount: transactionIds.length,
+  });
+}
+
+async function updateReservation(id: number) {
+  // Find the local booking + cart for this HQ reservation.
+  const [row] = await db
+    .select({ cart: savedCarts })
+    .from(bookings)
+    .innerJoin(savedCarts, eq(bookings.cartId, savedCarts.id))
+    .where(eq(bookings.hq_id, String(id)))
+    .limit(1);
+
+  if (!row) {
+    console.log("No local booking found for updated reservation", {
+      reservationId: id,
+    });
+    return;
+  }
+
+  const { cart } = row;
+
+  const reservationApiUrl = process.env.RESERVATION_API_URL;
+  const reservationApiKey = process.env.RESERVATION_API_KEY;
+
+  if (!reservationApiUrl || !reservationApiKey) {
+    throw new Error("Missing reservation API configuration");
+  }
+
+  // Fetch the reservation from HQ.
+  const bookingResponse = await fetch(
+    `${reservationApiUrl}/car-rental/reservations/${encodeURIComponent(id)}`,
+    {
+      method: "GET",
+      headers: {
+        Authorization: `Basic ${reservationApiKey}`,
+        Accept: "application/json",
+      },
+      cache: "no-store",
+    },
+  );
+
+  const bookingData = await bookingResponse.json();
+
+  if (!bookingResponse.ok || bookingData?.success === false) {
+    throw new Error(`Unable to fetch reservation ${id} from HQ`);
+  }
+
+  const data = bookingData?.data;
+  const reservation = data?.reservation;
+
+  if (!reservation) {
+    throw new Error(
+      `HQ response for reservation ${id} is missing reservation data`,
+    );
+  }
+
+  const { date: pickUpDate, time: pickUpTime } = splitDateTime(
+    reservation.pick_up_date,
+    "pick_up_date",
+  );
+  const { date: returnDate, time: returnTime } = splitDateTime(
+    reservation.return_date,
+    "return_date",
+  );
+
+  // ---- Compare with the local cart and collect what changed ---------
+  const cartChanges: Partial<typeof savedCarts.$inferInsert> = {};
+  const changedFields: string[] = [];
+
+  if (cart.pickUpDate !== pickUpDate) {
+    cartChanges.pickUpDate = pickUpDate;
+    changedFields.push("pickUpDate");
+  }
+
+  if (cart.pickUpTime !== pickUpTime) {
+    cartChanges.pickUpTime = pickUpTime;
+    changedFields.push("pickUpTime");
+  }
+
+  if (cart.returnDate !== returnDate) {
+    cartChanges.returnDate = returnDate;
+    changedFields.push("returnDate");
+  }
+
+  if (cart.returnTime !== returnTime) {
+    cartChanges.returnTime = returnTime;
+    changedFields.push("returnTime");
+  }
+
+  if (cart.pickUpLocation !== reservation.pick_up_location_id) {
+    cartChanges.pickUpLocation = reservation.pick_up_location_id;
+    changedFields.push("pickUpLocation");
+  }
+
+  if (cart.returnLocation !== reservation.return_location_id) {
+    cartChanges.returnLocation = reservation.return_location_id;
+    changedFields.push("returnLocation");
+  }
+
+  if (cart.vehicleClassId !== reservation.vehicle_class_id) {
+    cartChanges.vehicleClassId = reservation.vehicle_class_id;
+    changedFields.push("vehicleClassId");
+  }
+
+  if (Object.keys(cartChanges).length > 0) {
+    await db
+      .update(savedCarts)
+      .set(cartChanges)
+      .where(eq(savedCarts.id, cart.id));
+  }
+
+  // ---- Additional charges: replace with HQ's current selection ------
+  // Wiping and re-adding is simpler than diffing. Only charges whose
+  // category is whitelisted are stored.
+  const whitelistedCategoryIds = await getWhitelistedCategoryIds();
+
+  const charges = Array.isArray(data?.selected_additional_charges)
+    ? data.selected_additional_charges
+    : [];
+
+  await db
+    .delete(cartAdditionalCharges)
+    .where(eq(cartAdditionalCharges.cartId, cart.id));
+
+  const allowedCharges = charges.filter(
+    (charge: ChargeInput) =>
+      whitelistedCategoryIds.has(
+        Number(charge.additional_charge_category?.id),
+      ),
+  );
+
+  if (allowedCharges.length > 0) {
+    await db.insert(cartAdditionalCharges).values(
+      allowedCharges.map((charge: ChargeInput) => ({
+        cartId: cart.id,
+        additionalChargeId: charge.id,
+        quantity: charge.selected_quantity,
+      })),
+    );
+  }
+
+  console.log("Synced updated reservation", {
+    reservationId: id,
+    cartId: cart.id,
+    changedFields,
+    additionalCharges: allowedCharges.length,
   });
 }
 
@@ -164,6 +362,15 @@ async function processReservation(body: any, origin: string) {
 
       return NextResponse.json(
         { message: "Booking deleted", reservationId: id },
+        { status: 200 },
+      );
+    }
+
+    if (action === "updated") {
+      await updateReservation(id);
+
+      return NextResponse.json(
+        { message: "Reservation updated", reservationId: id },
         { status: 200 },
       );
     }
@@ -402,9 +609,21 @@ async function processReservation(body: any, origin: string) {
       throw new Error("Saved cart could not be created");
     }
 
-    const additionalCharges = data?.selected_additional_charges;
+    // Only store charges whose category is whitelisted.
+    const whitelistedCategoryIds = await getWhitelistedCategoryIds();
 
-    if (Array.isArray(additionalCharges) && additionalCharges.length > 0) {
+    const additionalCharges = (
+      Array.isArray(data?.selected_additional_charges)
+        ? data.selected_additional_charges
+        : []
+    ).filter(
+      (charge: ChargeInput) =>
+        whitelistedCategoryIds.has(
+          Number(charge.additional_charge_category?.id),
+        ),
+    );
+
+    if (additionalCharges.length > 0) {
       await db.insert(cartAdditionalCharges).values(
         additionalCharges.map((charge: ChargeInput) => ({
           cartId: cart.id,
