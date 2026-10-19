@@ -272,12 +272,10 @@ export default function InduvidualBooking({ bookingId }: BookingClientViewProps)
                             alt={bookingData?.vehicleName ?? ''}
                             className="hidden w-full h-[16rem] shrink-0 object-contain sm:block"
                         />
-                        <div className="w-full flex flex-row justify-between items-center">
+                        <div className="w-full grid grid-cols-4 justify-between items-top">
                             <div className="flex flex-col gap-[0.625rem]">
                                 <h4>{t('booking_status_page.booking_confirmed.booking_details')}</h4>
                                 <p>{bookingData?.bookingNumber}</p>
-                            </div>
-                            <div className="flex flex-col gap-[0.625rem]">
                                 {bookingData?.status == "open" && (
                                     <p>{t('account_page.upcoming')}</p>
                                 )}
@@ -285,11 +283,64 @@ export default function InduvidualBooking({ bookingId }: BookingClientViewProps)
                                 {bookingData?.status == "rental" && (
                                     <p>{t('account_page.on_the_road.title')}</p>
                                 )}
+                            </div>
+                            <div className="grid grid-cols-3 col-span-3 gap-[1.5625rem] max-h-[2.8125]">
+                                {canModify && (
+                                    <Button
+                                        variant="secondary"
+                                        type="button"
+                                        onClick={() => router.push(`/account/booking/${bookingId}/modify`)}
+                                        className="!w-full col-span-1 "
+                                    >
+                                        {t('induvidual_booking_page.modify_booking')}
+                                    </Button>
+                                )}
+
+                                {canModify && (
+                                    <Button
+                                        variant="secondary"
+                                        type="button"
+                                        onClick={() => router.push(`/account/booking/${bookingId}/modify?start=extras`)}
+                                        className="!w-full col-span-1"
+                                    >
+                                        {t('induvidual_booking_page.modify_extras')}
+                                    </Button>
+                                )}
+
+                                {canCancel && (
+                                    <button
+                                        type="button"
+                                        onClick={openCancelModal}
+                                        className="col-span-1 min-h-[2.8125rem] w-full whitespace-nowrap rounded-[0.625rem] border border-red-600 bg-white px-[1.875rem] text-[1rem] font-medium text-red-600 transition-colors duration-300 hover:bg-red-600 hover:text-white"
+                                    >
+                                        {t('induvidual_booking_page.cancel_booking')}
+                                    </button>
+                                )}
 
 
 
                             </div>
                         </div>
+                        {showCheckIn && (
+                            <div className="w-full flex flex-col gap-[1.5652rem] p-[1.5652rem] border border-[#D9D9D9] rounded-[0.625rem]">
+                                <div className="grid grid-cols-4 gap-[1.5652rem] items-center">
+                                    <div className="col-span-3 gap-[0.625rem] flex flex-col">
+                                        <h4>{t('navigation.menu.online_checkin')}</h4>
+                                        <p>{t('online_check_in_page.description')}</p>
+                                    </div>
+                                    <div className="col-span-1 max-h-[2.8125rem]">
+                                        <Button
+                                            variant="primary"
+                                            type="button"
+                                            onClick={() => router.push(`/booking/online-check-in/${bookingId}`)}
+                                            className="!w-full"
+                                        >
+                                            {t('induvidual_booking_page.online_checkin')}
+                                        </Button>
+                                    </div>
+                                </div>
+                            </div>
+                        )}
 
                         <div className="w-full flex flex-col gap-[1.5652rem] p-[1.5652rem] border border-[#D9D9D9] rounded-[0.625rem]">
                             <h5>{t('induvidual_booking_page.your_trip')}</h5>
@@ -526,46 +577,6 @@ export default function InduvidualBooking({ bookingId }: BookingClientViewProps)
                                 </div>
                             </div>
                         )}
-
-                        <div className="w-full flex flex-row gap-[1.5652rem]">
-                            {showCheckIn && (
-                                <Button
-                                    variant="primary"
-                                    type="button"
-                                    onClick={() => router.push(`/booking/online-check-in/${bookingId}`)}
-                                    className="!w-full"
-                                >
-                                    {t('induvidual_booking_page.online_checkin')}
-                                </Button>
-                            )}
-
-                            {canModify && (
-                                <Button
-                                    variant="secondary"
-                                    type="button"
-                                    onClick={() => router.push(`/account/booking/${bookingId}/modify`)}
-                                    className="!w-full"
-                                >
-                                    {t('induvidual_booking_page.modify_booking')}
-                                </Button>
-                            )}
-
-                            {canCancel && (
-                                <button
-                                    type="button"
-                                    onClick={openCancelModal}
-                                    className="min-h-[2.8125rem] w-full whitespace-nowrap rounded-[0.625rem] border border-red-600 bg-white px-[1.875rem] text-[1rem] font-medium text-red-600 transition-colors duration-300 hover:bg-red-600 hover:text-white"
-                                >
-                                    {t('induvidual_booking_page.cancel_booking')}
-                                </button>
-                            )}
-                        </div>
-
-
-
-
-
-
 
                     </div>
                 </div>

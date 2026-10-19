@@ -696,6 +696,7 @@
         "cancel_booking": "Annuler la réservation",
         "online_checkin": "Enregistrement en ligne",
         "modify_booking": "Modifier la réservation",
+        "modify_extras": "Modifier les options",
         "ota_management": "Vous avez réservé ce véhicule via la plateforme {platform}. Veuillez vous connecter à la plateforme concernée pour modifier votre réservation.",
         "total_amount": "Montant total",
         "paid": "Payé",

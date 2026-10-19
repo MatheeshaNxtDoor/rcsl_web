@@ -64,6 +64,12 @@ export default function ReservationUpdateFlow({ bookingId }: ReservationUpdateFl
 
   const [step, setStep] = useState<UpdateStep>('date-selection');
 
+  // ?start=extras — land directly on the extras step with the booked
+  // vehicle pre-selected. One-shot: later criteria changes must not
+  // re-trigger the jump even though the param stays on the URL.
+  const directExtrasEntry = searchParams.get('start') === 'extras';
+  const directExtrasApplied = useRef(false);
+
   /* --------------------------- Booking (source) --------------------------- */
 
   const [loadingBooking, setLoadingBooking] = useState(true);
@@ -251,6 +257,9 @@ export default function ReservationUpdateFlow({ bookingId }: ReservationUpdateFl
 
   const [vehicles, setVehicles] = useState<UpdateVehicle[]>([]);
   const [loading, setLoading] = useState(false);
+  // True once the first vehicle list fetch has completed (success or
+  // error) — the direct extras entry waits on it.
+  const [vehiclesLoaded, setVehiclesLoaded] = useState(false);
   const [error, setError] = useState('');
 
   /* --------------------- Plans & extras (extras step) --------------------- */
@@ -317,11 +326,15 @@ export default function ReservationUpdateFlow({ bookingId }: ReservationUpdateFl
         setError('Could not load vehicles');
       } finally {
         setLoading(false);
+        setVehiclesLoaded(true);
       }
     }
 
+    const awaitingDirectEntry =
+      directExtrasEntry && !directExtrasApplied.current;
+
     if (
-      step === 'select-vehicle' &&
+      (step === 'select-vehicle' || awaitingDirectEntry) &&
       pickUpLocation &&
       effectiveDropOffLocation &&
       pickUpDate &&
@@ -340,6 +353,41 @@ export default function ReservationUpdateFlow({ bookingId }: ReservationUpdateFl
     dropOffDate,
     pickUpTime,
     dropOffTime,
+  ]);
+
+  /* -------- ?start=extras: land directly on the extras step --------------- */
+
+  useEffect(() => {
+    if (!directExtrasEntry || directExtrasApplied.current) return;
+
+    // Wait for the booking and its booked vehicle class.
+    if (loadingBooking || currentVehicleClassId === null) return;
+
+    // Wait for the vehicle list fetch to finish.
+    if (!vehiclesLoaded) return;
+
+    directExtrasApplied.current = true;
+
+    // Fetch failed or returned nothing — stay on the regular flow
+    // starting at the dates step.
+    if (error || vehicles.length === 0) return;
+
+    const bookedVehicle = vehicles.find(
+      (vehicle) => vehicle.id === currentVehicleClassId
+    );
+
+    // Booked vehicle missing from the list — same graceful fallback.
+    if (!bookedVehicle) return;
+
+    setSelectedVehicle(bookedVehicle);
+    setStep('extras');
+  }, [
+    directExtrasEntry,
+    loadingBooking,
+    currentVehicleClassId,
+    vehiclesLoaded,
+    vehicles,
+    error,
   ]);
 
   /* ------- Fetch plans & charges when the extras step becomes active ------ */
@@ -1017,8 +1065,17 @@ export default function ReservationUpdateFlow({ bookingId }: ReservationUpdateFl
           </div>
         )}
 
-        {/* Full-screen "Please Wait" overlay while the booking loads */}
-        <LoadingOverlay show={loadingBooking} />
+        {/* Full-screen "Please Wait" overlay while the booking loads or
+            the direct extras entry resolves its vehicle list */}
+        <LoadingOverlay
+          show={
+            loadingBooking ||
+            (directExtrasEntry &&
+              !directExtrasApplied.current &&
+              !error &&
+              currentVehicleClassId !== null)
+          }
+        />
       </div>
 
       {/* ------------------- Success modal: booking modified ------------------ */}
