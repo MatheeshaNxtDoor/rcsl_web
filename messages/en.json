@@ -622,6 +622,27 @@
             "profile_disclaimer": "To maintain the security of your account, please contact customer support for any modifications to your name, last name, or date of birth."
         }
     },
+    "account_settings_page": {
+        "title": "Settings",
+        "description": "Manage your sign-in security",
+        "password_card": {
+            "title": "Change Password",
+            "current_password": "Current Password",
+            "new_password": "New Password",
+            "confirm_password": "Confirm New Password",
+            "submit": "Update Password",
+            "success": "Your password has been updated.",
+            "error": "Unable to update your password. Please try again."
+        },
+        "login_methods": {
+            "title": "Login Methods",
+            "email_password": "Email & Password",
+            "google": "Google",
+            "connected": "Connected",
+            "not_connected": "Not connected",
+            "link_note": "Google sign-in status is shown for your account. Connecting or disconnecting Google is not available yet."
+        }
+    },
     "induvidual_booking_page": {
         "your_trip": "Your trip",
         "rental_duration": {

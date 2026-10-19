@@ -1,15 +1,15 @@
 // proxy.ts
-import {NextRequest} from 'next/server';
+import { NextRequest } from 'next/server';
 import createMiddleware from 'next-intl/middleware';
 
-import {routing} from '../i18n/routing';
-import {auth} from '@/lib/auth/server';
+import { routing } from '../i18n/routing';
+import { auth } from '@/lib/auth/server';
 
 const intlMiddleware = createMiddleware(routing);
 
 const authMiddleware = auth.middleware({
   // Redirect unauthenticated users to the sign-in page
-  loginUrl: '/auth/sign-in',
+  loginUrl: '/auth',
 });
 
 // Neon Auth appends this param to the OAuth callbackURL when returning from
@@ -26,7 +26,7 @@ const OAUTH_CHALLENGE_COOKIES = [
 ];
 
 export default async function proxy(request: NextRequest) {
-  const {pathname} = request.nextUrl;
+  const { pathname } = request.nextUrl;
 
   // Supports both:
   // /account

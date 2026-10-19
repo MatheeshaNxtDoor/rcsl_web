@@ -682,6 +682,27 @@
             "profile_disclaimer": "Pour garantir la sécurité de votre compte, veuillez contacter le service client pour toute modification de votre prénom, nom de famille ou date de naissance."
         }
     },
+    "account_settings_page": {
+        "title": "Paramètres",
+        "description": "Gérez la sécurité de votre connexion",
+        "password_card": {
+            "title": "Changer le mot de passe",
+            "current_password": "Mot de passe actuel",
+            "new_password": "Nouveau mot de passe",
+            "confirm_password": "Confirmer le nouveau mot de passe",
+            "submit": "Mettre à jour le mot de passe",
+            "success": "Votre mot de passe a été mis à jour.",
+            "error": "Impossible de mettre à jour votre mot de passe. Veuillez réessayer."
+        },
+        "login_methods": {
+            "title": "Méthodes de connexion",
+            "email_password": "E-mail et mot de passe",
+            "google": "Google",
+            "connected": "Connecté",
+            "not_connected": "Non connecté",
+            "link_note": "L'état de la connexion Google est affiché pour votre compte. La connexion et la déconnexion de Google ne sont pas encore disponibles."
+        }
+    },
     "induvidual_booking_page": {
         "your_trip": "Votre voyage",
         "rental_duration": {

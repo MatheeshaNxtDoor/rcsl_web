@@ -207,27 +207,38 @@ export default function AuthFlow({ onSuccess, returnTo }: AuthFlowProps) {
         clearError();
         setLoading(true);
     
-        const {error} = await authClient.signIn.email({
-          email,
-          password,
-        });
-    
-        setLoading(false);
-    
-        if (error) {
-          setError(
-            error.message || 'Unable to sign in with those credentials.',
-          );
-          return;
-        }
-    
-        if (onSuccess) {
-          onSuccess();
-          return;
-        }
+        // The Neon auth client throws on auth API errors (e.g. a wrong
+        // password) instead of resolving with { error } — catch keeps the
+        // button from locking and surfaces the message.
+        try {
+          const {error} = await authClient.signIn.email({
+            email,
+            password,
+          });
 
-        router.push('/account');
-        router.refresh();
+          if (error) {
+            setError(
+              error.message || 'Unable to sign in with those credentials.',
+            );
+            return;
+          }
+
+          if (onSuccess) {
+            onSuccess();
+            return;
+          }
+
+          router.push('/account');
+          router.refresh();
+        } catch (signInError) {
+          setError(
+            signInError instanceof Error
+              ? signInError.message
+              : 'Unable to sign in with those credentials.',
+          );
+        } finally {
+          setLoading(false);
+        }
     }
 
     async function handleSignUp(event: FormEvent<HTMLFormElement>) {
@@ -250,40 +261,51 @@ export default function AuthFlow({ onSuccess, returnTo }: AuthFlowProps) {
 
         setLoading(true);
 
-        const {error} = await authClient.signUp.email({
-          email,
-          password,
+        // The Neon auth client throws on API errors — see handleSignIn.
+        try {
+          const {error} = await authClient.signUp.email({
+            email,
+            password,
 
-          // Neon requires a name during signup.
-          // It can be updated after OTP verification.
-          name: email.split('@')[0],
-        });
+            // Neon requires a name during signup.
+            // It can be updated after OTP verification.
+            name: email.split('@')[0],
+          });
 
-        setLoading(false);
+          if (error) {
+            console.error('[AuthFlow] signUp.email failed:', error);
+            setError(error.message || 'Unable to create your account.');
+            return;
+          }
 
-        if (error) {
-          console.error('[AuthFlow] signUp.email failed:', error);
-          setError(error.message || 'Unable to create your account.');
-          return;
+          console.log('[AuthFlow] signUp.email succeeded, moving to OTP step');
+
+          // If “Verify at sign-up” and “Verification code” are enabled
+          // in Neon Console, Neon sends the OTP automatically.
+          setResendCooldown(60);
+          setStep('otp');
+        } catch (signUpError) {
+          console.error('[AuthFlow] signUp.email threw:', signUpError);
+          setError(
+            signUpError instanceof Error
+              ? signUpError.message
+              : 'Unable to create your account.',
+          );
+        } finally {
+          setLoading(false);
         }
-
-        console.log('[AuthFlow] signUp.email succeeded, moving to OTP step');
-
-        // If “Verify at sign-up” and “Verification code” are enabled
-        // in Neon Console, Neon sends the OTP automatically.
-        setResendCooldown(60);
-        setStep('otp');
     }
 
     async function handleOtpResend() {
         clearError();
         setLoading(true);
 
-        const {error: authError} = await authClient.emailOtp.sendVerificationOtp({
-            email,
-            type: 'email-verification',
-          });
-          setLoading(false);
+        // The Neon auth client throws on API errors — see handleSignIn.
+        try {
+          const {error: authError} = await authClient.emailOtp.sendVerificationOtp({
+              email,
+              type: 'email-verification',
+            });
 
           if (authError) {
             setError(authError.message || t('login_page.account_verification.resend_failed'));
@@ -291,6 +313,15 @@ export default function AuthFlow({ onSuccess, returnTo }: AuthFlowProps) {
           }
 
           setResendCooldown(60);
+        } catch (resendError) {
+          setError(
+            resendError instanceof Error
+              ? resendError.message
+              : t('login_page.account_verification.resend_failed'),
+          );
+        } finally {
+          setLoading(false);
+        }
     }
 
     async function handleOtpSubmit(event: FormEvent<HTMLFormElement>) {
@@ -298,19 +329,28 @@ export default function AuthFlow({ onSuccess, returnTo }: AuthFlowProps) {
         clearError();
         setLoading(true);
     
-        const {error} = await authClient.emailOtp.verifyEmail({
-          email,
-          otp,
-        });
-    
-        setLoading(false);
-    
-        if (error) {
-          setError(error.message || 'The verification code is invalid.');
-          return;
+        // The Neon auth client throws on API errors — see handleSignIn.
+        try {
+          const {error} = await authClient.emailOtp.verifyEmail({
+            email,
+            otp,
+          });
+
+          if (error) {
+            setError(error.message || 'The verification code is invalid.');
+            return;
+          }
+
+          setStep('profile');
+        } catch (otpError) {
+          setError(
+            otpError instanceof Error
+              ? otpError.message
+              : 'The verification code is invalid.',
+          );
+        } finally {
+          setLoading(false);
         }
-    
-        setStep('profile');
       }
 
     async function handleProfileSubmit(event: FormEvent<HTMLFormElement>) {
@@ -326,14 +366,27 @@ export default function AuthFlow({ onSuccess, returnTo }: AuthFlowProps) {
     
         const fullName = `${firstName.trim()} ${lastName.trim()}`.trim();
     
-        // Neon supports updating standard user fields such as name.
-        const {error: userError} = await authClient.updateUser({
-          name: fullName,
-        });
-    
-        if (userError) {
+        // The Neon auth client throws on API errors — see handleSignIn.
+        // The fetch below manages its own loading state, so this catch
+        // resets it before bailing out.
+        try {
+          // Neon supports updating standard user fields such as name.
+          const {error: userError} = await authClient.updateUser({
+            name: fullName,
+          });
+
+          if (userError) {
+            setLoading(false);
+            setError(userError.message || 'Unable to update your profile.');
+            return;
+          }
+        } catch (updateError) {
           setLoading(false);
-          setError(userError.message || 'Unable to update your profile.');
+          setError(
+            updateError instanceof Error
+              ? updateError.message
+              : 'Unable to update your profile.',
+          );
           return;
         }
     
@@ -376,15 +429,25 @@ export default function AuthFlow({ onSuccess, returnTo }: AuthFlowProps) {
     async function sendClaimOtp() {
         setLoading(true);
 
-        const {error: otpError} = await authClient.forgetPassword.emailOtp({
-          email,
-        });
+        // The Neon auth client throws on API errors — see handleSignIn.
+        try {
+          const {error: otpError} = await authClient.forgetPassword.emailOtp({
+            email,
+          });
 
-        setLoading(false);
-        setResendCooldown(60);
+          setResendCooldown(60);
 
-        if (otpError) {
-          setError(otpError.message || 'Unable to send the verification code.');
+          if (otpError) {
+            setError(otpError.message || 'Unable to send the verification code.');
+          }
+        } catch (otpSendError) {
+          setError(
+            otpSendError instanceof Error
+              ? otpSendError.message
+              : 'Unable to send the verification code.',
+          );
+        } finally {
+          setLoading(false);
         }
     }
 
@@ -395,20 +458,29 @@ export default function AuthFlow({ onSuccess, returnTo }: AuthFlowProps) {
 
         // Validate the code before showing the password step, so a wrong
         // code fails early instead of after the user typed a password.
-        const {error} = await authClient.emailOtp.checkVerificationOtp({
-          email,
-          otp,
-          type: 'forget-password',
-        });
+        // The Neon auth client throws on API errors — see handleSignIn.
+        try {
+          const {error} = await authClient.emailOtp.checkVerificationOtp({
+            email,
+            otp,
+            type: 'forget-password',
+          });
 
-        setLoading(false);
+          if (error) {
+            setError(error.message || 'The verification code is invalid.');
+            return;
+          }
 
-        if (error) {
-          setError(error.message || 'The verification code is invalid.');
-          return;
+          setStep('claim-password');
+        } catch (claimOtpError) {
+          setError(
+            claimOtpError instanceof Error
+              ? claimOtpError.message
+              : 'The verification code is invalid.',
+          );
+        } finally {
+          setLoading(false);
         }
-
-        setStep('claim-password');
     }
 
     async function handleClaimPasswordSubmit(event: FormEvent<HTMLFormElement>) {
@@ -427,29 +499,41 @@ export default function AuthFlow({ onSuccess, returnTo }: AuthFlowProps) {
 
         setLoading(true);
 
-        const {error: resetError} = await authClient.emailOtp.resetPassword({
-          email,
-          otp,
-          password,
-        });
+        // The Neon auth client throws on API errors — see handleSignIn.
+        // The claim-account fetch below is failure-safe on its own.
+        try {
+          const {error: resetError} = await authClient.emailOtp.resetPassword({
+            email,
+            otp,
+            password,
+          });
 
-        if (resetError) {
-          setLoading(false);
-          setError(resetError.message || 'Unable to set your password.');
-          return;
-        }
+          if (resetError) {
+            setLoading(false);
+            setError(resetError.message || 'Unable to set your password.');
+            return;
+          }
 
-        // Sign in right away with the password that was just created.
-        const {error: signInError} = await authClient.signIn.email({
-          email,
-          password,
-        });
+          // Sign in right away with the password that was just created.
+          const {error: signInError} = await authClient.signIn.email({
+            email,
+            password,
+          });
 
-        if (signInError) {
+          if (signInError) {
+            setLoading(false);
+            setError(
+              signInError.message ||
+                'Password set, but sign-in failed. Please sign in.',
+            );
+            return;
+          }
+        } catch (claimError) {
           setLoading(false);
           setError(
-            signInError.message ||
-              'Password set, but sign-in failed. Please sign in.',
+            claimError instanceof Error
+              ? claimError.message
+              : 'Unable to set your password.',
           );
           return;
         }
