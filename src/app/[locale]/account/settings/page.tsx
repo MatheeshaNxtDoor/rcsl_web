@@ -1,4 +1,5 @@
 import Footer from "@/components/common/Footer";
+import Header from "@/components/common/header";
 import SettingsPage from "@/components/sections/Account/Settings/SettingsPage";
 
 export default async function Settings() {
@@ -6,8 +7,9 @@ export default async function Settings() {
     return (
 
         <>
-            <SettingsPage/>
-            <Footer/>
+            <Header variant="black" />
+            <SettingsPage />
+            <Footer />
         </>
 
     )

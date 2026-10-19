@@ -11,6 +11,7 @@ import {
 import { isModificationBlocked } from "@/lib/booking/cutoff";
 import ReservationUpdateFlow from "@/components/sections/ReservationUpdate/ReservationUpdateFlow";
 import Footer from "@/components/common/Footer";
+import Header from "@/components/common/header";
 
 const UUID_RE =
     /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -58,6 +59,7 @@ export default async function ModifyBookingPage({ params }: { params: Promise<{ 
 
     return (
         <>
+            <Header variant="black" />
             <ReservationUpdateFlow bookingId={booking_id} />
             <Footer />
         </>

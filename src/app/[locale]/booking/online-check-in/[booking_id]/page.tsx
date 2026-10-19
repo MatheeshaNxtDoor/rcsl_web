@@ -7,6 +7,7 @@ import { db } from "@/db/index";
 import { onlineCheckIns } from "@/db/schema";
 import OnlineCheckIn from "@/components/sections/Account/Booking/OnlineCheckIn";
 import Footer from "@/components/common/Footer";
+import Header from "@/components/common/header";
 
 const UUID_RE =
     /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -34,6 +35,7 @@ export default async function OnlineCheckInPage({ params }: { params: Promise<{ 
 
     return (
         <>
+            <Header variant="black" />
             <OnlineCheckIn bookingId={booking_id} />
             <Footer />
 
