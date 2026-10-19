@@ -327,7 +327,7 @@ async function updateReservation(id: number) {
 
     const reason =
       typeof reservation.cancellation_comments === "string" &&
-      reservation.cancellation_comments.trim()
+        reservation.cancellation_comments.trim()
         ? reservation.cancellation_comments.trim()
         : "Cancelled on HQ";
 
@@ -736,7 +736,7 @@ async function processReservation(body: any, origin: string) {
     // Otherwise use the reservation ID as the deterministic fallback.
     const purchaseOrderId = hasTourOperator
       ? await getPurchaseOrder(id)
-      : `RCSL-${String(id).padStart(5, "0")}`;
+      : reservation?.prefixed_id;
 
     const insertedBooking = await db
       .insert(bookings)

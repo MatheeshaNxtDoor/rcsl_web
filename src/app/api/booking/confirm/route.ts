@@ -164,7 +164,7 @@ export async function POST(request: NextRequest) {
             })
             .returning();
 
-        const bookingNumber = `RCSL-${String(booking.bookingSeq).padStart(5, "0")}`;
+        const bookingNumber = reservation?.prefixed_id;
 
         await db
             .update(bookings)
