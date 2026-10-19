@@ -43,7 +43,7 @@ export default function OnlineCheckInForm() {
         <div className="w-fit-content h-fit-content flex flex-col justify-center items-top relative">
             <div className="flex flex-col justify-center items-center relative pb-[0.625rem]">
                 <Image
-                    src="/images/common/logo.png"
+                    src="/images/common/logo-dark-rcsl.png"
                     alt="Rental Cars Sri Lanka Logo"
                     width={91}
                     height={63}

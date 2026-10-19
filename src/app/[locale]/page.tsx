@@ -1,4 +1,4 @@
-import {getTranslations} from 'next-intl/server';
+import { getTranslations } from 'next-intl/server';
 
 
 
@@ -9,23 +9,25 @@ import Fleet from "@/components/sections/Home/Fleet"
 import CTA from "@/components/common/CTA"
 import Footer from "@/components/common/Footer"
 import Metrics from "@/components/sections/Home/Metrics"
+import Header from "@/components/common/header"
 
 
 
 
 export default async function Home() {
 
-    const t = await getTranslations('home_page');
+  const t = await getTranslations('home_page');
 
-    
+
   return (
     <>
-      <Hero/>
-      <Offers/>
-      <Metrics/>
-      <Fleet/>
-      <CTA/>
-      <Footer/>  
-      </>
+      <Header />
+      <Hero />
+      <Offers />
+      <Metrics />
+      <Fleet />
+      <CTA />
+      <Footer />
+    </>
   );
 }

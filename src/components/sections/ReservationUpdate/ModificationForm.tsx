@@ -142,7 +142,7 @@ export default function ModificationEngine({ bookingId, locations, initialValues
   return (
     <form
       onSubmit={handleSearch}
-      className="relative flex w-full max-w-[80rem] flex-col gap-[1.5625rem] rounded-[0.625rem] bg-white p-[2.1875rem] border border-[#D9D9D9]"
+      className="relative flex w-full max-w-[90rem] flex-col gap-[1.5625rem] rounded-[0.625rem] bg-white p-[2.1875rem] border border-[#D9D9D9]"
     >
       <div className="flex w-full flex-col gap-[0.625rem] lg:flex-row lg:items-stretch">
         <div className="flex min-w-0 flex-[1.35] flex-col justify-between gap-[0.625rem]">

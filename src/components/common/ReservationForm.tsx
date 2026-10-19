@@ -29,24 +29,24 @@ const FIELD_SHELL = `flex ${FIELD_HEIGHT} min-w-0 items-center rounded-[0.3125re
 const NATIVE_INPUT =
   'h-full min-w-0 flex-1 cursor-pointer appearance-none bg-transparent text-base text-[#666] outline-none';
 
-  const ageOptions = [
-    { label: "18", value: "18" },
-    { label: "19", value: "19" },
-    { label: "20", value: "20" },
-    { label: "21", value: "21" },
-    { label: "22", value: "22" },
-    { label: "23", value: "23" },
-    { label: "24", value: "24" },
-    { label: "25", value: "25" },
-    { label: "26+", value: "26" },
-  ];
+const ageOptions = [
+  { label: "18", value: "18" },
+  { label: "19", value: "19" },
+  { label: "20", value: "20" },
+  { label: "21", value: "21" },
+  { label: "22", value: "22" },
+  { label: "23", value: "23" },
+  { label: "24", value: "24" },
+  { label: "25", value: "25" },
+  { label: "26+", value: "26" },
+];
 
-  const countryOptions = [
-    { label: "Sri Lanka", value: "sri-lanka" },
-    { label: "India", value: "india" },
-    { label: "Australia", value: "australia" },
-    { label: "United Kingdom", value: "uk" },
-  ];
+const countryOptions = [
+  { label: "Sri Lanka", value: "sri-lanka" },
+  { label: "India", value: "india" },
+  { label: "Australia", value: "australia" },
+  { label: "United Kingdom", value: "uk" },
+];
 
 export default function ReservationEngine({ locations, initialValues }: ReservationEngineProps) {
 
@@ -93,7 +93,7 @@ export default function ReservationEngine({ locations, initialValues }: Reservat
 
   function handleSearch(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-  
+
     if (
       !pickupLocation ||
       !pickupDate ||
@@ -105,43 +105,43 @@ export default function ReservationEngine({ locations, initialValues }: Reservat
     ) {
       return;
     }
-  
+
     if (!sameReturnLocation && !dropoffLocation) {
       return;
     }
-  
+
     const params = new URLSearchParams();
-  
+
     params.set('pick_up_location', pickupLocation);
     params.set('same_return_location', String(sameReturnLocation));
-  
+
     if (!sameReturnLocation) {
       params.set('drop_off_location', dropoffLocation);
     }
-  
+
     params.set('pick_up_date', pickupDate);
     params.set('drop_off_date', dropoffDate);
     params.set('driver_age', age);
     params.set('driver_live_in_country', country);
-  
+
     params.set(
       'pick_up_time',
       pickupTime.includes(':') ? `${pickupTime}:00` : pickupTime,
     );
-  
+
     params.set(
       'drop_off_time',
       dropoffTime.includes(':') ? `${dropoffTime}:00` : dropoffTime,
     );
-  
+
     router.push(`/reserve?${params.toString()}`);
   }
-  
+
 
   return (
     <form
       onSubmit={handleSearch}
-      className="relative flex w-full max-w-[80rem] flex-col gap-[1.5625rem] rounded-[0.625rem] bg-white p-[2.1875rem] border border-[#D9D9D9]"
+      className="relative flex w-full max-w-[90rem] flex-col gap-[1.5625rem] rounded-[0.625rem] bg-white p-[2.1875rem] border border-[#D9D9D9]"
     >
       <div className="flex w-full flex-col gap-[0.625rem] lg:flex-row lg:items-stretch">
         <div className="flex min-w-0 flex-[1.35] flex-col justify-between gap-[0.625rem]">
@@ -219,19 +219,19 @@ export default function ReservationEngine({ locations, initialValues }: Reservat
 
       <div className="relative flex flex-row items-center justify-between w-full">
         <div className="relative flex flex-row items-center gap-[1.625rem] z-10">
-            <NativeSelect
-              label="I am"
-              value={age}
-              options={ageOptions}
-              onChange={setAge}
-            />
+          <NativeSelect
+            label="I am"
+            value={age}
+            options={ageOptions}
+            onChange={setAge}
+          />
 
-            <NativeSelect
-              label="I live in"
-              value={country}
-              options={countryOptions}
-              onChange={setCountry}
-            />
+          <NativeSelect
+            label="I live in"
+            value={country}
+            options={countryOptions}
+            onChange={setCountry}
+          />
         </div>
         <Button variant="primary" type="submit">{t('reservation_form.search_button')}</Button>
 
@@ -323,7 +323,7 @@ function DateTimeField({
   onDateChange: (value: string) => void;
   onTimeChange: (value: string) => void;
 }) {
-    const tomorrowDate = getDateAfterDays(8);
+  const tomorrowDate = getDateAfterDays(8);
   return (
     <div className={`${FIELD_SHELL} w-full overflow-hidden`}>
       <div className="flex h-full shrink-0 items-center px-4">
@@ -360,13 +360,13 @@ function DateTimeField({
   function getDateAfterDays(days: number) {
     const date = new Date();
     date.setDate(date.getDate() + days);
-  
+
     const year = date.getFullYear();
     const month = String(date.getMonth() + 1).padStart(2, "0");
     const day = String(date.getDate()).padStart(2, "0");
-  
+
     return `${year}-${month}-${day}`;
   }
-  
-  
+
+
 }
