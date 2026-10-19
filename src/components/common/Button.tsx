@@ -17,7 +17,7 @@ export default function Button({
   return (
     <button
       {...props}
-      className={`px-[1.875rem] min-h-[2.8125rem] w-fit whitespace-nowrap rounded-[0.625rem] text-[1rem] font-medium transition-colors duration-300 ${styles} ${className}`}
+      className={`px-[1.875rem] min-h-[2.8125rem] w-fit whitespace-nowrap cursor-pointer rounded-[0.625rem] text-[1rem] font-medium transition-colors duration-300 ${styles} ${className}`}
     />
   );
 }
