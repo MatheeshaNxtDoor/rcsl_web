@@ -90,7 +90,7 @@ export const offers = pgTable("offers", {
 
   featured: boolean("featured"),
 
-  order: numeric("order"),
+  order: numeric("order").unique().notNull(),
 
   startDate: timestamp("start_date")
     .defaultNow()
@@ -466,5 +466,3 @@ export const cnacellationPolicies = pgTable("cancellation_policy", {
     .defaultNow()
 
 })
-
-

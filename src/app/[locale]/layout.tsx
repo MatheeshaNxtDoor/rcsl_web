@@ -6,7 +6,8 @@ import { getMessages } from "next-intl/server";
 import { routing } from "../../../i18n/routing";
 import "../globals.css";
 
-import { GoogleAnalytics } from '@next/third-parties/google'
+import { GoogleAnalytics } from '@next/third-parties/google';
+import FeedbackWidget from "@/components/common/FeedbackWidget";
 
 
 export const metadata: Metadata = {
@@ -36,6 +37,7 @@ export default async function LocaleLayout({
       <body className="min-h-full flex flex-col">
         <NextIntlClientProvider messages={messages}>
           {children}
+          <FeedbackWidget />
         </NextIntlClientProvider>
         <GoogleAnalytics gaId={process.env.G_ANALYTIC_ID as string} />
       </body>
