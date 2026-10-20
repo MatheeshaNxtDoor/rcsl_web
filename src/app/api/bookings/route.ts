@@ -81,12 +81,12 @@ export async function GET() {
 
         const checkIns = bookingIds.length
             ? await db
-                  .select({
-                      bookingId: onlineCheckIns.bookingId,
-                      status: onlineCheckIns.status,
-                  })
-                  .from(onlineCheckIns)
-                  .where(inArray(onlineCheckIns.bookingId, bookingIds))
+                .select({
+                    bookingId: onlineCheckIns.bookingId,
+                    status: onlineCheckIns.status,
+                })
+                .from(onlineCheckIns)
+                .where(inArray(onlineCheckIns.bookingId, bookingIds))
             : [];
 
         const checkInByBooking = new Map(
@@ -152,7 +152,7 @@ export async function GET() {
                             fallback.returnDate,
                         returnTime:
                             reservation?.return_time ?? fallback.returnTime,
-                        publicLink: reservation?.public_link ?? null,
+                        publicLink: null,
                     };
                 } catch {
                     return fallback;

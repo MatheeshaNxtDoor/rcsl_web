@@ -8,6 +8,20 @@
             "title": "Book Direct & Save up to 40% on Car rentals",
             "description": "Stress-free, Trustworthy and No hidden costs"
         },
+        "info_section": {
+            "support": {
+                "title": "24/7 Support",
+                "description": "Available anytime, anywhere"
+            },
+            "insurance": {
+                "title": "$0 Excess Offers",
+                "description": "Full protection and peace of mind"
+            },
+            "cancellation": {
+                "title": "Flexible Cancellation",
+                "description": "Cancel or modify bookings at no extra cost"
+            }
+        },
         "offers_section": {
             "title": "Travel More, Spend Less",
             "description": "We offer a wide range of cars for rent, with competitive prices and flexible booking options.",

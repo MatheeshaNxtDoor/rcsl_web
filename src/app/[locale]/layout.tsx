@@ -6,6 +6,9 @@ import { getMessages } from "next-intl/server";
 import { routing } from "../../../i18n/routing";
 import "../globals.css";
 
+import { GoogleAnalytics } from '@next/third-parties/google'
+
+
 export const metadata: Metadata = {
   icons: {
     icon: "/images/common/favicon.png",
@@ -34,6 +37,7 @@ export default async function LocaleLayout({
         <NextIntlClientProvider messages={messages}>
           {children}
         </NextIntlClientProvider>
+        <GoogleAnalytics gaId={process.env.G_ANALYTIC_ID as string} />
       </body>
     </html>
   );

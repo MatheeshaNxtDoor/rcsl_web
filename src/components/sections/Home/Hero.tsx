@@ -15,7 +15,7 @@ export default async function Hero() {
   return (
     <section className="section relative">
       {/* Hero Content */}
-      <div className="content-wrapper relative z-10 flex h-fit-content flex-col justify-center gap-[1.5625rem]">
+      <div className="content-wrapper relative z-11 flex h-fit-content flex-col justify-center gap-[1.5625rem]">
         <h1 className="text-white">
           {t("hero_section.title")}
         </h1>
@@ -23,7 +23,7 @@ export default async function Hero() {
         <p className=" text-white mb-[3.125rem] !text-[1.85rem]">
           {t("hero_section.description")}
         </p>
-        <ReservationEngine locations={locations}/>
+        <ReservationEngine locations={locations} />
       </div>
 
       {/* Hero Background */}
