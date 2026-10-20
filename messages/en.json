@@ -1,9 +1,9 @@
 {
     "home_page": {
         "title": "Home",
-        "description": "Best Rental Cars Company in Sri Lanka",
-        "seo_title": "Home | Best Rental Cars Company in Sri Lanka",
-        "seo_description": "Best Rental Cars Company in Sri Lanka",
+        "description": "Book Direct & Save up to 40% on Car rentals",
+        "seo_title": "Book Direct & Save up to 40% on Car rentals | Rental Cars Sri Lanka",
+        "seo_description": "Stress-free, Trustworthy and No hidden costs",
         "hero_section": {
             "title": "Book Direct & Save up to 40% on Car rentals",
             "description": "Stress-free, Trustworthy and No hidden costs"
@@ -127,6 +127,10 @@
         "contact_us": "Contact Us"
     },
     "login_page": {
+        "title": "Login",
+        "description": "Book Direct & Save up to 40% on Car rentals",
+        "seo_title": "Login | Book Direct & Save up to 40% on Car rentals",
+        "seo_description": "Book Direct & Save up to 40% on Car rentals",
         "email_page": {
             "title": "Login or Sign Up",
             "google_button": "Continue With Google"
@@ -184,9 +188,9 @@
     },
     "business_page": {
         "title": "Business Car Rentals",
-        "description": "Best Rental Cars Company in Sri Lanka",
-        "seo_title": "Business Car Rentals | Best Rental Cars Company in Sri Lanka",
-        "seo_description": "Best Rental Cars Company in Sri Lanka",
+        "description": "Book Direct & Save up to 40% on Car rentals",
+        "seo_title": "Business Car Rentals | Book Direct & Save up to 40% on Car rentals",
+        "seo_description": "Stress-free, Trustworthy and No hidden costs | Rental Cars Sri Lanka",
         "hero_section": {
             "title": "Business mobility, made simple.",
             "description": "Reliable cars and vans for teams, client visits, and everyday business travel in Sri Lanka.",
@@ -222,9 +226,9 @@
     },
     "contact_us_page": {
         "title": "Contact Us",
-        "description": "Get in touch with us for any questions or inquiries about our business car rentals.",
-        "seo_title": "Contact Us | Best Rental Cars Company in Sri Lanka",
-        "seo_description": "Best Rental Cars Company in Sri Lanka",
+        "description": "Book Direct & Save up to 40% on Car rentals",
+        "seo_title": "Contact Us | Book Direct & Save up to 40% on Car rentals",
+        "seo_description": "Stress-free, Trustworthy and No hidden costs | Rental Cars Sri Lanka",
         "contact_form": {
             "title": "Contact us",
             "description": "We are here to help with your booking, vehicle, or travel plans",
@@ -251,8 +255,8 @@
     "work_with_us_page": {
         "title": "Work With Us",
         "description": "Join our team and help us make business travel easier with flexible rentals, straightforward pricing, and reliable local support.",
-        "seo_title": "Work With Us | Best Rental Cars Company in Sri Lanka",
-        "seo_description": "Best Rental Cars Company in Sri Lanka",
+        "seo_title": "Work With Us | Book Direct & Save up to 40% on Car rentals",
+        "seo_description": "Stress-free, Trustworthy and No hidden costs | Rental Cars Sri Lanka",
         "contact_form": {
             "title": "Work With Us",
             "description": "Get in touch to start working with Rental Cars Sri Lanka today.",
@@ -273,8 +277,8 @@
     "request_a_quotation_page": {
         "title": "Request a Quotation",
         "description": "Get a quick quote for your business car rental needs.",
-        "seo_title": "Request a Quotation | Best Rental Cars Company in Sri Lanka",
-        "seo_description": "Best Rental Cars Company in Sri Lanka",
+        "seo_title": "Request a Quotation | Book Direct & Save up to 40% on Car rentals",
+        "seo_description": "Stress-free, Trustworthy and No hidden costs | Rental Cars Sri Lanka",
         "contact_form": {
             "title": "Request a quotation",
             "description": "Tell us about your company’s rental needs and we’ll prepare a tailored quote",
@@ -324,9 +328,9 @@
     },
     "reservation_page": {
         "title": "Reservation",
-        "description": "Book your car rental with ease and convenience.",
-        "seo_title": "Reservation | Best Rental Cars Company in Sri Lanka",
-        "seo_description": "Best Rental Cars Company in Sri Lanka",
+        "description": "Book Direct & Save up to 40% on Car rentals",
+        "seo_title": "Reservation | Book Direct & Save up to 40% on Car rentals",
+        "seo_description": "Stress-free, Trustworthy and No hidden costs | Rental Cars Sri Lanka",
         "filters": {
             "clear_all": "Clear All",
             "location": {
@@ -547,10 +551,10 @@
         }
     },
     "booking_status_page": {
-        "title": "Booking {status}",
-        "description": "Your booking is {status}. Please check your email for the booking details.",
-        "seo_title": "Booking {status} | Best Rental Cars Company in Sri Lanka",
-        "seo_description": "Best Rental Cars Company in Sri Lanka",
+        "title": "Booking",
+        "description": "Your booking is details | Book Direct & Save up to 40% on Car rentals   ",
+        "seo_title": "Booking | Book Direct & Save up to 40% on Car rentals",
+        "seo_description": "Stress-free, Trustworthy and No hidden costs | Rental Cars Sri Lanka",
         "booking_confirmed": {
             "title": "Booking Confirmed",
             "description": "Thank You, your booking has been confirmed.",
