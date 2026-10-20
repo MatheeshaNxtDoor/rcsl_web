@@ -632,6 +632,8 @@
     },
 
     "account_page": {
+        "title": "Mon compte",
+        "description": "Gérez vos réservations et les paramètres de votre compte",
         "welcome_back": "Bon retour,",
         "driver_id": "ID conducteur : {id}",
         "book_a_new_car": "Réserver une voiture",
@@ -708,6 +710,8 @@
         }
     },
     "induvidual_booking_page": {
+        "title": "Détails de la réservation",
+        "description": "Consultez et gérez les détails de votre réservation",
         "your_trip": "Votre voyage",
         "rental_duration": {
             "title": "Durée de location",
@@ -745,6 +749,8 @@
         }
     },
     "reservation_update" : {
+        "title" : "Modifier la réservation",
+        "description" : "Modifiez les dates et les détails de votre réservation",
         "heading" : "Vous modifiez {bookingNumber}",
         "current_vehicle" : "Véhicule actuel",
         "not_available_title" : "Indisponible pour ces dates",

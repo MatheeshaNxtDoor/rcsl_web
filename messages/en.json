@@ -580,6 +580,8 @@
         "cta_button_text": "Book your vehicle"
     },
     "account_page": {
+        "title": "My Account",
+        "description": "Manage your bookings and account settings",
         "welcome_back": "Welcome back,",
         "driver_id": "Driver ID : {id}",
         "book_a_new_car": "Book A New Car",
@@ -648,6 +650,8 @@
         }
     },
     "induvidual_booking_page": {
+        "title": "Booking Details",
+        "description": "View and manage your booking details",
         "your_trip": "Your trip",
         "rental_duration": {
             "title": "Rental Duration",
@@ -685,6 +689,8 @@
         }
     },
     "reservation_update": {
+        "title": "Modify Booking",
+        "description": "Modify your booking dates and details",
         "heading": "You are modifying {bookingNumber}",
         "current_vehicle": "Current Vehicle",
         "not_available_title": "Not available for these dates",

@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { redirect } from "next/navigation";
 import { eq } from "drizzle-orm";
@@ -8,6 +9,20 @@ import { onlineCheckIns } from "@/db/schema";
 import OnlineCheckIn from "@/components/sections/Account/Booking/OnlineCheckIn";
 import Footer from "@/components/common/Footer";
 import Header from "@/components/common/header";
+
+export async function generateMetadata({
+    params,
+}: {
+    params: Promise<{ locale: string; booking_id: string }>;
+}): Promise<Metadata> {
+    const { locale } = await params;
+    const t = await getTranslations({ locale, namespace: "online_check_in_page" });
+
+    return {
+        title: t("title"),
+        description: t("description"),
+    };
+}
 
 const UUID_RE =
     /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;

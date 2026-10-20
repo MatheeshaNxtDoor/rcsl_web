@@ -1,5 +1,7 @@
+import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { and, eq } from "drizzle-orm";
+import { getTranslations } from "next-intl/server";
 
 import { auth } from "@/lib/auth/server";
 import { db } from "@/db/index";
@@ -12,6 +14,20 @@ import { isModificationBlocked } from "@/lib/booking/cutoff";
 import ReservationUpdateFlow from "@/components/sections/ReservationUpdate/ReservationUpdateFlow";
 import Footer from "@/components/common/Footer";
 import Header from "@/components/common/header";
+
+export async function generateMetadata({
+    params,
+}: {
+    params: Promise<{ locale: string; booking_id: string }>;
+}): Promise<Metadata> {
+    const { locale } = await params;
+    const t = await getTranslations({ locale, namespace: "reservation_update" });
+
+    return {
+        title: t("title"),
+        description: t("description"),
+    };
+}
 
 const UUID_RE =
     /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;

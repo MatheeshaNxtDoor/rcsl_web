@@ -590,6 +590,8 @@
     },
 
     "account_page": {
+        "title": "Мой аккаунт",
+        "description": "Управляйте вашими бронированиями и настройками аккаунта",
         "welcome_back": "С возвращением,",
         "driver_id": "ID водителя : {id}",
         "book_a_new_car": "Забронировать авто",
@@ -666,6 +668,8 @@
         }
     },
         "induvidual_booking_page": {
+            "title": "Детали бронирования",
+            "description": "Просмотр и управление деталями бронирования",
             "your_trip": "Ваша поездка",
             "rental_duration": {
                 "title": "Продолжительность аренды",
@@ -703,6 +707,8 @@
             }
         },
     "reservation_update": {
+        "title": "Изменить бронирование",
+        "description": "Измените даты и параметры бронирования",
         "heading": "Вы изменяете бронирование {bookingNumber}",
         "current_vehicle": "Текущий автомобиль",
         "not_available_title": "Недоступно для этих дат",
