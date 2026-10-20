@@ -6,6 +6,13 @@ import { getMessages } from "next-intl/server";
 import { routing } from "../../../i18n/routing";
 import "../globals.css";
 
+export const metadata: Metadata = {
+  icons: {
+    icon: "/images/common/favicon.png",
+    shortcut: "/images/common/favicon.png",
+    apple: "/images/common/favicon.png",
+  },
+};
 
 export default async function LocaleLayout({
   children,
