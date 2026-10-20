@@ -6,7 +6,7 @@ export default async function Footer() {
     const t = await getTranslations("footer");
     const year = new Date().getFullYear();
 
-    return(
+    return (
         <div className="section relative">
             <div className="relative px-[3.125rem] pt-[3.125rem] flex flex-col justify-top items-center max-w-[90rem] w-full">
                 <div className="relative grid grid-cols-8 grid-rows-3 h-[35.125rem] w-full">
@@ -23,35 +23,35 @@ export default async function Footer() {
 
                             <div className="flex flex-row items-center gap-[0.625rem]">
                                 <Image
-                                src="/images/common/placeholder.png"
-                                alt="City Car"
-                                width={32}
-                                height={32}
-                                className="w-[2rem] h-auto object-contain"
+                                    src="/images/common/placeholder.png"
+                                    alt="City Car"
+                                    width={32}
+                                    height={32}
+                                    className="w-[2rem] h-auto object-contain"
                                 />
-                                <a href="https://maps.app.goo.gl/onVywz4Zwy34Ld5m9?g_st=iw" target="_blank" rel="noopener noreferrer"><p className="text-black !font-medium"> {t('address')} </p></a>
+                                <a href="https://maps.app.goo.gl/onVywz4Zwy34Ld5m9?g_st=iw" target="_blank" rel="noopener noreferrer" className="text-black hover:text-gray-600 transition-colors"><p className="!font-medium"> {t('address')} </p></a>
                             </div>
 
                             <div className="flex flex-row items-center gap-[0.625rem]">
                                 <Image
-                                src="/images/common/telephone.png"
-                                alt="City Car"
-                                width={32}
-                                height={32}
-                                className="w-[2rem] h-auto object-contain"
+                                    src="/images/common/telephone.png"
+                                    alt="City Car"
+                                    width={32}
+                                    height={32}
+                                    className="w-[2rem] h-auto object-contain"
                                 />
-                                <a href="tel:+94702227219"><p className="text-black !font-medium"> +94 70 222 7219 </p></a>
+                                <a href="tel:+94702227219" className="text-black hover:text-gray-600 transition-colors"><p className="!font-medium"> +94 70 222 7219 </p></a>
                             </div>
 
                             <div className="flex flex-row items-center gap-[0.625rem]">
                                 <Image
-                                src="/images/common/email.png"
-                                alt="City Car"
-                                width={32}
-                                height={32}
-                                className="w-[2rem] h-auto object-contain"
+                                    src="/images/common/email.png"
+                                    alt="City Car"
+                                    width={32}
+                                    height={32}
+                                    className="w-[2rem] h-auto object-contain"
                                 />
-                                <a href="mailto:reservations@rentalcarssrilanka.com"><p className="text-black !font-medium"> reservations@rentalcarssrilanka.com </p></a>
+                                <a href="mailto:reservations@rentalcarssrilanka.com" className="text-black hover:text-gray-600 transition-colors"><p className="!font-medium"> reservations@rentalcarssrilanka.com </p></a>
                             </div>
 
                         </div>
@@ -65,22 +65,22 @@ export default async function Footer() {
                         <div className="flex flex-col items-left justify-top gap-[0.625rem]">
 
 
-                            <a>
+                            <a href="/" className="text-black hover:text-gray-600 transition-colors">
                                 <p className="!text-[1.25rem] !font-medium">{t('main_page.home')}</p>
                             </a>
-                            <a>
+                            <a href="/reserve" className="text-black hover:text-gray-600 transition-colors">
                                 <p className="!text-[1.25rem] !font-medium">{t('main_page.reservation')}</p>
                             </a>
-                            <a>
+                            <a href="/about" className="text-black hover:text-gray-600 transition-colors">
                                 <p className="!text-[1.25rem] !font-medium">{t('main_page.about')}</p>
                             </a>
-                            <a>
+                            <a href="/blogs" className="text-black hover:text-gray-600 transition-colors">
                                 <p className="!text-[1.25rem] !font-medium">{t('main_page.blogs')}</p>
                             </a>
-                            <a>
+                            <a href="/contact/work-with-us" className="text-black hover:text-gray-600 transition-colors">
                                 <p className="!text-[1.25rem] !font-medium">{t('main_page.work_with_us')}</p>
                             </a>
-                            <a>
+                            <a href="/contact" className="text-black hover:text-gray-600 transition-colors">
                                 <p className="!text-[1.25rem] !font-medium">{t('main_page.contact')}</p>
                             </a>
 
@@ -96,16 +96,16 @@ export default async function Footer() {
                         <div className="flex flex-col items-left justify-top gap-[0.625rem]">
 
 
-                            <a>
+                            <a className="text-black hover:text-gray-600 transition-colors">
                                 <p className="!text-[1.25rem] !font-medium">{t('legal_documents.legal_info')}</p>
                             </a>
-                            <a>
+                            <a className="text-black hover:text-gray-600 transition-colors">
                                 <p className="!text-[1.25rem] !font-medium">{t('legal_documents.car_rental_agreement')}</p>
                             </a>
-                            <a>
+                            <a className="text-black hover:text-gray-600 transition-colors">
                                 <p className="!text-[1.25rem] !font-medium">{t('legal_documents.privacy_policy')}</p>
                             </a>
-                            <a>
+                            <a className="text-black hover:text-gray-600 transition-colors">
                                 <p className="!text-[1.25rem] !font-medium">{t('legal_documents.deposit_policy')}</p>
                             </a>
 
@@ -117,9 +117,9 @@ export default async function Footer() {
                         <div className="flex flex-row gap-[0.625rem] items-center justify-center">
                             <p className="!font-medium text-black"> © {year} Rental Cars Sri Lanka</p>
                             <div className="w-[2px] h-[1.25rem] bg-black"></div>
-                            <a><p className="!font-medium text-black">{t('cookies_policy')}</p></a>
+                            <a className="text-black hover:text-gray-600 transition-colors"><p className="!font-medium">{t('cookies_policy')}</p></a>
                             <div className="w-[2px] h-[1.25rem] bg-black"></div>
-                            <a><p className="!font-medium text-black">{t('contact_us')}</p></a>
+                            <a href="/contact" className="text-black hover:text-gray-600 transition-colors"><p className="!font-medium">{t('contact_us')}</p></a>
                         </div>
                     </div>
 
@@ -127,5 +127,5 @@ export default async function Footer() {
             </div>
         </div>
     );
-    
+
 }

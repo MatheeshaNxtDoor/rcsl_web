@@ -30,7 +30,7 @@ export default async function Hero() {
       <GradientImage
         src="/images/hero/hero-image-back.jpeg"
         alt="Hero Background"
-        direction="top"
+        direction="top-left"
         priority
         absolute
       />
