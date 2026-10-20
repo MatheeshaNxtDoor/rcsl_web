@@ -1,9 +1,9 @@
 {
     "home_page": {
         "title": "Accueil",
-        "description": "Meilleure société de location de voitures au Sri Lanka",
-        "seo_title": "Accueil | Meilleure société de location de voitures au Sri Lanka",
-        "seo_description": "Meilleure société de location de voitures au Sri Lanka",
+        "description": "Réservez en direct et économisez jusqu'à 40 % sur la location de voiture",
+        "seo_title": "Réservez en direct et économisez jusqu'à 40 % sur la location de voiture | Rental Cars Sri Lanka",
+        "seo_description": "Sans stress, digne de confiance et sans frais cachés",
 
         "hero_section": {
             "title": "Réservez en direct et économisez jusqu'à 40 % sur la location de voiture",
@@ -133,6 +133,10 @@
         "contact_us" : "Contactez-nous"
     },
     "login_page": {
+        "title": "Connexion",
+        "description": "Réservez en direct et économisez jusqu'à 40 % sur la location de voiture",
+        "seo_title": "Connexion | Réservez en direct et économisez jusqu'à 40 % sur la location de voiture",
+        "seo_description": "Réservez en direct et économisez jusqu'à 40 % sur la location de voiture",
         "email_page": {
             "title" : "Connexion ou inscription",
             "google_button" : "Continuer avec Google"
@@ -190,9 +194,9 @@
     },
     "business_page" : {
         "title" : "Location de voitures pour entreprises",
-        "description" : "Meilleure société de location de voitures au Sri Lanka",
-        "seo_title" : "Location de voitures pour entreprises | Meilleure société de location de voitures au Sri Lanka",
-        "seo_description" : "Meilleure société de location de voitures au Sri Lanka",
+        "description" : "Réservez en direct et économisez jusqu'à 40 % sur la location de voiture",
+        "seo_title" : "Location de voitures pour entreprises | Réservez en direct et économisez jusqu'à 40 % sur la location de voiture",
+        "seo_description" : "Sans stress, digne de confiance et sans frais cachés | Rental Cars Sri Lanka",
 
         "hero_section" : {
             "title" : "La mobilité professionnelle, en toute simplicité.",
@@ -234,9 +238,9 @@
     },
     "contact_us_page" : {
         "title" : "Contactez-nous",
-        "description" : "Contactez-nous pour toute question ou demande concernant nos locations de voitures pour entreprises.",
-        "seo_title" : "Contactez-nous | Meilleure société de location de voitures au Sri Lanka",
-        "seo_description" : "Meilleure société de location de voitures au Sri Lanka",
+        "description" : "Réservez en direct et économisez jusqu'à 40 % sur la location de voiture",
+        "seo_title" : "Contactez-nous | Réservez en direct et économisez jusqu'à 40 % sur la location de voiture",
+        "seo_description" : "Sans stress, digne de confiance et sans frais cachés | Rental Cars Sri Lanka",
 
         "contact_form" : {
             "title" : "Contactez-nous",
@@ -266,8 +270,8 @@
     "work_with_us_page" : {
         "title" : "Travailler avec nous",
         "description" : "Rejoignez notre équipe et aidez-nous à simplifier les déplacements professionnels grâce à des locations flexibles, des prix transparents et une assistance locale fiable.",
-        "seo_title" : "Travailler avec nous | Meilleure société de location de voitures au Sri Lanka",
-        "seo_description" : "Meilleure société de location de voitures au Sri Lanka",
+        "seo_title" : "Travailler avec nous | Réservez en direct et économisez jusqu'à 40 % sur la location de voiture",
+        "seo_description" : "Sans stress, digne de confiance et sans frais cachés | Rental Cars Sri Lanka",
 
         "contact_form" : {
             "title" : "Travailler avec nous",
@@ -290,8 +294,8 @@
     "request_a_quotation_page" : {
         "title" : "Demander un devis",
         "description" : "Obtenez un devis rapide pour les besoins de location de voitures de votre entreprise.",
-        "seo_title" : "Demander un devis | Meilleure société de location de voitures au Sri Lanka",
-        "seo_description" : "Meilleure société de location de voitures au Sri Lanka",
+        "seo_title" : "Demander un devis | Réservez en direct et économisez jusqu'à 40 % sur la location de voiture",
+        "seo_description" : "Sans stress, digne de confiance et sans frais cachés | Rental Cars Sri Lanka",
 
         "contact_form" : {
             "title" : "Demander un devis",
@@ -344,9 +348,9 @@
     },
     "reservation_page" : {
         "title" : "Réservation",
-        "description" : "Réservez votre location de voiture en toute simplicité.",
-        "seo_title" : "Réservation | Meilleure société de location de voitures au Sri Lanka",
-        "seo_description" : "Meilleure société de location de voitures au Sri Lanka",
+        "description" : "Réservez en direct et économisez jusqu'à 40 % sur la location de voiture",
+        "seo_title" : "Réservation | Réservez en direct et économisez jusqu'à 40 % sur la location de voiture",
+        "seo_description" : "Sans stress, digne de confiance et sans frais cachés | Rental Cars Sri Lanka",
 
         "filters" : {
             "clear_all" : "Tout effacer",
@@ -593,10 +597,10 @@
         }
     },
     "booking_status_page" : {
-        "title" : "Réservation {status}",
-        "description" : "Votre réservation est {status}. Veuillez vérifier votre e-mail pour les détails de la réservation.",
-        "seo_title" : "Réservation {status} | Meilleure société de location de voitures au Sri Lanka",
-        "seo_description" : "Meilleure société de location de voitures au Sri Lanka",
+        "title" : "Réservation",
+        "description" : "Détails de votre réservation | Réservez en direct et économisez jusqu'à 40 % sur la location de voiture",
+        "seo_title" : "Réservation | Réservez en direct et économisez jusqu'à 40 % sur la location de voiture",
+        "seo_description" : "Sans stress, digne de confiance et sans frais cachés | Rental Cars Sri Lanka",
 
         "booking_confirmed" : {
             "title" : "Réservation confirmée",
@@ -754,6 +758,8 @@
     "online_check_in_page": {
         "title": "Enregistrement en ligne pour la réservation — Rental Cars Sri Lanka",
         "description": "Téléchargez vos documents pour réduire le temps d'attente à la prise en charge",
+        "seo_title": "Enregistrement en ligne | Réservez en direct et économisez jusqu'à 40 % sur la location de voiture",
+        "seo_description": "Sans stress, digne de confiance et sans frais cachés | Rental Cars Sri Lanka",
         "check_in": "Enregistrement",
         "upload_docs": "Téléchargez vos documents pertinents pour compléter l'enregistrement en ligne",
         "drivers_license_front": "Permis de conduire — recto",

@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import GradientImage from "@/components/common/GradientImage";
 import { getTranslations } from "next-intl/server";
 import { getRandomAuthPlace, getLocalizedPlaceName } from "@/lib/auth-places";
@@ -5,6 +6,43 @@ import { getRandomAuthPlace, getLocalizedPlaceName } from "@/lib/auth-places";
 import AuthFlow from "@/components/sections/login/Auth";
 
 export const dynamic = "force-dynamic";
+
+export async function generateMetadata({
+    params,
+}: {
+    params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+    const { locale } = await params;
+    const t = await getTranslations({ locale, namespace: "login_page" });
+    const ogImage = "/images/hero/hero-image-back.jpeg";
+
+    const title = t("seo_title");
+    const description = t("seo_description");
+
+    return {
+        title,
+        description,
+        openGraph: {
+            title,
+            description,
+            siteName: t("title"),
+            locale,
+            type: "website",
+            images: [
+                {
+                    url: ogImage,
+                    alt: title,
+                },
+            ],
+        },
+        twitter: {
+            card: "summary_large_image",
+            title,
+            description,
+            images: [ogImage],
+        },
+    };
+}
 
 export default async function Auth({
     params,

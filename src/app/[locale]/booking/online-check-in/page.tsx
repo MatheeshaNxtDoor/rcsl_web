@@ -1,7 +1,47 @@
+import type { Metadata } from "next";
 import GradientImage from "@/components/common/GradientImage";
 import OnlineCheckInForm from "@/components/sections/Booking/LogOnlineCheckin";
 import { getTranslations } from "next-intl/server";
 import { getRandomAuthPlace, getLocalizedPlaceName } from "@/lib/auth-places";
+
+export const dynamic = "force-dynamic";
+
+export async function generateMetadata({
+    params,
+}: {
+    params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+    const { locale } = await params;
+    const t = await getTranslations({ locale, namespace: "online_check_in_page" });
+    const ogImage = "/images/hero/hero-image-back.jpeg";
+
+    const title = t("seo_title");
+    const description = t("seo_description");
+
+    return {
+        title,
+        description,
+        openGraph: {
+            title,
+            description,
+            siteName: t("title"),
+            locale,
+            type: "website",
+            images: [
+                {
+                    url: ogImage,
+                    alt: title,
+                },
+            ],
+        },
+        twitter: {
+            card: "summary_large_image",
+            title,
+            description,
+            images: [ogImage],
+        },
+    };
+}
 
 export default async function LogOnlineCheckin({
     params,
