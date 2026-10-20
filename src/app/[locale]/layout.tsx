@@ -37,9 +37,9 @@ export default async function LocaleLayout({
       <body className="min-h-full flex flex-col">
         <NextIntlClientProvider messages={messages}>
           {children}
-          <FeedbackWidget />
         </NextIntlClientProvider>
         <GoogleAnalytics gaId={process.env.G_ANALYTIC_ID as string} />
+        <FeedbackWidget />
       </body>
     </html>
   );
