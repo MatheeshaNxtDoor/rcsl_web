@@ -4,9 +4,9 @@ import { notFound } from "next/navigation";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { getMessages } from "next-intl/server";
 import { routing } from "../../../i18n/routing";
+import Analytics from "@/components/common/Analytics";
 import "../globals.css";
-
-import { GoogleAnalytics } from '@next/third-parties/google';
+;
 import FeedbackWidget from "@/components/common/FeedbackWidget";
 
 
@@ -38,7 +38,7 @@ export default async function LocaleLayout({
         <NextIntlClientProvider messages={messages}>
           {children}
         </NextIntlClientProvider>
-        <GoogleAnalytics gaId={process.env.G_ANALYTIC_ID as string} />
+        <Analytics gaId={process.env.G_ANALYTIC_ID as string} />
         <FeedbackWidget />
       </body>
     </html>

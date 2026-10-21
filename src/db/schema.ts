@@ -13,7 +13,7 @@ import {
 } from "drizzle-orm/pg-core";
 
 
-type LocalizedText = {
+export type LocalizedText = {
   en: string;
   fr: string;
   ru: string;
@@ -25,6 +25,7 @@ const neonAuth = pgSchema('neon_auth');
 export const neonAuthUsers = neonAuth.table('user', {
   id: uuid('id').primaryKey(),
   email: text('email').notNull(),
+  role: text('role').notNull(),
 });
 
 export const customerProfiles = pgTable("customer_profiles", {

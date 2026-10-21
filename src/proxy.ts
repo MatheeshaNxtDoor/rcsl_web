@@ -42,6 +42,17 @@ export default async function proxy(request: NextRequest) {
         pathname.startsWith(`/${locale}/account/`),
     );
 
+  // Protect admin routes at the proxy layer so they can never be reached
+  // without a valid session, regardless of whether the layout runs.
+  const isAdminRoute =
+    pathname === '/admin' ||
+    pathname.startsWith('/admin/') ||
+    routing.locales.some(
+      (locale) =>
+        pathname === `/${locale}/admin` ||
+        pathname.startsWith(`/${locale}/admin/`),
+    );
+
   // OAuth return from the provider (e.g. Google sign-in started in the
   // reservation modal, whose callbackURL is /reserve, not /account).
   const isOAuthReturn =
@@ -56,7 +67,7 @@ export default async function proxy(request: NextRequest) {
   }
 
   // Protect account routes; run the OAuth session exchange on OAuth returns.
-  if (isAccountRoute || isOAuthReturn) {
+  if (isAccountRoute || isAdminRoute || isOAuthReturn) {
     const authResponse = await authMiddleware(request);
 
     // Unauthenticated (login redirect) or an OAuth flow step: auth wins.

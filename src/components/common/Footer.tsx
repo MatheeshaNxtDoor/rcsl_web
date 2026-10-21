@@ -96,16 +96,13 @@ export default async function Footer() {
                         <div className="flex flex-col items-left justify-top gap-[0.625rem]">
 
 
-                            <a className="text-black hover:text-gray-600 transition-colors">
+                            <a className="text-black hover:text-gray-600 transition-colors" href="/legal/terms">
                                 <p className="!text-[1.25rem] !font-medium">{t('legal_documents.legal_info')}</p>
                             </a>
-                            <a className="text-black hover:text-gray-600 transition-colors">
-                                <p className="!text-[1.25rem] !font-medium">{t('legal_documents.car_rental_agreement')}</p>
-                            </a>
-                            <a className="text-black hover:text-gray-600 transition-colors">
+                            <a className="text-black hover:text-gray-600 transition-colors" href="/legal/privacy-policy">
                                 <p className="!text-[1.25rem] !font-medium">{t('legal_documents.privacy_policy')}</p>
                             </a>
-                            <a className="text-black hover:text-gray-600 transition-colors">
+                            <a className="text-black hover:text-gray-600 transition-colors" href="/legal/deposit-policy">
                                 <p className="!text-[1.25rem] !font-medium">{t('legal_documents.deposit_policy')}</p>
                             </a>
 
@@ -117,7 +114,7 @@ export default async function Footer() {
                         <div className="flex flex-row gap-[0.625rem] items-center justify-center">
                             <p className="!font-medium text-black"> © {year} Rental Cars Sri Lanka</p>
                             <div className="w-[2px] h-[1.25rem] bg-black"></div>
-                            <a className="text-black hover:text-gray-600 transition-colors"><p className="!font-medium">{t('cookies_policy')}</p></a>
+                            <a href="/legal/cookie-policy" className="text-black hover:text-gray-600 transition-colors"><p className="!font-medium">{t('cookies_policy')}</p></a>
                             <div className="w-[2px] h-[1.25rem] bg-black"></div>
                             <a href="/contact" className="text-black hover:text-gray-600 transition-colors"><p className="!font-medium">{t('contact_us')}</p></a>
                         </div>
