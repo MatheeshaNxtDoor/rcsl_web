@@ -418,6 +418,10 @@
             "total": "Total {amount}",
             "day": "{amount} / jour",
             "similar": "Ou modèle similaire",
+            "similar_tooltip": {
+                "title": "Que signifie « ou modèle similaire » ?",
+                "description": "Si le modèle exact n'est pas disponible, vous obtiendrez un véhicule de la même catégorie, de taille identique et doté du même nombre de portes, type de boîte de vitesses et équipements. C'est la norme pour la plupart des loueurs de voitures."
+            },
             "mileage": "Kilométrage",
             "unlimited_mileage": "Kilométrage illimité",
             "minimum_age": "Âge minimum",

@@ -6,7 +6,7 @@ import type { FleetLocation } from "@/lib/hq-api/location-fetcher";
 
 import Button from "@/components/common/Button";
 import { formatPrice } from "@/lib/format-price";
-import { BuildingComplex, Check, PlaneTakeoff } from "lucide-react";
+import { BuildingComplex, Check, Info, PlaneTakeoff } from "lucide-react";
 
 type VehicleListProps = {
     vehicles: UpdateVehicle[];
@@ -85,9 +85,23 @@ export default function VehiclesList({
                                         </span>
                                     )}
                                 </div>
-                                <p className="!font-medium !text-[#6B6B6B]">
-                                    {t('reservation_page.vehicles_card.similar')}
-                                </p>
+                                <div className="group relative inline-flex items-center gap-[0.375rem] w-fit cursor-pointer">
+                                    <Info size={15} className="shrink-0 text-[#6B6B6B] group-hover:text-[#601B59] transition-colors" />
+                                    <p className="!font-medium !text-[#6B6B6B] group-hover:text-[#333] transition-colors">
+                                        {t('reservation_page.vehicles_card.similar')}
+                                    </p>
+
+                                    {/* Hover Info Tooltip */}
+                                    <div className="pointer-events-none opacity-0 invisible group-hover:opacity-100 group-hover:visible group-hover:pointer-events-auto transition-all duration-200 absolute left-0 top-[calc(100%+0.5rem)] z-50 w-[19rem] sm:w-[22rem] rounded-[0.5rem] border border-[#D9D9D9] bg-white p-[1rem] shadow-[0_0.5rem_1.5rem_rgba(0,0,0,0.12)]">
+                                        <div className="absolute -top-1.5 left-3 w-3 h-3 bg-white border-t border-l border-[#D9D9D9] rotate-45" />
+                                        <p className="relative !text-[0.875rem] !font-semibold !text-[#1f1f1f] mb-[0.375rem]">
+                                            {t('reservation_page.vehicles_card.similar_tooltip.title')}
+                                        </p>
+                                        <p className="relative !text-[0.8125rem] !font-normal !text-[#555] leading-relaxed">
+                                            {t('reservation_page.vehicles_card.similar_tooltip.description')}
+                                        </p>
+                                    </div>
+                                </div>
                             </div>
 
                             <div className="relative flex flex-row items-center gap-[1.5625rem]">

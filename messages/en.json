@@ -418,6 +418,10 @@
             "total": "Total {amount}",
             "day": "{amount} / Day",
             "similar": "Or Similar Model",
+            "similar_tooltip": {
+                "title": "What does \"or similar\" mean?",
+                "description": "If the exact model isn't available, you'll get a car in the same category that's the same size and has the same number of doors, transmission type, and features. This is standard for most car rental suppliers."
+            },
             "mileage": "Mileage",
             "unlimited_mileage": "Unlimited Mileage",
             "minimum_age": "Minimum Age",
