@@ -7,7 +7,7 @@ import { useState } from "react";
 
 import Button from "@/components/common/Button";
 import { formatPrice } from "@/lib/format-price";
-import { Check } from "lucide-react";
+import { BuildingComplex, Check, PlaneTakeoff } from "lucide-react";
 
 const SECURITY_DEPOSITS = [
     { name: "Standard", amount: 500 },
@@ -136,6 +136,31 @@ export default function VehiclesList({
                                     />
                                 </div>
                                 <div className="flex flex-col justify-center gap-[0.625rem]">
+                                    {pickupLocation && (
+                                        <div className="relative flex flex-row items-start gap-[0.3125rem]">
+                                            {pickupLocation.is_airport ? (
+                                                <div className="flex flex-row items-center gap-[0.3125rem]">
+                                                    <PlaneTakeoff color="#601B59" className="shrink-0 mt-[2px]" />
+                                                    <div className="flex flex-col">
+                                                        <p>{t('reservation_page.vehicles_card.desk_in_terminal')}</p>
+                                                        <p className="!text-[0.8125rem] !text-[#6B6B6B]">
+                                                            {pickupLocation.name}
+                                                        </p>
+                                                    </div>
+                                                </div>
+                                            ) : (
+                                                <div className="flex flex-row items-center gap-[0.3125rem]">
+                                                    <BuildingComplex color="#601B59" className="shrink-0 mt-[2px]" />
+                                                    <div className="flex flex-col">
+                                                        <p>{t('reservation_page.vehicles_card.meet_and_greet')}</p>
+                                                        <p className="!text-[0.8125rem] !text-[#6B6B6B]">
+                                                            {pickupLocation.name}
+                                                        </p>
+                                                    </div>
+                                                </div>
+                                            )}
+                                        </div>
+                                    )}
 
                                     {/* Daily Distance Limit is not null? */}
                                     {vehicle.dailyDistanceLimit > 0 ? (
@@ -162,21 +187,7 @@ export default function VehiclesList({
                                         <Check color="#601B59" />
                                         <p>{t('reservation_page.vehicles_card.low_deposit')}</p>
                                     </div>
-                                    {pickupLocation && (
-                                        <div className="relative flex flex-row items-start gap-[0.3125rem]">
-                                            <Check color="#601B59" className="shrink-0 mt-[2px]" />
-                                            <div className="flex flex-col">
-                                                <p>
-                                                    {pickupLocation.is_airport
-                                                        ? t('reservation_page.vehicles_card.desk_in_terminal')
-                                                        : t('reservation_page.vehicles_card.meet_and_greet')}
-                                                </p>
-                                                <p className="!text-[0.8125rem] !text-[#6B6B6B]">
-                                                    {pickupLocation.name}
-                                                </p>
-                                            </div>
-                                        </div>
-                                    )}
+
 
 
                                 </div>
