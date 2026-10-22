@@ -1196,6 +1196,7 @@ export default function ReservationFlow() {
                 error={error}
                 onSelectVehicle={handleSelectVehicle}
                 driverAge={Number(driverAge)}
+                days={rentalDays}
               />
             </div>
           </div>

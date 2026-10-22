@@ -24,6 +24,7 @@ type VehicleListProps = {
     loading: boolean;
     error: string;
     driverAge: number;
+    days: number;
     onSelectVehicle: (vehicle: Vehicle) => void;
 };
 
@@ -32,6 +33,7 @@ export default function VehiclesList({
     loading,
     error,
     driverAge,
+    days,
     onSelectVehicle,
 }: VehicleListProps) {
     const [expandedVehicleIds, setExpandedVehicleIds] =
@@ -91,7 +93,7 @@ export default function VehiclesList({
                     expandedVehicleIds.has(vehicle.id);
 
                 return (
-                    <div key={vehicle.id} className="relative grid min-h-[16.875rem] grid-cols-8 gap-[1.5625rem] border-b border-b-[#D9D9D9] mt-[1.5625rem]">
+                    <div key={vehicle.id} className="relative grid min-h-[16.875rem] grid-cols-8 gap-[1.5625rem] border-b border-b-[#D9D9D9]">
                         <div className="col-span-3 flex h-full flex-col">
                             <div
                                 aria-hidden="true"
@@ -231,9 +233,9 @@ export default function VehiclesList({
                             />
 
                             <div className="flex flex-col items-end gap-[0.625rem]">
-                                <h5 className="!text-right">{t('reservation_page.vehicles_card.total', { amount: `USD ${formatPrice(vehicle.totalPriceWithoutTaxes)}` })}</h5>
-                                <p className="!text-right">{t('reservation_page.vehicles_card.day', { amount: `USD ${formatPrice(vehicle.baseDailyPrice)}` })}</p>
-                                <p className="!text-right !text-[0.8125rem] text-[#6B6B6B]">excl. taxes</p>
+                                <p className="!text-right">{t('reservation_page.vehicles_card.total_for_n_days', { days })}</p>
+                                <h5 className="!text-right">${formatPrice(vehicle.totalPriceWithoutTaxes)}</h5>
+                                <p className="!text-right">{t('reservation_page.vehicles_card.day', { amount: `$${formatPrice(vehicle.baseDailyPrice)}` })}</p>
 
                                 {vehicle.minimumDriverAge <= driverAge ? (
                                     <Button variant="primary" type="button" onClick={() => onSelectVehicle(vehicle)}>{t('reservation_page.select_vehicle')}</Button>

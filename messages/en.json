@@ -417,7 +417,8 @@
             "similar": "Or Similar Model",
             "mileage": "Mileage",
             "unlimited_mileage": "Unlimited Mileage",
-            "minimum_age": "Minimum Age"
+            "minimum_age": "Minimum Age",
+            "total_for_n_days": "Total for {days} days"
         },
         "page_loading": {
             "title": "Finding Available Vehicles!",
