@@ -424,6 +424,7 @@
             "total_for_n_days": "Total for {days} days",
             "instant_confirmation": "Instant Confirmation",
             "low_deposit": "Low Deposit",
+            "free_cancellation": "Free Cancellation",
             "meet_and_greet": "Meet & Greet pick-up",
             "desk_in_terminal": "Desk In Terminal",
             "security_deposit_note": {

@@ -98,7 +98,7 @@ export default function VehiclesList({
                         <div className="col-span-3 flex flex-col gap-[1.5625rem] pr-[1.25rem]">
 
 
-                            <div className="relative flex flex-row items-end gap-[1.5625rem]">
+                            <div className="relative flex flex-col gap-[0.625rem]">
                                 <h4>{vehicle.name}</h4>
                                 <p className="!font-medium !text-[#6B6B6B]">{t('reservation_page.vehicles_card.similar')}</p>
                             </div>
@@ -132,31 +132,31 @@ export default function VehiclesList({
                                     <img
                                         src={vehicle.imageUrl}
                                         alt={vehicle.name}
-                                        className="self-start w-[16.375rem] h-[12.5rem] object-contain"
+                                        className="self-start w-full h-[12.5rem] object-contain"
                                     />
                                 </div>
                                 <div className="flex flex-col justify-center gap-[0.625rem]">
                                     {pickupLocation && (
-                                        <div className="relative flex flex-row items-start gap-[0.3125rem]">
+                                        <div className="relative flex flex-row items-center gap-[0.3125rem]">
                                             {pickupLocation.is_airport ? (
                                                 <div className="flex flex-row items-center gap-[0.3125rem]">
-                                                    <PlaneTakeoff color="#601B59" className="shrink-0 mt-[2px]" />
-                                                    <div className="flex flex-col">
-                                                        <p>{t('reservation_page.vehicles_card.desk_in_terminal')}</p>
-                                                        <p className="!text-[0.8125rem] !text-[#6B6B6B]">
-                                                            {pickupLocation.name}
-                                                        </p>
-                                                    </div>
+                                                    <PlaneTakeoff color="#601B59" className="shrink-0" />
+                                                    <p className="!font-medium !text-[#601B59]">
+                                                        {pickupLocation.name}{' '}
+                                                        <span className="!font-normal !text-[#333]">
+                                                            - {t('reservation_page.vehicles_card.desk_in_terminal')}
+                                                        </span>
+                                                    </p>
                                                 </div>
                                             ) : (
                                                 <div className="flex flex-row items-center gap-[0.3125rem]">
-                                                    <BuildingComplex color="#601B59" className="shrink-0 mt-[2px]" />
-                                                    <div className="flex flex-col">
-                                                        <p>{t('reservation_page.vehicles_card.meet_and_greet')}</p>
-                                                        <p className="!text-[0.8125rem] !text-[#6B6B6B]">
-                                                            {pickupLocation.name}
-                                                        </p>
-                                                    </div>
+                                                    <BuildingComplex color="#601B59" className="shrink-0" />
+                                                    <p className="!font-medium !text-[#601B59]">
+                                                        {pickupLocation.name}{' '}
+                                                        <span className="!font-normal !text-[#333]">
+                                                            - {t('reservation_page.vehicles_card.meet_and_greet')}
+                                                        </span>
+                                                    </p>
                                                 </div>
                                             )}
                                         </div>
@@ -200,6 +200,7 @@ export default function VehiclesList({
                                 <p className="">{t('reservation_page.vehicles_card.total_for_n_days', { days })}</p>
                                 <h5 className="">${formatPrice(vehicle.totalPriceWithoutTaxes)}</h5>
                                 <p className="">{t('reservation_page.vehicles_card.day', { amount: `$${formatPrice(vehicle.baseDailyPrice)}` })}</p>
+                                <p className="!text-[#601B59] !font-medium">{t('reservation_page.vehicles_card.free_cancellation')}</p>
 
                                 {vehicle.minimumDriverAge <= driverAge ? (
                                     <Button variant="primary" type="button" onClick={() => onSelectVehicle(vehicle)} className="w-full">{t('reservation_page.select_vehicle')}</Button>

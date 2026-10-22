@@ -423,6 +423,7 @@
             "minimum_age": "Минимальный возраст",
             "instant_confirmation": "Мгновенное подтверждение",
             "low_deposit": "Низкий депозит",
+            "free_cancellation": "Бесплатная отмена",
             "meet_and_greet": "Встреча в аэропорту (Meet & Greet)",
             "desk_in_terminal": "Стойка в терминале",
             "total_for_n_days": "Итого за {days} дней",

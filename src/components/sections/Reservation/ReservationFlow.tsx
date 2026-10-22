@@ -1266,7 +1266,11 @@ export default function ReservationFlow() {
         {step == 'finalize-kyc' && (
           <div className="grid grid-cols-6 relative gap-[1.5625rem] w-full min-h-[100px]">
 
-            <div className='col-span-4 w-full'>
+            <div className='col-span-4 w-full flex flex-col gap-[1.5625rem]'>
+              <ImportantInfo
+                pickUpTime={pickUpTime}
+                securityDeposit={selectedSecurityDeposit}
+              />
 
               <DriverDetailsForm
                 onOpenAuth={() => setAuthModalOpen(true)}
@@ -1309,10 +1313,6 @@ export default function ReservationFlow() {
                 onRemoveCoupon={handleRemoveCoupon}
               />
 
-              <ImportantInfo
-                pickUpTime={pickUpTime}
-                securityDeposit={selectedSecurityDeposit}
-              />
             </div>
 
           </div>
