@@ -63,11 +63,11 @@ export default function ReservationFlow() {
   // selection once they are all present.
   const hasReservationCriteria = Boolean(
     searchParams.get('pick_up_location') &&
-      (searchParams.get('same_return_location') === 'true'
-        ? searchParams.get('pick_up_location')
-        : searchParams.get('drop_off_location')) &&
-      searchParams.get('pick_up_time') &&
-      searchParams.get('drop_off_time')
+    (searchParams.get('same_return_location') === 'true'
+      ? searchParams.get('pick_up_location')
+      : searchParams.get('drop_off_location')) &&
+    searchParams.get('pick_up_time') &&
+    searchParams.get('drop_off_time')
   );
 
   const [step, setStep] = useState<Step>(
@@ -447,8 +447,8 @@ export default function ReservationFlow() {
 
           throw new Error(
             data.error ||
-              data.message ||
-              `Vehicles API returned ${response.status}`
+            data.message ||
+            `Vehicles API returned ${response.status}`
           );
         }
 
@@ -655,18 +655,18 @@ export default function ReservationFlow() {
         // Savings from the coupon (shown separately; prices stay original)
         const savingsAmount = Array.isArray(data.discounts)
           ? data.discounts.reduce(
-              (sum: number, discount: { amount: { amount: string } }) =>
-                sum + parseFloat(discount.amount.amount),
-              0
-            )
+            (sum: number, discount: { amount: { amount: string } }) =>
+              sum + parseFloat(discount.amount.amount),
+            0
+          )
           : 0;
 
         setAppliedSavings(
           savingsAmount > 0
             ? {
-                currency: data.discounts[0].amount.currency,
-                amount: savingsAmount,
-              }
+              currency: data.discounts[0].amount.currency,
+              amount: savingsAmount,
+            }
             : null
         );
 
@@ -681,12 +681,12 @@ export default function ReservationFlow() {
             setSelectedVehicle((currentVehicle) =>
               currentVehicle
                 ? {
-                    ...currentVehicle,
-                    totalPrice: parseFloat(data.vehiclePrice.withTaxes.amount),
-                    totalPriceWithoutTaxes: parseFloat(
-                      data.vehiclePrice.withoutTaxes.amount
-                    ),
-                  }
+                  ...currentVehicle,
+                  totalPrice: parseFloat(data.vehiclePrice.withTaxes.amount),
+                  totalPriceWithoutTaxes: parseFloat(
+                    data.vehiclePrice.withoutTaxes.amount
+                  ),
+                }
                 : currentVehicle
             );
           }
@@ -732,10 +732,10 @@ export default function ReservationFlow() {
     setSelectedPlanPricing(
       selectedCharge
         ? {
-            packageKey: selectedPackage?.packageKey ?? null,
-            totalPrice: selectedCharge.totalPrice,
-            basePrice: selectedCharge.basePrice,
-          }
+          packageKey: selectedPackage?.packageKey ?? null,
+          totalPrice: selectedCharge.totalPrice,
+          basePrice: selectedCharge.basePrice,
+        }
         : null
     );
   }, [selectedPackageId, additionalCharges, rentalPackages]);
@@ -1020,7 +1020,7 @@ export default function ReservationFlow() {
     : 0;
   const summaryPlanTax = selectedPlanPricing
     ? parseFloat(selectedPlanPricing.totalPrice.withTaxes.amount) -
-      parseFloat(selectedPlanPricing.totalPrice.withoutTaxes.amount)
+    parseFloat(selectedPlanPricing.totalPrice.withoutTaxes.amount)
     : 0;
   const summaryExtrasTax = Object.entries(selectedExtras).reduce(
     (sum, [chargeId, quantity]) => {
@@ -1033,8 +1033,8 @@ export default function ReservationFlow() {
       return (
         sum +
         quantity *
-          (parseFloat(charge.totalPrice.withTaxes.amount) -
-            parseFloat(charge.totalPrice.withoutTaxes.amount))
+        (parseFloat(charge.totalPrice.withTaxes.amount) -
+          parseFloat(charge.totalPrice.withoutTaxes.amount))
       );
     },
     0
@@ -1045,13 +1045,13 @@ export default function ReservationFlow() {
   const summaryTaxes: SummaryTaxRow[] =
     summaryTaxTotal > 0
       ? [
-          {
-            name:
-              taxDetails.map((tax) => tax.name).join(' + ') || 'Taxes',
-            currency: taxDetails[0]?.totalAmount.currency ?? 'usd',
-            amount: summaryTaxTotal,
-          },
-        ]
+        {
+          name:
+            taxDetails.map((tax) => tax.name).join(' + ') || 'Taxes',
+          currency: taxDetails[0]?.totalAmount.currency ?? 'usd',
+          amount: summaryTaxTotal,
+        },
+      ]
       : [];
 
   // Total reflects the coupon savings (rows themselves keep original prices)
@@ -1148,7 +1148,7 @@ export default function ReservationFlow() {
           />
         </div>
 
-        
+
 
         {/* ----------------- STEP: rental location and dates ----------------- */}
         {step == 'date-selection' && (
@@ -1173,7 +1173,7 @@ export default function ReservationFlow() {
 
         {/* ---------------------- STEP: select a vehicle --------------------- */}
         {step == 'select-vehicle' && (
-          <div className="grid grid-cols-4 relative gap-[0.625rem] w-full">
+          <div className="grid grid-cols-4 relative gap-[1.5625rem] w-full">
             <div className="relative col-span-1">
               <FiltersCard
                 filters={filters}
@@ -1183,7 +1183,7 @@ export default function ReservationFlow() {
               />
             </div>
 
-            <div className="relative col-span-3 w-full px-[1.5625rem]">
+            <div className="relative col-span-3 w-full flex flex-col gap-[1.5625rem]">
               <VehiclesCategory
                 filters={filters}
                 onToggleFilter={toggleFilter}
@@ -1197,6 +1197,7 @@ export default function ReservationFlow() {
                 onSelectVehicle={handleSelectVehicle}
                 driverAge={Number(driverAge)}
                 days={rentalDays}
+                pickupLocation={pickUpLocationDetails}
               />
             </div>
           </div>
@@ -1239,15 +1240,25 @@ export default function ReservationFlow() {
               )}
             </div>
 
-            <SummaryCard
-              vehicle={selectedVehicle}
-              planPricing={selectedPlanPricing}
-              taxes={summaryTaxes}
-              totalPrice={summaryTotalPrice}
-              rentalDays={rentalDays}
-              extras={summaryExtras}
-              onContinue={handleContinueToReview}
-            />
+            <div className="col-span-2 flex flex-col gap-[1.5625rem] self-start sticky top-[1.5rem]">
+              <SummaryCard
+                vehicle={selectedVehicle}
+                planPricing={selectedPlanPricing}
+                taxes={summaryTaxes}
+                totalPrice={summaryTotalPrice}
+                rentalDays={rentalDays}
+                extras={summaryExtras}
+                onContinue={handleContinueToReview}
+              />
+
+              <div className="flex flex-col gap-[1.5625rem] w-full p-[1.5625rem] border border-[#D9D9D9] rounded-[0.625rem]">
+
+                <h5>{t('reservation_page.vehicles_card.security_deposit_note.title')}</h5>
+                <p>{t('reservation_page.vehicles_card.security_deposit_note.description')}</p>
+
+              </div>
+
+            </div>
           </div>
         )}
 

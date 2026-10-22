@@ -44,21 +44,19 @@ export default function ExtrasSection({
           <div
             key={charge.id}
             onClick={() => onToggleExtra(charge.id)}
-            className={`w-full rounded-[0.625rem] border p-[1.25rem] flex flex-col gap-[1.25rem] cursor-pointer transition-all hover:border-[#761B6F]/60 ${
-              isSelected
-                ? 'border-[#761B6F] bg-[#FAF7FA]'
-                : 'border-[#D9D9D9]'
-            }`}
+            className={`w-full rounded-[0.625rem] border p-[1.25rem] flex flex-col gap-[1.25rem] cursor-pointer transition-all hover:border-[#761B6F]/60 ${isSelected
+              ? 'border-[#761B6F] bg-[#FAF7FA]'
+              : 'border-[#D9D9D9]'
+              }`}
           >
             {/* Selection circle (+ "Included" badge on mandatory addons) */}
             <div className="flex items-center justify-between">
               <span
                 aria-hidden="true"
-                className={`flex h-[1.375rem] w-[1.375rem] items-center justify-center rounded-full border transition-colors ${
-                  isSelected
-                    ? 'border-[#761B6F] bg-[#761B6F]'
-                    : 'border-[#D9D9D9] bg-white'
-                }`}
+                className={`flex h-[1.375rem] w-[1.375rem] items-center justify-center rounded-full border transition-colors ${isSelected
+                  ? 'border-[#761B6F] bg-[#761B6F]'
+                  : 'border-[#D9D9D9] bg-white'
+                  }`}
               >
                 {isSelected && (
                   <Check size={14} strokeWidth={3} className="text-white" />
@@ -77,22 +75,22 @@ export default function ExtrasSection({
               <p className="!font-medium">{charge.label}</p>
               <p className="!text-[0.95rem] text-[#6B6B6B]">
                 <span className="uppercase">
-                  {charge.basePrice.withTaxes.currency}
+                  {charge.basePrice.withoutTaxes.currency}
                 </span>{' '}
-                {formatPrice(charge.basePrice.withTaxes.amount)}
+                {formatPrice(charge.basePrice.withoutTaxes.amount)}
                 {isDaily && ` / ${t('reservation_page.day')}`}
               </p>
-
-              {hasTax && (
-                <p className="!text-[0.8125rem] text-[#6B6B6B]">
-                  <span className="uppercase">
-                    {charge.basePrice.withoutTaxes.currency}
-                  </span>{' '}
-                  {formatPrice(charge.basePrice.withoutTaxes.amount)}
-                  {isDaily && ` / ${t('reservation_page.day')}`} excl. taxes
-                </p>
-              )}
             </div>
+
+            {charge.imageUrl ? (
+              <img
+                src={charge.imageUrl}
+                alt={charge.label}
+                className="self-start w-[5rem] h-[6.375rem] object-contain"
+              />
+            ) : (
+              <div className="w-[5rem] h-[6.375rem]"></div>
+            )}
 
             {/* Quantity stepper — hidden when only one can be selected */}
             {!isOnlyOne && (
@@ -107,11 +105,10 @@ export default function ExtrasSection({
                       onQuantityChange(charge.id, quantity - 1);
                     }
                   }}
-                  className={`flex h-[2.75rem] w-[2.75rem] items-center justify-center text-[#333] transition-colors ${
-                    canDecrease
-                      ? 'hover:bg-[#F4E8F3]'
-                      : 'cursor-not-allowed opacity-40'
-                  }`}
+                  className={`flex h-[2.75rem] w-[2.75rem] items-center justify-center text-[#333] transition-colors ${canDecrease
+                    ? 'hover:bg-[#F4E8F3]'
+                    : 'cursor-not-allowed opacity-40'
+                    }`}
                 >
                   <Minus size={16} strokeWidth={2} />
                 </button>
@@ -130,11 +127,10 @@ export default function ExtrasSection({
                       onQuantityChange(charge.id, quantity + 1);
                     }
                   }}
-                  className={`flex h-[2.75rem] w-[2.75rem] items-center justify-center text-[#333] transition-colors ${
-                    canIncrease
-                      ? 'hover:bg-[#F4E8F3]'
-                      : 'cursor-not-allowed opacity-40'
-                  }`}
+                  className={`flex h-[2.75rem] w-[2.75rem] items-center justify-center text-[#333] transition-colors ${canIncrease
+                    ? 'hover:bg-[#F4E8F3]'
+                    : 'cursor-not-allowed opacity-40'
+                    }`}
                 >
                   <Plus size={16} strokeWidth={2} />
                 </button>

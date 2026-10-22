@@ -24,11 +24,11 @@ export type Filters = {
   minSeats: number | null;
   maxSeats: number | null;
   distanceLimit:
-    | "all"
-    | "unlimited"
-    | "per_day"
-    | "per_week"
-    | "per_month";
+  | "all"
+  | "unlimited"
+  | "per_day"
+  | "per_week"
+  | "per_month";
   minDistanceLimit: number | null;
   maxDistanceLimit: number | null;
   airConditioning: boolean;
@@ -99,6 +99,7 @@ export type ExtrasCharge = {
   selectionType: string;
   /** Quantity ceiling from HQ dropdown_options; null = no explicit limit. */
   maxQuantity: number | null;
+  imageUrl: string | null;
   basePrice: ChargePrice;
   totalPrice: ChargePrice;
 };

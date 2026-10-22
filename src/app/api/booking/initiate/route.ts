@@ -12,6 +12,7 @@ import {
 import {
     lookupHqCustomerByEmail,
     registerHqCustomer,
+    updateHqCustomerCountry,
 } from "@/lib/hq-api/customers";
 
 /**
@@ -33,6 +34,7 @@ export async function POST(request: NextRequest) {
             dateOfBirth,
             email,
             phone,
+            country,
             billing,
             reservation,
             cartId,
@@ -47,11 +49,7 @@ export async function POST(request: NextRequest) {
             !dateOfBirth ||
             !normalizedEmail ||
             !phone?.trim() ||
-            !billing?.country?.trim() ||
-            !billing?.address?.trim() ||
-            !billing?.city?.trim() ||
-            !billing?.state?.trim() ||
-            !billing?.zip?.trim() ||
+            !country?.trim() ||
             !reservation?.pickUpDate ||
             !reservation?.dropOffDate ||
             !reservation?.pickUpTime ||
@@ -173,44 +171,56 @@ export async function POST(request: NextRequest) {
             }
         }
 
-        // ---- 2. Save the billing address (insert or update latest) -----
-        const [existingBilling] = await db
-            .select()
-            .from(billingAddresses)
-            .where(eq(billingAddresses.customerId, profileId))
-            .orderBy(desc(billingAddresses.createdAt))
-            .limit(1);
+        // ---- 2. Save the billing address (if provided) -----------------
+        if (
+            billing?.country?.trim() &&
+            billing?.address?.trim() &&
+            billing?.city?.trim() &&
+            billing?.state?.trim() &&
+            billing?.zip?.trim()
+        ) {
+            const [existingBilling] = await db
+                .select()
+                .from(billingAddresses)
+                .where(eq(billingAddresses.customerId, profileId))
+                .orderBy(desc(billingAddresses.createdAt))
+                .limit(1);
 
-        const billingValues = {
-            country: billing.country.trim(),
-            address: billing.address.trim(),
-            addressSecondary: billing.addressSecondary?.trim() || null,
-            city: billing.city.trim(),
-            state: billing.state.trim(),
-            zip: billing.zip.trim(),
-            companyName: billing.companyName?.trim() || null,
-        };
+            const billingValues = {
+                country: billing.country.trim(),
+                address: billing.address.trim(),
+                addressSecondary: billing.addressSecondary?.trim() || null,
+                city: billing.city.trim(),
+                state: billing.state.trim(),
+                zip: billing.zip.trim(),
+                companyName: billing.companyName?.trim() || null,
+            };
 
-        if (existingBilling) {
-            await db
-                .update(billingAddresses)
-                .set(billingValues)
-                .where(eq(billingAddresses.id, existingBilling.id));
-        } else {
-            await db.insert(billingAddresses).values({
-                customerId: profileId,
-                ...billingValues,
-            });
+            if (existingBilling) {
+                await db
+                    .update(billingAddresses)
+                    .set(billingValues)
+                    .where(eq(billingAddresses.id, existingBilling.id));
+            } else {
+                await db.insert(billingAddresses).values({
+                    customerId: profileId,
+                    ...billingValues,
+                });
+            }
         }
 
         // ---- 3. Ensure the customer exists on HQ -----------------------
         let hqCustomerId = profileHqId ? Number(profileHqId) : null;
+        const resolvedCountry = country?.trim() || billing?.country?.trim() || null;
 
         if (!hqCustomerId) {
             const lookup = await lookupHqCustomerByEmail(normalizedEmail);
 
             if (lookup.exists && lookup.hqCustomerId) {
                 hqCustomerId = lookup.hqCustomerId;
+                if (resolvedCountry) {
+                    await updateHqCustomerCountry(hqCustomerId, resolvedCountry);
+                }
             } else {
                 hqCustomerId = await registerHqCustomer({
                     pickUpDate: String(reservation.pickUpDate),
@@ -224,10 +234,10 @@ export async function POST(request: NextRequest) {
                     firstName: firstName.trim(),
                     lastName: lastName.trim(),
                     email: normalizedEmail,
-                    street: billing.address.trim(),
-                    city: billing.city.trim(),
-                    zip: billing.zip.trim(),
-                    country: billing.country.trim(),
+                    street: billing?.address?.trim() || null,
+                    city: billing?.city?.trim() || null,
+                    zip: billing?.zip?.trim() || null,
+                    country: resolvedCountry,
                     dateOfBirth: String(dateOfBirth),
                     phone: phone.trim(),
                 });
@@ -237,6 +247,8 @@ export async function POST(request: NextRequest) {
                 .update(customerProfiles)
                 .set({ hq_id: String(hqCustomerId) })
                 .where(eq(customerProfiles.id, profileId));
+        } else if (resolvedCountry) {
+            await updateHqCustomerCountry(hqCustomerId, resolvedCountry);
         }
 
         // ---- 4. Bind the saved cart to the profile ----------------------

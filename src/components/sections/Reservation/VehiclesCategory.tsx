@@ -30,13 +30,13 @@ const CAR_CATEGORY_OPTIONS: {
     labelKey: string;
     image: string;
 }[] = [
-    { value: "city_cars", labelKey: "city_cars", image: "/images/reservation/city_cars.png" },
-    { value: "station_wagon", labelKey: "station_wagon", image: "/images/reservation/station_wagons.png" },
-    { value: "suv", labelKey: "suvs", image: "/images/reservation/suvs.png" },
-    { value: "premium", labelKey: "premium", image: "/images/reservation/premium.png" },
-    { value: "vans", labelKey: "vans", image: "/images/reservation/vans.png" },
-    { value: "minivans", labelKey: "minivans", image: "/images/reservation/minivans.png" },
-];
+        { value: "city_cars", labelKey: "city_cars", image: "/images/reservation/city_cars.png" },
+        { value: "station_wagon", labelKey: "station_wagon", image: "/images/reservation/station_wagons.png" },
+        { value: "suv", labelKey: "suvs", image: "/images/reservation/suvs.png" },
+        { value: "premium", labelKey: "premium", image: "/images/reservation/premium.png" },
+        { value: "vans", labelKey: "vans", image: "/images/reservation/vans.png" },
+        { value: "minivans", labelKey: "minivans", image: "/images/reservation/minivans.png" },
+    ];
 
 
 export default function VehiclesCategory({
@@ -52,37 +52,36 @@ export default function VehiclesCategory({
         );
     }
 
-    return(
-            <div className="relative max-w-[59.6875rem] min-h-[100px] grid grid-cols-6 gap-[0.625rem]">
-                {CAR_CATEGORY_OPTIONS.map((option) => {
-                    const isSelected = filters.carCategory.includes(option.value);
+    return (
+        <div className="relative  min-h-[100px] grid grid-cols-6 gap-[.5625rem] w-full">
+            {CAR_CATEGORY_OPTIONS.map((option) => {
+                const isSelected = filters.carCategory.includes(option.value);
 
-                    return (
-                        <button
-                            key={option.value}
-                            type="button"
-                            aria-pressed={isSelected}
-                            onClick={() => selectCategory(option.value)}
-                            className={`flex flex-col items-center justify-center gap-[0.75rem] py-[1rem] px-[0.625rem] rounded-[0.625rem] border cursor-pointer transition-colors ${
-                                isSelected
-                                    ? "border-[var(--accent)] bg-[#f4e8f3]"
-                                    : "border-transparent bg-white hover:border-[#D9D9D9]"
+                return (
+                    <button
+                        key={option.value}
+                        type="button"
+                        aria-pressed={isSelected}
+                        onClick={() => selectCategory(option.value)}
+                        className={`flex flex-col items-center justify-center gap-[0.75rem] py-[1rem] px-[0.625rem] rounded-[0.625rem] border cursor-pointer transition-colors ${isSelected
+                            ? "border-[var(--accent)] bg-[#f4e8f3]"
+                            : "border-transparent bg-white hover:border-[#D9D9D9]"
                             }`}
-                        >
-                            <Image
-                                src={option.image}
-                                alt={t(`filters.car_category.${option.labelKey}`)}
-                                width={96}
-                                height={96}
-                                className="h-[4rem] w-auto object-contain"
-                            />
-                            <p className="!text-[0.875rem] font-medium">
-                                {t(`filters.car_category.${option.labelKey}`)}
-                            </p>
-                        </button>
-                    );
-                })}
-            </div>
+                    >
+                        <Image
+                            src={option.image}
+                            alt={t(`filters.car_category.${option.labelKey}`)}
+                            width={96}
+                            height={96}
+                            className="h-[4rem] w-auto object-contain"
+                        />
+                        <p className="!text-[0.875rem] font-medium">
+                            {t(`filters.car_category.${option.labelKey}`)}
+                        </p>
+                    </button>
+                );
+            })}
+        </div>
     )
 
 }

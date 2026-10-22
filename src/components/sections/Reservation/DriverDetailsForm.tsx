@@ -1,10 +1,11 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
 
 import Button from '@/components/common/Button';
 import DatePicker from '@/components/common/DatePicker';
+import { COUNTRIES, flagUrl } from '@/lib/countries';
 
 type ReservationContext = {
   pickUpDate: string;
@@ -69,15 +70,15 @@ export default function DriverDetailsForm({
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
 
-  const [country, setCountry] = useState('');
-  const [address, setAddress] = useState('');
-  const [addressSecondary, setAddressSecondary] = useState('');
-  const [city, setCity] = useState('');
-  const [state, setState] = useState('');
-  const [zip, setZip] = useState('');
+  const [phoneCountryIso, setPhoneCountryIso] = useState('lk');
+  const [phoneCountryPickerOpen, setPhoneCountryPickerOpen] = useState(false);
+  const [phoneCountryQuery, setPhoneCountryQuery] = useState('');
+  const phoneCountryPickerRef = useRef<HTMLDivElement>(null);
 
-  const [isBusinessBooking, setIsBusinessBooking] = useState(false);
-  const [companyName, setCompanyName] = useState('');
+  const [residenceCountryCode, setResidenceCountryCode] = useState('');
+  const [residencePickerOpen, setResidencePickerOpen] = useState(false);
+  const [residenceQuery, setResidenceQuery] = useState('');
+  const residencePickerRef = useRef<HTMLDivElement>(null);
 
   const [signedInEmail, setSignedInEmail] = useState<string | null>(null);
 
@@ -87,7 +88,54 @@ export default function DriverDetailsForm({
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState('');
 
-  // Prefill from the signed-in customer's profile + billing address
+  useEffect(() => {
+    function handleClickOutside(event: MouseEvent) {
+      if (
+        phoneCountryPickerRef.current &&
+        !phoneCountryPickerRef.current.contains(event.target as Node)
+      ) {
+        setPhoneCountryPickerOpen(false);
+      }
+      if (
+        residencePickerRef.current &&
+        !residencePickerRef.current.contains(event.target as Node)
+      ) {
+        setResidencePickerOpen(false);
+      }
+    }
+
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, []);
+
+  const selectedPhoneCountry =
+    COUNTRIES.find((country) => country.code === phoneCountryIso) ??
+    COUNTRIES[0];
+
+  const normalizedPhoneQuery = phoneCountryQuery.trim().toLowerCase();
+  const filteredPhoneCountries = normalizedPhoneQuery
+    ? COUNTRIES.filter(
+        (country) =>
+          country.name.toLowerCase().includes(normalizedPhoneQuery) ||
+          country.dial.includes(normalizedPhoneQuery) ||
+          country.code.includes(normalizedPhoneQuery)
+      )
+    : COUNTRIES;
+
+  const selectedResidenceCountry =
+    COUNTRIES.find((country) => country.code === residenceCountryCode) ?? null;
+
+  const normalizedResidenceQuery = residenceQuery.trim().toLowerCase();
+  const filteredResidenceCountries = normalizedResidenceQuery
+    ? COUNTRIES.filter(
+        (country) =>
+          country.name.toLowerCase().includes(normalizedResidenceQuery) ||
+          country.dial.includes(normalizedResidenceQuery) ||
+          country.code.includes(normalizedResidenceQuery)
+      )
+    : COUNTRIES;
+
+  // Prefill from the signed-in customer's profile
   useEffect(() => {
     let cancelled = false;
 
@@ -111,23 +159,37 @@ export default function DriverDetailsForm({
           setFirstName(data.profile.firstName ?? '');
           setLastName(data.profile.lastName ?? '');
           setDateOfBirth(data.profile.dateOfBirth ?? '');
-          setPhone(data.profile.phone ?? '');
+
+          const rawPhone = data.profile.phone ?? '';
+          if (rawPhone) {
+            const sortedCountries = [...COUNTRIES].sort(
+              (a, b) => b.dial.length - a.dial.length
+            );
+            const matched = sortedCountries.find((c) =>
+              rawPhone.startsWith(c.dial)
+            );
+            if (matched) {
+              setPhoneCountryIso(matched.code);
+              setPhone(rawPhone.slice(matched.dial.length));
+            } else {
+              setPhone(rawPhone);
+            }
+          }
+
           setProfileLocked(true);
         } else {
           setProfileLocked(false);
         }
 
-        if (data.billingAddress) {
-          setCountry(data.billingAddress.country ?? '');
-          setAddress(data.billingAddress.address ?? '');
-          setAddressSecondary(data.billingAddress.addressSecondary ?? '');
-          setCity(data.billingAddress.city ?? '');
-          setState(data.billingAddress.state ?? '');
-          setZip(data.billingAddress.zip ?? '');
-
-          if (data.billingAddress.companyName) {
-            setIsBusinessBooking(true);
-            setCompanyName(data.billingAddress.companyName);
+        if (data.billingAddress?.country) {
+          const match = COUNTRIES.find(
+            (c) =>
+              c.name.toLowerCase() ===
+                data.billingAddress!.country.toLowerCase() ||
+              c.code.toLowerCase() === data.billingAddress!.country.toLowerCase()
+          );
+          if (match) {
+            setResidenceCountryCode(match.code);
           }
         }
       } catch (error) {
@@ -154,15 +216,7 @@ export default function DriverDetailsForm({
     if (!dateOfBirth) missing.push(t('common.date_of_birth'));
     if (!email.trim()) missing.push(t('common.email'));
     if (!phone.trim()) missing.push(t('common.phone_number'));
-    if (!country.trim()) missing.push(t('reservation_page.driver_details.billing_address.country'));
-    if (!address.trim()) missing.push(t('reservation_page.driver_details.billing_address.Address'));
-    if (!city.trim()) missing.push(t('reservation_page.driver_details.billing_address.city'));
-    if (!state.trim()) missing.push(t('reservation_page.driver_details.billing_address.state'));
-    if (!zip.trim()) missing.push(t('reservation_page.driver_details.billing_address.zip'));
-
-    if (isBusinessBooking && !companyName.trim()) {
-      missing.push(t('reservation_page.driver_details.billing_address.company_name'));
-    }
+    if (!residenceCountryCode) missing.push(t('common.country_of_residence'));
 
     if (missing.length > 0) {
       setSubmitError(
@@ -170,6 +224,10 @@ export default function DriverDetailsForm({
       );
       return;
     }
+
+    const fullPhone = phone.trim().startsWith('+')
+      ? phone.trim()
+      : `${selectedPhoneCountry.dial}${phone.trim()}`;
 
     setSubmitting(true);
     onLoadingChange?.(true);
@@ -185,16 +243,9 @@ export default function DriverDetailsForm({
           lastName: lastName.trim(),
           dateOfBirth,
           email: email.trim(),
-          phone: phone.trim(),
-          billing: {
-            country: country.trim(),
-            address: address.trim(),
-            addressSecondary: addressSecondary.trim() || null,
-            city: city.trim(),
-            state: state.trim(),
-            zip: zip.trim(),
-            companyName: isBusinessBooking ? companyName.trim() : null,
-          },
+          phone: fullPhone,
+          country: selectedResidenceCountry?.name ?? '',
+          billing: null,
           reservation,
           cartId,
         }),
@@ -292,164 +343,226 @@ export default function DriverDetailsForm({
               type="email"
               value={email}
               onChange={(event) => setEmail(event.target.value)}
-              disabled={profileLocked}
+              disabled={Boolean(signedInEmail)}
               autoComplete="email"
               className={INPUT}
             />
           </label>
 
-          <label className="flex flex-col gap-[0.3125rem]">
+          <div className="flex flex-col gap-[0.3125rem]">
             <span className="!text-[0.85rem] !font-medium">
               {t('common.phone_number')}*
             </span>
-            <input
-              type="tel"
-              value={phone}
-              onChange={(event) => setPhone(event.target.value)}
-              disabled={profileLocked}
-              autoComplete="tel"
-              className={INPUT}
-            />
-          </label>
-        </div>
-
-        {/* Billing Address */}
-        <h5 className="mt-[0.625rem]">
-          {t('reservation_page.driver_details.billing_address.title')}
-        </h5>
-
-        <div className="grid grid-cols-2 gap-[1.25rem]">
-          <label className="flex flex-col gap-[0.3125rem]">
-            <span className="!text-[0.85rem] !font-medium">
-              {t('reservation_page.driver_details.billing_address.country')}*
-            </span>
-            <input
-              type="text"
-              value={country}
-              onChange={(event) => setCountry(event.target.value)}
-              autoComplete="country-name"
-              className={INPUT}
-            />
-          </label>
-
-          <label className="flex flex-col gap-[0.3125rem]">
-            <span className="!text-[0.85rem] !font-medium">
-              {t('reservation_page.driver_details.billing_address.Address')}*
-            </span>
-            <input
-              type="text"
-              value={address}
-              onChange={(event) => setAddress(event.target.value)}
-              autoComplete="address-line1"
-              className={INPUT}
-            />
-          </label>
-
-          <label className="flex flex-col gap-[0.3125rem]">
-            <span className="!text-[0.85rem] !font-medium">
-              {t(
-                'reservation_page.driver_details.billing_address.Address_optional'
-              )}
-            </span>
-            <input
-              type="text"
-              value={addressSecondary}
-              onChange={(event) => setAddressSecondary(event.target.value)}
-              autoComplete="address-line2"
-              className={INPUT}
-            />
-          </label>
-
-          <label className="flex flex-col gap-[0.3125rem]">
-            <span className="!text-[0.85rem] !font-medium">
-              {t('reservation_page.driver_details.billing_address.city')}*
-            </span>
-            <input
-              type="text"
-              value={city}
-              onChange={(event) => setCity(event.target.value)}
-              autoComplete="address-level2"
-              className={INPUT}
-            />
-          </label>
-
-          <label className="flex flex-col gap-[0.3125rem]">
-            <span className="!text-[0.85rem] !font-medium">
-              {t('reservation_page.driver_details.billing_address.state')}*
-            </span>
-            <input
-              type="text"
-              value={state}
-              onChange={(event) => setState(event.target.value)}
-              autoComplete="address-level1"
-              className={INPUT}
-            />
-          </label>
-
-          <label className="flex flex-col gap-[0.3125rem]">
-            <span className="!text-[0.85rem] !font-medium">
-              {t('reservation_page.driver_details.billing_address.zip')}*
-            </span>
-            <input
-              type="text"
-              value={zip}
-              onChange={(event) => setZip(event.target.value)}
-              autoComplete="postal-code"
-              className={INPUT}
-            />
-          </label>
-        </div>
-
-        {/* Business booking */}
-        <div className="flex flex-col gap-[0.625rem]">
-          <p className="!text-[0.85rem] !font-medium">
-            {t(
-              'reservation_page.driver_details.billing_address.business_booking_prompt.title'
-            )}
-          </p>
-
-          <div className="flex items-center gap-[1.25rem]">
-            <label className="flex items-center gap-[0.3125rem] cursor-pointer">
+            <div className="flex flex-row gap-[0.625rem] w-full">
+              <div className="relative shrink-0" ref={phoneCountryPickerRef}>
+                <button
+                  type="button"
+                  disabled={profileLocked}
+                  onClick={() => {
+                    setPhoneCountryPickerOpen((open) => !open);
+                    setPhoneCountryQuery('');
+                  }}
+                  aria-haspopup="listbox"
+                  aria-expanded={phoneCountryPickerOpen}
+                  className="flex items-center gap-[0.375rem] h-[2.625rem] px-[0.625rem] rounded-[0.3125rem] border border-[#D9D9D9] bg-white disabled:bg-[#F5F5F5] disabled:cursor-not-allowed"
+                >
+                  <img
+                    src={flagUrl(selectedPhoneCountry.code, 40)}
+                    srcSet={`${flagUrl(selectedPhoneCountry.code, 80)} 2x`}
+                    alt={selectedPhoneCountry.name}
+                    className="w-[1.25rem] h-[0.9375rem] object-cover rounded-[0.125rem]"
+                  />
+                  <span className="text-black">{selectedPhoneCountry.dial}</span>
+                  <svg
+                    viewBox="0 0 12 12"
+                    fill="none"
+                    className={`w-[0.75rem] h-[0.75rem] text-black transition-transform ${
+                      phoneCountryPickerOpen ? 'rotate-180' : ''
+                    }`}
+                  >
+                    <path
+                      d="M2.5 4.5L6 8L9.5 4.5"
+                      stroke="currentColor"
+                      strokeWidth="1.5"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                </button>
+                {phoneCountryPickerOpen && (
+                  <div
+                    role="listbox"
+                    className="absolute left-0 z-20 mt-[0.25rem] w-[16rem] max-h-[15rem] overflow-y-auto rounded-[0.3125rem] border border-[#D9D9D9] bg-white shadow-[0_0.5rem_1.5rem_rgba(0,0,0,0.12)]"
+                  >
+                    <div className="sticky top-0 bg-white p-[0.5rem] border-b border-[#D9D9D9]">
+                      <input
+                        type="text"
+                        value={phoneCountryQuery}
+                        onChange={(event) =>
+                          setPhoneCountryQuery(event.target.value)
+                        }
+                        placeholder={t('common.search_country')}
+                        className="w-full h-[2.25rem] px-[0.625rem] rounded-[0.3125rem] border border-[#D9D9D9] outline-none"
+                      />
+                    </div>
+                    {filteredPhoneCountries.length === 0 && (
+                      <p className="px-[0.75rem] py-[0.75rem] text-black opacity-60">
+                        {t('common.no_countries_found')}
+                      </p>
+                    )}
+                    {filteredPhoneCountries.map((country) => (
+                      <button
+                        key={country.code}
+                        type="button"
+                        role="option"
+                        aria-selected={country.code === phoneCountryIso}
+                        onClick={() => {
+                          setPhoneCountryIso(country.code);
+                          setPhoneCountryPickerOpen(false);
+                          setPhoneCountryQuery('');
+                        }}
+                        className={`flex w-full items-center gap-[0.625rem] px-[0.75rem] py-[0.5rem] text-left hover:bg-[#F5F5F5] ${
+                          country.code === phoneCountryIso
+                            ? 'bg-[#F0F0F0]'
+                            : 'bg-white'
+                        }`}
+                      >
+                        <img
+                          src={flagUrl(country.code, 40)}
+                          srcSet={`${flagUrl(country.code, 80)} 2x`}
+                          alt={country.name}
+                          loading="lazy"
+                          className="w-[1.25rem] h-[0.9375rem] object-cover rounded-[0.125rem]"
+                        />
+                        <span className="flex-1 text-black text-sm">
+                          {country.name}
+                        </span>
+                        <span className="text-black opacity-60 text-sm">
+                          {country.dial}
+                        </span>
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
               <input
-                type="radio"
-                name="business_booking"
-                checked={isBusinessBooking}
-                onChange={() => setIsBusinessBooking(true)}
+                type="tel"
+                value={phone}
+                onChange={(event) =>
+                  setPhone(event.target.value.replace(/[^\d]/g, ''))
+                }
+                disabled={profileLocked}
+                autoComplete="tel-national"
+                className={INPUT}
               />
-              {t(
-                'reservation_page.driver_details.billing_address.business_booking_prompt.yes'
-              )}
-            </label>
+            </div>
+          </div>
 
-            <label className="flex items-center gap-[0.3125rem] cursor-pointer">
-              <input
-                type="radio"
-                name="business_booking"
-                checked={!isBusinessBooking}
-                onChange={() => setIsBusinessBooking(false)}
-              />
-              {t(
-                'reservation_page.driver_details.billing_address.business_booking_prompt.no'
+          <div className="flex flex-col gap-[0.3125rem]">
+            <span className="!text-[0.85rem] !font-medium">
+              {t('common.country_of_residence')}*
+            </span>
+            <div className="relative w-full" ref={residencePickerRef}>
+              <button
+                type="button"
+                onClick={() => {
+                  setResidencePickerOpen((open) => !open);
+                  setResidenceQuery('');
+                }}
+                aria-haspopup="listbox"
+                aria-expanded={residencePickerOpen}
+                className={`flex items-center justify-between ${INPUT} cursor-pointer text-left`}
+              >
+                {selectedResidenceCountry ? (
+                  <span className="flex items-center gap-[0.5rem] truncate">
+                    <img
+                      src={flagUrl(selectedResidenceCountry.code, 40)}
+                      srcSet={`${flagUrl(selectedResidenceCountry.code, 80)} 2x`}
+                      alt={selectedResidenceCountry.name}
+                      className="w-[1.25rem] h-[0.9375rem] object-cover rounded-[0.125rem] shrink-0"
+                    />
+                    <span className="truncate text-[#333]">
+                      {selectedResidenceCountry.name}
+                    </span>
+                  </span>
+                ) : (
+                  <span className="text-[#999]">
+                    {t('common.select_country')}
+                  </span>
+                )}
+                <svg
+                  viewBox="0 0 12 12"
+                  fill="none"
+                  className={`w-[0.75rem] h-[0.75rem] text-[#666] shrink-0 transition-transform ${
+                    residencePickerOpen ? 'rotate-180' : ''
+                  }`}
+                >
+                  <path
+                    d="M2.5 4.5L6 8L9.5 4.5"
+                    stroke="currentColor"
+                    strokeWidth="1.5"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </button>
+
+              {residencePickerOpen && (
+                <div
+                  role="listbox"
+                  className="absolute left-0 right-0 z-20 mt-[0.25rem] max-h-[15rem] overflow-y-auto rounded-[0.3125rem] border border-[#D9D9D9] bg-white shadow-[0_0.5rem_1.5rem_rgba(0,0,0,0.12)]"
+                >
+                  <div className="sticky top-0 bg-white p-[0.5rem] border-b border-[#D9D9D9]">
+                    <input
+                      type="text"
+                      value={residenceQuery}
+                      onChange={(event) =>
+                        setResidenceQuery(event.target.value)
+                      }
+                      placeholder={t('common.search_country')}
+                      className="w-full h-[2.25rem] px-[0.625rem] rounded-[0.3125rem] border border-[#D9D9D9] outline-none"
+                    />
+                  </div>
+                  {filteredResidenceCountries.length === 0 && (
+                    <p className="px-[0.75rem] py-[0.75rem] text-black opacity-60">
+                      {t('common.no_countries_found')}
+                    </p>
+                  )}
+                  {filteredResidenceCountries.map((country) => (
+                    <button
+                      key={country.code}
+                      type="button"
+                      role="option"
+                      aria-selected={country.code === residenceCountryCode}
+                      onClick={() => {
+                        setResidenceCountryCode(country.code);
+                        setResidencePickerOpen(false);
+                        setResidenceQuery('');
+                      }}
+                      className={`flex w-full items-center gap-[0.625rem] px-[0.75rem] py-[0.5rem] text-left hover:bg-[#F5F5F5] ${
+                        country.code === residenceCountryCode
+                          ? 'bg-[#F0F0F0]'
+                          : 'bg-white'
+                      }`}
+                    >
+                      <img
+                        src={flagUrl(country.code, 40)}
+                        srcSet={`${flagUrl(country.code, 80)} 2x`}
+                        alt={country.name}
+                        loading="lazy"
+                        className="w-[1.25rem] h-[0.9375rem] object-cover rounded-[0.125rem]"
+                      />
+                      <span className="flex-1 text-black text-sm">
+                        {country.name}
+                      </span>
+                    </button>
+                  ))}
+                </div>
               )}
-            </label>
+            </div>
           </div>
         </div>
 
-        {isBusinessBooking && (
-          <label className="flex flex-col gap-[0.3125rem]">
-            <span className="!text-[0.85rem] !font-medium">
-              {t('reservation_page.driver_details.billing_address.company_name')}
-              *
-            </span>
-            <input
-              type="text"
-              value={companyName}
-              onChange={(event) => setCompanyName(event.target.value)}
-              autoComplete="organization"
-              className={INPUT}
-            />
-          </label>
-        )}
       </div>
 
       {/* Continue to Payment */}

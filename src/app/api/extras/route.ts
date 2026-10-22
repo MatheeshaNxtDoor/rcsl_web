@@ -17,8 +17,9 @@ type AdditionalCharges = {
     shortDescription: string;
     selectionType: string;
     chargeType: string;
+    imageUrl: string;
     basePrice: {
-        withTaxes:{
+        withTaxes: {
             currency: string;
             amount: string;
         },
@@ -29,7 +30,7 @@ type AdditionalCharges = {
 
     };
     totalPrice: {
-        withTaxes:{
+        withTaxes: {
             currency: string;
             amount: string;
         },
@@ -69,7 +70,7 @@ export async function POST(request: NextRequest) {
             vehicle_class_id,
         } = body;
 
-            // Validate required values
+        // Validate required values
         if (
             !pick_up_date ||
             !drop_off_date ||
@@ -80,10 +81,10 @@ export async function POST(request: NextRequest) {
             !vehicle_class_id
         ) {
             return NextResponse.json(
-            {
-                error: "Missing required reservation fields",
-            },
-            { status: 400 }
+                {
+                    error: "Missing required reservation fields",
+                },
+                { status: 400 }
             );
         }
 
@@ -119,47 +120,48 @@ export async function POST(request: NextRequest) {
         const additionalChargesDetails = data.data.additional_charges.map(
             (charge: any) => ({
                 id: charge.id,
-        
+
                 additionalChargeCategory: {
                     id: charge.additional_charge_category.id,
                     label: {
                         en: charge.additional_charge_category.label.en,
                     },
                 },
-        
+
                 label: charge.label,
                 mandatory: charge.mandatory,
                 selected: charge.selected,
                 shortDescription: charge.short_description,
                 selectionType: charge.selection_type,
                 chargeType: charge.charge_type,
+                imageUrl: charge.image ?? null,
 
                 // Max selectable quantity = number of dropdown options HQ offers
                 // (e.g. Baby Seat 18_1..18_4 -> 4). Null when HQ offers no dropdown.
                 maxQuantity:
                     charge.dropdown_options &&
-                    Object.keys(charge.dropdown_options).length > 0
+                        Object.keys(charge.dropdown_options).length > 0
                         ? Object.keys(charge.dropdown_options).length
                         : null,
-        
+
                 basePrice: {
                     withTaxes: {
                         currency: charge.base_price_with_taxes.currency,
                         amount: charge.base_price_with_taxes.amount,
                     },
-        
+
                     withoutTaxes: {
                         currency: charge.base_price.currency,
                         amount: charge.base_price.amount,
                     },
                 },
-        
+
                 totalPrice: {
                     withTaxes: {
                         currency: charge.total_price_with_taxes.currency,
                         amount: charge.total_price_with_taxes.amount,
                     },
-        
+
                     withoutTaxes: {
                         currency: charge.total_price.currency,
                         amount: charge.total_price.amount,
@@ -210,7 +212,7 @@ export async function POST(request: NextRequest) {
                 success: false,
                 error: "Request Failed",
             },
-            {status:500}
+            { status: 500 }
         )
     }
 }

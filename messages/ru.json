@@ -99,7 +99,9 @@
         "date_of_birth": "Дата рождения",
         "phone_number": "Номер телефона",
         "search_country": "Поиск страны",
-        "no_countries_found": "Страны не найдены"
+        "no_countries_found": "Страны не найдены",
+        "country_of_residence": "Страна проживания",
+        "select_country": "Выберите страну"
     },
     "navigation": {
         "login": "Войти",
@@ -409,6 +411,7 @@
             "view_details": "Показать детали",
             "security_deposit": "Страховой депозит",
             "limited_mileage": "Ограниченный пробег",
+            "included_mileage": "Включен пробег {distance}КМ",
             "daily": "В день",
             "weekly": "В неделю",
             "monthly": "В месяц",
@@ -418,7 +421,15 @@
             "mileage": "Пробег",
             "unlimited_mileage": "Неограниченный пробег",
             "minimum_age": "Минимальный возраст",
-            "total_for_n_days": "Итого за {days} дней"
+            "instant_confirmation": "Мгновенное подтверждение",
+            "low_deposit": "Низкий депозит",
+            "meet_and_greet": "Встреча в аэропорту (Meet & Greet)",
+            "desk_in_terminal": "Стойка в терминале",
+            "total_for_n_days": "Итого за {days} дней",
+            "security_deposit_note": {
+                "title": "Страховой депозит",
+                "description": "Компания по прокату автомобилей заблокирует депозит на кредитной карте основного водителя при получении. Если после аренды не возникнет дополнительных расходов, средства будут разблокированы."
+            }
         },
         "page_loading": {
             "title": "Ищем доступные автомобили!",

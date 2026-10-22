@@ -99,7 +99,9 @@
         "date_of_birth": "Date de naissance",
         "phone_number": "Numéro de téléphone",
         "search_country": "Rechercher un pays",
-        "no_countries_found": "Aucun pays trouvé"
+        "no_countries_found": "Aucun pays trouvé",
+        "country_of_residence": "Pays de résidence",
+        "select_country": "Sélectionner le pays"
     },
     "navigation": {
         "login": "Connexion",
@@ -409,6 +411,7 @@
             "view_details": "Voir les détails",
             "security_deposit": "Dépôt de garantie",
             "limited_mileage": "Kilométrage limité",
+            "included_mileage": "{distance}KM inclus",
             "daily": "Par jour",
             "weekly": "Par semaine",
             "monthly": "Par mois",
@@ -418,7 +421,15 @@
             "mileage": "Kilométrage",
             "unlimited_mileage": "Kilométrage illimité",
             "minimum_age": "Âge minimum",
-            "total_for_n_days": "Total pour {days} jours"
+            "total_for_n_days": "Total pour {days} jours",
+            "instant_confirmation": "Confirmation immédiate",
+            "low_deposit": "Faible dépôt de garantie",
+            "meet_and_greet": "Service d'accueil (Meet & Greet)",
+            "desk_in_terminal": "Comptoir dans le terminal",
+            "security_deposit_note": {
+                "title": "Dépôt de garantie",
+                "description": "L'agence de location retiendra un dépôt de garantie sur la carte de crédit du conducteur principal lors de la prise en charge. Si aucun frais supplémentaire n'est constaté après la location, il sera débloqué."
+            }
         },
         "page_loading": {
             "title": "Recherche de véhicules disponibles !",

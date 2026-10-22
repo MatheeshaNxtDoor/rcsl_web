@@ -2,10 +2,12 @@
 
 import { useTranslations } from "next-intl";
 import type { Vehicle } from "./types";
+import type { FleetLocation } from "@/lib/hq-api/location-fetcher";
 import { useState } from "react";
 
 import Button from "@/components/common/Button";
 import { formatPrice } from "@/lib/format-price";
+import { Check } from "lucide-react";
 
 const SECURITY_DEPOSITS = [
     { name: "Standard", amount: 500 },
@@ -25,6 +27,7 @@ type VehicleListProps = {
     error: string;
     driverAge: number;
     days: number;
+    pickupLocation?: FleetLocation | null;
     onSelectVehicle: (vehicle: Vehicle) => void;
 };
 
@@ -34,6 +37,7 @@ export default function VehiclesList({
     error,
     driverAge,
     days,
+    pickupLocation,
     onSelectVehicle,
 }: VehicleListProps) {
     const [expandedVehicleIds, setExpandedVehicleIds] =
@@ -86,43 +90,19 @@ export default function VehiclesList({
     }
 
     return (
-
-        <div>
+        <div className="relative flex flex-col gap-[1.5625rem] w-full">
             {vehicles.map((vehicle) => {
-                const isDetailsExpanded =
-                    expandedVehicleIds.has(vehicle.id);
 
                 return (
-                    <div key={vehicle.id} className="relative grid min-h-[16.875rem] grid-cols-8 gap-[1.5625rem] border-b border-b-[#D9D9D9]">
-                        <div className="col-span-3 flex h-full flex-col">
-                            <div
-                                aria-hidden="true"
-                                className={`w-full transition-[flex-grow] duration-300 ease-in-out ${isDetailsExpanded ? "grow-0" : "grow"
-                                    }`}
-                            />
-
-                            <img
-                                src={vehicle.imageUrl}
-                                alt={vehicle.name}
-                                className="self-start"
-                            />
-
-                            <div
-                                aria-hidden="true"
-                                className={`w-full transition-[flex-grow] duration-300 ease-in-out ${isDetailsExpanded ? "grow-0" : "grow"
-                                    }`}
-                            />
-                        </div>
-
-                        <div className="col-span-3 flex h-full flex-col justify-center gap-[1.5625rem] p-[0.625rem] ">
+                    <div key={vehicle.id} className="grid grid-cols-4 relative min-h-[16.875rem] rounded-[0.625rem] border border-[#D9D9D9] p-[1.5625rem]">
+                        <div className="col-span-3 flex flex-col gap-[1.5625rem] pr-[1.25rem]">
 
 
-                            <div className="relative flex flex-col gap-[0.625rem]">
+                            <div className="relative flex flex-row items-end gap-[1.5625rem]">
                                 <h4>{vehicle.name}</h4>
-                                <p className="!font-medium">{t('reservation_page.vehicles_card.similar')}</p>
+                                <p className="!font-medium !text-[#6B6B6B]">{t('reservation_page.vehicles_card.similar')}</p>
                             </div>
-
-                            <div className="relative flex flex-row items-center justify-between">
+                            <div className="relative flex flex-row items-center gap-[1.5625rem]">
                                 <div className="relative flex max-h-[1.5625rem] flex-row items-center justify-center gap-[0.3125rem]">
                                     <img src="/images/reservation/icons/air_conditioning.png" alt="" className="h-[1.5625rem] object-contain" />
                                     <p className="!text-[0.8125rem]">{vehicle.airConditioning ? "A/C" : "NO"}</p>
@@ -145,116 +125,81 @@ export default function VehiclesList({
                                 </div>
                             </div>
 
-                            <button
-                                type="button"
-                                onClick={() => toggleVehicleDetails(vehicle.id)}
-                                aria-expanded={isDetailsExpanded}
-                                aria-controls={`vehicle-details-${vehicle.id}`}
-                                className="flex w-fit items-center gap-3 rounded-full py-3 text-left text-sm font-medium text-black"
-                            >
-                                <span
-                                    aria-hidden="true"
-                                    className={`h-0 w-0 border-l-[0.4rem] border-r-[0.4rem] border-t-[0.55rem] border-l-transparent border-r-transparent border-t-[#601B59] transition-transform ${isDetailsExpanded ? "rotate-180" : ""
-                                        }`}
-                                />
+                            <div className="bg-[#D9D9D9] h-[1px] max-h-[1px] w-full"></div>
 
-                                <span className="!text-[1rem]">
-                                    {isDetailsExpanded ? t('reservation_page.vehicles_card.hide_details') : t('reservation_page.vehicles_card.view_details')}
-                                </span>
-                            </button>
-
-
-                            <div
-                                id={`vehicle-details-${vehicle.id}`}
-                                aria-hidden={!isDetailsExpanded}
-                                className={`overflow-hidden transition-[max-height,opacity] duration-300 ease-in-out ${isDetailsExpanded ? "max-h-40 opacity-100" : "max-h-0 opacity-0"
-                                    }`}
-                            >
-                                <div className="flex flex-col gap-[1.25rem]">
+                            <div className="relative grid grid-cols-2 gap-[1.5625rem]">
+                                <div className="col-span-1 flex flex-col h-full">
+                                    <img
+                                        src={vehicle.imageUrl}
+                                        alt={vehicle.name}
+                                        className="self-start w-[16.375rem] h-[12.5rem] object-contain"
+                                    />
+                                </div>
+                                <div className="flex flex-col justify-center gap-[0.625rem]">
 
                                     {/* Daily Distance Limit is not null? */}
                                     {vehicle.dailyDistanceLimit > 0 ? (
-                                        <div className="relative flex flex-col gap-[0.3125rem]">
-                                            <p className="!font-medium text-[#6B6B6B]">
-                                                {t('reservation_page.vehicles_card.limited_mileage')}
+                                        <div className="relative flex flex-row gap-[0.3125rem]">
+                                            <Check color="#601B59" />
+                                            <p className="">
+                                                {t('reservation_page.vehicles_card.included_mileage', { distance: `${vehicle.dailyDistanceLimit * days}` })}
                                             </p>
 
-                                            <div className="relative flex flex-row justify-between">
-                                                <div className="flex flex-col">
-                                                    <p className="!text-[0.85rem] text-[#6B6B6B]">
-                                                        Daily
-                                                    </p>
-                                                    <p className="!text-[1rem] !font-medium">
-                                                        {vehicle.dailyDistanceLimit} KM
-                                                    </p>
-                                                </div>
-
-                                                <div className="flex flex-col">
-                                                    <p className="!text-[0.85rem] text-[#6B6B6B]">
-                                                        Weekly
-                                                    </p>
-                                                    <p className="!text-[1rem] !font-medium">
-                                                        {vehicle.dailyDistanceLimit * 7} KM
-                                                    </p>
-                                                </div>
-
-                                                <div className="flex flex-col">
-                                                    <p className="!text-[0.85rem] text-[#6B6B6B]">
-                                                        Monthly
-                                                    </p>
-                                                    <p className="!text-[1rem] !font-medium">
-                                                        {vehicle.dailyDistanceLimit * 30} KM
-                                                    </p>
-                                                </div>
-                                            </div>
                                         </div>
                                     ) : (
-                                        <div className="relative flex flex-col gap-[0.3125rem]">
-                                            <p className="!font-medium text-[#6B6B6B]">
-                                                {t('reservation_page.vehicles_card.mileage')}
-                                            </p>
-
-                                            <p className="!text-[1rem] !font-medium">
+                                        <div className="relative flex flex-row gap-[0.3125rem]">
+                                            <Check color="#601B59" />
+                                            <p className="">
                                                 {t('reservation_page.vehicles_card.unlimited_mileage')}
                                             </p>
                                         </div>
                                     )}
+                                    <div className="relative flex flex-row gap-[0.3125rem]">
+                                        <Check color="#601B59" />
+                                        <p>{t('reservation_page.vehicles_card.instant_confirmation')}</p>
+                                    </div>
+                                    <div className="relative flex flex-row gap-[0.3125rem]">
+                                        <Check color="#601B59" />
+                                        <p>{t('reservation_page.vehicles_card.low_deposit')}</p>
+                                    </div>
+                                    {pickupLocation && (
+                                        <div className="relative flex flex-row items-start gap-[0.3125rem]">
+                                            <Check color="#601B59" className="shrink-0 mt-[2px]" />
+                                            <div className="flex flex-col">
+                                                <p>
+                                                    {pickupLocation.is_airport
+                                                        ? t('reservation_page.vehicles_card.desk_in_terminal')
+                                                        : t('reservation_page.vehicles_card.meet_and_greet')}
+                                                </p>
+                                                <p className="!text-[0.8125rem] !text-[#6B6B6B]">
+                                                    {pickupLocation.name}
+                                                </p>
+                                            </div>
+                                        </div>
+                                    )}
+
 
                                 </div>
-
                             </div>
+
                         </div>
 
-                        <div className="col-span-2 flex h-full flex-col items-end py-[0.625rem]">
-                            <div
-                                aria-hidden="true"
-                                className={`w-full transition-[flex-grow] duration-300 ease-in-out ${isDetailsExpanded ? "grow-0" : "grow"
-                                    }`}
-                            />
-
-                            <div className="flex flex-col items-end gap-[0.625rem]">
-                                <p className="!text-right">{t('reservation_page.vehicles_card.total_for_n_days', { days })}</p>
-                                <h5 className="!text-right">${formatPrice(vehicle.totalPriceWithoutTaxes)}</h5>
-                                <p className="!text-right">{t('reservation_page.vehicles_card.day', { amount: `$${formatPrice(vehicle.baseDailyPrice)}` })}</p>
+                        <div className="col-span-1 flex-col flex h-full justify-center pl-[1.25rem] border-l border-l-[#D9D9D9]">
+                            <div className="flex flex-col gap-[0.625rem]">
+                                <p className="">{t('reservation_page.vehicles_card.total_for_n_days', { days })}</p>
+                                <h5 className="">${formatPrice(vehicle.totalPriceWithoutTaxes)}</h5>
+                                <p className="">{t('reservation_page.vehicles_card.day', { amount: `$${formatPrice(vehicle.baseDailyPrice)}` })}</p>
 
                                 {vehicle.minimumDriverAge <= driverAge ? (
-                                    <Button variant="primary" type="button" onClick={() => onSelectVehicle(vehicle)}>{t('reservation_page.select_vehicle')}</Button>
+                                    <Button variant="primary" type="button" onClick={() => onSelectVehicle(vehicle)} className="w-full">{t('reservation_page.select_vehicle')}</Button>
                                 ) : (
                                     <p className="text-[#8B0000] !font-medium">{t('reservation_page.vehicles_card.minimum_age')}: {vehicle.minimumDriverAge}</p>
                                 )}
                             </div>
-
-                            <div
-                                aria-hidden="true"
-                                className={`w-full transition-[flex-grow] duration-300 ease-in-out ${isDetailsExpanded ? "grow-0" : "grow"
-                                    }`}
-                            />
                         </div>
-
                     </div>
-                );
+                )
             })}
-
         </div>
-    );
+    )
 }

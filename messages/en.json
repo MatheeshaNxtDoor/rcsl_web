@@ -99,7 +99,9 @@
         "date_of_birth": "Date Of Birth",
         "phone_number": "Phone Number",
         "search_country": "Search countries",
-        "no_countries_found": "No countries found"
+        "no_countries_found": "No countries found",
+        "country_of_residence": "Country of Residence",
+        "select_country": "Select Country"
     },
     "navigation": {
         "login": "Login",
@@ -409,6 +411,7 @@
             "view_details": "View Details",
             "security_deposit": "Security Deposit",
             "limited_mileage": "Limited Mileage",
+            "included_mileage": "{distance} KM Mileage Included",
             "daily": "Daily",
             "weekly": "Weekly",
             "monthly": "Monthly",
@@ -418,7 +421,15 @@
             "mileage": "Mileage",
             "unlimited_mileage": "Unlimited Mileage",
             "minimum_age": "Minimum Age",
-            "total_for_n_days": "Total for {days} days"
+            "total_for_n_days": "Total for {days} days",
+            "instant_confirmation": "Instant Confirmation",
+            "low_deposit": "Low Deposit",
+            "meet_and_greet": "Meet & Greet pick-up",
+            "desk_in_terminal": "Desk In Terminal",
+            "security_deposit_note": {
+                "title": "Security Deposit",
+                "description": "The car rental company will hold a deposit on the main driver's credit card at pick-up. If no charges are incurred after the rental, it will be released."
+            }
         },
         "page_loading": {
             "title": "Finding Available Vehicles!",

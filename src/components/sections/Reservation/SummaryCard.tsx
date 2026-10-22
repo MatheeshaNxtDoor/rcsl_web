@@ -57,6 +57,16 @@ export default function SummaryCard({
       <div className="flex w-full flex-col gap-[1.25rem] rounded-[0.625rem] border border-[#D9D9D9] p-[1.25rem]">
         <h4>{t('reservation_page.summary')}</h4>
 
+        {vehicle && (
+          <div className="flex items-center">
+            <img
+              src={vehicle.imageUrl}
+              alt={vehicle.name}
+              className="w-[23.75rem] h-[11.875rem] object-contain"
+            />
+          </div>
+        )}
+
         {/* Vehicle row (excl. taxes — taxes are itemized below) */}
         {vehicle && (
           <div className="flex items-center justify-between gap-[0.625rem]">

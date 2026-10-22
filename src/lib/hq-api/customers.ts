@@ -66,10 +66,10 @@ export type HqCustomerRegistrationInput = {
   firstName: string;
   lastName: string;
   email: string;
-  street: string;
-  city: string;
-  zip: string;
-  country: string;
+  street?: string | null;
+  city?: string | null;
+  zip?: string | null;
+  country?: string | null;
   dateOfBirth: string;
   phone: string;
 };
@@ -96,10 +96,10 @@ export async function registerHqCustomer(
   formData.append('first_name', input.firstName);
   formData.append('last_name', input.lastName);
   formData.append('email', input.email);
-  formData.append('street', input.street);
-  formData.append('city', input.city);
-  formData.append('zip', input.zip);
-  formData.append('country', input.country);
+  if (input.street) formData.append('street', input.street);
+  if (input.city) formData.append('city', input.city);
+  if (input.zip) formData.append('zip', input.zip);
+  if (input.country) formData.append('country', input.country);
   formData.append('birthdate', input.dateOfBirth);
   formData.append('phone_number', input.phone);
 
@@ -130,4 +130,25 @@ export async function registerHqCustomer(
   }
 
   return hqCustomerId;
+}
+
+/**
+ * Updates an existing HQ customer contact's country.
+ */
+export async function updateHqCustomerCountry(
+  hqCustomerId: number,
+  country: string
+): Promise<void> {
+  try {
+    const formData = new FormData();
+    formData.append('country', country);
+
+    await fetch(`${HQ_URL}/contacts/categories/3/contacts/${hqCustomerId}`, {
+      method: 'PUT',
+      headers: HQ_HEADERS,
+      body: formData,
+    });
+  } catch (error) {
+    console.error('Failed to update HQ customer country:', error);
+  }
 }

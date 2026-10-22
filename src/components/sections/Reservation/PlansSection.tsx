@@ -71,11 +71,10 @@ export default function PlansSection({
           <div
             key={pkg.id}
             onClick={() => onSelectPackage(pkg.packageId)}
-            className={`w-full rounded-[0.625rem] border p-[1.5rem] flex flex-col gap-[1.25rem] cursor-pointer transition-all hover:border-[#761B6F]/60 ${
-              isSelected
-                ? 'border-[#761B6F] ring-1 ring-[#761B6F]'
-                : 'border-[#D9D9D9]'
-            }`}
+            className={`w-full rounded-[0.625rem] border p-[1.5rem] flex flex-col gap-[1.25rem] cursor-pointer transition-all hover:border-[#761B6F]/60 ${isSelected
+              ? 'border-[#761B6F] ring-1 ring-[#761B6F]'
+              : 'border-[#D9D9D9]'
+              }`}
           >
             {/* Plan name, with the tag pinned to the far right */}
             <div className="flex items-center justify-between gap-[0.625rem]">
@@ -97,15 +96,9 @@ export default function PlansSection({
               <div className="flex flex-col gap-[0.1875rem]">
                 <p className="!text-[1.5rem] !font-bold leading-tight">
                   <span className="uppercase">
-                    {charge.totalPrice.withTaxes.currency}
-                  </span>{' '}
-                  {formatPrice(charge.totalPrice.withTaxes.amount)}
-                </p>
-                <p className="!text-[0.8125rem] text-[#6B6B6B]">
-                  <span className="uppercase">
                     {charge.totalPrice.withoutTaxes.currency}
                   </span>{' '}
-                  {formatPrice(charge.totalPrice.withoutTaxes.amount)} excl. taxes
+                  {formatPrice(charge.totalPrice.withoutTaxes.amount)}
                 </p>
               </div>
             )}
@@ -148,17 +141,10 @@ export default function PlansSection({
               <div className="mt-auto flex flex-col gap-[0.1875rem] border-t border-[#EBEBEB] pt-[1.25rem]">
                 <p className="!font-medium">
                   <span className="uppercase">
-                    {charge.basePrice.withTaxes.currency}
-                  </span>{' '}
-                  {formatPrice(charge.basePrice.withTaxes.amount)} /{' '}
-                  {t('reservation_page.day')}
-                </p>
-                <p className="!text-[0.8125rem] text-[#6B6B6B]">
-                  <span className="uppercase">
                     {charge.basePrice.withoutTaxes.currency}
                   </span>{' '}
                   {formatPrice(charge.basePrice.withoutTaxes.amount)} /{' '}
-                  {t('reservation_page.day')} excl. taxes
+                  {t('reservation_page.day')}
                 </p>
               </div>
             )}
