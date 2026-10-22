@@ -13,12 +13,10 @@ export type {
 export type { Vehicle };
 
 /**
- * A vehicle enriched with its OTA availability status for the chosen
- * dates. Unavailable vehicles are listed with their pricing but can't
- * be selected.
+ * A vehicle enriched with its optional OTA availability status.
  */
 export type UpdateVehicle = Vehicle & {
-  available: boolean;
+  available?: boolean;
 };
 
 /** The modification flow ends at the extras step — no review/payment. */

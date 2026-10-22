@@ -110,13 +110,7 @@ export default function ReservationUpdateFlow({ bookingId }: ReservationUpdateFl
     ? pickUpLocation
     : dropOffLocation;
 
-  // The current vehicle's OTA "unavailability" is just the user's own
-  // booking holding the unit — so it stays selectable as long as the
-  // rental dates are unchanged.
-  const allowCurrentVehicle =
-    Boolean(bookedPickUpDate) &&
-    pickUpDate === bookedPickUpDate &&
-    dropOffDate === bookedReturnDate;
+
 
   /* ------------------- Fetch fleet locations (once, on mount) ------------- */
 
@@ -297,7 +291,7 @@ export default function ReservationUpdateFlow({ bookingId }: ReservationUpdateFl
         setLoading(true);
         setError('');
 
-        const response = await fetch('/api/booking/modification/vehicles', {
+        const response = await fetch('/api/vehicles', {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
@@ -1005,10 +999,9 @@ export default function ReservationUpdateFlow({ bookingId }: ReservationUpdateFl
                 error={error}
                 onSelectVehicle={handleSelectVehicle}
                 driverAge={Number(driverAge)}
+                days={rentalDays}
+                pickupLocation={pickUpLocationDetails}
                 currentVehicleClassId={currentVehicleClassId}
-                allowCurrentVehicle={allowCurrentVehicle}
-                pickUpDate={pickUpDate}
-                returnDate={dropOffDate}
               />
             </div>
           </div>
