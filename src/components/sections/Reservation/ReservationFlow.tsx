@@ -866,6 +866,9 @@ export default function ReservationFlow() {
 
   // Steps widget: navigates back to an earlier step (selections are kept)
   function handleNavigateToStep(step: Step) {
+    setPaymentError('');
+    setCouponError('');
+    setError('');
     setStep(step);
   }
 
@@ -1350,7 +1353,11 @@ export default function ReservationFlow() {
         {step == 'finalize-payment' && (
           <div className="grid grid-cols-6 relative gap-[1.5625rem] w-full min-h-[100px]">
 
-            <div className='col-span-4 w-full'>
+            <div className='col-span-4 w-full flex flex-col gap-[1.5625rem]'>
+              <ImportantInfo
+                pickUpTime={pickUpTime}
+                securityDeposit={selectedSecurityDeposit}
+              />
               <PaymentSection
                 paymentType={paymentType}
                 totalPrice={summaryTotalPrice}
@@ -1377,11 +1384,6 @@ export default function ReservationFlow() {
                 onCouponCodeChange={setCouponCode}
                 onApplyCoupon={handleApplyCoupon}
                 onRemoveCoupon={handleRemoveCoupon}
-              />
-
-              <ImportantInfo
-                pickUpTime={pickUpTime}
-                securityDeposit={selectedSecurityDeposit}
               />
 
             </div>
