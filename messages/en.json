@@ -62,6 +62,10 @@
             "cta_line": "Explore more guides waiting for you",
             "cta_button_text": "Learn More"
         },
+        "faq_section": {
+            "title": "Frequently Asked Questions",
+            "description": "Find quick answers to common questions about our car rental policies, booking process, and driving requirements."
+        },
         "metrics_section": {
             "title": "Trusted by Thousands of Travelers",
             "description": "From well-maintained vehicles to dependable service, our numbers reflect the confidence customers place in us every time they hit the road.",

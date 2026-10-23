@@ -62,6 +62,10 @@
             "cta_line": "Découvrez d'autres guides qui vous attendent",
             "cta_button_text": "En savoir plus"
         },
+        "faq_section": {
+            "title": "Foire aux questions",
+            "description": "Trouvez des réponses rapides aux questions courantes sur nos conditions de location, notre processus de réservation et les exigences de conduite."
+        },
         "metrics_section": {
             "title": "La confiance de milliers de voyageurs",
             "description": "Des véhicules bien entretenus à un service fiable, nos chiffres reflètent la confiance que nos clients nous accordent chaque fois qu'ils prennent la route.",

@@ -100,6 +100,12 @@ export default async function AdminDashboardPage({
 
     const stats = [
         {
+            label: "Pending Check-ins",
+            value: pendingCheckIns[0]?.value ?? 0,
+            icon: ClipboardCheck,
+            href: `/${locale}/admin/check-ins`,
+        },
+        {
             label: "Contact Submissions",
             value: contactMessages[0]?.value ?? 0,
             icon: Inbox,
@@ -136,7 +142,7 @@ export default async function AdminDashboardPage({
             </div>
 
             {/* Stats */}
-            <div className="grid grid-cols-2 gap-[1.25rem] xl:grid-cols-4">
+            <div className="grid grid-cols-2 gap-[1.25rem] xl:grid-cols-5">
                 {stats.map(({ label, value, icon: Icon, href }) => {
                     const content = (
                         <div className="flex items-center gap-[1rem] rounded-[0.75rem] border border-[#E6E1E8] bg-white p-[1.25rem] transition-all hover:border-[#601B59] hover:shadow-sm">
@@ -208,6 +214,12 @@ export default async function AdminDashboardPage({
                         <h2 className="text-[1rem] font-semibold text-[#1A1A1A]">
                             Recent online check-ins
                         </h2>
+                        <Link
+                            href={`/${locale}/admin/check-ins`}
+                            className="text-xs font-semibold text-[#601B59] hover:underline"
+                        >
+                            View all
+                        </Link>
                     </header>
                     {recentCheckIns.length === 0 ? (
                         <p className="px-[1.25rem] py-[1.875rem] text-center text-[0.875rem] text-[#9A9A9A]">

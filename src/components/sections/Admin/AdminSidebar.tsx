@@ -26,9 +26,7 @@ type AdminSidebarProps = {
     image?: string | null;
 };
 
-const upcomingSections = [
-    { label: "Check-ins", icon: ClipboardCheck },
-];
+const upcomingSections: { label: string; icon: typeof ClipboardCheck }[] = [];
 
 export default function AdminSidebar({ name, email, image }: AdminSidebarProps) {
     const locale = useLocale();
@@ -42,6 +40,11 @@ export default function AdminSidebar({ name, email, image }: AdminSidebarProps) 
     const isDashboardActive = pathname === dashboardHref || pathname === `${dashboardHref}/`;
 
     const manageLinks = [
+        {
+            label: "Check-ins",
+            href: `/${locale}/admin/check-ins`,
+            icon: ClipboardCheck,
+        },
         {
             label: "Carts",
             href: `/${locale}/admin/carts`,
