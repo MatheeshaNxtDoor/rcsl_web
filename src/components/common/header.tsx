@@ -190,12 +190,13 @@ export default function Header({ variant = 'white' }: HeaderProps) {
         }
     };
 
-    // Switch locale while preserving the current route
+    // Switch locale while preserving the current route, query params, and hash, then refresh the page
     const handleSelectLanguage = (newLocale: string) => {
         setLangOpen(false);
         if (newLocale === currentLocale) return;
 
-        const segments = pathname.split('/').filter(Boolean);
+        const path = pathname || (typeof window !== 'undefined' ? window.location.pathname : '/');
+        const segments = path.split('/').filter(Boolean);
         const supportedLocales = ['en', 'fr', 'ru'];
 
         if (segments.length > 0 && supportedLocales.includes(segments[0])) {
@@ -205,7 +206,17 @@ export default function Header({ variant = 'white' }: HeaderProps) {
         }
 
         const newPath = '/' + segments.join('/');
-        router.push(newPath);
+        const search = typeof window !== 'undefined' ? window.location.search : '';
+        const hash = typeof window !== 'undefined' ? window.location.hash : '';
+        const targetUrl = newPath + search + hash;
+
+        // Perform a hard page navigation to guarantee all server components,
+        // client contexts, and translations re-mount cleanly with fresh state
+        if (typeof window !== 'undefined') {
+            window.location.href = targetUrl;
+        } else {
+            router.push(targetUrl);
+        }
     };
 
     const activeLang =
@@ -472,6 +483,22 @@ export default function Header({ variant = 'white' }: HeaderProps) {
 
                             {/* Bottom Section */}
                             <div className="pt-6 border-t border-gray-100 flex flex-col gap-3">
+                                {/* Mobile Language Picker */}
+                                <div className="flex items-center justify-between px-1">
+                                    <span className="text-sm font-medium text-gray-600">Language</span>
+                                    <select
+                                        value={currentLocale}
+                                        onChange={(e) => handleSelectLanguage(e.target.value)}
+                                        className="text-sm font-semibold bg-gray-100 border border-gray-200 rounded-lg px-2.5 py-1.5 text-gray-800 focus:outline-none"
+                                    >
+                                        {LANGUAGES.map((lang) => (
+                                            <option key={lang.code} value={lang.code}>
+                                                {lang.label}
+                                            </option>
+                                        ))}
+                                    </select>
+                                </div>
+
                                 {/* Mobile Currency Picker */}
                                 <div className="flex items-center justify-between px-1">
                                     <span className="text-sm font-medium text-gray-600">Currency</span>

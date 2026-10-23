@@ -3,6 +3,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { db } from "@/db";
 import { blogs, type LocalizedText } from "@/db/schema";
 import BlogCard from "@/components/common/BlogCard";
+import Button from "@/components/common/Button";
 
 export default async function Blogs() {
     const locale = (await getLocale()) as keyof LocalizedText;
@@ -54,6 +55,15 @@ export default async function Blogs() {
                             />
                         );
                     })}
+                </div>
+
+                <div className="flex flex-row gap-[1.5625rem] items-center">
+                    <p className="text-black w-fit whitespace-nowrap">{t('cta_line')}</p>
+                    <div className='h-[1px] w-full bg-[#6B6B6B]'></div>
+                    <a href="/blogs">
+                        <Button variant="primary" >{t('cta_button_text')}</Button>
+                    </a>
+
                 </div>
             </div>
         </section>
