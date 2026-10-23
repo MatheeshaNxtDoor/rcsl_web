@@ -4,6 +4,7 @@ import { useLocale, useTranslations } from 'next-intl';
 import { Check } from 'lucide-react';
 
 import { formatPrice } from '@/lib/format-price';
+import { useCurrency } from '@/context/CurrencyContext';
 import type {
   ExtrasCharge,
   LocalizedText,
@@ -31,6 +32,7 @@ export default function PlansSection({
 }: PlansSectionProps) {
   const t = useTranslations('');
   const locale = useLocale() as keyof LocalizedText;
+  const { formatCurrency } = useCurrency();
 
   if (loading) {
     return (
@@ -95,10 +97,7 @@ export default function PlansSection({
             {charge && (
               <div className="flex flex-col gap-[0.1875rem]">
                 <p className="!text-[1.5rem] !font-bold leading-tight">
-                  <span className="uppercase">
-                    {charge.totalPrice.withoutTaxes.currency}
-                  </span>{' '}
-                  {formatPrice(charge.totalPrice.withoutTaxes.amount)}
+                  {formatCurrency(charge.totalPrice.withoutTaxes.amount)}
                 </p>
               </div>
             )}
@@ -131,7 +130,7 @@ export default function PlansSection({
                   {t('reservation_page.vehicles_card.security_deposit')}
                 </p>
                 <p className="!text-[0.95rem] !font-medium">
-                  USD {formatPrice(securityDeposit, 0)}
+                  {formatCurrency(securityDeposit, 0)}
                 </p>
               </div>
             )}
@@ -140,10 +139,7 @@ export default function PlansSection({
             {charge && (
               <div className="mt-auto flex flex-col gap-[0.1875rem] border-t border-[#EBEBEB] pt-[1.25rem]">
                 <p className="!font-medium">
-                  <span className="uppercase">
-                    {charge.basePrice.withoutTaxes.currency}
-                  </span>{' '}
-                  {formatPrice(charge.basePrice.withoutTaxes.amount)} /{' '}
+                  {formatCurrency(charge.basePrice.withoutTaxes.amount)} /{' '}
                   {t('reservation_page.day')}
                 </p>
               </div>

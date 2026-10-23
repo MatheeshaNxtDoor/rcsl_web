@@ -8,6 +8,7 @@ import { useState } from "react";
 import Button from "@/components/common/Button";
 import { formatPrice } from "@/lib/format-price";
 import { BuildingComplex, Check, Info, PlaneTakeoff } from "lucide-react";
+import { useCurrency } from "@/context/CurrencyContext";
 
 const SECURITY_DEPOSITS = [
     { name: "Standard", amount: 500 },
@@ -61,6 +62,7 @@ export default function VehiclesList({
 
 
     const t = useTranslations('')
+    const { formatCurrency } = useCurrency();
 
     if (loading) {
         return <div className="relative h-[45.25rem] flex flex-col items-center justify-center gap-[0.625rem]">
@@ -214,8 +216,8 @@ export default function VehiclesList({
                         <div className="col-span-1 flex-col flex h-full justify-center pl-[1.25rem] border-l border-l-[#D9D9D9]">
                             <div className="flex flex-col gap-[0.625rem]">
                                 <p className="">{t('reservation_page.vehicles_card.total_for_n_days', { days })}</p>
-                                <h5 className="">${formatPrice(vehicle.totalPriceWithoutTaxes)}</h5>
-                                <p className="">{t('reservation_page.vehicles_card.day', { amount: `$${formatPrice(vehicle.baseDailyPrice)}` })}</p>
+                                <h5 className="">{formatCurrency(vehicle.totalPriceWithoutTaxes)}</h5>
+                                <p className="">{t('reservation_page.vehicles_card.day', { amount: formatCurrency(vehicle.baseDailyPrice) })}</p>
                                 <p className="!text-[#601B59] !font-medium">{t('reservation_page.vehicles_card.free_cancellation')}</p>
 
                                 {vehicle.minimumDriverAge <= driverAge ? (

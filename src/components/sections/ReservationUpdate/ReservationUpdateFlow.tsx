@@ -64,6 +64,12 @@ export default function ReservationUpdateFlow({ bookingId }: ReservationUpdateFl
 
   const [step, setStep] = useState<UpdateStep>('date-selection');
 
+  /* ------------------- Auto-scroll to top on step change ------------------ */
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, [step]);
+
   // ?start=extras — land directly on the extras step with the booked
   // vehicle pre-selected. One-shot: later criteria changes must not
   // re-trigger the jump even though the param stays on the URL.

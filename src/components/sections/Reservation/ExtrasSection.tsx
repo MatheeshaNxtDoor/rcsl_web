@@ -4,6 +4,7 @@ import { useTranslations } from 'next-intl';
 import { Check, Minus, Plus } from 'lucide-react';
 
 import { formatPrice } from '@/lib/format-price';
+import { useCurrency } from '@/context/CurrencyContext';
 import type { ExtrasCharge } from './types';
 
 type ExtrasSectionProps = {
@@ -20,6 +21,7 @@ export default function ExtrasSection({
   onQuantityChange,
 }: ExtrasSectionProps) {
   const t = useTranslations('');
+  const { formatCurrency } = useCurrency();
 
   if (addons.length === 0) return null;
 
@@ -74,10 +76,7 @@ export default function ExtrasSection({
             <div className="flex flex-col gap-[0.3125rem]">
               <p className="!font-medium">{charge.label}</p>
               <p className="!text-[0.95rem] text-[#6B6B6B]">
-                <span className="uppercase">
-                  {charge.basePrice.withoutTaxes.currency}
-                </span>{' '}
-                {formatPrice(charge.basePrice.withoutTaxes.amount)}
+                {formatCurrency(charge.basePrice.withoutTaxes.amount)}
                 {isDaily && ` / ${t('reservation_page.day')}`}
               </p>
             </div>

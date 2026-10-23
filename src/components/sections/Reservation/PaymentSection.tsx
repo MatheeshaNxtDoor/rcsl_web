@@ -5,6 +5,7 @@ import { Check } from 'lucide-react';
 
 import Button from '@/components/common/Button';
 import { formatPrice } from '@/lib/format-price';
+import { useCurrency } from '@/context/CurrencyContext';
 
 type PaymentSectionProps = {
   paymentType: 'full' | 'partial';
@@ -24,6 +25,7 @@ export default function PaymentSection({
   onContinue,
 }: PaymentSectionProps) {
   const t = useTranslations('');
+  const { formatCurrency, selectedCurrency } = useCurrency();
 
   const partialPrice = totalPrice * 0.5;
 
@@ -83,9 +85,16 @@ export default function PaymentSection({
                 </div>
               </div>
 
-              <p className="!font-medium shrink-0">
-                USD {formatPrice(option.amount)}
-              </p>
+              <div className="flex flex-col items-end shrink-0">
+                <p className="!font-medium">
+                  {formatCurrency(option.amount)}
+                </p>
+                {selectedCurrency !== 'USD' && (
+                  <span className="text-[0.75rem] text-[#6B6B6B]">
+                    ≈ USD {formatPrice(option.amount)}
+                  </span>
+                )}
+              </div>
             </div>
           );
         })}
@@ -93,6 +102,12 @@ export default function PaymentSection({
         <p className="!text-[0.85rem] text-[#6B6B6B]">
           {t('reservation_page.how_you_pay.description')}
         </p>
+
+        {selectedCurrency !== 'USD' && (
+          <p className="!text-[0.8125rem] text-[#761B6F] font-medium bg-[#F4E8F3] p-2.5 rounded-md">
+            All transactions are processed in USD. The converted amounts in {selectedCurrency} are estimates based on live exchange rates.
+          </p>
+        )}
       </div>
 
       <div className="flex flex-col gap-[0.625rem]">

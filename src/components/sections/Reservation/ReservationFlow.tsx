@@ -74,6 +74,12 @@ export default function ReservationFlow() {
     hasReservationCriteria ? 'select-vehicle' : 'date-selection'
   );
 
+  /* ------------------- Auto-scroll to top on step change ------------------ */
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, [step]);
+
   /* --------------- Reservation criteria (from the URL query) -------------- */
 
   const [pickUpLocation, setPickUpLocation] = useState(

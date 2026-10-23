@@ -1,6 +1,7 @@
 import { useTranslations } from 'next-intl';
 
 import { formatPrice } from '@/lib/format-price';
+import { useCurrency } from '@/context/CurrencyContext';
 import type { Step } from './types';
 
 type StepsWidgetProps = {
@@ -72,6 +73,7 @@ export default function StepsWidget({
   onNavigate,
 }: StepsWidgetProps) {
   const t = useTranslations('');
+  const { formatCurrency } = useCurrency();
   const activeCard = activeCardNumber(currentStep);
 
   // A card is clickable only when it points to a PREVIOUS step
@@ -134,7 +136,7 @@ export default function StepsWidget({
             <p className="!font-medium">{vehicleName}</p>
             {vehicleTotalPrice !== null && (
               <p className="!text-[0.95rem] text-[#6B6B6B]">
-                USD {formatPrice(vehicleTotalPrice)}
+                {formatCurrency(vehicleTotalPrice)}
               </p>
             )}
           </div>
@@ -167,7 +169,7 @@ export default function StepsWidget({
               </p>
               {planTotalPrice !== null && (
                 <p className="!text-[0.95rem] text-[#6B6B6B]">
-                  USD {formatPrice(planTotalPrice)}
+                  {formatCurrency(planTotalPrice)}
                 </p>
               )}
             </div>
@@ -180,7 +182,7 @@ export default function StepsWidget({
                   })}
                 </p>
                 <p className="!text-[0.95rem] text-[#6B6B6B]">
-                  USD {formatPrice(extrasTotalPrice)}
+                  {formatCurrency(extrasTotalPrice)}
                 </p>
               </div>
             )}
@@ -210,12 +212,11 @@ export default function StepsWidget({
             <p className="!text-[0.8125rem] text-[#6B6B6B]">
               {t('reservation_page.total_price')}
             </p>
-            <p className="!font-medium">USD {formatPrice(grandTotalPrice)}</p>
+            <p className="!font-medium">{formatCurrency(grandTotalPrice)}</p>
             {appliedSavings && (
               <p className="!text-[0.8125rem] !font-medium text-[#761B6F]">
                 {t('reservation_page.you_save')}{' '}
-                <span className="uppercase">{appliedSavings.currency}</span>{' '}
-                {formatPrice(appliedSavings.amount)}
+                {formatCurrency(appliedSavings.amount)}
               </p>
             )}
           </div>

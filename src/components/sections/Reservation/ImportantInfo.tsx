@@ -5,6 +5,7 @@ import { useTranslations } from 'next-intl';
 import { AlarmClock, Check, CreditCard, IdCard } from 'lucide-react';
 
 import { formatPrice } from '@/lib/format-price';
+import { useCurrency } from '@/context/CurrencyContext';
 
 type ImportantInfoProps = {
   /** Raw pick-up time from the URL ("14:01:00"), rendered as "2:01 PM". */
@@ -33,6 +34,7 @@ export default function ImportantInfo({
   securityDeposit,
 }: ImportantInfoProps) {
   const t = useTranslations('');
+  const { formatCurrency } = useCurrency();
   const [activeTab, setActiveTab] = useState<TabKey>('arrive');
 
   const bringItems = [
@@ -128,7 +130,7 @@ export default function ImportantInfo({
               {t.rich(
                 'reservation_page.important_info.security_deposit.description',
                 {
-                  amount: `USD ${formatPrice(securityDeposit, 0)}`,
+                  amount: formatCurrency(securityDeposit, 0),
                   bold: (chunks) => <strong>{chunks}</strong>,
                 }
               )}

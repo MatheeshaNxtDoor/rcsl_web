@@ -8,6 +8,7 @@ import { usePathname, useRouter } from 'next/navigation';
 import { useLocale, useTranslations } from 'next-intl';
 import { User, Menu, X, Check } from 'lucide-react';
 import gsap from 'gsap';
+import { useCurrency } from '@/context/CurrencyContext';
 
 const LANGUAGES = [
     {
@@ -40,12 +41,16 @@ export default function Header({ variant = 'white' }: HeaderProps) {
     const t = useTranslations('navigation');
 
     const [langOpen, setLangOpen] = useState(false);
+    const [currencyOpen, setCurrencyOpen] = useState(false);
     const [menuMounted, setMenuMounted] = useState(false);
     const [scrolled, setScrolled] = useState(false);
     const [mounted, setMounted] = useState(false);
     const [userName, setUserName] = useState<string | null>(null);
 
+    const { selectedCurrency, setSelectedCurrency, supportedCurrencies, currencyInfo } = useCurrency();
+
     const langRef = useRef<HTMLDivElement>(null);
+    const currencyRef = useRef<HTMLDivElement>(null);
     const drawerRef = useRef<HTMLDivElement>(null);
     const backdropRef = useRef<HTMLDivElement>(null);
     const linksRef = useRef<HTMLDivElement>(null);
@@ -82,11 +87,14 @@ export default function Header({ variant = 'white' }: HeaderProps) {
         };
     }, []);
 
-    // Close language dropdown on click outside
+    // Close language and currency dropdowns on click outside
     useEffect(() => {
         function handleClickOutside(e: MouseEvent) {
             if (langRef.current && !langRef.current.contains(e.target as Node)) {
                 setLangOpen(false);
+            }
+            if (currencyRef.current && !currencyRef.current.contains(e.target as Node)) {
+                setCurrencyOpen(false);
             }
         }
         document.addEventListener('mousedown', handleClickOutside);
@@ -255,6 +263,62 @@ export default function Header({ variant = 'white' }: HeaderProps) {
                                     </span>
                                 </Link>
 
+                                {/* Currency Selector Dropdown */}
+                                <div className="relative" ref={currencyRef}>
+                                    <button
+                                        type="button"
+                                        onClick={() => setCurrencyOpen((prev) => !prev)}
+                                        className={`flex items-center gap-1.5 p-1 rounded focus:outline-none cursor-pointer transition-colors ${textColorClass}`}
+                                        aria-label="Select currency"
+                                        aria-expanded={currencyOpen}
+                                    >
+                                        <span className="text-xs font-semibold px-1.5 py-0.5 rounded bg-black/10 dark:bg-white/10 tracking-wider">
+                                            {currencyInfo.code}
+                                        </span>
+                                        <span className="text-sm font-medium tracking-wide">
+                                            {currencyInfo.symbol}
+                                        </span>
+                                    </button>
+
+                                    {currencyOpen && (
+                                        <div className="absolute right-0 mt-3 w-56 max-h-80 overflow-y-auto rounded-xl bg-white/95 backdrop-blur-md py-2 shadow-2xl ring-1 ring-black/5 z-50 animate-in fade-in zoom-in-95 duration-150">
+                                            <div className="px-3.5 py-1.5 text-xs font-semibold text-gray-400 uppercase tracking-wider">
+                                                Currency
+                                            </div>
+                                            {supportedCurrencies.map((curr) => {
+                                                const isSelected = curr.code === selectedCurrency;
+                                                return (
+                                                    <button
+                                                        key={curr.code}
+                                                        type="button"
+                                                        onClick={() => {
+                                                            setSelectedCurrency(curr.code);
+                                                            setCurrencyOpen(false);
+                                                        }}
+                                                        className={`w-full flex items-center justify-between px-3.5 py-2 text-sm text-left transition-colors cursor-pointer ${
+                                                            isSelected
+                                                                ? 'bg-gray-100 font-semibold text-gray-900'
+                                                                : 'text-gray-700 hover:bg-gray-50'
+                                                        }`}
+                                                    >
+                                                        <div className="flex items-center gap-2.5">
+                                                            <span className="w-9 font-bold text-xs text-gray-900">
+                                                                {curr.code}
+                                                            </span>
+                                                            <span className="text-xs text-gray-600">
+                                                                {curr.name} ({curr.symbol})
+                                                            </span>
+                                                        </div>
+                                                        {isSelected && (
+                                                            <Check className="w-4 h-4 text-gray-900 shrink-0" />
+                                                        )}
+                                                    </button>
+                                                );
+                                            })}
+                                        </div>
+                                    )}
+                                </div>
+
                                 {/* Language Selector Dropdown + Text */}
                                 <div className="relative" ref={langRef}>
                                     <button
@@ -407,7 +471,23 @@ export default function Header({ variant = 'white' }: HeaderProps) {
                             </div>
 
                             {/* Bottom Section */}
-                            <div className="pt-6 border-t border-gray-100">
+                            <div className="pt-6 border-t border-gray-100 flex flex-col gap-3">
+                                {/* Mobile Currency Picker */}
+                                <div className="flex items-center justify-between px-1">
+                                    <span className="text-sm font-medium text-gray-600">Currency</span>
+                                    <select
+                                        value={selectedCurrency}
+                                        onChange={(e) => setSelectedCurrency(e.target.value)}
+                                        className="text-sm font-semibold bg-gray-100 border border-gray-200 rounded-lg px-2.5 py-1.5 text-gray-800 focus:outline-none"
+                                    >
+                                        {supportedCurrencies.map((curr) => (
+                                            <option key={curr.code} value={curr.code}>
+                                                {curr.code} ({curr.symbol}) - {curr.name}
+                                            </option>
+                                        ))}
+                                    </select>
+                                </div>
+
                                 <Link
                                     href={localizedPath('/account')}
                                     onClick={closeMenu}

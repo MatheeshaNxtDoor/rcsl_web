@@ -5,6 +5,7 @@ import { Car, Gift, Receipt, ShieldCheck } from 'lucide-react';
 
 import Button from '@/components/common/Button';
 import { formatPrice } from '@/lib/format-price';
+import { useCurrency } from '@/context/CurrencyContext';
 import type {
   SelectedPlanPricing,
   SummaryExtraRow,
@@ -51,6 +52,7 @@ export default function SummaryCard({
   onRemoveCoupon,
 }: SummaryCardProps) {
   const t = useTranslations('');
+  const { formatCurrency, selectedCurrency } = useCurrency();
 
   return (
     <div className="col-span-2">
@@ -85,7 +87,7 @@ export default function SummaryCard({
                 )}
               </div>
             </div>
-            <p>USD {formatPrice(vehicle.totalPriceWithoutTaxes)}</p>
+            <p>{formatCurrency(vehicle.totalPriceWithoutTaxes)}</p>
           </div>
         )}
 
@@ -104,12 +106,7 @@ export default function SummaryCard({
                 )}
               </p>
             </div>
-            <p>
-              <span className="uppercase">
-                {planPricing.totalPrice.withoutTaxes.currency}
-              </span>{' '}
-              {formatPrice(planPricing.totalPrice.withoutTaxes.amount)}
-            </p>
+            <p>{formatCurrency(planPricing.totalPrice.withoutTaxes.amount)}</p>
           </div>
         )}
 
@@ -133,10 +130,7 @@ export default function SummaryCard({
                 <p className="text-[#6B6B6B]">
                   {extra.quantity}x {extra.label}
                 </p>
-                <p>
-                  <span className="uppercase">{extra.currency}</span>{' '}
-                  {formatPrice(extra.amount)}
-                </p>
+                <p>{formatCurrency(extra.amount)}</p>
               </div>
             ))}
           </div>
@@ -155,11 +149,7 @@ export default function SummaryCard({
               )}
             </p>
             <p className="!font-medium text-[#761B6F]">
-              −
-              <span className="uppercase">
-                {appliedSavings.currency}
-              </span>{' '}
-              {formatPrice(appliedSavings.amount)}
+              −{formatCurrency(appliedSavings.amount)}
             </p>
           </div>
         )}
@@ -182,10 +172,7 @@ export default function SummaryCard({
                 className="flex items-center justify-between gap-[0.625rem] pl-[1.875rem]"
               >
                 <p className="text-[#6B6B6B]">{tax.name}</p>
-                <p>
-                  <span className="uppercase">{tax.currency}</span>{' '}
-                  {formatPrice(tax.amount)}
-                </p>
+                <p>{formatCurrency(tax.amount)}</p>
               </div>
             ))}
           </div>
@@ -270,10 +257,16 @@ export default function SummaryCard({
 
         <div className="border-t border-[#D9D9D9]" />
 
-        {/* Grand total: vehicle + plan */}
         <div className="flex items-center justify-between gap-[0.625rem]">
           <p className="!font-semibold">{t('reservation_page.total')}</p>
-          <p className="!font-semibold">USD {formatPrice(totalPrice)}</p>
+          <div className="flex flex-col items-end">
+            <p className="!font-semibold">{formatCurrency(totalPrice)}</p>
+            {selectedCurrency !== 'USD' && (
+              <span className="text-[0.75rem] text-[#6B6B6B]">
+                ≈ USD {formatPrice(totalPrice)}
+              </span>
+            )}
+          </div>
         </div>
 
         {onContinue && (

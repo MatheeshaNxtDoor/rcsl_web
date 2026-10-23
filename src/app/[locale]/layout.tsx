@@ -8,6 +8,7 @@ import Analytics from "@/components/common/Analytics";
 import "../globals.css";
 ;
 import FeedbackWidget from "@/components/common/FeedbackWidget";
+import { CurrencyProvider } from "@/context/CurrencyContext";
 
 
 export const metadata: Metadata = {
@@ -36,7 +37,9 @@ export default async function LocaleLayout({
     >
       <body className="min-h-full flex flex-col">
         <NextIntlClientProvider messages={messages}>
-          {children}
+          <CurrencyProvider>
+            {children}
+          </CurrencyProvider>
         </NextIntlClientProvider>
         <Analytics gaId={process.env.G_ANALYTIC_ID as string} />
         <FeedbackWidget />
