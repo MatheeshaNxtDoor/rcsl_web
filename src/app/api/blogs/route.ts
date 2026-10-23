@@ -33,15 +33,39 @@ function normalizeLocalized(
     return { en: fallbackText, fr: fallbackText, ru: fallbackText };
 }
 
-// GET: Provides agent/Manus schema guidance and local banner image suggestions
-export async function GET(req: NextRequest) {
+function mergeLocalized(
+    input: unknown,
+    existing: LocalizedText
+): LocalizedText {
+    if (!input) return existing;
+    if (typeof input === "string") {
+        const val = input.trim() || existing.en;
+        return { en: val, fr: val, ru: val };
+    }
+    if (typeof input === "object") {
+        const obj = input as Record<string, unknown>;
+        return {
+            en: obj.en !== undefined ? String(obj.en).trim() : existing.en,
+            fr: obj.fr !== undefined ? String(obj.fr).trim() : existing.fr,
+            ru: obj.ru !== undefined ? String(obj.ru).trim() : existing.ru,
+        };
+    }
+    return existing;
+}
+
+function verifyAuth(req: NextRequest): boolean {
     const authHeader = req.headers.get("authorization") || "";
     const apiKeyHeader = req.headers.get("x-api-key") || "";
     const token =
         authHeader.replace(/^Bearer\s+/i, "").trim() || apiKeyHeader.trim();
     const secret = process.env.BLOG_API_SECRET;
 
-    if (secret && token !== secret) {
+    return Boolean(secret && token === secret);
+}
+
+// GET: Provides agent/Manus schema guidance and recent blogs list
+export async function GET(req: NextRequest) {
+    if (!verifyAuth(req)) {
         return NextResponse.json(
             { error: "Unauthorized: Invalid or missing API key." },
             { status: 401 }
@@ -52,18 +76,24 @@ export async function GET(req: NextRequest) {
         .select({
             id: blogs.id,
             slug: blogs.blogSlug,
-            titleEn: blogs.blogTitle,
+            title: blogs.blogTitle,
             category: blogs.category,
             createdAt: blogs.createdAt,
+            updatedAt: blogs.updatedAt,
         })
         .from(blogs)
         .orderBy(desc(blogs.createdAt))
-        .limit(5);
+        .limit(10);
 
     return NextResponse.json({
-        service: "RCSL Blog Publishing API for AI Agents (Manus / Custom)",
-        version: "1.0",
+        service: "RCSL Blog Management API for AI Agents (Manus / Custom)",
+        version: "2.0",
         authentication: "Bearer token in Authorization header or x-api-key header",
+        endpoints: {
+            create: "POST /api/blogs",
+            update: "PUT /api/blogs (specify 'slug' or 'id')",
+            delete: "DELETE /api/blogs (specify 'slug' or 'id')",
+        },
         defaultBannerImages: [
             "/images/offers/island-explorer.jpg",
             "/images/offers/weekend-gateway.jpg",
@@ -81,25 +111,12 @@ export async function GET(req: NextRequest) {
     });
 }
 
-// POST: Creates and publishes a multilingual blog post
+// POST: Creates and publishes a new multilingual blog post
 export async function POST(req: NextRequest) {
     try {
-        const authHeader = req.headers.get("authorization") || "";
-        const apiKeyHeader = req.headers.get("x-api-key") || "";
-        const token =
-            authHeader.replace(/^Bearer\s+/i, "").trim() || apiKeyHeader.trim();
-        const secret = process.env.BLOG_API_SECRET;
-
-        if (!secret) {
+        if (!verifyAuth(req)) {
             return NextResponse.json(
-                { error: "Server misconfiguration: BLOG_API_SECRET not set in environment." },
-                { status: 500 }
-            );
-        }
-
-        if (token !== secret) {
-            return NextResponse.json(
-                { error: "Unauthorized: Invalid or missing API key. Provide 'Authorization: Bearer <BLOG_API_SECRET>' or 'x-api-key'." },
+                { error: "Unauthorized: Invalid or missing API key." },
                 { status: 401 }
             );
         }
@@ -161,7 +178,6 @@ export async function POST(req: NextRequest) {
             : "/images/offers/island-explorer.jpg";
         const ctaLink = body.ctaLink ? String(body.ctaLink).trim() : "/reserve";
         const hidden = Boolean(body.hidden ?? false);
-
         const ctaButtonText = normalizeLocalized(body.ctaButtonText, "Book Now");
 
         // 6. Database Insertion
@@ -183,10 +199,11 @@ export async function POST(req: NextRequest) {
         // 7. On-demand revalidation
         try {
             revalidatePath("/[locale]", "page");
+            revalidatePath("/[locale]/blogs", "page");
             revalidatePath("/[locale]/blogs/[slug]", "page");
             revalidatePath("/[locale]/admin/blogs", "page");
         } catch (e) {
-            // Background revalidation error ignored
+            // Ignore background revalidation errors
         }
 
         return NextResponse.json(
@@ -205,6 +222,203 @@ export async function POST(req: NextRequest) {
         );
     } catch (error: any) {
         console.error("API /api/blogs creation failed:", error);
+        return NextResponse.json(
+            { error: "Internal Server Error", details: error?.message || String(error) },
+            { status: 500 }
+        );
+    }
+}
+
+// PUT / PATCH: Edits an existing blog post (identify by 'slug' or 'id')
+export async function PUT(req: NextRequest) {
+    try {
+        if (!verifyAuth(req)) {
+            return NextResponse.json(
+                { error: "Unauthorized: Invalid or missing API key." },
+                { status: 401 }
+            );
+        }
+
+        const body = await req.json();
+        const searchSlug = body.slug || body.blogSlug || "";
+        const searchId = body.id || "";
+
+        if (!searchSlug && !searchId) {
+            return NextResponse.json(
+                { error: "Missing required identifier: provide 'slug' or 'id' of the article to edit." },
+                { status: 400 }
+            );
+        }
+
+        // Find existing post
+        const query = searchId
+            ? eq(blogs.id, searchId)
+            : eq(blogs.blogSlug, String(searchSlug));
+
+        const [existing] = await db.select().from(blogs).where(query).limit(1);
+
+        if (!existing) {
+            return NextResponse.json(
+                { error: `Blog post not found matching ${searchId ? `id '${searchId}'` : `slug '${searchSlug}'`}.` },
+                { status: 404 }
+            );
+        }
+
+        // Compute updated values
+        const updatedTitle = mergeLocalized(body.title || body.blogTitle, existing.blogTitle);
+        const updatedShortDesc = mergeLocalized(
+            body.shortDescription || body.blogShortDescription,
+            existing.blogShortDescription
+        );
+        const updatedDesc = mergeLocalized(
+            body.description || body.blogDescription,
+            existing.blogDescription
+        );
+        const updatedCtaText = mergeLocalized(body.ctaButtonText, existing.ctaButtonText);
+
+        let finalSlug = existing.blogSlug;
+        if (body.newSlug) {
+            const cleanNewSlug = slugify(String(body.newSlug));
+            if (cleanNewSlug && cleanNewSlug !== existing.blogSlug) {
+                const [conflict] = await db
+                    .select({ id: blogs.id })
+                    .from(blogs)
+                    .where(eq(blogs.blogSlug, cleanNewSlug))
+                    .limit(1);
+
+                if (conflict && conflict.id !== existing.id) {
+                    return NextResponse.json(
+                        { error: `Cannot update slug: '${cleanNewSlug}' is already taken by another article.` },
+                        { status: 400 }
+                    );
+                }
+                finalSlug = cleanNewSlug;
+            }
+        }
+
+        const updatedCategory =
+            body.category !== undefined ? String(body.category).trim() : existing.category;
+        const updatedBanner =
+            body.bannerImage !== undefined ? String(body.bannerImage).trim() : existing.bannerImage;
+        const updatedCtaLink =
+            body.ctaLink !== undefined ? String(body.ctaLink).trim() : existing.ctaLink;
+        const updatedHidden =
+            body.hidden !== undefined ? Boolean(body.hidden) : existing.hidden;
+
+        // Perform Update
+        await db
+            .update(blogs)
+            .set({
+                blogTitle: updatedTitle,
+                blogShortDescription: updatedShortDesc,
+                blogDescription: updatedDesc,
+                blogSlug: finalSlug,
+                category: updatedCategory,
+                bannerImage: updatedBanner,
+                ctaLink: updatedCtaLink,
+                ctaButtonText: updatedCtaText,
+                hidden: updatedHidden,
+                updatedAt: new Date(),
+            })
+            .where(eq(blogs.id, existing.id));
+
+        // Revalidate paths
+        try {
+            revalidatePath("/[locale]", "page");
+            revalidatePath("/[locale]/blogs", "page");
+            revalidatePath(`/[locale]/blogs/${existing.blogSlug}`, "page");
+            if (finalSlug !== existing.blogSlug) {
+                revalidatePath(`/[locale]/blogs/${finalSlug}`, "page");
+            }
+            revalidatePath("/[locale]/admin/blogs", "page");
+        } catch (e) {
+            // Ignore background revalidation errors
+        }
+
+        return NextResponse.json({
+            success: true,
+            id: existing.id,
+            slug: finalSlug,
+            urls: {
+                en: `/en/blogs/${finalSlug}`,
+                fr: `/fr/blogs/${finalSlug}`,
+                ru: `/ru/blogs/${finalSlug}`,
+            },
+            message: `Blog post '${finalSlug}' updated successfully!`,
+        });
+    } catch (error: any) {
+        console.error("API /api/blogs update failed:", error);
+        return NextResponse.json(
+            { error: "Internal Server Error", details: error?.message || String(error) },
+            { status: 500 }
+        );
+    }
+}
+
+// DELETE: Removes a blog post (identify by query param '?slug=...' or '?id=...', or in JSON body)
+export async function DELETE(req: NextRequest) {
+    try {
+        if (!verifyAuth(req)) {
+            return NextResponse.json(
+                { error: "Unauthorized: Invalid or missing API key." },
+                { status: 401 }
+            );
+        }
+
+        let searchSlug = req.nextUrl.searchParams.get("slug") || "";
+        let searchId = req.nextUrl.searchParams.get("id") || "";
+
+        // If not in query params, inspect body
+        if (!searchSlug && !searchId) {
+            try {
+                const body = await req.json();
+                searchSlug = body.slug || body.blogSlug || "";
+                searchId = body.id || "";
+            } catch (e) {
+                // Body empty or not JSON
+            }
+        }
+
+        if (!searchSlug && !searchId) {
+            return NextResponse.json(
+                { error: "Missing required identifier: provide 'slug' or 'id' via query param or JSON body." },
+                { status: 400 }
+            );
+        }
+
+        const query = searchId
+            ? eq(blogs.id, searchId)
+            : eq(blogs.blogSlug, String(searchSlug));
+
+        const [existing] = await db.select().from(blogs).where(query).limit(1);
+
+        if (!existing) {
+            return NextResponse.json(
+                { error: `Blog post not found matching ${searchId ? `id '${searchId}'` : `slug '${searchSlug}'`}.` },
+                { status: 404 }
+            );
+        }
+
+        await db.delete(blogs).where(eq(blogs.id, existing.id));
+
+        // Revalidate paths
+        try {
+            revalidatePath("/[locale]", "page");
+            revalidatePath("/[locale]/blogs", "page");
+            revalidatePath(`/[locale]/blogs/${existing.blogSlug}`, "page");
+            revalidatePath("/[locale]/admin/blogs", "page");
+        } catch (e) {
+            // Ignore background revalidation errors
+        }
+
+        return NextResponse.json({
+            success: true,
+            id: existing.id,
+            slug: existing.blogSlug,
+            message: `Blog post '${existing.blogSlug}' deleted successfully.`,
+        });
+    } catch (error: any) {
+        console.error("API /api/blogs deletion failed:", error);
         return NextResponse.json(
             { error: "Internal Server Error", details: error?.message || String(error) },
             { status: 500 }
