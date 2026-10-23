@@ -783,5 +783,12 @@
         "rejection_reason": "Reason for Rejection",
         "view_document": "View Document",
         "checkin_status": "Check-In Status"
+    },
+    "not_found_page": {
+        "badge": "404 Error",
+        "title": "Page Not Found",
+        "description": "Sorry, the page you are looking for doesn't exist, has been removed, or the link is broken.",
+        "back_home": "Back to Home",
+        "browse_fleet": "Browse Vehicles"
     }
 }

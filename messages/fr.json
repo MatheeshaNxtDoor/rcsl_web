@@ -783,5 +783,12 @@
         "rejection_reason": "Motif du refus",
         "view_document": "Afficher le document",
         "checkin_status": "Statut de l'enregistrement"
+    },
+    "not_found_page": {
+        "badge": "Erreur 404",
+        "title": "Page non trouvée",
+        "description": "Désolé, la page que vous recherchez n'existe pas, a été supprimée ou le lien est rompu.",
+        "back_home": "Retour à l'accueil",
+        "browse_fleet": "Voir les véhicules"
     }
 }
