@@ -2,11 +2,12 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { and, eq, isNull, or } from "drizzle-orm";
+import { and, desc, eq, isNull, ne, or } from "drizzle-orm";
 import { ArrowLeft, Calendar, Tag } from "lucide-react";
 import Header from "@/components/common/header";
 import Footer from "@/components/common/Footer";
 import Button from "@/components/common/Button";
+import BlogCard from "@/components/common/BlogCard";
 import { db } from "@/db";
 import { blogs, type LocalizedText } from "@/db/schema";
 
@@ -82,6 +83,18 @@ export default async function SingleBlogPage({ params }: BlogPageProps) {
     if (!post) {
         notFound();
     }
+
+    const otherBlogs = await db
+        .select()
+        .from(blogs)
+        .where(
+            and(
+                ne(blogs.id, post.id),
+                or(isNull(blogs.hidden), eq(blogs.hidden, false))
+            )
+        )
+        .orderBy(desc(blogs.createdAt))
+        .limit(2);
 
     const title = post.blogTitle?.[loc] || post.blogTitle?.en || "";
     const content =
@@ -189,6 +202,55 @@ export default async function SingleBlogPage({ params }: BlogPageProps) {
                                     {ctaText}
                                 </Button>
                             </Link>
+                        </div>
+                    )}
+
+                    {/* Read More Section (Other Blog Posts - Limit 2) */}
+                    {otherBlogs.length > 0 && (
+                        <div className="mt-[4.5rem] pt-[3rem] border-t border-[#E6E1E8] flex flex-col gap-[2rem] w-full">
+                            <div className="flex flex-row justify-between items-center w-full">
+                                <h2 className="text-[1.75rem] font-bold text-black tracking-tight">
+                                    {locale === "ru"
+                                        ? "Читайте также"
+                                        : locale === "fr"
+                                        ? "À lire aussi"
+                                        : "Read More"}
+                                </h2>
+                                <Link
+                                    href={`/${locale}/blogs`}
+                                    className="text-[0.9375rem] font-medium text-[#601B59] hover:underline"
+                                >
+                                    {locale === "ru"
+                                        ? "Все статьи →"
+                                        : locale === "fr"
+                                        ? "Tous les articles →"
+                                        : "View all articles →"}
+                                </Link>
+                            </div>
+
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-x-[1.875rem] gap-y-[2.5rem] w-full">
+                                {otherBlogs.map((other) => {
+                                    const otherTitle =
+                                        other.blogTitle?.[loc] || other.blogTitle?.en || "";
+                                    const otherShortDesc =
+                                        other.blogShortDescription?.[loc] ||
+                                        other.blogShortDescription?.en ||
+                                        "";
+
+                                    return (
+                                        <BlogCard
+                                            key={other.id}
+                                            title={otherTitle}
+                                            shortDescription={otherShortDesc}
+                                            bannerImage={other.bannerImage}
+                                            slug={other.blogSlug}
+                                            locale={locale}
+                                            category={other.category}
+                                            createdAt={other.createdAt}
+                                        />
+                                    );
+                                })}
+                            </div>
                         </div>
                     )}
                 </div>
