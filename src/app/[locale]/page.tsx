@@ -10,6 +10,7 @@ import Metrics from "@/components/sections/Home/Metrics";
 import Header from "@/components/common/header";
 import Info from '@/components/sections/Home/Info';
 import FAQSection from "@/components/sections/Home/FAQSection";
+import Blogs from '@/components/sections/Home/Blogs';
 
 export async function generateMetadata({
   params,
@@ -62,6 +63,7 @@ export default async function Home() {
       <Offers />
       <Metrics />
       <Fleet />
+      <Blogs />
       <FAQSection />
       <CTA />
       <Footer />

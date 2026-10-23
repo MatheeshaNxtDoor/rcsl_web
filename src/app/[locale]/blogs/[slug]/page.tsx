@@ -1,0 +1,200 @@
+import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { and, eq, isNull, or } from "drizzle-orm";
+import { ArrowLeft, Calendar, Tag } from "lucide-react";
+import Header from "@/components/common/header";
+import Footer from "@/components/common/Footer";
+import Button from "@/components/common/Button";
+import { db } from "@/db";
+import { blogs, type LocalizedText } from "@/db/schema";
+
+interface BlogPageProps {
+    params: Promise<{
+        locale: string;
+        slug: string;
+    }>;
+}
+
+export async function generateMetadata({
+    params,
+}: BlogPageProps): Promise<Metadata> {
+    const { locale, slug } = await params;
+    const loc = locale as keyof LocalizedText;
+
+    const [post] = await db
+        .select()
+        .from(blogs)
+        .where(
+            and(
+                eq(blogs.blogSlug, slug),
+                or(isNull(blogs.hidden), eq(blogs.hidden, false))
+            )
+        )
+        .limit(1);
+
+    if (!post) {
+        return {
+            title: "Article Not Found | RCSL",
+        };
+    }
+
+    const title = post.blogTitle?.[loc] || post.blogTitle?.en || "Blog Post";
+    const description =
+        post.blogShortDescription?.[loc] ||
+        post.blogShortDescription?.en ||
+        "";
+
+    return {
+        title: `${title} | RCSL`,
+        description,
+        openGraph: {
+            title,
+            description,
+            type: "article",
+            images: post.bannerImage ? [{ url: post.bannerImage }] : [],
+        },
+        twitter: {
+            card: "summary_large_image",
+            title,
+            description,
+            images: post.bannerImage ? [post.bannerImage] : [],
+        },
+    };
+}
+
+export default async function SingleBlogPage({ params }: BlogPageProps) {
+    const { locale, slug } = await params;
+    const loc = locale as keyof LocalizedText;
+
+    const [post] = await db
+        .select()
+        .from(blogs)
+        .where(
+            and(
+                eq(blogs.blogSlug, slug),
+                or(isNull(blogs.hidden), eq(blogs.hidden, false))
+            )
+        )
+        .limit(1);
+
+    if (!post) {
+        notFound();
+    }
+
+    const title = post.blogTitle?.[loc] || post.blogTitle?.en || "";
+    const content =
+        post.blogDescription?.[loc] || post.blogDescription?.en || "";
+    const shortDesc =
+        post.blogShortDescription?.[loc] ||
+        post.blogShortDescription?.en ||
+        "";
+    const ctaText =
+        post.ctaButtonText?.[loc] || post.ctaButtonText?.en || "Book Now";
+
+    const formattedDate = post.createdAt
+        ? new Date(post.createdAt).toLocaleDateString(
+            locale === "ru" ? "ru-RU" : locale === "fr" ? "fr-FR" : "en-US",
+            {
+                year: "numeric",
+                month: "long",
+                day: "numeric",
+            }
+        )
+        : null;
+
+    const isExternalImage = post.bannerImage?.startsWith("http");
+
+    return (
+        <>
+            <Header variant="black" />
+
+            <main className="section relative">
+                <div className="content-wrapper relative flex flex-col h-fit-content z-10 !pt-[7rem] md:!pt-[8.5rem] !pb-[5rem] max-w-[56rem] mx-auto">
+                    {/* Back Link */}
+                    <Link
+                        href={`/${locale}`}
+                        className="inline-flex items-center gap-[0.5rem] text-[0.875rem] font-medium text-[#7A7A7A] hover:text-[#601B59] transition-colors mb-[1.75rem] w-fit group"
+                    >
+                        <ArrowLeft
+                            size={16}
+                            className="transition-transform group-hover:-translate-x-1"
+                        />
+                        <span>Back to Home</span>
+                    </Link>
+
+                    {/* Metadata Header */}
+                    <div className="flex flex-wrap items-center gap-[1rem] text-[0.875rem] text-[#7A7A7A] mb-[1rem]">
+                        {post.category && (
+                            <span className="inline-flex items-center gap-[0.375rem] rounded-full bg-[#FAF5F9] border border-[#F0E5EF] px-[0.75rem] py-[0.25rem] font-semibold text-[#601B59]">
+                                <Tag size={13} />
+                                {post.category}
+                            </span>
+                        )}
+                        {formattedDate && (
+                            <span className="inline-flex items-center gap-[0.375rem]">
+                                <Calendar size={14} />
+                                {formattedDate}
+                            </span>
+                        )}
+                    </div>
+
+                    {/* Title */}
+                    <h1 className="text-black text-[2.25rem] md:text-[3rem] font-bold leading-[120%] tracking-tight">
+                        {title}
+                    </h1>
+
+                    {/* Excerpt / Lead */}
+                    {shortDesc && (
+                        <p className="text-[#555] text-[1.125rem] md:text-[1.25rem] leading-[160%] mt-[1.25rem] font-normal border-l-2 border-[#601B59] pl-[1rem]">
+                            {shortDesc}
+                        </p>
+                    )}
+
+                    {/* Banner Image */}
+                    {post.bannerImage && (
+                        <div className="relative w-full aspect-[16/9] overflow-hidden rounded-[1rem] bg-[#EDEDED] my-[2.5rem]">
+                            <Image
+                                src={post.bannerImage}
+                                alt={title}
+                                fill
+                                priority
+                                unoptimized={isExternalImage}
+                                sizes="(max-width: 1024px) 100vw, 900px"
+                                className="object-cover"
+                            />
+                        </div>
+                    )}
+
+                    {/* Rich HTML Content formatted via .blog-content */}
+                    <article
+                        className="blog-content w-full"
+                        dangerouslySetInnerHTML={{ __html: content }}
+                    />
+
+                    {/* Call to Action Box (if present) */}
+                    {post.ctaLink && (
+                        <div className="mt-[3.5rem] flex flex-col md:flex-row items-center justify-between gap-[1.5rem] rounded-[1rem] bg-linear-to-r from-[#FAF5F9] to-[#F5EEF4] border border-[#ECDCEB] p-[2rem]">
+                            <div>
+                                <h3 className="text-[1.375rem] font-bold text-black mb-[0.375rem]">
+                                    Ready to Hit the Road?
+                                </h3>
+                                <p className="text-[#6B6B6B] text-[0.9375rem]">
+                                    Choose from our fleet of pristine cars and enjoy 24/7 roadside assistance across Sri Lanka.
+                                </p>
+                            </div>
+                            <Link href={post.ctaLink}>
+                                <Button variant="primary">
+                                    {ctaText}
+                                </Button>
+                            </Link>
+                        </div>
+                    )}
+                </div>
+            </main>
+
+            <Footer />
+        </>
+    );
+}
