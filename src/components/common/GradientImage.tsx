@@ -62,6 +62,8 @@ export default function GradientImage({
   absolute = false,
   children,
 }: GradientImageProps) {
+  const isExternal = typeof src === "string" && (src.startsWith("http://") || src.startsWith("https://"));
+
   return (
     <div
       className={`${
@@ -69,7 +71,14 @@ export default function GradientImage({
       } z-0 overflow-hidden ${className}`}
       style={{ "--blur-direction": blurDirections[direction] } as CSSProperties}
     >
-      <Image src={src} alt={alt} fill priority={priority} className="object-cover" />
+      <Image
+        src={src}
+        alt={alt}
+        fill
+        priority={priority}
+        unoptimized={isExternal}
+        className="object-cover"
+      />
       {/* Progressive blur: 0px at the opposite side -> 10px at the direction edge */}
       <div className="progressive-blur">
         <div></div>

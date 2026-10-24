@@ -69,9 +69,6 @@ When the user asks you to edit an article:
 # 🏷️ SECTION 2: Managing Promotional Offers (/api/offers)
 
 - **Endpoint**: `https://rcsl-web.vercel.app/api/offers`
-- **Grid Layout Rules**: The homepage displays **4 promotional offers** in a high-impact layout:
-  - **Order `1`**: Top wide featured card (e.g., Airport Pickup).
-  - **Order `2`, `3`, `4`**: The three cards side-by-side on the bottom row.
 
 ### Built-in Banner Images for Offers:
 - `/images/offers/airport-offer.jpg` (Airport transfers & flights)
