@@ -83,6 +83,10 @@ export const offers = pgTable("offers", {
     .$type<LocalizedText>()
     .notNull(),
 
+  offerShortDescription: jsonb("offer_short_description")
+    .$type<LocalizedText>()
+    .notNull(),
+
   offerValue: text("offer_value"),
 
   bannerImage: text("banner_image"),

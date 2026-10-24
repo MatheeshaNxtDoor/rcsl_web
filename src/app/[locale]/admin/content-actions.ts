@@ -11,6 +11,7 @@ import { checkAdmin } from '@/lib/auth/admin';
 export type OfferFormData = {
     offerTitle: LocalizedText;
     offerDescription: LocalizedText;
+    offerShortDescription?: LocalizedText;
     offerEyebrowTag: LocalizedText;
     offerValue?: string | null;
     bannerImage?: string | null;
@@ -31,6 +32,7 @@ export async function createOffer(data: OfferFormData) {
         await db.insert(offers).values({
             offerTitle: data.offerTitle,
             offerDescription: data.offerDescription,
+            offerShortDescription: data.offerShortDescription || data.offerDescription,
             offerEyebrowTag: data.offerEyebrowTag,
             offerValue: data.offerValue?.trim() || null,
             bannerImage: data.bannerImage?.trim() || null,
@@ -65,6 +67,7 @@ export async function updateOffer(id: string, data: OfferFormData) {
             .set({
                 offerTitle: data.offerTitle,
                 offerDescription: data.offerDescription,
+                offerShortDescription: data.offerShortDescription || data.offerDescription,
                 offerEyebrowTag: data.offerEyebrowTag,
                 offerValue: data.offerValue?.trim() || null,
                 bannerImage: data.bannerImage?.trim() || null,
