@@ -13,7 +13,7 @@ export default async function Offers() {
   const dbOffers = await db
     .select()
     .from(offers)
-    .orderBy(asc(offers.order), desc(offers.createdAt));
+    .orderBy(desc(offers.order), desc(offers.createdAt));
 
   // If no offers in DB, don't break layout
   if (dbOffers.length === 0) {

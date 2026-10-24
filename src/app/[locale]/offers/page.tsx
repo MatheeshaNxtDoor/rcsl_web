@@ -54,14 +54,14 @@ export default async function OffersPage() {
     const allOffers = await db
         .select()
         .from(offers)
-        .orderBy(asc(offers.order), desc(offers.createdAt));
+        .orderBy(desc(offers.order), desc(offers.createdAt));
 
     return (
         <>
             <Header variant="black" />
 
             <main className="section relative">
-                <div className="content-wrapper relative flex flex-col h-fit-content z-10 gap-[3.125rem] !pt-[7rem] md:!pt-[8.5rem] !pb-[6rem]">
+                <div className="content-wrapper relative flex flex-col h-fit-content z-10 gap-[1.5625rem] !pt-[7rem] md:!pt-[8.5rem] !pb-[6rem]">
                     {/* Header */}
                     <div className="relative flex flex-col md:flex-row justify-between items-start w-full gap-4">
                         <h1 className="text-black max-w-[28.125rem] text-[2.25rem] md:text-[2.75rem] font-semibold leading-[120%] tracking-tight">
@@ -99,11 +99,11 @@ export default async function OffersPage() {
                                         ? locale === "ru"
                                             ? "Завершено"
                                             : locale === "fr"
-                                            ? "Terminée"
-                                            : "Ended"
+                                                ? "Terminée"
+                                                : "Ended"
                                         : offer.offerEyebrowTag?.[locale] ||
-                                          offer.offerEyebrowTag?.en ||
-                                          "Special Offer";
+                                        offer.offerEyebrowTag?.en ||
+                                        "Special Offer";
                                     const bannerSrc =
                                         offer.bannerImage || "/images/offers/airport-offer.jpg";
                                     const detailLink = `/${locale}/offers/${offer.id}`;
@@ -124,9 +124,8 @@ export default async function OffersPage() {
                                             {/* Content Overlay */}
                                             <div className="relative flex flex-col gap-[0.625rem] justify-top items-left z-10 rounded-[0.625rem]">
                                                 <div
-                                                    className={`relative flex flex-col justify-center w-fit h-fit items-center ${
-                                                        isEnded ? "bg-[#4A4A4A]" : "bg-[#9A0000]"
-                                                    } p-[0.625rem] rounded-[0.3125rem]`}
+                                                    className={`relative flex flex-col justify-center w-fit h-fit items-center ${isEnded ? "bg-[#4A4A4A]" : "bg-[#9A0000]"
+                                                        } p-[0.625rem] rounded-[0.3125rem]`}
                                                 >
                                                     <p className="text-white text-xs md:text-sm font-medium">
                                                         {tag}
@@ -167,11 +166,11 @@ export default async function OffersPage() {
                                             ? locale === "ru"
                                                 ? "Завершено"
                                                 : locale === "fr"
-                                                ? "Terminée"
-                                                : "Ended"
+                                                    ? "Terminée"
+                                                    : "Ended"
                                             : offer.offerEyebrowTag?.[locale] ||
-                                              offer.offerEyebrowTag?.en ||
-                                              "Special Offer";
+                                            offer.offerEyebrowTag?.en ||
+                                            "Special Offer";
                                         const bannerSrc =
                                             offer.bannerImage || "/images/offers/airport-offer.jpg";
                                         const detailLink = `/${locale}/offers/${offer.id}`;
@@ -186,9 +185,8 @@ export default async function OffersPage() {
                                             >
                                                 <div className="relative flex flex-col gap-[0.625rem] justify-top items-left z-10 rounded-[0.625rem]">
                                                     <div
-                                                        className={`relative flex flex-col justify-center w-fit h-fit items-center ${
-                                                            isEnded ? "bg-[#4A4A4A]" : "bg-[#9A0000]"
-                                                        } p-[0.625rem] rounded-[0.3125rem]`}
+                                                        className={`relative flex flex-col justify-center w-fit h-fit items-center ${isEnded ? "bg-[#4A4A4A]" : "bg-[#9A0000]"
+                                                            } p-[0.625rem] rounded-[0.3125rem]`}
                                                     >
                                                         <p className="text-white text-xs md:text-sm font-medium">
                                                             {tag}

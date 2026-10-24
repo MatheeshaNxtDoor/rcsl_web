@@ -80,7 +80,7 @@ export default async function SingleOfferPage({ params }: SingleOfferPageProps) 
         .select()
         .from(offers)
         .where(ne(offers.id, offer.id))
-        .orderBy(asc(offers.order), desc(offers.createdAt))
+        .orderBy(desc(offers.order), desc(offers.createdAt))
         .limit(3);
 
     const isEnded = offer.endDate
