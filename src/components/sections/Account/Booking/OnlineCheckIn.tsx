@@ -429,7 +429,7 @@ export default function OnlineCheckIn({ bookingId }: OnlineCheckInClientProps) {
                             <div className="flex flex-wrap items-center justify-between gap-2">
                                 <h4>{t('online_check_in_page.check_in')}</h4>
                                 {bookingNumber && (
-                                    <span className="text-[0.875rem] font-medium px-3 py-1 bg-[#601B59]/10 text-[#601B59] rounded-full">
+                                    <span className="text-[0.875rem] font-medium px-3 py-1 rounded-full">
                                         #{bookingNumber}
                                     </span>
                                 )}
@@ -446,7 +446,7 @@ export default function OnlineCheckIn({ bookingId }: OnlineCheckInClientProps) {
 
                         {/* Previously Uploaded Documents Section (if check-in already created) */}
                         {existingCheckIn && previousDocuments.length > 0 && (
-                            <div className="w-full flex flex-col gap-[1rem] p-[1.25rem] border border-[#E5E5E5] rounded-[0.625rem] bg-[#FAFAFA]">
+                            <div className="w-full flex flex-col gap-[1rem] p-[1.25rem] border border-[#E5E5E5] rounded-[0.625rem]">
                                 <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E5E5] pb-3">
                                     <div className="flex items-center gap-2">
                                         <FileCheck2 size={20} className="text-[#601B59]" />
@@ -459,10 +459,10 @@ export default function OnlineCheckIn({ bookingId }: OnlineCheckInClientProps) {
                                             {t('online_check_in_page.checkin_status')}:
                                         </span>
                                         <span className={`text-[0.75rem] font-semibold px-2.5 py-0.5 rounded-full border capitalize ${existingCheckIn.status === 'approved'
-                                                ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
-                                                : existingCheckIn.status === 'rejected'
-                                                    ? 'bg-rose-50 text-rose-700 border-rose-200'
-                                                    : 'bg-amber-50 text-amber-700 border-amber-200'
+                                            ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                                            : existingCheckIn.status === 'rejected'
+                                                ? 'bg-rose-50 text-rose-700 border-rose-200'
+                                                : 'bg-amber-50 text-amber-700 border-amber-200'
                                             }`}>
                                             {existingCheckIn.status === 'approved'
                                                 ? t('online_check_in_page.approved')
@@ -500,10 +500,10 @@ export default function OnlineCheckIn({ bookingId }: OnlineCheckInClientProps) {
                                             <div
                                                 key={doc.id}
                                                 className={`flex flex-col justify-between p-3 border rounded-[0.5rem] bg-white transition-all shadow-sm ${isRejected
-                                                        ? 'border-rose-200 hover:border-rose-300'
-                                                        : isApproved
-                                                            ? 'border-emerald-200 hover:border-emerald-300'
-                                                            : 'border-[#E5E5E5] hover:border-[#601B59]/40'
+                                                    ? 'border-rose-200 hover:border-rose-300'
+                                                    : isApproved
+                                                        ? 'border-emerald-200 hover:border-emerald-300'
+                                                        : 'border-[#E5E5E5] hover:border-[#601B59]/40'
                                                     }`}
                                             >
                                                 <div className="flex items-start gap-3">
@@ -706,7 +706,7 @@ export default function OnlineCheckIn({ bookingId }: OnlineCheckInClientProps) {
                                     </div>
 
                                     {/* Upload Box: Document Type Selector + Drop Zone */}
-                                    <div className="flex flex-col gap-[1rem] p-[1.25rem] bg-[#FAFAFA] border border-[#E5E5E5] rounded-[0.625rem]">
+                                    <div className="flex flex-col gap-[1rem] p-[1.25rem] border border-[#E5E5E5] rounded-[0.625rem]">
                                         {/* Step 1: Document Type Selector */}
                                         <div className="flex flex-col gap-[0.375rem]">
                                             <label htmlFor="document-type-selector" className="text-[0.875rem] font-medium text-black">
@@ -760,8 +760,8 @@ export default function OnlineCheckIn({ bookingId }: OnlineCheckInClientProps) {
                                             onDragLeave={handleDragLeave}
                                             onClick={handleTriggerChooseFile}
                                             className={`relative flex flex-col items-center justify-center p-[1.875rem] border-2 border-dashed rounded-[0.5rem] bg-white cursor-pointer transition-all duration-200 text-center ${isDragging
-                                                    ? "border-[#601B59] bg-[#601B59]/5 scale-[0.99]"
-                                                    : "border-[#D9D9D9] hover:border-[#601B59]/70 hover:bg-neutral-50/80"
+                                                ? "border-[#601B59] bg-[#601B59]/5 scale-[0.99]"
+                                                : "border-[#D9D9D9] hover:border-[#601B59]/70 hover:bg-neutral-50/80"
                                                 }`}
                                         >
                                             <div className="w-12 h-12 rounded-full bg-[#601B59]/10 text-[#601B59] flex items-center justify-center mb-3">
@@ -812,7 +812,7 @@ export default function OnlineCheckIn({ bookingId }: OnlineCheckInClientProps) {
                                         </div>
 
                                         {uploadedFiles.length === 0 ? (
-                                            <div className="flex flex-col items-center justify-center p-6 border border-dashed border-[#D9D9D9] rounded-[0.5rem] bg-[#FAFAFA] text-center">
+                                            <div className="flex flex-col items-center justify-center p-6 border border-dashed border-[#D9D9D9] rounded-[0.5rem] text-center">
                                                 <p className="text-[0.875rem] text-[#6B6B6B]">
                                                     {t('online_check_in_page.min_document_required')}
                                                 </p>
@@ -957,8 +957,8 @@ export default function OnlineCheckIn({ bookingId }: OnlineCheckInClientProps) {
                                             disabled={uploadedFiles.length === 0 || isSubmitting}
                                             onClick={handleFileUpload}
                                             className={`${uploadedFiles.length === 0 || isSubmitting
-                                                    ? "!opacity-50 !cursor-not-allowed"
-                                                    : ""
+                                                ? "!opacity-50 !cursor-not-allowed"
+                                                : ""
                                                 }`}
                                         >
                                             {isSubmitting ? (
