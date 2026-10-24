@@ -224,7 +224,7 @@ export default async function SingleOfferPage({ params }: SingleOfferPageProps) 
                     />
 
                     {/* Claim Offer CTA Box */}
-                    <div className="mt-[1.5rem] flex flex-col md:flex-row items-center justify-between gap-[1.5rem] rounded-[1rem] bg-linear-to-r from-[#FAF5F9] to-[#F5EEF4] border border-[#ECDCEB] p-[2rem]">
+                    <div className="mt-[1.5rem] flex flex-col md:flex-row items-center justify-between gap-[1.5rem] rounded-[1rem] border border-[#D9D9D9] p-[2rem]">
                         <div>
                             <h3 className="text-[1.375rem] font-bold text-black mb-[0.375rem]">
                                 {locale === "ru"

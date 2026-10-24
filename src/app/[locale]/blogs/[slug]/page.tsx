@@ -140,7 +140,7 @@ export default async function SingleBlogPage({ params }: BlogPageProps) {
                     {/* Metadata Header */}
                     <div className="flex flex-wrap items-center gap-[1rem] text-[0.875rem] text-[#7A7A7A] mb-[1rem]">
                         {post.category && (
-                            <span className="inline-flex items-center gap-[0.375rem] rounded-full bg-[#FAF5F9] border border-[#F0E5EF] px-[0.75rem] py-[0.25rem] font-semibold text-[#601B59]">
+                            <span className="inline-flex items-center gap-[0.375rem] rounded-full border border-[#F0E5EF] px-[0.75rem] py-[0.25rem] font-semibold text-[#601B59]">
                                 <Tag size={13} />
                                 {post.category}
                             </span>
@@ -188,7 +188,7 @@ export default async function SingleBlogPage({ params }: BlogPageProps) {
 
                     {/* Call to Action Box (if present) */}
                     {post.ctaLink && (
-                        <div className="mt-[3.5rem] flex flex-col md:flex-row items-center justify-between gap-[1.5rem] rounded-[1rem] bg-linear-to-r from-[#FAF5F9] to-[#F5EEF4] border border-[#ECDCEB] p-[2rem]">
+                        <div className="mt-[3.5rem] flex flex-col md:flex-row items-center justify-between gap-[1.5rem] rounded-[1rem] border border-[#D9D9D9] p-[2rem]">
                             <div>
                                 <h3 className="text-[1.375rem] font-bold text-black mb-[0.375rem]">
                                     Ready to Hit the Road?
@@ -213,8 +213,8 @@ export default async function SingleBlogPage({ params }: BlogPageProps) {
                                     {locale === "ru"
                                         ? "Читайте также"
                                         : locale === "fr"
-                                        ? "À lire aussi"
-                                        : "Read More"}
+                                            ? "À lire aussi"
+                                            : "Read More"}
                                 </h2>
                                 <Link
                                     href={`/${locale}/blogs`}
@@ -223,8 +223,8 @@ export default async function SingleBlogPage({ params }: BlogPageProps) {
                                     {locale === "ru"
                                         ? "Все статьи →"
                                         : locale === "fr"
-                                        ? "Tous les articles →"
-                                        : "View all articles →"}
+                                            ? "Tous les articles →"
+                                            : "View all articles →"}
                                 </Link>
                             </div>
 
