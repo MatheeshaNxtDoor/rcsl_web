@@ -3,6 +3,7 @@
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { useState, useEffect, useMemo, useRef } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
+import { ArrowUpDown } from 'lucide-react';
 
 import FiltersCard from './FiltersCard';
 import VehiclesCategory from './VehiclesCategory';
@@ -187,6 +188,7 @@ export default function ReservationFlow() {
 
   const [selectedVehicle, setSelectedVehicle] = useState<Vehicle | null>(null);
   const [filters, setFilters] = useState<Filters>(initialFilters);
+  const [sortBy, setSortBy] = useState<'price-asc' | 'price-desc'>('price-asc');
 
   const [vehicles, setVehicles] = useState<Vehicle[]>([]);
   const [loading, setLoading] = useState(true);
@@ -748,8 +750,25 @@ export default function ReservationFlow() {
 
   /* ----------------- Client-side filtering of the vehicles ---------------- */
 
+  const hasSelectedFilters = useMemo(() => {
+    return (
+      filters.transmission.length > 0 ||
+      filters.fuelType.length > 0 ||
+      filters.carCategory.length > 0 ||
+      filters.luggage !== null ||
+      filters.minPricePerDay !== null ||
+      filters.maxPricePerDay !== null ||
+      filters.minSeats !== null ||
+      filters.maxSeats !== null ||
+      filters.distanceLimit !== 'all' ||
+      filters.minDistanceLimit !== null ||
+      filters.maxDistanceLimit !== null ||
+      Boolean(filters.airConditioning)
+    );
+  }, [filters]);
+
   const filteredVehicles = useMemo(() => {
-    return vehicles.filter((vehicle) => {
+    const list = vehicles.filter((vehicle) => {
       const matchesTransmission =
         filters.transmission.length === 0 ||
         filters.transmission.includes(vehicle.transmission);
@@ -825,7 +844,13 @@ export default function ReservationFlow() {
         matchesMaxDistance
       );
     });
-  }, [vehicles, filters]);
+
+    return [...list].sort((a, b) => {
+      const priceA = a.totalPriceWithoutTaxes ?? a.baseDailyPrice ?? 0;
+      const priceB = b.totalPriceWithoutTaxes ?? b.baseDailyPrice ?? 0;
+      return sortBy === 'price-desc' ? priceB - priceA : priceA - priceB;
+    });
+  }, [vehicles, filters, sortBy]);
 
   /* -------------------------------- Helpers ------------------------------- */
 
@@ -1199,6 +1224,71 @@ export default function ReservationFlow() {
                 onUpdateFilter={updateFilter}
                 onReset={resetFilters}
               />
+
+              {/* Vehicle Results Header: Count on Left, Sort Filter on Right */}
+              <div className="flex flex-row items-center justify-between w-full pt-[0.25rem]">
+                <p className="text-black text-[0.9375rem] md:text-[1rem] font-medium">
+                  {loading
+                    ? (locale === 'fr'
+                        ? 'Recherche de véhicules...'
+                        : locale === 'ru'
+                          ? 'Поиск автомобилей...'
+                          : 'Searching vehicles...')
+                    : hasSelectedFilters
+                      ? (locale === 'fr'
+                          ? `Affichage de ${filteredVehicles.length} sur ${vehicles.length} offres`
+                          : locale === 'ru'
+                            ? `Показано ${filteredVehicles.length} из ${vehicles.length} предложений`
+                            : `Showing ${filteredVehicles.length} out of ${vehicles.length} offers`)
+                      : (locale === 'fr'
+                          ? `${filteredVehicles.length} véhicules trouvés`
+                          : locale === 'ru'
+                            ? `${filteredVehicles.length} автомобилей найдено`
+                            : `${filteredVehicles.length} of vehicles found`)}
+                </p>
+
+                <div className="flex items-center gap-[0.5rem]">
+                  <label
+                    htmlFor="vehicle-sort-select"
+                    className="text-[0.875rem] text-[#6B6B6B] font-medium hidden sm:inline"
+                  >
+                    {locale === 'fr'
+                      ? 'Trier par :'
+                      : locale === 'ru'
+                        ? 'Сортировка:'
+                        : 'Sort by:'}
+                  </label>
+                  <div className="relative">
+                    <select
+                      id="vehicle-sort-select"
+                      value={sortBy}
+                      onChange={(e) =>
+                        setSortBy(e.target.value as 'price-asc' | 'price-desc')
+                      }
+                      className="appearance-none bg-white border border-[#D9D9D9] hover:border-[#601B59] focus:border-[#601B59] rounded-[0.5rem] py-[0.4375rem] pl-[0.875rem] pr-[2.25rem] text-[0.875rem] font-medium text-black cursor-pointer transition-colors focus:outline-none"
+                    >
+                      <option value="price-asc">
+                        {locale === 'fr'
+                          ? 'Prix : croissant'
+                          : locale === 'ru'
+                            ? 'Цена: по возрастанию'
+                            : 'Price low to high'}
+                      </option>
+                      <option value="price-desc">
+                        {locale === 'fr'
+                          ? 'Prix : décroissant'
+                          : locale === 'ru'
+                            ? 'Цена: по убыванию'
+                            : 'Price high to low'}
+                      </option>
+                    </select>
+                    <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-[0.75rem] text-[#6B6B6B]">
+                      <ArrowUpDown size={14} />
+                    </div>
+                  </div>
+                </div>
+              </div>
+
               <VehiclesList
                 vehicles={filteredVehicles}
                 loading={loading}

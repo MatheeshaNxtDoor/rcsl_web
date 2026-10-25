@@ -136,14 +136,6 @@ export default function PlansSection({
             )}
 
             {/* Per-day base price, pinned to the card bottom */}
-            {charge && (
-              <div className="mt-auto flex flex-col gap-[0.1875rem] border-t border-[#EBEBEB] pt-[1.25rem]">
-                <p className="!font-medium">
-                  {formatCurrency(charge.basePrice.withoutTaxes.amount)} /{' '}
-                  {t('reservation_page.day')}
-                </p>
-              </div>
-            )}
           </div>
         );
       })}
