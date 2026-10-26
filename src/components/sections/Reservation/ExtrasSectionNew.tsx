@@ -1,0 +1,138 @@
+'use client';
+
+import { useTranslations } from 'next-intl';
+import { Check, Minus, Plus } from 'lucide-react';
+
+import { useCurrency } from '@/context/CurrencyContext';
+import type { ExtrasCharge } from './types';
+
+type ExtrasSectionProps = {
+    addons: ExtrasCharge[];
+    selectedExtras: Record<number, number>;
+    onToggleExtra: (chargeId: number) => void;
+    onQuantityChange: (chargeId: number, quantity: number) => void;
+};
+
+export default function ExtrasSection({
+    addons,
+    selectedExtras,
+    onToggleExtra,
+    onQuantityChange,
+}: ExtrasSectionProps) {
+    const t = useTranslations('');
+    const { formatCurrency } = useCurrency();
+
+    if (addons.length === 0) return null;
+
+    return (
+        <div className="flex flex-col gap-[0.75rem] w-full">
+            {addons.map((charge) => {
+                const quantity = selectedExtras[charge.id] ?? 0;
+                const isSelected = quantity > 0;
+                const isDaily = charge.chargeType === 'daily';
+                const isMandatory = charge.mandatory;
+                // "Only one" charges have no quantity stepper
+                const isOnlyOne = charge.selectionType === 'only_one';
+                const canIncrease =
+                    charge.maxQuantity === null || quantity < charge.maxQuantity;
+                // Mandatory addons can't be reduced below one
+                const canDecrease = !isMandatory || quantity > 1;
+
+                return (
+                    <div
+                        key={charge.id}
+                        onClick={() => onToggleExtra(charge.id)}
+                        className={`w-full rounded-[0.5rem] border p-[1rem] sm:p-[1.125rem] flex items-center justify-between gap-[1rem] cursor-pointer transition-all hover:border-[#761B6F]/60 ${
+                            isSelected
+                                ? 'border-[#761B6F] bg-[#FAF7FA]'
+                                : 'border-[#CBD5E1] bg-white'
+                        }`}
+                    >
+                        {/* Checkbox and Text */}
+                        <div className="flex items-center gap-[0.875rem] sm:gap-[1rem] min-w-0 flex-1">
+                            {/* Square Checkbox matching the design */}
+                            <span
+                                aria-hidden="true"
+                                className={`flex h-[1.375rem] w-[1.375rem] shrink-0 items-center justify-center rounded-[0.25rem] border-2 transition-colors ${
+                                    isSelected
+                                        ? 'border-[#761B6F] bg-[#761B6F]'
+                                        : 'border-black bg-white'
+                                }`}
+                            >
+                                {isSelected && (
+                                    <Check size={14} strokeWidth={3} className="text-white" />
+                                )}
+                            </span>
+
+                            {/* Label + Price */}
+                            <div className="flex flex-col min-w-0">
+                                <p className="text-[0.9375rem] sm:text-[1rem] font-bold text-black leading-snug">
+                                    {charge.label}
+                                </p>
+                                <p className="text-[0.8125rem] sm:text-[0.875rem] text-[#4A4A4A] mt-[0.125rem]">
+                                    {formatCurrency(charge.basePrice.withoutTaxes.amount)}
+                                    {isDaily && ` / ${t('reservation_page.day')}`}
+                                </p>
+                            </div>
+                        </div>
+
+                        {/* Right side: Included badge or Quantity Stepper */}
+                        <div className="flex items-center gap-[0.75rem] shrink-0">
+                            {isMandatory && (
+                                <span className="rounded-full bg-[#761B6F]/10 px-[0.625rem] py-[0.25rem] text-[0.75rem] font-medium text-[#761B6F]">
+                                    {t('reservation_page.plans_and_extras.included')}
+                                </span>
+                            )}
+
+                            {!isOnlyOne && isSelected && (
+                                <div className="flex items-center overflow-hidden rounded-[0.3125rem] border border-[#D9D9D9] bg-white">
+                                    <button
+                                        type="button"
+                                        aria-label={`Decrease ${charge.label} quantity`}
+                                        disabled={!canDecrease}
+                                        onClick={(event) => {
+                                            event.stopPropagation();
+                                            if (canDecrease) {
+                                                onQuantityChange(charge.id, quantity - 1);
+                                            }
+                                        }}
+                                        className={`flex h-[2.25rem] w-[2.25rem] items-center justify-center text-[#333] transition-colors ${
+                                            canDecrease
+                                                ? 'hover:bg-[#F4E8F3]'
+                                                : 'cursor-not-allowed opacity-40'
+                                        }`}
+                                    >
+                                        <Minus size={14} strokeWidth={2} />
+                                    </button>
+
+                                    <span className="flex h-[2.25rem] w-[2.5rem] items-center justify-center border-x border-[#D9D9D9] text-[0.875rem] font-medium">
+                                        {quantity}
+                                    </span>
+
+                                    <button
+                                        type="button"
+                                        aria-label={`Increase ${charge.label} quantity`}
+                                        disabled={!canIncrease}
+                                        onClick={(event) => {
+                                            event.stopPropagation();
+                                            if (canIncrease) {
+                                                onQuantityChange(charge.id, quantity + 1);
+                                            }
+                                        }}
+                                        className={`flex h-[2.25rem] w-[2.25rem] items-center justify-center text-[#333] transition-colors ${
+                                            canIncrease
+                                                ? 'hover:bg-[#F4E8F3]'
+                                                : 'cursor-not-allowed opacity-40'
+                                        }`}
+                                    >
+                                        <Plus size={14} strokeWidth={2} />
+                                    </button>
+                                </div>
+                            )}
+                        </div>
+                    </div>
+                );
+            })}
+        </div>
+    );
+}

@@ -9,8 +9,8 @@ import FiltersCard from './FiltersCard';
 import VehiclesCategory from './VehiclesCategory';
 import VehiclesList from './VehiclesList';
 import PlansSection from './PlansSection';
-import ExtrasSection from './ExtrasSection';
-import SummaryCard from './SummaryCard';
+import ExtrasSection from './ExtrasSectionNew';
+import SummaryCard from './SummaryCardNew';
 import StepsWidget from './StepsWidget';
 import ImportantInfo from './ImportantInfo';
 import DriverDetailsForm from './DriverDetailsForm';
@@ -1230,21 +1230,21 @@ export default function ReservationFlow() {
                 <p className="text-black text-[0.9375rem] md:text-[1rem] font-medium">
                   {loading
                     ? (locale === 'fr'
-                        ? 'Recherche de véhicules...'
-                        : locale === 'ru'
-                          ? 'Поиск автомобилей...'
-                          : 'Searching vehicles...')
+                      ? 'Recherche de véhicules...'
+                      : locale === 'ru'
+                        ? 'Поиск автомобилей...'
+                        : 'Searching vehicles...')
                     : hasSelectedFilters
                       ? (locale === 'fr'
-                          ? `Affichage de ${filteredVehicles.length} sur ${vehicles.length} offres`
-                          : locale === 'ru'
-                            ? `Показано ${filteredVehicles.length} из ${vehicles.length} предложений`
-                            : `Showing ${filteredVehicles.length} out of ${vehicles.length} offers`)
+                        ? `Affichage de ${filteredVehicles.length} sur ${vehicles.length} offres`
+                        : locale === 'ru'
+                          ? `Показано ${filteredVehicles.length} из ${vehicles.length} предложений`
+                          : `Showing ${filteredVehicles.length} out of ${vehicles.length} offers`)
                       : (locale === 'fr'
-                          ? `${filteredVehicles.length} véhicules trouvés`
-                          : locale === 'ru'
-                            ? `${filteredVehicles.length} автомобилей найдено`
-                            : `${filteredVehicles.length} of vehicles found`)}
+                        ? `${filteredVehicles.length} véhicules trouvés`
+                        : locale === 'ru'
+                          ? `${filteredVehicles.length} автомобилей найдено`
+                          : `${filteredVehicles.length} of vehicles found`)}
                 </p>
 
                 <div className="flex items-center gap-[0.5rem]">
@@ -1348,14 +1348,13 @@ export default function ReservationFlow() {
                 rentalDays={rentalDays}
                 extras={summaryExtras}
                 onContinue={handleContinueToReview}
+                pickupLocation={pickUpLocationDetails}
+                dropoffLocation={dropOffLocationDetails}
+                pickupDate={pickUpDate}
+                dropoffDate={dropOffDate}
+                pickupTime={pickUpTime}
+                dropoffTime={dropOffTime}
               />
-
-              <div className="flex flex-col gap-[1.5625rem] w-full p-[1.5625rem] border border-[#D9D9D9] rounded-[0.625rem]">
-
-                <h5>{t('reservation_page.vehicles_card.security_deposit_note.title')}</h5>
-                <p>{t('reservation_page.vehicles_card.security_deposit_note.description')}</p>
-
-              </div>
 
             </div>
           </div>
@@ -1410,6 +1409,12 @@ export default function ReservationFlow() {
                 onCouponCodeChange={setCouponCode}
                 onApplyCoupon={handleApplyCoupon}
                 onRemoveCoupon={handleRemoveCoupon}
+                pickupLocation={pickUpLocationDetails}
+                dropoffLocation={dropOffLocationDetails}
+                pickupDate={pickUpDate}
+                dropoffDate={dropOffDate}
+                pickupTime={pickUpTime}
+                dropoffTime={dropOffTime}
               />
 
             </div>
@@ -1480,6 +1485,12 @@ export default function ReservationFlow() {
                 onCouponCodeChange={setCouponCode}
                 onApplyCoupon={handleApplyCoupon}
                 onRemoveCoupon={handleRemoveCoupon}
+                pickupLocation={pickUpLocationDetails}
+                dropoffLocation={dropOffLocationDetails}
+                pickupDate={pickUpDate}
+                dropoffDate={dropOffDate}
+                pickupTime={pickUpTime}
+                dropoffTime={dropOffTime}
               />
 
             </div>
