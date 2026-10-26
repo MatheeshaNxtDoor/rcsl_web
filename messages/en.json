@@ -244,6 +244,29 @@
             }
         }
     },
+    "about_us_page": {
+        "title": "About Us",
+        "seo_title": "About Us | Rentalcars Sri Lanka",
+        "seo_description": "Learn about Rentalcars – Sri Lanka, our mission to support local communities, and our vision to be the best mobility company in Sri Lanka.",
+        "hero": {
+            "title": "Rent a car with ease and explore freely",
+            "subtitle": "Simple car rentals designed to make every trip comfortable, convenient, and stress-free."
+        },
+        "heading": "Our company was founded with a simple purpose: to support local communities through tourism and create meaningful opportunities for people in Sri Lanka.",
+        "values": {
+            "title": "More than a journey",
+            "description": "At Rentalcars – Sri Lanka, we believe that tourism should help people explore beautiful destinations while making a positive difference in the lives of local communities.",
+            "families": "Supporting Local Families",
+            "children": "Helping children learn",
+            "giving_back": "Giving back every day"
+        },
+        "vision": {
+            "mission_title": "Our Mission",
+            "mission_description": "Our mission is to help travellers discover the heart of Sri Lanka through seamless self-drive experiences while making a positive difference in local communities.",
+            "vision_title": "Our Vision",
+            "vision_description": "To be the Sri Lanka's best and most trusted mobility company for international travelers."
+        }
+    },
     "contact_us_page": {
         "title": "Contact Us",
         "description": "Book Direct & Save up to 40% on Car rentals",
