@@ -98,7 +98,7 @@ export async function POST(request: NextRequest) {
                 paymentType === "partial" ? "1" : "0",
         });
 
-        if (body.limited_mileage === true) {
+        if (body.limited_mileage === true || cart.limitedMileage === true) {
             params.set("rate_code", String(process.env.LIMITED_MILEAGE_CODE));
         }
 

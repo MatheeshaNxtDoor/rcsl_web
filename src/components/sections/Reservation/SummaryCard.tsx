@@ -20,6 +20,7 @@ type SummaryCardProps = {
   totalPrice: number;
   rentalDays: number;
   extras: SummaryExtraRow[];
+  limitedMileage?: boolean;
   /** When omitted, the CTA button is not rendered (read-only summary). */
   onContinue?: () => void;
   /** Coupon field is rendered only when all three are provided. */
@@ -41,6 +42,7 @@ export default function SummaryCard({
   totalPrice,
   rentalDays,
   extras,
+  limitedMileage,
   onContinue,
   couponCode,
   couponStatus = 'idle',
@@ -83,6 +85,14 @@ export default function SummaryCard({
                 {rentalDays > 0 && (
                   <p className="!text-[0.8125rem] text-[#6B6B6B]">
                     {t('reservation_page.rental_days', { count: rentalDays })}
+                  </p>
+                )}
+                {limitedMileage && (
+                  <p className="!text-[0.8125rem] font-medium text-[#761B6F]">
+                    {t('reservation_page.vehicles_card.limited_mileage')}
+                    {vehicle.dailyDistanceLimit > 0
+                      ? ` (${vehicle.dailyDistanceLimit * rentalDays} KM)`
+                      : ''}
                   </p>
                 )}
               </div>

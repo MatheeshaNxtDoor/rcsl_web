@@ -43,6 +43,7 @@ type SummaryCardProps = {
     dropoffDate?: string;
     pickupTime?: string;
     dropoffTime?: string;
+    limitedMileage?: boolean;
     /** When omitted, the CTA button is not rendered (read-only summary). */
     onContinue?: () => void;
     /** Coupon field is rendered only when all three are provided. */
@@ -103,6 +104,7 @@ export default function SummaryCard({
     dropoffDate,
     pickupTime,
     dropoffTime,
+    limitedMileage,
     onContinue,
     couponCode,
     couponStatus = 'idle',
@@ -146,6 +148,8 @@ export default function SummaryCard({
     const formattedDropoffDate =
         formatTimelineDate(effectiveDropoffDate, effectiveDropoffTime, locale) || 'Fri 4 Dec · 21:00';
 
+    const isLimited = limitedMileage ?? (searchParams.get('limited_mileage') === 'true');
+
     const pickupLocName =
         pickupLocation?.name ||
         searchParams.get('pick_up_location_name') ||
@@ -163,7 +167,15 @@ export default function SummaryCard({
 
                 {vehicle && (
                     <div className="flex flex-col gap-[0.625rem]">
-                        <h5>{vehicle.name}</h5>
+                        <div className="flex items-center justify-between gap-2">
+                            <h5>{vehicle.name}</h5>
+                            {isLimited && (
+                                <span className="rounded-full bg-[#761B6F]/10 px-2.5 py-0.5 text-xs font-semibold text-[#761B6F]">
+                                    {t('reservation_page.vehicles_card.limited_mileage')}
+                                    {vehicle.dailyDistanceLimit > 0 ? ` (${vehicle.dailyDistanceLimit * (rentalDays || 1)} KM)` : ''}
+                                </span>
+                            )}
+                        </div>
 
                         {/* Similar Model Tooltip */}
                         <div className="group relative inline-flex items-center gap-[0.375rem] w-fit cursor-pointer">
@@ -438,9 +450,8 @@ export default function SummaryCard({
                                             </span>
                                             <ChevronDown
                                                 size={16}
-                                                className={`text-[#666] group-hover:text-[var(--accent)] transition-transform duration-200 ${
-                                                    isDepositExpanded ? 'rotate-180 text-[var(--accent)]' : ''
-                                                }`}
+                                                className={`text-[#666] group-hover:text-[var(--accent)] transition-transform duration-200 ${isDepositExpanded ? 'rotate-180 text-[var(--accent)]' : ''
+                                                    }`}
                                             />
                                         </div>
                                         <span className="text-[0.875rem] font-semibold text-black">

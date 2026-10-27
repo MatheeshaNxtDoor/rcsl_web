@@ -104,6 +104,9 @@ export default function ReservationFlow() {
   const [driverAge, setDriverAge] = useState(
     () => searchParams.get('driver_age') ?? ''
   );
+  const [limitedMileage, setLimitedMileage] = useState(
+    () => searchParams.get('limited_mileage') === 'true'
+  );
 
   // All fleet locations (fetched once) so location ids can be shown as names
   const [locations, setLocations] = useState<FleetLocation[]>([]);
@@ -156,6 +159,7 @@ export default function ReservationFlow() {
     searchParams.get('pick_up_time') ?? '',
     searchParams.get('drop_off_time') ?? '',
     searchParams.get('driver_age') ?? '',
+    searchParams.get('limited_mileage') ?? '',
   ].join('|');
 
   // router.push('/reserve?...') is a soft navigation: the useState
@@ -168,6 +172,7 @@ export default function ReservationFlow() {
     setPickUpTime(searchParams.get('pick_up_time') ?? '');
     setDropOffTime(searchParams.get('drop_off_time') ?? '');
     setDriverAge(searchParams.get('driver_age') ?? '');
+    setLimitedMileage(searchParams.get('limited_mileage') === 'true');
 
     // New criteria invalidate everything chosen downstream
     setSelectedVehicle(null);
@@ -307,6 +312,7 @@ export default function ReservationFlow() {
           drop_off_location: effectiveDropOffLocation,
           vehicle_class_id: selectedVehicle!.id,
           coupon_code: appliedCouponCode || undefined,
+          ...(limitedMileage ? { limited_mileage: true } : {}),
           additional_charges: [
             { id: selectedPackageId, quantity: 1 },
             ...Object.entries(selectedExtras).map(([chargeId, quantity]) => ({
@@ -408,6 +414,10 @@ export default function ReservationFlow() {
           setAppliedCouponCode(cart.couponCode);
         }
 
+        if (cart.limitedMileage !== undefined && cart.limitedMileage !== null) {
+          setLimitedMileage(Boolean(cart.limitedMileage));
+        }
+
         setStep('finalize-kyc');
       } catch (error) {
         console.error('Could not restore the cart:', error);
@@ -441,6 +451,7 @@ export default function ReservationFlow() {
             drop_off_time: toHoursAndMinutes(dropOffTime),
             pick_up_location: pickUpLocation,
             drop_off_location: effectiveDropOffLocation,
+            ...(limitedMileage ? { limited_mileage: true } : {}),
           }),
         });
 
@@ -486,6 +497,7 @@ export default function ReservationFlow() {
     dropOffDate,
     pickUpTime,
     dropOffTime,
+    limitedMileage,
   ]);
 
   /* ------- Fetch plans & charges when the extras step becomes active ------ */
@@ -516,6 +528,7 @@ export default function ReservationFlow() {
               pick_up_location: pickUpLocation,
               drop_off_location: effectiveDropOffLocation,
               vehicle_class_id: selectedVehicle!.id,
+              ...(limitedMileage ? { limited_mileage: true } : {}),
             }),
           }),
         ]);
@@ -630,6 +643,7 @@ export default function ReservationFlow() {
             vehicle_class_id: selectedVehicle!.id,
             additional_charges: chargeParams,
             coupon_code: appliedCouponCode || undefined,
+            ...(limitedMileage ? { limited_mileage: true } : {}),
           }),
         });
 
@@ -926,6 +940,7 @@ export default function ReservationFlow() {
           cartId,
           paymentType,
           locale,
+          ...(limitedMileage ? { limited_mileage: true } : {}),
         }),
       });
 
@@ -1200,6 +1215,7 @@ export default function ReservationFlow() {
                 age: driverAge || undefined,
                 country:
                   searchParams.get('driver_live_in_country') || undefined,
+                limitedMileage,
               }}
             />
           </div>
@@ -1354,6 +1370,7 @@ export default function ReservationFlow() {
                 dropoffDate={dropOffDate}
                 pickupTime={pickUpTime}
                 dropoffTime={dropOffTime}
+                limitedMileage={limitedMileage}
               />
 
             </div>
@@ -1415,6 +1432,7 @@ export default function ReservationFlow() {
                 dropoffDate={dropOffDate}
                 pickupTime={pickUpTime}
                 dropoffTime={dropOffTime}
+                limitedMileage={limitedMileage}
               />
 
             </div>
@@ -1491,6 +1509,7 @@ export default function ReservationFlow() {
                 dropoffDate={dropOffDate}
                 pickupTime={pickUpTime}
                 dropoffTime={dropOffTime}
+                limitedMileage={limitedMileage}
               />
 
             </div>
