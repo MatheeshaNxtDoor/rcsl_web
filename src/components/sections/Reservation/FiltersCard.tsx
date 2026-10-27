@@ -2,13 +2,14 @@
 
 import type { CSSProperties } from "react";
 import type { Filters } from "./types";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl"
-import { Cog, Fuel, Car, Luggage, BadgeDollarSign, Route } from "lucide-react";
+import { Cog, Fuel, Car, Luggage, BadgeDollarSign, Route, Gauge } from "lucide-react";
 
 type FilterArrayKey =
-  | "transmission"
-  | "fuelType"
-  | "carCategory";
+    | "transmission"
+    | "fuelType"
+    | "carCategory";
 
 const PRICE_MIN = 15;
 const PRICE_MAX = 150;
@@ -25,17 +26,17 @@ const DISTANCE_LIMITS = {
 type DistancePeriod = keyof typeof DISTANCE_LIMITS;
 
 type FiltersCardProps = {
-  filters: Filters;
+    filters: Filters;
 
-  onToggleFilter: (
-    key: FilterArrayKey,
-    value: string
-  ) => void;
+    onToggleFilter: (
+        key: FilterArrayKey,
+        value: string
+    ) => void;
 
-  onUpdateFilter: <K extends keyof Filters>(
-    key: K,
-    value: Filters[K]
-  ) => void;
+    onUpdateFilter: <K extends keyof Filters>(
+        key: K,
+        value: Filters[K]
+    ) => void;
 
     onReset: () => void;
 };
@@ -121,7 +122,7 @@ function DualRangeSlider({
 
 
 
-export default function FiltersCard ({
+export default function FiltersCard({
     filters,
     onToggleFilter,
     onUpdateFilter,
@@ -135,8 +136,8 @@ export default function FiltersCard ({
 
     const distancePeriod: DistancePeriod | null =
         filters.distanceLimit === "per_day" ||
-        filters.distanceLimit === "per_week" ||
-        filters.distanceLimit === "per_month"
+            filters.distanceLimit === "per_week" ||
+            filters.distanceLimit === "per_month"
             ? filters.distanceLimit
             : null;
 
@@ -153,19 +154,54 @@ export default function FiltersCard ({
         onUpdateFilter("maxDistanceLimit", null);
     }
 
+    const router = useRouter();
+    const searchParams = useSearchParams();
+    const pathname = usePathname();
+
+    const isLimited = searchParams.get('limited_mileage') === 'true';
+
+    function handleMileageChange(limited: boolean) {
+        const params = new URLSearchParams(searchParams.toString());
+        params.set('limited_mileage', String(limited));
+        router.replace(`${pathname}?${params.toString()}`, { scroll: false });
+    }
+
     const luggageIndex =
         filters.luggage === null
             ? 0
             : Math.max(0, LUGGAGE_OPTIONS.indexOf(filters.luggage));
 
-    return(
+    return (
         <div className="relative max-w-[20.5rem] min-h-[100px] flex flex-col gap-[0.625rem] p-[0.9375rem] rounded-[0.625rem] border border-[#D9D9D9]">
             <div className="relative w-full flex flex-row justify-between items-center gap-[0.625rem] pb-[0.625rem] border-b border-b-[#D9D9D9]">
                 <h5>Filters</h5>
                 <p className="cursor-pointer" onClick={onReset}>{t('clear_all')}</p>
             </div>
 
+            <div className="relative w-full flex flex-col gap-[0.625rem] items-left justify-start py-[1.25rem] border-b border-b-[#D9D9D9]">
+                <div className="relative w-full flex flex-row gap-[0.625rem] items-center pb-[0.625rem]">
+                    <Gauge size={18} className="shrink-0 text-[var(--accent)]" />
+                    <p className="!text-[1.125rem] !font-medium">{t('mileage.title')}</p>
+                </div>
 
+                <label className="flex flex-row gap-[0.625rem] relative items-center cursor-pointer">
+                    <input
+                        type="checkbox"
+                        checked={isLimited}
+                        onChange={() => handleMileageChange(!isLimited)}
+                    />
+                    {t('mileage.limited')}
+                </label>
+
+                <label className="flex flex-row gap-[0.625rem] relative items-center cursor-pointer">
+                    <input
+                        type="checkbox"
+                        checked={!isLimited}
+                        onChange={() => handleMileageChange(!isLimited)}
+                    />
+                    {t('mileage.unlimited')}
+                </label>
+            </div>
 
             <div className="relative w-full flex flex-col gap-[0.625rem] items-left justify-start py-[1.25rem] border-b border-b-[#D9D9D9]">
                 <div className="relative w-full flex flex-row gap-[0.625rem] items-center pb-[0.625rem]">
@@ -175,31 +211,31 @@ export default function FiltersCard ({
 
                 <label className="flex flex-row gap-[0.625rem] relative items-center">
                     <input
-                    type="checkbox"
-                    checked={filters.transmission.includes(
-                        "automatic"
-                    )}
-                    onChange={() =>
-                        onToggleFilter(
-                            "transmission",
+                        type="checkbox"
+                        checked={filters.transmission.includes(
                             "automatic"
-                        )
-                    }></input>
+                        )}
+                        onChange={() =>
+                            onToggleFilter(
+                                "transmission",
+                                "automatic"
+                            )
+                        }></input>
                     {t('transmission.automatic')}
                 </label>
 
                 <label className="flex flex-row gap-[0.625rem] relative items-center">
                     <input
-                    type="checkbox"
-                    checked={filters.transmission.includes(
-                        "manual"
-                    )}
-                    onChange={() =>
-                        onToggleFilter(
-                            "transmission",
+                        type="checkbox"
+                        checked={filters.transmission.includes(
                             "manual"
-                        )
-                    }></input>
+                        )}
+                        onChange={() =>
+                            onToggleFilter(
+                                "transmission",
+                                "manual"
+                            )
+                        }></input>
                     {t('transmission.manual')}
                 </label>
 
@@ -217,61 +253,61 @@ export default function FiltersCard ({
                 <div className="relative grid grid-cols-2 grid-rows-2 gap-[0.625rem]">
                     <label className="flex flex-row gap-[0.625rem] relative items-center">
                         <input
-                        type="checkbox"
-                        checked={filters.fuelType.includes(
-                            "petrol"
-                        )}
-                        onChange={() =>
-                            onToggleFilter(
-                                "fuelType",
+                            type="checkbox"
+                            checked={filters.fuelType.includes(
                                 "petrol"
-                            )
-                        }></input>
+                            )}
+                            onChange={() =>
+                                onToggleFilter(
+                                    "fuelType",
+                                    "petrol"
+                                )
+                            }></input>
                         {t('fuel_type.petrol')}
                     </label>
 
                     <label className="flex flex-row gap-[0.625rem] relative items-center">
                         <input
-                        type="checkbox"
-                        checked={filters.fuelType.includes(
-                            "diesel"
-                        )}
-                        onChange={() =>
-                            onToggleFilter(
-                                "fuelType",
+                            type="checkbox"
+                            checked={filters.fuelType.includes(
                                 "diesel"
-                            )
-                        }></input>
+                            )}
+                            onChange={() =>
+                                onToggleFilter(
+                                    "fuelType",
+                                    "diesel"
+                                )
+                            }></input>
                         {t('fuel_type.diesel')}
                     </label>
 
                     <label className="flex flex-row gap-[0.625rem] relative items-center">
                         <input
-                        type="checkbox"
-                        checked={filters.fuelType.includes(
-                            "electric"
-                        )}
-                        onChange={() =>
-                            onToggleFilter(
-                                "fuelType",
+                            type="checkbox"
+                            checked={filters.fuelType.includes(
                                 "electric"
-                            )
-                        }></input>
+                            )}
+                            onChange={() =>
+                                onToggleFilter(
+                                    "fuelType",
+                                    "electric"
+                                )
+                            }></input>
                         {t('fuel_type.electric')}
                     </label>
 
                     <label className="flex flex-row gap-[0.625rem] relative items-center">
                         <input
-                        type="checkbox"
-                        checked={filters.fuelType.includes(
-                            "hybrid"
-                        )}
-                        onChange={() =>
-                            onToggleFilter(
-                                "fuelType",
+                            type="checkbox"
+                            checked={filters.fuelType.includes(
                                 "hybrid"
-                            )
-                        }></input>
+                            )}
+                            onChange={() =>
+                                onToggleFilter(
+                                    "fuelType",
+                                    "hybrid"
+                                )
+                            }></input>
                         {t('fuel_type.hybrid')}
                     </label>
 
@@ -291,91 +327,91 @@ export default function FiltersCard ({
                 <div className="relative grid grid-cols-2 grid-rows-3 gap-[0.625rem]">
                     <label className="flex flex-row gap-[0.625rem] relative items-center">
                         <input
-                        type="checkbox"
-                        checked={filters.carCategory.includes(
-                            "city_cars"
-                        )}
-                        onChange={() =>
-                            onToggleFilter(
-                                "carCategory",
+                            type="checkbox"
+                            checked={filters.carCategory.includes(
                                 "city_cars"
-                            )
-                        }></input>
+                            )}
+                            onChange={() =>
+                                onToggleFilter(
+                                    "carCategory",
+                                    "city_cars"
+                                )
+                            }></input>
                         {t('car_category.city_cars')}
                     </label>
 
                     <label className="flex flex-row gap-[0.625rem] relative items-center">
                         <input
-                        type="checkbox"
-                        checked={filters.carCategory.includes(
-                            "suv"
-                        )}
-                        onChange={() =>
-                            onToggleFilter(
-                                "carCategory",
+                            type="checkbox"
+                            checked={filters.carCategory.includes(
                                 "suv"
-                            )
-                        }></input>
+                            )}
+                            onChange={() =>
+                                onToggleFilter(
+                                    "carCategory",
+                                    "suv"
+                                )
+                            }></input>
                         {t('car_category.suvs')}
                     </label>
 
                     <label className="flex flex-row gap-[0.625rem] relative items-center">
                         <input
-                        type="checkbox"
-                        checked={filters.carCategory.includes(
-                            "station_wagon"
-                        )}
-                        onChange={() =>
-                            onToggleFilter(
-                                "carCategory",
+                            type="checkbox"
+                            checked={filters.carCategory.includes(
                                 "station_wagon"
-                            )
-                        }></input>
+                            )}
+                            onChange={() =>
+                                onToggleFilter(
+                                    "carCategory",
+                                    "station_wagon"
+                                )
+                            }></input>
                         {t('car_category.station_wagon')}
                     </label>
 
                     <label className="flex flex-row gap-[0.625rem] relative items-center">
                         <input
-                        type="checkbox"
-                        checked={filters.carCategory.includes(
-                            "premium"
-                        )}
-                        onChange={() =>
-                            onToggleFilter(
-                                "carCategory",
+                            type="checkbox"
+                            checked={filters.carCategory.includes(
                                 "premium"
-                            )
-                        }></input>
+                            )}
+                            onChange={() =>
+                                onToggleFilter(
+                                    "carCategory",
+                                    "premium"
+                                )
+                            }></input>
                         {t('car_category.premium')}
                     </label>
 
                     <label className="flex flex-row gap-[0.625rem] relative items-center">
                         <input
-                        type="checkbox"
-                        checked={filters.carCategory.includes(
-                            "vans"
-                        )}
-                        onChange={() =>
-                            onToggleFilter(
-                                "carCategory",
+                            type="checkbox"
+                            checked={filters.carCategory.includes(
                                 "vans"
-                            )
-                        }></input>
+                            )}
+                            onChange={() =>
+                                onToggleFilter(
+                                    "carCategory",
+                                    "vans"
+                                )
+                            }></input>
                         {t('car_category.vans')}
                     </label>
 
                     <label className="flex flex-row gap-[0.625rem] relative items-center">
                         <input
-                        type="checkbox"
-                        checked={filters.carCategory.includes(
-                            "minivans"
-                        )}
-                        onChange={() =>
-                            onToggleFilter(
-                                "carCategory",
+                            type="checkbox"
+                            checked={filters.carCategory.includes(
                                 "minivans"
-                            )
-                        }></input>
+                            )}
+                            onChange={() =>
+                                onToggleFilter(
+                                    "carCategory",
+                                    "minivans"
+                                )
+                            }></input>
                         {t('car_category.minivans')}
                     </label>
 
@@ -401,10 +437,10 @@ export default function FiltersCard ({
                         step={1}
                         value={luggageIndex}
                         onChange={(event) =>
-                        onUpdateFilter(
-                            "luggage",
-                            LUGGAGE_OPTIONS[Number(event.target.value)]
-                        )
+                            onUpdateFilter(
+                                "luggage",
+                                LUGGAGE_OPTIONS[Number(event.target.value)]
+                            )
                         }
                         className="range-slider"
                         style={{ "--slider-fill": `${(luggageIndex / (LUGGAGE_OPTIONS.length - 1)) * 100}%` } as CSSProperties}
@@ -458,68 +494,10 @@ export default function FiltersCard ({
             </div>
 
 
-            <div className="relative w-full flex flex-col gap-[0.625rem] items-left justify-start py-[1.25rem] border-b border-b-[#D9D9D9]">
-                <div className="relative w-full flex flex-row gap-[0.625rem] items-center pb-[0.625rem]">
-                    <Route size={18} className="shrink-0 text-[var(--accent)]" />
-                    <p className="!text-[1.125rem] !font-medium">{t('distance_limit.title')}</p>
-                </div>
 
-                <div className="relative w-full flex flex-row gap-[0.625rem]">
-                    {(Object.keys(DISTANCE_LIMITS) as DistancePeriod[]).map(
-                        (period) => (
-                            <button
-                                key={period}
-                                type="button"
-                                onClick={() => selectDistancePeriod(period)}
-                                className={`px-[0.9375rem] py-[0.4375rem] rounded-[0.625rem] border !text-[0.875rem] font-medium cursor-pointer ${
-                                    filters.distanceLimit === period
-                                        ? "bg-[var(--accent)] border-[var(--accent)] text-white"
-                                        : "bg-white border-[#D9D9D9] text-[#6B6B6B]"
-                                }`}
-                            >
-                                {t(`distance_limit.${period}`)}
-                            </button>
-                        )
-                    )}
-                </div>
 
-                {distanceScale && (
-                    <DualRangeSlider
-                        min={distanceScale.min}
-                        max={distanceScale.max}
-                        step={distanceScale.step}
-                        minValue={
-                            filters.minDistanceLimit ?? distanceScale.min
-                        }
-                        maxValue={
-                            filters.maxDistanceLimit ?? distanceScale.max
-                        }
-                        onMinChange={(value) =>
-                            onUpdateFilter(
-                                "minDistanceLimit",
-                                value <= distanceScale.min ? null : value
-                            )
-                        }
-                        onMaxChange={(value) =>
-                            onUpdateFilter(
-                                "maxDistanceLimit",
-                                value >= distanceScale.max ? null : value
-                            )
-                        }
-                        formatMinLabel={(value) => `${value} km`}
-                        formatMaxLabel={(value) =>
-                            `${value} km${value === distanceScale.max ? "+" : ""}`
-                        }
-                    />
-                )}
 
-            </div>
-        
-        
-        
-        
-        
-        
+
         </div>
 
 

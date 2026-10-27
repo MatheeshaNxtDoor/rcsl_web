@@ -5,7 +5,7 @@ import { useState, useEffect, useMemo, useRef } from 'react';
 import { useTranslations } from 'next-intl';
 import { X } from 'lucide-react';
 
-import FiltersCard from '../Reservation/FiltersCard';
+import FiltersCard from './FiltersCard';
 import VehiclesCategory from '../Reservation/VehiclesCategory';
 import PlansSection from '../Reservation/PlansSection';
 import ExtrasSection from '../Reservation/ExtrasSection';
@@ -210,11 +210,11 @@ export default function ReservationUpdateFlow({ bookingId }: ReservationUpdateFl
 
   const hasUrlCriteria = Boolean(
     searchParams.get('pick_up_location') &&
-      (searchParams.get('same_return_location') === 'true'
-        ? searchParams.get('pick_up_location')
-        : searchParams.get('drop_off_location')) &&
-      searchParams.get('pick_up_time') &&
-      searchParams.get('drop_off_time')
+    (searchParams.get('same_return_location') === 'true'
+      ? searchParams.get('pick_up_location')
+      : searchParams.get('drop_off_location')) &&
+    searchParams.get('pick_up_time') &&
+    searchParams.get('drop_off_time')
   );
 
   // Only criteria params reset the flow — other params must not.
@@ -528,10 +528,10 @@ export default function ReservationUpdateFlow({ bookingId }: ReservationUpdateFl
     setSelectedPlanPricing(
       selectedCharge
         ? {
-            packageKey: selectedPackage?.packageKey ?? null,
-            totalPrice: selectedCharge.totalPrice,
-            basePrice: selectedCharge.basePrice,
-          }
+          packageKey: selectedPackage?.packageKey ?? null,
+          totalPrice: selectedCharge.totalPrice,
+          basePrice: selectedCharge.basePrice,
+        }
         : null
     );
   }, [selectedPackageId, additionalCharges, rentalPackages]);
@@ -802,7 +802,7 @@ export default function ReservationUpdateFlow({ bookingId }: ReservationUpdateFl
     : 0;
   const summaryPlanTax = selectedPlanPricing
     ? parseFloat(selectedPlanPricing.totalPrice.withTaxes.amount) -
-      parseFloat(selectedPlanPricing.totalPrice.withoutTaxes.amount)
+    parseFloat(selectedPlanPricing.totalPrice.withoutTaxes.amount)
     : 0;
   const summaryExtrasTax = Object.entries(selectedExtras).reduce(
     (sum, [chargeId, quantity]) => {
@@ -815,8 +815,8 @@ export default function ReservationUpdateFlow({ bookingId }: ReservationUpdateFl
       return (
         sum +
         quantity *
-          (parseFloat(charge.totalPrice.withTaxes.amount) -
-            parseFloat(charge.totalPrice.withoutTaxes.amount))
+        (parseFloat(charge.totalPrice.withTaxes.amount) -
+          parseFloat(charge.totalPrice.withoutTaxes.amount))
       );
     },
     0
@@ -827,13 +827,13 @@ export default function ReservationUpdateFlow({ bookingId }: ReservationUpdateFl
   const summaryTaxes: SummaryTaxRow[] =
     summaryTaxTotal > 0
       ? [
-          {
-            name:
-              taxDetails.map((tax) => tax.name).join(' + ') || 'Taxes',
-            currency: taxDetails[0]?.totalAmount.currency ?? 'usd',
-            amount: summaryTaxTotal,
-          },
-        ]
+        {
+          name:
+            taxDetails.map((tax) => tax.name).join(' + ') || 'Taxes',
+          currency: taxDetails[0]?.totalAmount.currency ?? 'usd',
+          amount: summaryTaxTotal,
+        },
+      ]
       : [];
 
   const summaryTotalPrice = summarySubtotal + summaryTaxTotal;
