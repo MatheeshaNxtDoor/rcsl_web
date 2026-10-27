@@ -98,6 +98,10 @@ export async function POST(request: NextRequest) {
                 paymentType === "partial" ? "1" : "0",
         });
 
+        if (body.limited_mileage === true) {
+            params.set("rate_code", String(process.env.LIMITED_MILEAGE_CODE));
+        }
+
         for (const charge of chargeRows) {
             params.append(
                 "additional_charges[]",

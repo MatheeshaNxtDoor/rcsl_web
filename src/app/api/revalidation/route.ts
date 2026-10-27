@@ -17,6 +17,7 @@ export async function POST(request: NextRequest) {
             vehicle_class_id,
             additional_charges,
             coupon_code,
+            limited_mileage,
         } = body;
 
         // Validate required values
@@ -51,6 +52,10 @@ export async function POST(request: NextRequest) {
 
             brand_id: "1",
         });
+
+        if (limited_mileage === true) {
+            params.set("rate_code", String(process.env.LIMITED_MILEAGE_CODE));
+        }
 
         // One parameter per selected charge: "16" (plan / qty 1)
         // or "18_2" (id_quantity for qty > 1)
@@ -138,7 +143,7 @@ export async function POST(request: NextRequest) {
 
                 maxQuantity:
                     charge.dropdown_options &&
-                    Object.keys(charge.dropdown_options).length > 0
+                        Object.keys(charge.dropdown_options).length > 0
                         ? Object.keys(charge.dropdown_options).length
                         : null,
 

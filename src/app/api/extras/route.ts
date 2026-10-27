@@ -68,6 +68,7 @@ export async function POST(request: NextRequest) {
             pick_up_location,
             drop_off_location,
             vehicle_class_id,
+            limited_mileage,
         } = body;
 
         // Validate required values
@@ -102,6 +103,10 @@ export async function POST(request: NextRequest) {
 
             brand_id: "1",
         });
+
+        if (limited_mileage === true) {
+            params.set("rate_code", String(process.env.LIMITED_MILEAGE_CODE));
+        }
 
         const extrasResponse = await fetch(
             `${process.env.RESERVATION_API_URL}/car-rental/reservations/additional-charges?${params.toString()}`,

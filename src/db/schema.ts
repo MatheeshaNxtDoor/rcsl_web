@@ -185,6 +185,8 @@ export const savedCarts = pgTable("saved_carts", {
   manualDiscount: numeric("manual_discount"),
   manualDiscountIsPercentage: boolean("manual_discount_is_percentae").default(false),
 
+  limitedMileage: boolean("limited_mileage").default(false),
+
   transactionId: uuid("transaction_id").references(() => transactions.id),
 
   createdAt: timestamp("created_at")

@@ -198,6 +198,7 @@ export async function POST(request: NextRequest) {
       drop_off_time,
       pick_up_location,
       drop_off_location,
+      limited_mileage,
     } = body;
 
     // Validate required values
@@ -230,6 +231,9 @@ export async function POST(request: NextRequest) {
     formData.append("pick_up_location", String(pick_up_location));
     formData.append("return_location", String(drop_off_location));
     formData.append("brand_id", "1");
+    if (limited_mileage === true) {
+      formData.append("rate_code", String(process.env.LIMITED_MILEAGE_CODE));
+    }
 
     const vehiclesResponse = await fetch(
       `${process.env.RESERVATION_API_URL}/car-rental/reservations/dates`,
@@ -274,6 +278,10 @@ export async function POST(request: NextRequest) {
       return_location_id: String(drop_off_location),
       branch_id: "1",
     });
+
+    if (limited_mileage === true) {
+      params.set("rate_code", String(process.env.LIMITED_MILEAGE_CODE));
+    }
 
     const otaResponse = await fetch(
       `${process.env.RESERVATION_API_URL}/car-rental/ota/availability?${params.toString()}`,

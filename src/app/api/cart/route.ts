@@ -47,6 +47,7 @@ export async function POST(request: NextRequest) {
             vehicle_class_id,
             additional_charges,
             coupon_code,
+            limited_mileage,
         } = body;
 
         if (
@@ -77,6 +78,7 @@ export async function POST(request: NextRequest) {
             brandId: 1,
             vehicleClassId: Number(vehicle_class_id),
             couponCode: coupon_code ? String(coupon_code) : null,
+            limitedMileage: limited_mileage ? true : false,
         };
 
         let cartId: string;

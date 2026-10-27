@@ -539,6 +539,11 @@ async function processReservation(body: any, origin: string) {
       typeof tourOperator === "object" &&
       Object.keys(tourOperator).length > 0;
 
+    const limitedMileage = reservation?.rate_type_id;
+    const isLimitedMileage =
+      limitedMileage !== null
+      && limitedMileage === 1;
+
     const { date: pickUpDate, time: pickUpTime } = splitDateTime(
       reservation.pick_up_date,
       "pick_up_date",
@@ -687,6 +692,7 @@ async function processReservation(body: any, origin: string) {
       billingAddressId = existingBillingAddress[0]?.id ?? null;
     }
 
+
     const newCart = await db
       .insert(savedCarts)
       .values({
@@ -699,6 +705,7 @@ async function processReservation(body: any, origin: string) {
         returnLocation: reservation.return_location_id,
         brandId: reservation.brand_id,
         vehicleClassId: reservation.vehicle_class_id,
+        limitedMileage: isLimitedMileage,
       })
       .returning({ id: savedCarts.id });
 

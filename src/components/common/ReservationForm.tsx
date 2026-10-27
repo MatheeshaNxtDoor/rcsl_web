@@ -29,6 +29,7 @@ type ReservationEngineInitialValues = {
   dropoffTime?: string;
   age?: string;
   country?: string;
+  limitedMileage?: boolean;
 };
 
 type ReservationEngineProps = {
@@ -52,6 +53,11 @@ const ageOptions = [
   { label: "25", value: "25" },
   { label: "26+", value: "26" },
 ];
+
+const mileageOptions = [
+  { label: "Unlimited Mileage", value: "false" },
+  { label: "Limited Mileage", value: "true" },
+]
 
 const countryOptions = [
   { label: "Sri Lanka", value: "sri-lanka" },
@@ -268,6 +274,10 @@ export default function ReservationEngine({ locations, initialValues }: Reservat
     initialValues?.sameReturnLocation ?? true
   );
 
+  const [limitedMileage, setLimitedMileage] = useState(
+    initialValues?.limitedMileage ?? true
+  )
+
   const [pickupDate, setPickupDate] = useState(initialValues?.pickupDate ?? '');
   const [dropoffDate, setDropoffDate] = useState(
     initialValues?.dropoffDate ?? ''
@@ -322,6 +332,10 @@ export default function ReservationEngine({ locations, initialValues }: Reservat
 
     if (!sameReturnLocation) {
       params.set('drop_off_location', dropoffLocation);
+    }
+
+    if (limitedMileage !== undefined) {
+      params.set('limited_mileage', String(limitedMileage));
     }
 
     params.set('pick_up_date', pickupDate);
@@ -425,6 +439,12 @@ export default function ReservationEngine({ locations, initialValues }: Reservat
             options={countryOptions}
             onChange={setCountry}
           />
+
+          <MileageSelect
+            value={limitedMileage}
+            options={mileageOptions}
+            onChange={setLimitedMileage}
+          />
         </div>
         <Button variant="primary" type="submit">{t('reservation_form.search_button')}</Button>
       </div>
@@ -486,9 +506,8 @@ function AgeSelect({
         <span className="font-semibold text-gray-900">{selectedOption?.label || value}</span>
         <ChevronDown
           size={14}
-          className={`text-gray-400 transition-transform duration-200 ${
-            isOpen ? 'rotate-180' : ''
-          }`}
+          className={`text-gray-400 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''
+            }`}
         />
       </button>
 
@@ -504,11 +523,10 @@ function AgeSelect({
                   onChange(option.value);
                   setIsOpen(false);
                 }}
-                className={`flex w-full cursor-pointer items-center px-4 py-2 text-sm transition-colors ${
-                  isSelected
+                className={`flex w-full cursor-pointer items-center px-4 py-2 text-sm transition-colors ${isSelected
                     ? 'bg-[#761B6F]/10 font-bold text-[#761B6F]'
                     : 'font-normal text-gray-800 hover:bg-[#761B6F]/5'
-                }`}
+                  }`}
               >
                 {option.label}
               </button>
@@ -570,8 +588,8 @@ function CountrySelect({
 
   const filtered = searchQuery.trim()
     ? options.filter((c) =>
-        c.label.toLowerCase().includes(searchQuery.toLowerCase())
-      )
+      c.label.toLowerCase().includes(searchQuery.toLowerCase())
+    )
     : options;
 
   return (
@@ -587,9 +605,8 @@ function CountrySelect({
         </span>
         <ChevronDown
           size={14}
-          className={`text-gray-400 transition-transform duration-200 ${
-            isOpen ? 'rotate-180' : ''
-          }`}
+          className={`text-gray-400 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''
+            }`}
         />
       </button>
 
@@ -638,11 +655,10 @@ function CountrySelect({
                       setIsOpen(false);
                       setSearchQuery('');
                     }}
-                    className={`flex w-full cursor-pointer items-center justify-between px-4 py-2 text-left text-sm transition-colors ${
-                      isSelected
+                    className={`flex w-full cursor-pointer items-center justify-between px-4 py-2 text-left text-sm transition-colors ${isSelected
                         ? 'bg-[#761B6F]/10 font-bold text-[#761B6F]'
                         : 'font-normal text-gray-800 hover:bg-[#761B6F]/5'
-                    }`}
+                      }`}
                   >
                     <span className="truncate">{country.label}</span>
                   </button>
@@ -654,6 +670,96 @@ function CountrySelect({
               </div>
             )}
           </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+function MileageSelect({
+  label,
+  value,
+  options,
+  onChange,
+}: {
+  label?: string;
+  value: boolean;
+  options: { label: string; value: string }[];
+  onChange: (value: boolean) => void;
+}) {
+  const [isOpen, setIsOpen] = useState(false);
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  const selectedOption = options.find((opt) => opt.value === String(value));
+
+  useEffect(() => {
+    function handleClickOutside(event: MouseEvent) {
+      if (
+        containerRef.current &&
+        !containerRef.current.contains(event.target as Node)
+      ) {
+        setIsOpen(false);
+      }
+    }
+
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key === 'Escape') {
+        setIsOpen(false);
+      }
+    }
+
+    if (isOpen) {
+      document.addEventListener('mousedown', handleClickOutside);
+      document.addEventListener('keydown', handleKeyDown);
+    }
+
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [isOpen]);
+
+  return (
+    <div ref={containerRef} className="relative">
+      <button
+        type="button"
+        onClick={() => setIsOpen((prev) => !prev)}
+        className="flex cursor-pointer items-center gap-2 rounded-[0.3125rem] border border-[#D9D9D9] bg-white px-3 py-2 text-sm text-[#666] transition-colors hover:border-[#761B6F] focus:border-[#761B6F] focus:outline-none"
+      >
+        {label && <span className="shrink-0 text-sm font-normal text-[#666]">{label}</span>}
+        <span className="font-semibold text-gray-900">
+          {selectedOption?.label || (value ? 'Limited Mileage' : 'Unlimited Mileage')}
+        </span>
+        <ChevronDown
+          size={14}
+          className={`text-gray-400 transition-transform duration-200 ${
+            isOpen ? 'rotate-180' : ''
+          }`}
+        />
+      </button>
+
+      {isOpen && (
+        <div className="absolute left-0 top-[calc(100%+0.375rem)] z-50 w-44 overflow-y-auto rounded-md border border-[#D9D9D9] bg-white py-1 shadow-xl">
+          {options.map((option) => {
+            const isSelected = option.value === String(value);
+            return (
+              <button
+                type="button"
+                key={option.value}
+                onClick={() => {
+                  onChange(option.value === 'true');
+                  setIsOpen(false);
+                }}
+                className={`flex w-full cursor-pointer items-center px-4 py-2 text-sm transition-colors ${
+                  isSelected
+                    ? 'bg-[#761B6F]/10 font-bold text-[#761B6F]'
+                    : 'font-normal text-gray-800 hover:bg-[#761B6F]/5'
+                }`}
+              >
+                {option.label}
+              </button>
+            );
+          })}
         </div>
       )}
     </div>
@@ -1306,14 +1412,14 @@ function MonthGrid({
                 disabled={isPast}
                 onClick={() => onDateClick(dateStr)}
                 className={`relative z-10 flex h-9 w-9 items-center justify-center text-sm transition-colors ${isPickup || isDropoff
-                    ? 'rounded-md border-2 border-[#761B6F] bg-white font-bold text-gray-900 shadow-xs'
-                    : isInRange
-                      ? 'font-semibold text-gray-900 hover:bg-[#761B6F]/15'
-                      : isToday
-                        ? 'rounded-full border border-gray-300 font-semibold text-gray-900 hover:bg-[#761B6F]/10'
-                        : isPast
-                          ? 'cursor-not-allowed text-gray-300'
-                          : 'cursor-pointer rounded-md font-normal text-gray-800 hover:bg-[#761B6F]/10'
+                  ? 'rounded-md border-2 border-[#761B6F] bg-white font-bold text-gray-900 shadow-xs'
+                  : isInRange
+                    ? 'font-semibold text-gray-900 hover:bg-[#761B6F]/15'
+                    : isToday
+                      ? 'rounded-full border border-gray-300 font-semibold text-gray-900 hover:bg-[#761B6F]/10'
+                      : isPast
+                        ? 'cursor-not-allowed text-gray-300'
+                        : 'cursor-pointer rounded-md font-normal text-gray-800 hover:bg-[#761B6F]/10'
                   }`}
               >
                 {day}
@@ -1386,9 +1492,8 @@ function TimeSelect({
         <span>{displayTime}</span>
         <ChevronDown
           size={14}
-          className={`text-gray-400 transition-transform duration-200 ${
-            isOpen ? 'rotate-180' : ''
-          }`}
+          className={`text-gray-400 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''
+            }`}
         />
       </button>
 
@@ -1405,11 +1510,10 @@ function TimeSelect({
                   onChange(slot);
                   setIsOpen(false);
                 }}
-                className={`flex w-full cursor-pointer items-center px-4 py-2 text-sm transition-colors ${
-                  isSelected
+                className={`flex w-full cursor-pointer items-center px-4 py-2 text-sm transition-colors ${isSelected
                     ? 'bg-[#761B6F]/10 font-bold text-[#761B6F]'
                     : 'font-normal text-gray-800 hover:bg-[#761B6F]/5'
-                }`}
+                  }`}
               >
                 {slot}
               </button>
