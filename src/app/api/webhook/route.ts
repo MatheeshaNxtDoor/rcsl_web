@@ -1,5 +1,11 @@
+import * as React from "react";
 import { after, NextRequest, NextResponse } from "next/server";
 import { and, eq, inArray, isNull, ne } from "drizzle-orm";
+import { Resend } from "resend";
+
+import OnlineCheckin, {
+  getOnlineCheckinTranslations,
+} from "@/components/email-templates/OnlineCheckin";
 
 import { db } from "@/db/index";
 import {
@@ -773,6 +779,48 @@ async function processReservation(body: any, origin: string) {
       bookingId: booking.id,
       purchaseOrderId,
     });
+
+    // Send online check-in email to the customer
+    const recipientEmail = String(customer.email ?? "").trim().toLowerCase();
+    if (recipientEmail && process.env.RESEND_API_KEY) {
+      try {
+        const resend = new Resend(process.env.RESEND_API_KEY);
+        const bookingNumber = booking.bookingNumber || purchaseOrderId || String(id);
+        const recipientName = [customer.first_name, customer.last_name]
+          .filter(Boolean)
+          .join(" ");
+        const userLocale =
+          typeof customer.language === "string" && customer.language
+            ? customer.language.toLowerCase().slice(0, 2)
+            : "en";
+        const translations = getOnlineCheckinTranslations(userLocale);
+        const subject = translations.subject.replace("{booking_number}", bookingNumber);
+        const checkinUrl = `${origin}/check-in?booking_id=${encodeURIComponent(bookingNumber)}`;
+
+        const emailResult = await resend.emails.send({
+          from:
+            process.env.RESEND_FROM_EMAIL ||
+            "Rental Cars Sri Lanka <reservations@rentalcarsrilanka.com>",
+          to: recipientEmail,
+          subject,
+          react: React.createElement(OnlineCheckin, {
+            bookingNumber,
+            recipientName: recipientName || undefined,
+            checkinUrl,
+            locale: userLocale,
+          }),
+        });
+
+        console.log("Sent online check-in email", {
+          emailId: emailResult.data?.id,
+          recipientEmail,
+          bookingNumber,
+          error: emailResult.error,
+        });
+      } catch (emailError) {
+        console.error("Failed to send online check-in email:", emailError);
+      }
+    }
 
     return NextResponse.json(
       {
