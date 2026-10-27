@@ -842,5 +842,85 @@
         "description": "Désolé, la page que vous recherchez n'existe pas, a été supprimée ou le lien est rompu.",
         "back_home": "Retour à l'accueil",
         "browse_fleet": "Voir les véhicules"
+    },
+    "email_templates": {
+        "otp_verification": {
+            "subject": "Votre code de vérification",
+            "preview": "Votre code de vérification est {otp}",
+            "title": "Code de vérification",
+            "body": "Veuillez utiliser le code OTP suivant pour terminer l'action",
+            "expires_in": "Ce code expirera dans {minutes} minutes.",
+            "did_not_request": "Si vous n'avez pas demandé ce code, vous pouvez ignorer cet e-mail en toute sécurité.",
+            "company_name": "Rental Cars Sri Lanka",
+            "all_rights_reserved": "Tous droits réservés."
+        },
+        "welcome": {
+            "subject": "Bienvenue chez Rental Cars Sri Lanka",
+            "preview": "Un administrateur a créé une réservation pour vous et un compte a été ouvert.",
+            "title": "Bienvenue chez Rental Cars Sri Lanka",
+            "body": "Un administrateur a créé une réservation pour vous et un compte a été créé. Vous pouvez maintenant vous connecter à votre compte.",
+            "login_button": "Connectez-vous à votre compte",
+            "support_note": "Si vous avez des questions ou avez besoin d'aide, n'hésitez pas à contacter notre équipe d'assistance.",
+            "company_name": "Rental Cars Sri Lanka",
+            "all_rights_reserved": "Tous droits réservés."
+        },
+        "online_checkin": {
+            "subject": "Enregistrement en ligne disponible pour la réservation {booking_number}",
+            "preview": "Vous pouvez maintenant vous enregistrer en ligne pour la réservation {booking_number}.",
+            "title": "L'enregistrement en ligne est ouvert pour la réservation {booking_number}",
+            "body": "Vous pouvez maintenant vous enregistrer en ligne pour la réservation {booking_number}. Validez vos documents de voyage à l'avance pour éviter l'attente au comptoir et prendre la route beaucoup plus rapidement.",
+            "booking_reference_label": "Numéro de réservation",
+            "button": "S'enregistrer en ligne",
+            "support_note": "Si vous avez des questions concernant votre réservation, n'hésitez pas à contacter notre équipe d'assistance.",
+            "company_name": "Rental Cars Sri Lanka",
+            "all_rights_reserved": "Tous droits réservés."
+        },
+        "document_rejected": {
+            "subject": "Attention : Certains de vos documents ont été refusés",
+            "preview": "Attention : Certains de vos documents pour la réservation {booking_number} ont été refusés.",
+            "title": "Attention ! Certains de vos documents ont été refusés",
+            "body": "Lors de l'examen de votre enregistrement en ligne, un ou plusieurs documents n'ont pas pu être validés. Veuillez vérifier les détails ci-dessous et téléverser des documents lisibles et valides avant votre prise en charge pour accélérer les formalités au comptoir.",
+            "booking_reference_label": "Numéro de réservation",
+            "rejected_documents_label": "Documents refusés / Motif",
+            "default_reason": "Le document téléversé est illisible, expiré ou ne correspond pas aux informations de la réservation.",
+            "button": "Téléverser à nouveau les documents",
+            "support_note": "Si vous avez des questions ou avez besoin d'aide, n'hésitez pas à contacter notre équipe d'assistance.",
+            "company_name": "Rental Cars Sri Lanka",
+            "all_rights_reserved": "Tous droits réservés."
+        },
+        "checkin_approved": {
+            "subject": "Votre enregistrement en ligne est approuvé",
+            "preview": "Votre enregistrement en ligne pour la réservation {booking_number} a été validé.",
+            "title": "Votre enregistrement en ligne est approuvé",
+            "body": "Excellente nouvelle ! Tous les documents soumis ont été vérifiés et votre enregistrement en ligne est désormais finalisé. À votre arrivée en agence, présentez simplement votre numéro de référence et vos documents originaux pour récupérer votre véhicule sans attente.",
+            "booking_reference_label": "Numéro de réservation",
+            "pickup_details_label": "Informations de prise en charge",
+            "button": "Voir les détails de la réservation",
+            "support_note": "Si vous avez des questions ou avez besoin d'aide, n'hésitez pas à contacter notre équipe d'assistance.",
+            "company_name": "Rental Cars Sri Lanka",
+            "all_rights_reserved": "Tous droits réservés."
+        },
+        "booking_modified": {
+            "subject": "Réservation modifiée : {booking_number}",
+            "preview": "Vous avez modifié votre réservation {booking_number}.",
+            "title": "Vous avez modifié votre réservation",
+            "body": "Vous avez modifié votre réservation {booking_number}. Vous devrez peut-être régler les soldes impayés ou tout ajustement de solde sera effectué lors de la prise en charge.",
+            "booking_reference_label": "Numéro de réservation",
+            "button": "Consulter la réservation mise à jour",
+            "support_note": "Si vous avez des questions ou n'avez pas effectué cette modification, n'hésitez pas à contacter notre équipe d'assistance.",
+            "company_name": "Rental Cars Sri Lanka",
+            "all_rights_reserved": "Tous droits réservés."
+        },
+        "booking_cancelled": {
+            "subject": "Réservation annulée : {booking_number}",
+            "preview": "Votre réservation {booking_number} a été annulée.",
+            "title": "Votre réservation a été annulée",
+            "body": "Votre réservation {booking_number} a été annulée avec succès. Tout remboursement éventuel sera traité conformément à notre politique d'annulation. Nous espérons vous accueillir prochainement sur les routes du Sri Lanka.",
+            "booking_reference_label": "Numéro de réservation",
+            "button": "Réserver un autre véhicule",
+            "support_note": "Si vous avez des questions concernant votre annulation ou le statut de votre remboursement, n'hésitez pas à contacter notre équipe d'assistance.",
+            "company_name": "Rental Cars Sri Lanka",
+            "all_rights_reserved": "Tous droits réservés."
+        }
     }
 }

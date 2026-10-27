@@ -127,6 +127,8 @@ export async function GET(request: NextRequest) {
                 .where(eq(bookings.id, booking.id));
         }
 
+
+
         return NextResponse.json(
             {
                 success: true,

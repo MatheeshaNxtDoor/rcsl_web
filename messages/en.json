@@ -842,5 +842,85 @@
         "description": "Sorry, the page you are looking for doesn't exist, has been removed, or the link is broken.",
         "back_home": "Back to Home",
         "browse_fleet": "Browse Vehicles"
+    },
+    "email_templates": {
+        "otp_verification": {
+            "subject": "Your Verification Code",
+            "preview": "Your verification code is {otp}",
+            "title": "Verification Code",
+            "body": "Please use the following OTP to complete the action",
+            "expires_in": "This code will expire in {minutes} minutes.",
+            "did_not_request": "If you didn't request this code, you can safely ignore this email.",
+            "company_name": "Rental Cars Sri Lanka",
+            "all_rights_reserved": "All rights reserved."
+        },
+        "welcome": {
+            "subject": "Welcome to Rental Cars Sri Lanka",
+            "preview": "An admin has opened a reservation for you and an account has been created.",
+            "title": "Welcome to Rental Cars Sri Lanka",
+            "body": "An admin has opened a reservation for you and an account has been created. You can login to your account now.",
+            "login_button": "Log In to Your Account",
+            "support_note": "If you have any questions or need assistance, feel free to contact our support team.",
+            "company_name": "Rental Cars Sri Lanka",
+            "all_rights_reserved": "All rights reserved."
+        },
+        "online_checkin": {
+            "subject": "Online Check-In Available for Booking {booking_number}",
+            "preview": "You are now able to check in online for booking {booking_number}.",
+            "title": "Online Check-In is Open for Booking {booking_number}",
+            "body": "You are now able to check in online for booking {booking_number}. Validate your travel documents in advance to avoid waiting at the counter and get on the road much faster.",
+            "booking_reference_label": "Booking Reference",
+            "button": "Check In Online",
+            "support_note": "If you have any questions or need assistance, feel free to contact our support team.",
+            "company_name": "Rental Cars Sri Lanka",
+            "all_rights_reserved": "All rights reserved."
+        },
+        "document_rejected": {
+            "subject": "Attention: Some of your documents have been rejected",
+            "preview": "Attention: Some of your documents for booking {booking_number} have been rejected.",
+            "title": "Attention! Some of your documents have been rejected",
+            "body": "During our review of your online check-in submission, one or more documents could not be verified. Please review the details below and upload clear, valid replacements before your pick-up to ensure an expedited counter process.",
+            "booking_reference_label": "Booking Reference",
+            "rejected_documents_label": "Rejected Documents / Reason",
+            "default_reason": "The uploaded document was unclear, expired, or did not match the reservation details.",
+            "button": "Re-upload Documents",
+            "support_note": "If you have any questions or need assistance, feel free to contact our support team.",
+            "company_name": "Rental Cars Sri Lanka",
+            "all_rights_reserved": "All rights reserved."
+        },
+        "checkin_approved": {
+            "subject": "Your Online Check-In is Approved",
+            "preview": "Your online check-in for booking {booking_number} has been approved.",
+            "title": "Your online checkin is approved",
+            "body": "Great news! All your submitted documents have been verified and your online check-in is now complete. When you arrive at our branch, simply present your reference number and original documents to pick up your vehicle without counter delays.",
+            "booking_reference_label": "Booking Reference",
+            "pickup_details_label": "Pick-up Information",
+            "button": "View Booking Details",
+            "support_note": "If you have any questions or need assistance, feel free to contact our support team.",
+            "company_name": "Rental Cars Sri Lanka",
+            "all_rights_reserved": "All rights reserved."
+        },
+        "booking_modified": {
+            "subject": "Booking Modified: {booking_number}",
+            "preview": "You modified your booking {booking_number}.",
+            "title": "You modified your booking",
+            "body": "You modified your booking {booking_number}. You may have to pay any outstanding balances or any balance adjustments will be done at the pick up.",
+            "booking_reference_label": "Booking Reference",
+            "button": "View Updated Booking",
+            "support_note": "If you have any questions or did not make this modification, feel free to contact our support team.",
+            "company_name": "Rental Cars Sri Lanka",
+            "all_rights_reserved": "All rights reserved."
+        },
+        "booking_cancelled": {
+            "subject": "Booking Cancelled: {booking_number}",
+            "preview": "Your booking {booking_number} has been cancelled.",
+            "title": "Your booking has been cancelled",
+            "body": "Your booking {booking_number} has been successfully cancelled. Any eligible refunds will be processed according to our cancellation policy. We hope to welcome you on the road in Sri Lanka in the future.",
+            "booking_reference_label": "Booking Reference",
+            "button": "Book Another Vehicle",
+            "support_note": "If you have any questions regarding your cancellation or refund status, feel free to contact our support team.",
+            "company_name": "Rental Cars Sri Lanka",
+            "all_rights_reserved": "All rights reserved."
+        }
     }
 }
