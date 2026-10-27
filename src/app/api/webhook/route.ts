@@ -795,12 +795,12 @@ async function processReservation(body: any, origin: string) {
             : "en";
         const translations = getOnlineCheckinTranslations(userLocale);
         const subject = translations.subject.replace("{booking_number}", bookingNumber);
-        const checkinUrl = `${origin}/check-in?booking_id=${encodeURIComponent(bookingNumber)}`;
+        const checkinUrl = `${origin}/booking/online-check-in/${booking.id}`;
 
         const emailResult = await resend.emails.send({
           from:
             process.env.RESEND_FROM_EMAIL ||
-            "Rental Cars Sri Lanka <reservations@rentalcarsrilanka.com>",
+            "Rental Cars Sri Lanka <automated@testmails.flexo.lol>",
           to: recipientEmail,
           subject,
           react: React.createElement(OnlineCheckin, {

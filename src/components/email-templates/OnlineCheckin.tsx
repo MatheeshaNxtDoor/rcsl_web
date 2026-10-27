@@ -80,7 +80,7 @@ export default function OnlineCheckin({
   const previewText = t.preview.replace('{booking_number}', num);
   const bodyText = t.body.replace('{booking_number}', num);
   const targetCheckinUrl =
-    checkinUrl || (num ? `https://rentalcarsrilanka.com/check-in?booking_id=${num}` : 'https://rentalcarsrilanka.com/check-in');
+    checkinUrl || (num ? `https://rentalcarsrilanka.com/booking/online-check-in/${num}` : 'https://rentalcarsrilanka.com/booking/online-check-in');
 
   return (
     <Html>

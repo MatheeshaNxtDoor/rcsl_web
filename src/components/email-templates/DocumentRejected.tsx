@@ -96,8 +96,8 @@ export default function DocumentRejected({
   const targetReuploadUrl =
     reuploadUrl ||
     (num
-      ? `https://rentalcarsrilanka.com/check-in?booking_id=${num}`
-      : 'https://rentalcarsrilanka.com/check-in');
+      ? `https://rentalcarsrilanka.com/booking/online-check-in/${num}`
+      : 'https://rentalcarsrilanka.com/booking/online-check-in');
 
   return (
     <Html>
