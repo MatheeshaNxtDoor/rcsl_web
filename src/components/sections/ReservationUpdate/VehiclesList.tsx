@@ -5,8 +5,8 @@ import type { UpdateVehicle } from "./types";
 import type { FleetLocation } from "@/lib/hq-api/location-fetcher";
 
 import Button from "@/components/common/Button";
-import { formatPrice } from "@/lib/format-price";
 import { BuildingComplex, Check, Info, PlaneTakeoff } from "lucide-react";
+import { useCurrency } from "@/context/CurrencyContext";
 
 type VehicleListProps = {
     vehicles: UpdateVehicle[];
@@ -31,6 +31,7 @@ export default function VehiclesList({
     onSelectVehicle,
 }: VehicleListProps) {
     const t = useTranslations('');
+    const { formatCurrency } = useCurrency();
 
     if (loading) {
         return (
@@ -73,116 +74,117 @@ export default function VehiclesList({
                 return (
                     <div
                         key={vehicle.id}
-                        className="grid grid-cols-4 relative min-h-[16.875rem] rounded-[0.625rem] border border-[#D9D9D9] p-[1.5625rem]"
+                        className="grid grid-cols-4 relative min-h-[16.875rem] rounded-[0.625rem] border border-[#D9D9D9] px-[1.5625rem] pt-[1.5625rem]"
                     >
-                        <div className="col-span-3 flex flex-col gap-[1.5625rem] pr-[1.25rem]">
-                            <div className="relative flex flex-col gap-[0.625rem]">
-                                <div className="flex flex-wrap items-center gap-[0.625rem]">
-                                    <h4>{vehicle.name}</h4>
-                                    {isCurrentVehicle && (
-                                        <span className="rounded-[0.3125rem] bg-[#761B6F] px-[0.5rem] py-[0.1875rem] !text-[0.75rem] !font-medium !text-white">
-                                            {t('reservation_update.current_vehicle')}
-                                        </span>
-                                    )}
-                                </div>
-                                <div className="group relative inline-flex items-center gap-[0.375rem] w-fit cursor-pointer">
-                                    <Info size={15} className="shrink-0 text-[#6B6B6B] group-hover:text-[#601B59] transition-colors" />
-                                    <p className="!font-medium !text-[#6B6B6B] group-hover:text-[#333] transition-colors">
-                                        {t('reservation_page.vehicles_card.similar')}
-                                    </p>
-
-                                    {/* Hover Info Tooltip */}
-                                    <div className="pointer-events-none opacity-0 invisible group-hover:opacity-100 group-hover:visible group-hover:pointer-events-auto transition-all duration-200 absolute left-0 top-[calc(100%+0.5rem)] z-50 w-[19rem] sm:w-[22rem] rounded-[0.5rem] border border-[#D9D9D9] bg-white p-[1rem] shadow-[0_0.5rem_1.5rem_rgba(0,0,0,0.12)]">
-                                        <div className="absolute -top-1.5 left-3 w-3 h-3 bg-white border-t border-l border-[#D9D9D9] rotate-45" />
-                                        <p className="relative !text-[0.875rem] !font-semibold !text-[#1f1f1f] mb-[0.375rem]">
-                                            {t('reservation_page.vehicles_card.similar_tooltip.title')}
-                                        </p>
-                                        <p className="relative !text-[0.8125rem] !font-normal !text-[#555] leading-relaxed">
-                                            {t('reservation_page.vehicles_card.similar_tooltip.description')}
-                                        </p>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div className="relative flex flex-row items-center gap-[1.5625rem]">
-                                <div className="relative flex max-h-[1.5625rem] flex-row items-center justify-center gap-[0.3125rem]">
-                                    <img
-                                        src="/images/reservation/icons/air_conditioning.png"
-                                        alt=""
-                                        className="h-[1.5625rem] object-contain"
-                                    />
-                                    <p className="!text-[0.8125rem]">
-                                        {vehicle.airConditioning ? "A/C" : "NO"}
-                                    </p>
-                                </div>
-                                <div className="relative flex max-h-[1.5625rem] flex-row items-center justify-center gap-[0.3125rem]">
-                                    <img
-                                        src="/images/reservation/icons/doors.png"
-                                        alt=""
-                                        className="h-[1.5625rem] object-contain"
-                                    />
-                                    <p className="!text-[0.8125rem]">{vehicle.doors}</p>
-                                </div>
-                                <div className="relative flex max-h-[1.5625rem] flex-row items-center justify-center gap-[0.3125rem]">
-                                    <img
-                                        src="/images/reservation/icons/seats.png"
-                                        alt=""
-                                        className="h-[1.5625rem] object-contain"
-                                    />
-                                    <p className="!text-[0.8125rem]">{vehicle.seats}</p>
-                                </div>
-                                <div className="relative flex max-h-[1.5625rem] flex-row items-center justify-center gap-[0.3125rem]">
-                                    <img
-                                        src="/images/reservation/icons/transmission.png"
-                                        alt=""
-                                        className="h-[1.5625rem] object-contain"
-                                    />
-                                    <p className="!text-[0.8125rem]">
-                                        {vehicle.transmission === "automatic" ? "AUTO" : "MAN"}
-                                    </p>
-                                </div>
-                                <div className="relative flex max-h-[1.5625rem] flex-row items-center justify-center gap-[0.3125rem]">
-                                    <img
-                                        src="/images/reservation/icons/suitcases.png"
-                                        alt=""
-                                        className="h-[1.5625rem] object-contain"
-                                    />
-                                    <p className="!text-[0.8125rem]">{vehicle.luggageCapacity}</p>
-                                </div>
-                            </div>
-
-                            <div className="bg-[#D9D9D9] h-[1px] max-h-[1px] w-full"></div>
-
+                        <div className="col-span-3 flex flex-col gap-[0.625rem] pr-[1.25rem]">
                             <div className="relative grid grid-cols-2 gap-[1.5625rem]">
                                 <div className="col-span-1 flex flex-col h-full">
+                                    <div className="flex flex-col gap-[1rem]">
+                                        <div className="relative flex flex-col gap-[0.625rem]">
+                                            <div className="flex flex-wrap items-center gap-[0.625rem]">
+                                                <h4>{vehicle.name}</h4>
+                                                {isCurrentVehicle && (
+                                                    <span className="rounded-[0.3125rem] bg-[#761B6F] px-[0.5rem] py-[0.1875rem] !text-[0.75rem] !font-medium !text-white">
+                                                        {t('reservation_update.current_vehicle')}
+                                                    </span>
+                                                )}
+                                            </div>
+                                            <div className="group relative inline-flex items-center gap-[0.375rem] w-fit cursor-pointer">
+                                                <p className="!font-medium !text-[#6B6B6B] group-hover:text-[#333] transition-colors">
+                                                    {t('reservation_page.vehicles_card.similar')}
+                                                </p>
+                                                <Info size={15} className="shrink-0 text-[#6B6B6B] group-hover:text-[#601B59] transition-colors" />
+
+                                                {/* Hover Info Tooltip */}
+                                                <div className="pointer-events-none opacity-0 invisible group-hover:opacity-100 group-hover:visible group-hover:pointer-events-auto transition-all duration-200 absolute left-0 top-[calc(100%+0.5rem)] z-50 w-[19rem] sm:w-[22rem] rounded-[0.5rem] border border-[#D9D9D9] bg-white p-[1rem] shadow-[0_0.5rem_1.5rem_rgba(0,0,0,0.12)]">
+                                                    <div className="absolute -top-1.5 left-3 w-3 h-3 bg-white border-t border-l border-[#D9D9D9] rotate-45" />
+                                                    <p className="relative !text-[0.875rem] !font-semibold !text-[#1f1f1f] mb-[0.375rem]">
+                                                        {t('reservation_page.vehicles_card.similar_tooltip.title')}
+                                                    </p>
+                                                    <p className="relative !text-[0.8125rem] !font-normal !text-[#555] leading-relaxed">
+                                                        {t('reservation_page.vehicles_card.similar_tooltip.description')}
+                                                    </p>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div className="relative flex flex-row items-center gap-[1.5625rem]">
+                                            <div className="relative flex max-h-[1.5625rem] flex-row items-center justify-center gap-[0.3125rem]">
+                                                <img
+                                                    src="/images/reservation/icons/air_conditioning.png"
+                                                    alt=""
+                                                    className="h-[1rem] object-contain"
+                                                />
+                                                <p className="!text-[0.8125rem]">
+                                                    {vehicle.airConditioning ? "A/C" : "NO"}
+                                                </p>
+                                            </div>
+                                            <div className="relative flex max-h-[1.5625rem] flex-row items-center justify-center gap-[0.3125rem]">
+                                                <img
+                                                    src="/images/reservation/icons/doors.png"
+                                                    alt=""
+                                                    className="h-[1rem] object-contain"
+                                                />
+                                                <p className="!text-[0.8125rem]">{vehicle.doors}</p>
+                                            </div>
+                                            <div className="relative flex max-h-[1.5625rem] flex-row items-center justify-center gap-[0.3125rem]">
+                                                <img
+                                                    src="/images/reservation/icons/seats.png"
+                                                    alt=""
+                                                    className="h-[1rem] object-contain"
+                                                />
+                                                <p className="!text-[0.8125rem]">{vehicle.seats}</p>
+                                            </div>
+                                            <div className="relative flex max-h-[1.5625rem] flex-row items-center justify-center gap-[0.3125rem]">
+                                                <img
+                                                    src="/images/reservation/icons/transmission.png"
+                                                    alt=""
+                                                    className="h-[1rem] object-contain"
+                                                />
+                                                <p className="!text-[0.8125rem]">
+                                                    {vehicle.transmission === "automatic" ? "AUTO" : "MAN"}
+                                                </p>
+                                            </div>
+                                            <div className="relative flex max-h-[1.5625rem] flex-row items-center justify-center gap-[0.3125rem]">
+                                                <img
+                                                    src="/images/reservation/icons/suitcases.png"
+                                                    alt=""
+                                                    className="h-[1rem] object-contain"
+                                                />
+                                                <p className="!text-[0.8125rem]">{vehicle.luggageCapacity}</p>
+                                            </div>
+                                        </div>
+                                    </div>
+
                                     <img
                                         src={vehicle.imageUrl}
                                         alt={vehicle.name}
                                         className="self-start w-full h-[12.5rem] object-contain"
                                     />
                                 </div>
+
                                 <div className="flex flex-col justify-center gap-[0.625rem]">
                                     {pickupLocation && (
                                         <div className="relative flex flex-row items-center gap-[0.3125rem]">
                                             {pickupLocation.is_airport ? (
-                                                <div className="flex flex-row items-center gap-[0.3125rem]">
+                                                <div className="flex flex-row gap-[0.3125rem]">
                                                     <PlaneTakeoff color="#601B59" className="shrink-0" />
-                                                    <p className="!font-medium !text-[#601B59]">
-                                                        {pickupLocation.name}{' '}
-                                                        <span className="!font-normal !text-[#333]">
-                                                            - {t('reservation_page.vehicles_card.desk_in_terminal')}
-                                                        </span>
-                                                    </p>
+                                                    <div className="flex flex-col">
+                                                        <p className="!font-semibold !text-[#601B59]">
+                                                            {pickupLocation.name}{' '}
+                                                        </p>
+                                                        <p className="!text-[0.875rem]">{t('reservation_page.vehicles_card.meet_and_greet')}</p>
+                                                    </div>
                                                 </div>
                                             ) : (
-                                                <div className="flex flex-row items-center gap-[0.3125rem]">
+                                                <div className="flex flex-row gap-[0.3125rem]">
                                                     <BuildingComplex color="#601B59" className="shrink-0" />
-                                                    <p className="!font-medium !text-[#601B59]">
-                                                        {pickupLocation.name}{' '}
-                                                        <span className="!font-normal !text-[#333]">
-                                                            - {t('reservation_page.vehicles_card.meet_and_greet')}
-                                                        </span>
-                                                    </p>
+                                                    <div className="flex flex-col">
+                                                        <p className="!font-semibold !text-[#601B59]">
+                                                            {pickupLocation.name}{' '}
+                                                        </p>
+                                                        <p className="!text-[0.875rem]">{t('reservation_page.vehicles_card.meet_and_greet')}</p>
+                                                    </div>
                                                 </div>
                                             )}
                                         </div>
@@ -192,7 +194,7 @@ export default function VehiclesList({
                                     {vehicle.dailyDistanceLimit > 0 ? (
                                         <div className="relative flex flex-row gap-[0.3125rem]">
                                             <Check color="#601B59" />
-                                            <p>
+                                            <p className="">
                                                 {t('reservation_page.vehicles_card.included_mileage', {
                                                     distance: `${vehicle.dailyDistanceLimit * days}`,
                                                 })}
@@ -201,7 +203,7 @@ export default function VehiclesList({
                                     ) : (
                                         <div className="relative flex flex-row gap-[0.3125rem]">
                                             <Check color="#601B59" />
-                                            <p>
+                                            <p className="">
                                                 {t('reservation_page.vehicles_card.unlimited_mileage')}
                                             </p>
                                         </div>
@@ -218,13 +220,13 @@ export default function VehiclesList({
                             </div>
                         </div>
 
-                        <div className="col-span-1 flex-col flex h-full justify-center pl-[1.25rem] border-l border-l-[#D9D9D9]">
+                        <div className="col-span-1 flex-col flex h-full justify-center pl-[1.25rem]">
                             <div className="flex flex-col gap-[0.625rem]">
-                                <p>{t('reservation_page.vehicles_card.total_for_n_days', { days })}</p>
-                                <h5>${formatPrice(vehicle.totalPriceWithoutTaxes)}</h5>
-                                <p>
+                                <p className="">{t('reservation_page.vehicles_card.total_for_n_days', { days })}</p>
+                                <h5 className="">{formatCurrency(vehicle.totalPriceWithoutTaxes)}</h5>
+                                <p className="">
                                     {t('reservation_page.vehicles_card.day', {
-                                        amount: `$${formatPrice(vehicle.baseDailyPrice)}`,
+                                        amount: formatCurrency(vehicle.baseDailyPrice),
                                     })}
                                 </p>
                                 <p className="!text-[#601B59] !font-medium">

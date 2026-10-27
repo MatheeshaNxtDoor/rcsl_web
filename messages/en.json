@@ -464,7 +464,7 @@
             }
         },
         "page_loading": {
-            "title": "Finding Available Vehicles!",
+            "title": "Finding your perfect ride!",
             "description": "Hang Tight! We are searching best deals for you!"
         },
         "page_error": {
@@ -476,7 +476,7 @@
             "description": "We couldn’t find any vehicles matching your search. Try changing your dates, pickup location, or vehicle preferences to see more options."
         },
         "plans_loading": {
-            "title": "Finding Available Plans!",
+            "title": "Your peace of mind is our priority!",
             "description": "Hang Tight! We are fetching the best plans and extras for you!"
         },
         "plans_error": {

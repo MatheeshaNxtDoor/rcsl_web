@@ -1409,7 +1409,7 @@ export default function ReservationFlow() {
               />
 
             </div>
-            <div className="col-span-2 flex flex-col gap-[1.5625rem]">
+            <div className="col-span-2 flex flex-col gap-[1.5625rem] self-start sticky top-[1.5rem]">
 
               <SummaryCard
                 vehicle={selectedVehicle}
@@ -1486,7 +1486,7 @@ export default function ReservationFlow() {
                 onContinue={handleConfirmAndPay}
               />
             </div>
-            <div className="col-span-2 flex flex-col gap-[1.5625rem]">
+            <div className="col-span-2 flex flex-col gap-[1.5625rem] self-start sticky top-[1.5rem]">
 
               <SummaryCard
                 vehicle={selectedVehicle}

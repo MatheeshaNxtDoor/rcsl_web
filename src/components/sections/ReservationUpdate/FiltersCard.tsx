@@ -3,7 +3,7 @@
 import type { CSSProperties } from "react";
 import type { Filters } from "./types";
 import { useTranslations } from "next-intl"
-import { Cog, Fuel, Car, Luggage, BadgeDollarSign, Route } from "lucide-react";
+import { Cog, Fuel, Car, Luggage, BadgeDollarSign, Route, Users } from "lucide-react";
 
 type FilterArrayKey =
     | "transmission"
@@ -15,6 +15,7 @@ const PRICE_MAX = 150;
 const PRICE_STEP = 5;
 
 const LUGGAGE_OPTIONS = [2, 4, 5, 7];
+const SEATS_OPTIONS = [2, 4, 5, 7];
 
 const DISTANCE_LIMITS = {
     per_day: { min: 50, max: 500, step: 50 },
@@ -157,6 +158,11 @@ export default function FiltersCard({
         filters.luggage === null
             ? 0
             : Math.max(0, LUGGAGE_OPTIONS.indexOf(filters.luggage));
+
+    const seatsIndex =
+        filters.minSeats === null
+            ? 0
+            : Math.max(0, SEATS_OPTIONS.indexOf(filters.minSeats));
 
     return (
         <div className="relative max-w-[20.5rem] min-h-[100px] flex flex-col gap-[0.625rem] p-[0.9375rem] rounded-[0.625rem] border border-[#D9D9D9]">
@@ -424,6 +430,42 @@ export default function FiltersCard({
 
             </div>
 
+            <div className="relative w-full flex flex-col gap-[0.625rem] items-left justify-start py-[1.25rem] border-b border-b-[#D9D9D9]">
+                <div className="relative w-full flex flex-row gap-[0.625rem] items-center pb-[0.625rem]">
+                    <Users size={18} className="shrink-0 text-[var(--accent)]" />
+                    <p className="!text-[1.125rem] !font-medium">{t('seats.title')}</p>
+                </div>
+
+                <div className="relative w-full flex flex-col gap-[0.625rem]">
+                    <input
+                        type="range"
+                        min={0}
+                        max={SEATS_OPTIONS.length - 1}
+                        step={1}
+                        value={seatsIndex}
+                        onChange={(event) => {
+                            const selectedSeats = SEATS_OPTIONS[Number(event.target.value)];
+                            onUpdateFilter(
+                                "minSeats",
+                                Number(event.target.value) === 0 ? null : selectedSeats
+                            );
+                        }}
+                        className="range-slider"
+                        style={{ "--slider-fill": `${(seatsIndex / (SEATS_OPTIONS.length - 1)) * 100}%` } as CSSProperties}
+                    />
+                    <div className="relative w-full h-[1.25rem]">
+                        {SEATS_OPTIONS.map((option, index) => (
+                            <p
+                                key={option}
+                                className="absolute top-0 -translate-x-1/2 !text-[0.875rem] font-medium text-[#6B6B6B]"
+                                style={{ left: `calc(11px + (100% - 22px) * ${index / (SEATS_OPTIONS.length - 1)})` }}
+                            >
+                                {index === SEATS_OPTIONS.length - 1 ? `${option}+` : option}
+                            </p>
+                        ))}
+                    </div>
+                </div>
+            </div>
 
             <div className="relative w-full flex flex-col gap-[0.625rem] items-left justify-start py-[1.25rem] border-b border-b-[#D9D9D9]">
                 <div className="relative w-full flex flex-row gap-[0.625rem] items-center pb-[0.625rem]">
