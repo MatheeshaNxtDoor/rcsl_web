@@ -1,6 +1,11 @@
+import * as React from "react";
 import { NextRequest, NextResponse } from "next/server";
 import { and, eq } from "drizzle-orm";
+import { Resend } from "resend";
 
+import BookingModified, {
+    getBookingModifiedTranslations,
+} from "@/components/email-templates/BookingModified";
 import { auth } from "@/lib/auth/server";
 import { db } from "@/db/index";
 import {
@@ -61,7 +66,11 @@ export async function POST(
         }
 
         const [profile] = await db
-            .select({ id: customerProfiles.id })
+            .select({
+                id: customerProfiles.id,
+                firstName: customerProfiles.firstName,
+                lastName: customerProfiles.lastName,
+            })
             .from(customerProfiles)
             .where(eq(customerProfiles.authUserId, session.user.id))
             .limit(1);
@@ -85,6 +94,7 @@ export async function POST(
         const [row] = await db
             .select({
                 bookingId: bookings.id,
+                bookingNumber: bookings.bookingNumber,
                 hqId: bookings.hq_id,
                 platform: bookings.platform,
                 cartId: bookings.cartId,
@@ -350,6 +360,47 @@ export async function POST(
                     addOrRemove: change.addOrRemove,
                 }))
             );
+        }
+
+        // Send booking modified email
+        const recipientEmail = String(session.user.email ?? "").trim().toLowerCase();
+        if (recipientEmail && process.env.RESEND_API_KEY) {
+            try {
+                const resend = new Resend(process.env.RESEND_API_KEY);
+                const bookingNumber = row.bookingNumber || row.bookingId;
+                const recipientName =
+                    [profile.firstName, profile.lastName].filter(Boolean).join(" ") ||
+                    undefined;
+                const baseUrl = process.env.PUBLIC_DOMAIN
+                    ? (process.env.PUBLIC_DOMAIN.startsWith("http")
+                          ? process.env.PUBLIC_DOMAIN
+                          : `https://${process.env.PUBLIC_DOMAIN}`)
+                    : "https://rentalcarssrilanka.com";
+                const bookingUrl = `${baseUrl}/account/booking/${row.bookingId}`;
+
+                const userLocale = "en";
+                const translations = getBookingModifiedTranslations(userLocale);
+                const subject = translations.subject.replace(
+                    "{booking_number}",
+                    bookingNumber
+                );
+
+                await resend.emails.send({
+                    from:
+                        process.env.RESEND_FROM_EMAIL ||
+                        "Rental Cars Sri Lanka <reservations@testmails.flexo.lol>",
+                    to: recipientEmail,
+                    subject,
+                    react: React.createElement(BookingModified, {
+                        bookingNumber,
+                        recipientName,
+                        bookingUrl,
+                        locale: userLocale,
+                    }),
+                });
+            } catch (emailError) {
+                console.error("Failed to send booking modified email:", emailError);
+            }
         }
 
         return NextResponse.json(

@@ -1,3 +1,4 @@
+import * as React from "react";
 import { db } from "@/db/index";
 import {
     bookings,
@@ -9,6 +10,10 @@ import {
 import { and, eq } from "drizzle-orm";
 import { auth } from "@/lib/auth/server";
 import { NextRequest, NextResponse } from "next/server";
+import { Resend } from "resend";
+import BookingCancelled, {
+    getBookingCancelledTranslations,
+} from "@/components/email-templates/BookingCancelled";
 
 const HQ_URL = process.env.RESERVATION_API_URL!;
 const HQ_KEY = process.env.RESERVATION_API_KEY!;
@@ -91,6 +96,9 @@ type HqReservationResponse = {
 
 type CancellationContext = {
     bookingId: string;
+    bookingNumber: string | null;
+    recipientName?: string;
+    recipientEmail?: string;
     hqReservationId: string;
     policy: typeof cnacellationPolicies.$inferSelect;
     lateCancellation: boolean;
@@ -117,7 +125,9 @@ async function loadCancellationContext(
     }
 
     const [profile] = await db.select({
-        id: customerProfiles.id
+        id: customerProfiles.id,
+        firstName: customerProfiles.firstName,
+        lastName: customerProfiles.lastName,
     }).from(customerProfiles).where(eq(customerProfiles.authUserId, session.user.id)).limit(1)
 
     if (!profile) {
@@ -143,6 +153,7 @@ async function loadCancellationContext(
     const [booking] = await db
         .select({
             id: bookings.id,
+            bookingNumber: bookings.bookingNumber,
             hqId: bookings.hq_id,
             platform: bookings.platform
         })
@@ -297,6 +308,9 @@ async function loadCancellationContext(
     return {
         context: {
             bookingId: booking.id,
+            bookingNumber: booking.bookingNumber,
+            recipientName: [profile.firstName, profile.lastName].filter(Boolean).join(" ") || undefined,
+            recipientEmail: session.user.email,
             hqReservationId: booking.hqId,
             policy,
             lateCancellation,
@@ -414,7 +428,40 @@ export async function POST(request: NextRequest,
         await db
             .update(bookings)
             .set({ status: "cancelled" })
-            .where(eq(bookings.id, context.bookingId))
+            .where(eq(bookings.id, context.bookingId));
+
+        // Send booking cancelled email
+        const recipientEmail = String(context.recipientEmail ?? "").trim().toLowerCase();
+        if (recipientEmail && process.env.RESEND_API_KEY) {
+            try {
+                const resend = new Resend(process.env.RESEND_API_KEY);
+                const bookingNumber = context.bookingNumber || context.bookingId;
+                const baseUrl = process.env.PUBLIC_DOMAIN
+                    ? (process.env.PUBLIC_DOMAIN.startsWith("http") ? process.env.PUBLIC_DOMAIN : `https://${process.env.PUBLIC_DOMAIN}`)
+                    : "https://rentalcarssrilanka.com";
+                const browseUrl = `${baseUrl}/reserve`;
+
+                const userLocale = "en";
+                const translations = getBookingCancelledTranslations(userLocale);
+                const subject = translations.subject.replace("{booking_number}", bookingNumber);
+
+                await resend.emails.send({
+                    from:
+                        process.env.RESEND_FROM_EMAIL ||
+                        "Rental Cars Sri Lanka <reservations@testmails.flexo.lol>",
+                    to: recipientEmail,
+                    subject,
+                    react: React.createElement(BookingCancelled, {
+                        bookingNumber,
+                        recipientName: context.recipientName,
+                        browseUrl,
+                        locale: userLocale,
+                    }),
+                });
+            } catch (emailError) {
+                console.error("Failed to send booking cancelled email:", emailError);
+            }
+        }
 
         return NextResponse.json(
             {
