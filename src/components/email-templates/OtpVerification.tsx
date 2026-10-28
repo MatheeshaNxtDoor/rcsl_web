@@ -24,7 +24,7 @@ const dictionaries: Record<string, Record<string, string>> = {
 };
 
 export const defaultTranslations = {
-  subject: 'Your Verification Code',
+  subject: 'Your Verification Code is {otp}',
   preview: 'Your verification code is {otp}',
   title: 'Verification Code',
   body: 'Please use the following OTP to complete the action',
