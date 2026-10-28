@@ -18,7 +18,8 @@ import {
     ExternalLink,
     XCircle,
     Clock,
-    FileCheck2
+    FileCheck2,
+    Info,
 } from "lucide-react";
 import type { Profile } from '@/components/sections/Account/types';
 import type { ApiBookingResponse, ApiUnauthBookingResponse } from "./types";
@@ -395,9 +396,17 @@ export default function OnlineCheckIn({ bookingId }: OnlineCheckInClientProps) {
         }
     }
 
-    const vehicleImage = isAuthenticated ? bookingData?.vehicleImage : unAuthBookingData?.vehicleImage;
-    const vehicleName = isAuthenticated ? bookingData?.vehicleName : unAuthBookingData?.vehicleName;
-    const bookingNumber = isAuthenticated ? bookingData?.bookingNumber : unAuthBookingData?.bookingNumber;
+    const activeBooking = isAuthenticated ? bookingData : unAuthBookingData;
+    const vehicleImage = activeBooking?.vehicleImage;
+    const vehicleName = activeBooking?.vehicleName
+        ? activeBooking.vehicleName.replace(/\s*[\(\[-]?\s*or\s+similar\s*[\)\]]?/gi, '').trim()
+        : '';
+    const bookingNumber = activeBooking?.bookingNumber;
+    const airConditioning = activeBooking?.airConditioning;
+    const doors = activeBooking?.doors;
+    const seats = activeBooking?.seats;
+    const transmission = activeBooking?.transmission;
+    const luggageCapacity = activeBooking?.luggageCapacity ?? activeBooking?.bags;
 
     return (
         <div className="section relative">
@@ -414,6 +423,51 @@ export default function OnlineCheckIn({ bookingId }: OnlineCheckInClientProps) {
                 <div className={`flex flex-col p-[1.5625rem] border border-[#D9D9D9] rounded-[0.625rem] gap-[1.5625rem] ${isAuthenticated ? "w-full" : "w-full max-w-[63.4375rem]"
                     }`}>
                     <div className="flex flex-col gap-[1.5625rem] w-full">
+                        <div className="flex flex-col gap-[1rem]">
+                            <div className="relative flex flex-col gap-[0.625rem]">
+                                <h4>{vehicleName}</h4>
+                                <div className="group relative inline-flex items-center gap-[0.375rem] w-fit cursor-pointer">
+                                    <p className="!font-medium !text-[#6B6B6B] group-hover:text-[#333] transition-colors">
+                                        {t('reservation_page.vehicles_card.similar')}
+                                    </p>
+                                    <Info size={15} className="shrink-0 text-[#6B6B6B] group-hover:text-[#601B59] transition-colors" />
+
+                                    {/* Hover Info Tooltip */}
+                                    <div className="pointer-events-none opacity-0 invisible group-hover:opacity-100 group-hover:visible group-hover:pointer-events-auto transition-all duration-200 absolute left-0 top-[calc(100%+0.5rem)] z-50 w-[19rem] sm:w-[22rem] rounded-[0.5rem] border border-[#D9D9D9] bg-white p-[1rem] shadow-[0_0.5rem_1.5rem_rgba(0,0,0,0.12)]">
+                                        <div className="absolute -top-1.5 left-3 w-3 h-3 bg-white border-t border-l border-[#D9D9D9] rotate-45" />
+                                        <p className="relative !text-[0.875rem] !font-semibold !text-[#1f1f1f] mb-[0.375rem]">
+                                            {t('reservation_page.vehicles_card.similar_tooltip.title')}
+                                        </p>
+                                        <p className="relative !text-[0.8125rem] !font-normal !text-[#555] leading-relaxed">
+                                            {t('reservation_page.vehicles_card.similar_tooltip.description')}
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div className="relative flex flex-row flex-wrap items-center gap-[1.5625rem]">
+                                <div className="relative flex max-h-[1.5625rem] flex-row items-center justify-center gap-[0.3125rem]">
+                                    <img src="/images/reservation/icons/air_conditioning.png" alt="" className="h-[1rem] object-contain" />
+                                    <p className="!text-[0.8125rem]">{airConditioning ? "A/C" : "NO"}</p>
+                                </div>
+                                <div className="relative flex max-h-[1.5625rem] flex-row items-center justify-center gap-[0.3125rem]">
+                                    <img src="/images/reservation/icons/doors.png" alt="" className="h-[1rem] object-contain" />
+                                    <p className="!text-[0.8125rem]">{doors ?? 0}</p>
+                                </div>
+                                <div className="relative flex max-h-[1.5625rem] flex-row items-center justify-center gap-[0.3125rem]">
+                                    <img src="/images/reservation/icons/seats.png" alt="" className="h-[1rem] object-contain" />
+                                    <p className="!text-[0.8125rem]">{seats ?? 0}</p>
+                                </div>
+                                <div className="relative flex max-h-[1.5625rem] flex-row items-center justify-center gap-[0.3125rem]">
+                                    <img src="/images/reservation/icons/transmission.png" alt="" className="h-[1rem] object-contain" />
+                                    <p className="!text-[0.8125rem]">{transmission === "automatic" ? "AUTO" : "MAN"}</p>
+                                </div>
+                                <div className="relative flex max-h-[1.5625rem] flex-row items-center justify-center gap-[0.3125rem]">
+                                    <img src="/images/reservation/icons/suitcases.png" alt="" className="h-[1rem] object-contain" />
+                                    <p className="!text-[0.8125rem]">{luggageCapacity ?? 0}</p>
+                                </div>
+                            </div>
+                        </div>
+
                         {vehicleImage && (
                             <div className="w-full flex justify-center rounded-[0.625rem] p-4">
                                 <img
@@ -434,11 +488,6 @@ export default function OnlineCheckIn({ bookingId }: OnlineCheckInClientProps) {
                                     </span>
                                 )}
                             </div>
-                            {vehicleName && (
-                                <p className="text-[1.125rem] font-medium text-black">
-                                    {vehicleName}
-                                </p>
-                            )}
                             <p className="text-[0.875rem] text-[#6B6B6B]">
                                 {t('online_check_in_page.description')}
                             </p>

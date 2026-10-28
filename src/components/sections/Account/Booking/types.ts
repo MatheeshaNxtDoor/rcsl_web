@@ -36,6 +36,13 @@ export type ApiBookingResponse = {
     vehicleName: string;
     vehicleImage: string;
     vehicleDescription: string | null;
+    seats?: number | null;
+    bags?: number | null;
+    luggageCapacity?: number | null;
+    doors?: number | null;
+    airConditioning?: boolean | null;
+    transmission?: string | null;
+    engineType?: string | null;
     pickUpLocation: string | null;
     returnLocation: string | null;
     pickUpDate: string;
@@ -61,6 +68,13 @@ export type ApiUnauthBookingResponse = {
     platform: string;
     vehicleName: string | null;
     vehicleImage: string | null;
+    seats?: number | null;
+    bags?: number | null;
+    luggageCapacity?: number | null;
+    doors?: number | null;
+    airConditioning?: boolean | null;
+    transmission?: string | null;
+    engineType?: string | null;
     pickUpDate: string;
     pickUpTime: string;
 }

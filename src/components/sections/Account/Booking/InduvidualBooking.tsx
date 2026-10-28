@@ -11,7 +11,7 @@ import { isModificationBlocked } from '@/lib/booking/cutoff';
 import WelcomeCard from "../WelcomeCard";
 import ProfileNavCard from "../ProfileNavCard";
 import SecurityNavCard from "../SecurityNavCard";
-import { CarFront, CalendarDays, MapPin, Shield, Globe, Gift, BadgeDollarSign, X } from 'lucide-react';
+import { CarFront, CalendarDays, MapPin, Shield, Globe, Gift, BadgeDollarSign, X, Info } from 'lucide-react';
 
 
 interface BookingClientViewProps {
@@ -255,6 +255,10 @@ export default function InduvidualBooking({ bookingId }: BookingClientViewProps)
                 })
         : '';
 
+    const displayVehicleName = bookingData?.vehicleName
+        ? bookingData.vehicleName.replace(/\s*[\(\[-]?\s*or\s+similar\s*[\)\]]?/gi, '').trim()
+        : '';
+
     return (
         <div className="section relative">
             <LoadingOverlay show={isLoading} />
@@ -267,10 +271,54 @@ export default function InduvidualBooking({ bookingId }: BookingClientViewProps)
 
                 <div className="flex flex-col p-[1.5625rem] border border-[#D9D9D9] rounded-[0.625rem] w-full">
                     <div className="flex flex-col gap-[1.5625rem] w-full">
+                        <div className="flex flex-col gap-[1rem]">
+                            <div className="relative flex flex-col gap-[0.625rem]">
+                                <h4>{displayVehicleName}</h4>
+                                <div className="group relative inline-flex items-center gap-[0.375rem] w-fit cursor-pointer">
+                                    <p className="!font-medium !text-[#6B6B6B] group-hover:text-[#333] transition-colors">
+                                        {t('reservation_page.vehicles_card.similar')}
+                                    </p>
+                                    <Info size={15} className="shrink-0 text-[#6B6B6B] group-hover:text-[#601B59] transition-colors" />
+
+                                    {/* Hover Info Tooltip */}
+                                    <div className="pointer-events-none opacity-0 invisible group-hover:opacity-100 group-hover:visible group-hover:pointer-events-auto transition-all duration-200 absolute left-0 top-[calc(100%+0.5rem)] z-50 w-[19rem] sm:w-[22rem] rounded-[0.5rem] border border-[#D9D9D9] bg-white p-[1rem] shadow-[0_0.5rem_1.5rem_rgba(0,0,0,0.12)]">
+                                        <div className="absolute -top-1.5 left-3 w-3 h-3 bg-white border-t border-l border-[#D9D9D9] rotate-45" />
+                                        <p className="relative !text-[0.875rem] !font-semibold !text-[#1f1f1f] mb-[0.375rem]">
+                                            {t('reservation_page.vehicles_card.similar_tooltip.title')}
+                                        </p>
+                                        <p className="relative !text-[0.8125rem] !font-normal !text-[#555] leading-relaxed">
+                                            {t('reservation_page.vehicles_card.similar_tooltip.description')}
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div className="relative flex flex-row flex-wrap items-center gap-[1.5625rem]">
+                                <div className="relative flex max-h-[1.5625rem] flex-row items-center justify-center gap-[0.3125rem]">
+                                    <img src="/images/reservation/icons/air_conditioning.png" alt="" className="h-[1rem] object-contain" />
+                                    <p className="!text-[0.8125rem]">{bookingData?.airConditioning ? "A/C" : "NO"}</p>
+                                </div>
+                                <div className="relative flex max-h-[1.5625rem] flex-row items-center justify-center gap-[0.3125rem]">
+                                    <img src="/images/reservation/icons/doors.png" alt="" className="h-[1rem] object-contain" />
+                                    <p className="!text-[0.8125rem]">{bookingData?.doors ?? 0}</p>
+                                </div>
+                                <div className="relative flex max-h-[1.5625rem] flex-row items-center justify-center gap-[0.3125rem]">
+                                    <img src="/images/reservation/icons/seats.png" alt="" className="h-[1rem] object-contain" />
+                                    <p className="!text-[0.8125rem]">{bookingData?.seats ?? 0}</p>
+                                </div>
+                                <div className="relative flex max-h-[1.5625rem] flex-row items-center justify-center gap-[0.3125rem]">
+                                    <img src="/images/reservation/icons/transmission.png" alt="" className="h-[1rem] object-contain" />
+                                    <p className="!text-[0.8125rem]">{bookingData?.transmission === "automatic" ? "AUTO" : "MAN"}</p>
+                                </div>
+                                <div className="relative flex max-h-[1.5625rem] flex-row items-center justify-center gap-[0.3125rem]">
+                                    <img src="/images/reservation/icons/suitcases.png" alt="" className="h-[1rem] object-contain" />
+                                    <p className="!text-[0.8125rem]">{bookingData?.luggageCapacity ?? bookingData?.bags ?? 0}</p>
+                                </div>
+                            </div>
+                        </div>
                         <img
                             src={bookingData?.vehicleImage}
-                            alt={bookingData?.vehicleName ?? ''}
-                            className="hidden w-full h-[16rem] shrink-0 object-contain sm:block"
+                            alt={displayVehicleName}
+                            className="w-full h-[16rem] shrink-0 object-contain sm:block"
                         />
                         <div className="w-full grid grid-cols-4 justify-between items-top">
                             <div className="flex flex-col gap-[0.625rem]">
@@ -349,7 +397,7 @@ export default function InduvidualBooking({ bookingId }: BookingClientViewProps)
 
                                 <div className="col-span-1 flex flex-row gap-[1.5652rem] items-center p-[0.625rem]">
                                     <CarFront strokeWidth={1.5} width={60} height={35} className="object-contain" />
-                                    <p className="!font-medium">{bookingData?.vehicleName}</p>
+                                    <p className="!font-medium">{displayVehicleName}</p>
                                 </div>
 
                                 <div className="col-span-1 flex flex-row gap-[1.5652rem] items-center p-[0.625rem]">
@@ -425,7 +473,7 @@ export default function InduvidualBooking({ bookingId }: BookingClientViewProps)
 
                                     <div className="flex flex-col justify-right">
 
-                                        <p>{bookingData?.vehicleName}</p>
+                                        <p>{displayVehicleName}</p>
                                         <div className="flex flex-row gap-[0.3125rem]">
                                             <p className="!text-[0.75rem]">USD {bookingData?.vehicleDailyPrice?.amount} / {t('reservation_page.day')}</p>
                                             <p className="!text-[0.75rem]">x</p>

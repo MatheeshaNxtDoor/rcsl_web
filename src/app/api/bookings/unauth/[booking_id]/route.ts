@@ -26,6 +26,27 @@ type HqReservationResponse = {
     };
 };
 
+type FleetVehicleClassResponse = {
+    fleets_vehicle_class?: {
+        id?: number;
+        brand_id?: number;
+        name?: string;
+        label_for_website?: {
+            en?: string;
+            es?: string;
+            pt?: string;
+        };
+        seats?: number;
+        bags?: number;
+        doors?: number;
+        air_conditioning?: boolean;
+        transmission_type?: string;
+        engine_type?: string;
+        public_image_link?: string;
+        similar_vehicle_name?: string;
+    };
+};
+
 const UUID_RE =
     /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -65,27 +86,55 @@ export async function GET(
 
         const { booking, cart } = row;
 
-        // Enrich with HQ data for vehicle details and schedule.
         let hqData: HqReservationResponse | null = null;
+        let fleetVehicleClass:
+            | FleetVehicleClassResponse["fleets_vehicle_class"]
+            | null = null;
 
-        if (booking.hq_id) {
-            try {
-                const hqResponse = await fetch(
-                    `${HQ_URL}/car-rental/reservations/${booking.hq_id}`,
-                    {
-                        headers: {
-                            Authorization: `Basic ${HQ_KEY}`,
-                        },
-                        cache: "no-store",
-                    }
-                );
+        const vehicleClassId = cart.vehicleClassId;
 
-                if (hqResponse.ok) {
-                    hqData = await hqResponse.json();
-                }
-            } catch {
-                // HQ unreachable — fall back to local data below.
-            }
+        const hqFetch = booking.hq_id
+            ? fetch(`${HQ_URL}/car-rental/reservations/${booking.hq_id}`, {
+                  headers: {
+                      Authorization: `Basic ${HQ_KEY}`,
+                  },
+                  cache: "no-store",
+              })
+                  .then(async (res) =>
+                      res.ok
+                          ? ((await res.json()) as HqReservationResponse)
+                          : null
+                  )
+                  .catch(() => null)
+            : Promise.resolve(null);
+
+        const fleetFetch = vehicleClassId
+            ? fetch(`${HQ_URL}/fleets/vehicle-classes/${vehicleClassId}`, {
+                  headers: {
+                      Authorization: `Basic ${HQ_KEY}`,
+                      Accept: "application/json",
+                  },
+                  cache: "no-store",
+              })
+                  .then(async (res) =>
+                      res.ok
+                          ? ((await res.json()) as FleetVehicleClassResponse)
+                          : null
+                  )
+                  .catch(() => null)
+            : Promise.resolve(null);
+
+        const [hqResult, fleetResult] = await Promise.all([
+            hqFetch,
+            fleetFetch,
+        ]);
+
+        if (hqResult) {
+            hqData = hqResult;
+        }
+
+        if (fleetResult?.fleets_vehicle_class) {
+            fleetVehicleClass = fleetResult.fleets_vehicle_class;
         }
 
         const reservation = hqData?.data?.reservation;
@@ -100,8 +149,24 @@ export async function GET(
                     bookingNumber: booking.bookingNumber ?? null,
                     status: reservation?.status ?? booking.status ?? "confirmed",
                     platform: booking.platform ?? "rcsl_web",
-                    vehicleName: vehicleClass?.label ?? null,
-                    vehicleImage: vehicleClass?.image ?? null,
+                    vehicleName:
+                        vehicleClass?.label ??
+                        fleetVehicleClass?.label_for_website?.en ??
+                        fleetVehicleClass?.name ??
+                        null,
+                    vehicleImage:
+                        vehicleClass?.image ??
+                        fleetVehicleClass?.public_image_link ??
+                        null,
+                    seats: fleetVehicleClass?.seats ?? null,
+                    bags: fleetVehicleClass?.bags ?? null,
+                    luggageCapacity: fleetVehicleClass?.bags ?? null,
+                    doors: fleetVehicleClass?.doors ?? null,
+                    airConditioning:
+                        fleetVehicleClass?.air_conditioning ?? null,
+                    transmission:
+                        fleetVehicleClass?.transmission_type ?? null,
+                    engineType: fleetVehicleClass?.engine_type ?? null,
                     pickUpDate:
                         reservation?.pick_up_date?.slice(0, 10) ??
                         cart.pickUpDate,
