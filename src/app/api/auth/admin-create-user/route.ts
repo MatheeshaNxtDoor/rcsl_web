@@ -1,6 +1,36 @@
 import { db } from "@/db/index";
 import { claimAccount } from "@/db/schema";
-import { NextRequest, NextResponse } from "next/server";
+import { after, NextRequest, NextResponse } from "next/server";
+import Welcome, { getWelcomeTranslations } from "@/components/email-templates/Welcome";
+import { Resend } from "resend";
+import React from "react";
+
+async function sendNotification(name: string, email: string, userLocale: string) {
+
+
+    try {
+        const resend = new Resend(process.env.RESEND_API_KEY);
+
+        const emailResult = await resend.emails.send({
+            from:
+                process.env.RESEND_FROM_EMAIL ||
+                "Rental Cars Sri Lanka <acc@testmails.flexo.lol>",
+            to: email,
+            subject: "An admin created an account for you",
+            react: React.createElement(Welcome, {
+                recipientName: name,
+                locale: userLocale,
+                loginUrl: `${process.env.PUBLIC_DOMAIN}/auth`,
+            }),
+        });
+
+        console.log("Email Sent", emailResult);
+    } catch (error) {
+        console.error("Email send error", error);
+        // return NextResponse.json({ error: "Failed to send email" }, { status: 500 });
+    }
+}
+
 
 export async function POST(request: NextRequest) {
     try {
@@ -93,6 +123,16 @@ export async function POST(request: NextRequest) {
             );
         }
 
+        const recipientEmail = String(email).trim().toLowerCase();
+        if (recipientEmail && process.env.RESEND_API_KEY) {
+            after(async () => {
+                try {
+                    await sendNotification(name, recipientEmail, "en");
+                } catch (error) {
+                    console.error("Email send error", error);
+                }
+            })
+        }
 
 
         return NextResponse.json(
