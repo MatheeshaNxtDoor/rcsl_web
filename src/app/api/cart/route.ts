@@ -48,6 +48,7 @@ export async function POST(request: NextRequest) {
             additional_charges,
             coupon_code,
             limited_mileage,
+            flight_number,
         } = body;
 
         if (
@@ -79,6 +80,9 @@ export async function POST(request: NextRequest) {
             vehicleClassId: Number(vehicle_class_id),
             couponCode: coupon_code ? String(coupon_code) : null,
             limitedMileage: limited_mileage ? true : false,
+            ...(flight_number !== undefined
+                ? { flightNumber: flight_number ? String(flight_number).trim() : null }
+                : {}),
         };
 
         let cartId: string;

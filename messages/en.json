@@ -585,6 +585,10 @@
         "driver_details": {
             "title": "Complete Your Booking",
             "section_title": "Driver Details",
+            "travelling_by_plane": "Travelling By Plane?",
+            "travelling_by_plane_desc": "Let us know when to expect you",
+            "flight_number": "Flight Number",
+            "flight_number_placeholder": "e.g. A7867",
             "account_creation_prompt": "Create an account or sign in",
             "missing_fields": "Please fill in the required fields",
             "submit_failed": "Something went wrong. Please try again.",

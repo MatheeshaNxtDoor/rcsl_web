@@ -28,6 +28,9 @@ type DriverDetailsFormProps = {
   reservation: ReservationContext;
   /** Saved cart id to bind to the customer profile (when present). */
   cartId: string | null;
+  /** Flight number value and change callback. */
+  flightNumber?: string;
+  onFlightNumberChange?: (flightNumber: string) => void;
   /** Called after a successful booking initiation (advance to payment). */
   onInitiated: () => void;
 };
@@ -60,9 +63,13 @@ export default function DriverDetailsForm({
   onLoadingChange,
   reservation,
   cartId,
+  flightNumber: initialFlightNumber,
+  onFlightNumberChange,
   onInitiated,
 }: DriverDetailsFormProps) {
   const t = useTranslations('');
+
+  const [flightNumber, setFlightNumber] = useState(initialFlightNumber ?? '');
 
   const [firstName, setFirstName] = useState('');
   const [lastName, setLastName] = useState('');
@@ -81,6 +88,12 @@ export default function DriverDetailsForm({
   const residencePickerRef = useRef<HTMLDivElement>(null);
 
   const [signedInEmail, setSignedInEmail] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (initialFlightNumber !== undefined) {
+      setFlightNumber(initialFlightNumber);
+    }
+  }, [initialFlightNumber]);
 
   // Logged in AND has a customer profile: identity fields lock to the profile
   const [profileLocked, setProfileLocked] = useState(false);
@@ -245,6 +258,7 @@ export default function DriverDetailsForm({
           email: email.trim(),
           phone: fullPhone,
           country: selectedResidenceCountry?.name ?? '',
+          flightNumber: flightNumber.trim() || null,
           billing: null,
           reservation,
           cartId,
@@ -563,6 +577,34 @@ export default function DriverDetailsForm({
           </div>
         </div>
 
+      </div>
+
+      {/* Travelling By Plane? */}
+      <div className="flex flex-col gap-[1.25rem] rounded-[0.625rem] border border-[#D9D9D9] p-[1.25rem]">
+        <div className="flex flex-col gap-[0.25rem]">
+          <h4>{t('reservation_page.driver_details.travelling_by_plane')}</h4>
+          <p className="!text-[0.875rem] text-[#6B6B6B]">
+            {t('reservation_page.driver_details.travelling_by_plane_desc')}
+          </p>
+        </div>
+
+        <div className="grid grid-cols-2 gap-[1.25rem]">
+          <label className="flex flex-col gap-[0.3125rem]">
+            <span className="!text-[0.85rem] !font-medium">
+              {t('reservation_page.driver_details.flight_number')}
+            </span>
+            <input
+              type="text"
+              value={flightNumber}
+              onChange={(event) => {
+                setFlightNumber(event.target.value);
+                onFlightNumberChange?.(event.target.value);
+              }}
+              placeholder={t('reservation_page.driver_details.flight_number_placeholder')}
+              className={INPUT}
+            />
+          </label>
+        </div>
       </div>
 
       {/* Continue to Payment */}

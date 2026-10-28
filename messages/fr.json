@@ -585,6 +585,10 @@
         "driver_details": {
             "title": "Finalisez votre réservation",
             "section_title": "Détails du conducteur",
+            "travelling_by_plane": "Vous voyagez en avion ?",
+            "travelling_by_plane_desc": "Faites-nous savoir quand vous attendre",
+            "flight_number": "Numéro de vol",
+            "flight_number_placeholder": "ex. A7867",
             "account_creation_prompt": "Créez un compte ou connectez-vous",
             "missing_fields": "Veuillez remplir les champs obligatoires",
             "submit_failed": "Une erreur est survenue. Veuillez réessayer.",

@@ -143,6 +143,49 @@ export async function POST(request: NextRequest) {
             throw new Error("HQ did not return a reservation and payment link");
         }
 
+        // ---- Add flight number comment to HQ reservation ----------------
+        const flightNumber = (
+            body.flightNumber ||
+            body.flight_number ||
+            cart.flightNumber ||
+            ""
+        ).trim();
+
+        if (flightNumber && cart.flightNumber !== flightNumber) {
+            await db
+                .update(savedCarts)
+                .set({ flightNumber })
+                .where(eq(savedCarts.id, cart.id));
+        }
+
+        if (flightNumber) {
+            try {
+                const commentParam = encodeURIComponent(`Flight Number: ${flightNumber}`);
+                const commentResponse = await fetch(
+                    `${HQ_URL}/car-rental/reservations/${reservation.id}/comments?comment=${commentParam}`,
+                    {
+                        method: "POST",
+                        headers: {
+                            Authorization: `Basic ${HQ_KEY}`,
+                        },
+                    }
+                );
+
+                if (!commentResponse.ok) {
+                    console.error(
+                        "Failed to add flight number comment to HQ reservation:",
+                        commentResponse.status,
+                        await commentResponse.text().catch(() => "")
+                    );
+                }
+            } catch (commentError) {
+                console.error(
+                    "Error adding flight number comment to HQ reservation:",
+                    commentError
+                );
+            }
+        }
+
         // ---- Latest billing address for the booking record --------------
         let billingAddressId: string | null = null;
 

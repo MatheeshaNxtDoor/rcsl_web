@@ -35,6 +35,8 @@ export async function POST(request: NextRequest) {
             email,
             phone,
             country,
+            flightNumber,
+            flight_number,
             billing,
             reservation,
             cartId,
@@ -253,9 +255,13 @@ export async function POST(request: NextRequest) {
 
         // ---- 4. Bind the saved cart to the profile ----------------------
         if (cartId) {
+            const flightNum = (flightNumber || flight_number ? String(flightNumber || flight_number).trim() : null);
             await db
                 .update(savedCarts)
-                .set({ customerId: profileId })
+                .set({
+                    customerId: profileId,
+                    ...(flightNum ? { flightNumber: flightNum } : {}),
+                })
                 .where(eq(savedCarts.id, String(cartId)));
         }
 

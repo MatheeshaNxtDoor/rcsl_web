@@ -187,6 +187,8 @@ export const savedCarts = pgTable("saved_carts", {
 
   limitedMileage: boolean("limited_mileage").default(false),
 
+  flightNumber: text("flight_number"),
+
   transactionId: uuid("transaction_id").references(() => transactions.id),
 
   createdAt: timestamp("created_at")

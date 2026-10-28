@@ -235,6 +235,7 @@ export default function ReservationFlow() {
   /* ------------------ Saved cart, auth modal & form prefill --------------- */
 
   const [cartId, setCartId] = useState<string | null>(null);
+  const [flightNumber, setFlightNumber] = useState('');
   const [authModalOpen, setAuthModalOpen] = useState(false);
   const [prefillRefreshKey, setPrefillRefreshKey] = useState(0);
 
@@ -312,6 +313,7 @@ export default function ReservationFlow() {
           drop_off_location: effectiveDropOffLocation,
           vehicle_class_id: selectedVehicle!.id,
           coupon_code: appliedCouponCode || undefined,
+          flight_number: flightNumber || undefined,
           ...(limitedMileage ? { limited_mileage: true } : {}),
           additional_charges: [
             { id: selectedPackageId, quantity: 1 },
@@ -940,6 +942,7 @@ export default function ReservationFlow() {
           cartId,
           paymentType,
           locale,
+          flightNumber: flightNumber || undefined,
           ...(limitedMileage ? { limited_mileage: true } : {}),
         }),
       });
@@ -1405,6 +1408,8 @@ export default function ReservationFlow() {
                   vehicleClassId: selectedVehicle?.id ?? 0,
                 }}
                 cartId={cartId}
+                flightNumber={flightNumber}
+                onFlightNumberChange={setFlightNumber}
                 onInitiated={() => setStep('finalize-payment')}
               />
 

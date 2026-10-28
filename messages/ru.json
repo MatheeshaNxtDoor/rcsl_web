@@ -585,6 +585,10 @@
         "driver_details": {
             "title": "Завершите бронирование",
             "section_title": "Данные водителя",
+            "travelling_by_plane": "Путешествуете самолетом?",
+            "travelling_by_plane_desc": "Сообщите нам, когда вас ожидать",
+            "flight_number": "Номер рейса",
+            "flight_number_placeholder": "например, A7867",
             "account_creation_prompt": "Создайте учётную запись или войдите",
             "missing_fields": "Пожалуйста, заполните обязательные поля",
             "submit_failed": "Что-то пошло не так. Попробуйте ещё раз.",
