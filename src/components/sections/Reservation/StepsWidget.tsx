@@ -80,27 +80,27 @@ export default function StepsWidget({
   const isNavigable = (cardNumber: number) => cardNumber < activeCard;
 
   const cardClassName = (cardNumber: number) =>
-    `rounded-[0.625rem] border flex flex-col justify-between gap-[1.25rem] p-[0.625rem] transition-colors ${
+    `rounded-[0.625rem] border flex flex-col justify-center md:justify-between gap-2 md:gap-[1.25rem] p-[0.625rem] transition-colors shrink-0 min-[654px]:shrink min-[654px]:flex-1 min-[654px]:min-w-fit md:min-w-0 md:flex-initial md:shrink ${
       isNavigable(cardNumber)
         ? 'cursor-pointer border-[#D9D9D9] hover:border-[#761B6F]/60'
         : 'border-[#D9D9D9]'
     }`;
 
   return (
-    <div className="w-full min-h-[9.375rem] grid grid-cols-12 gap-[1.5652rem]">
+    <div className="w-full min-w-0 flex md:grid md:grid-cols-12 gap-3 md:gap-[1.5652rem] overflow-x-auto md:overflow-visible md:min-h-[9.375rem] pb-2 md:pb-0">
       {/* 1 — Rental Location And Dates (always known from the URL) */}
       <div
         onClick={() => isNavigable(1) && onNavigate(CARD_STEPS[1])}
-        className={`col-span-4 ${cardClassName(1)}`}
+        className={`md:col-span-4 ${cardClassName(1)}`}
       >
-        <div className="flex items-center gap-[0.625rem]">
+        <div className="flex items-center justify-center md:justify-start gap-[0.625rem] whitespace-nowrap">
           <StepBadge number={1} isActive={activeCard === 1} />
           <p className="!font-medium">
             {t('reservation_page.reservation_widget.rental_location_and_dates.title')}
           </p>
         </div>
 
-        <div className="flex gap-[1.25rem]">
+        <div className="hidden md:flex gap-[1.25rem]">
           <div className="flex min-w-0 flex-1 flex-col">
             <p className="!text-[0.8125rem] text-[#6B6B6B]">
               {t('reservation_page.reservation_widget.rental_location_and_dates.pick_up')}
@@ -122,9 +122,9 @@ export default function StepsWidget({
       {/* 2 — Vehicle */}
       <div
         onClick={() => isNavigable(2) && onNavigate(CARD_STEPS[2])}
-        className={`col-span-3 ${cardClassName(2)}`}
+        className={`md:col-span-3 ${cardClassName(2)}`}
       >
-        <div className="flex items-center gap-[0.625rem]">
+        <div className="flex items-center justify-center md:justify-start gap-[0.625rem] whitespace-nowrap">
           <StepBadge number={2} isActive={activeCard === 2} />
           <p className="!font-medium">
             {t('reservation_page.reservation_widget.vehicle.title')}
@@ -132,7 +132,7 @@ export default function StepsWidget({
         </div>
 
         {vehicleName ? (
-          <div className="flex flex-col">
+          <div className="hidden md:flex flex-col">
             <p className="!font-medium">{vehicleName}</p>
             {vehicleTotalPrice !== null && (
               <p className="!text-[0.95rem] text-[#6B6B6B]">
@@ -141,7 +141,7 @@ export default function StepsWidget({
             )}
           </div>
         ) : (
-          <div>
+          <div className="hidden md:block">
             <p>{t('reservation_page.reservation_widget.vehicle.description')}</p>
           </div>
         )}
@@ -150,9 +150,9 @@ export default function StepsWidget({
       {/* 3 — Plan and Extras */}
       <div
         onClick={() => isNavigable(3) && onNavigate(CARD_STEPS[3])}
-        className={`col-span-3 ${cardClassName(3)}`}
+        className={`md:col-span-3 ${cardClassName(3)}`}
       >
-        <div className="flex items-center gap-[0.625rem]">
+        <div className="flex items-center justify-center md:justify-start gap-[0.625rem] whitespace-nowrap">
           <StepBadge number={3} isActive={activeCard === 3} />
           <p className="!font-medium">
             {t('reservation_page.reservation_widget.insuarance_and_extras.title')}
@@ -160,7 +160,7 @@ export default function StepsWidget({
         </div>
 
         {selectedPackageKey ? (
-          <div className="flex gap-[1.25rem]">
+          <div className="hidden md:flex gap-[1.25rem]">
             <div className="flex min-w-0 flex-1 flex-col">
               <p className="!font-medium truncate">
                 {t(
@@ -188,7 +188,7 @@ export default function StepsWidget({
             )}
           </div>
         ) : (
-          <div>
+          <div className="hidden md:block">
             <p>
               {t(
                 'reservation_page.reservation_widget.insuarance_and_extras.description'
@@ -199,8 +199,8 @@ export default function StepsWidget({
       </div>
 
       {/* 4 — Review */}
-      <div className={`col-span-2 ${cardClassName(4)}`}>
-        <div className="flex items-center gap-[0.625rem]">
+      <div className={`md:col-span-2 ${cardClassName(4)}`}>
+        <div className="flex items-center justify-center md:justify-start gap-[0.625rem] whitespace-nowrap">
           <StepBadge number={4} isActive={activeCard === 4} />
           <p className="!font-medium">
             {t('reservation_page.reservation_widget.review')}
@@ -208,7 +208,7 @@ export default function StepsWidget({
         </div>
 
         {vehicleName && (
-          <div className="flex flex-col">
+          <div className="hidden md:flex flex-col">
             <p className="!text-[0.8125rem] text-[#6B6B6B]">
               {t('reservation_page.total_price')}
             </p>

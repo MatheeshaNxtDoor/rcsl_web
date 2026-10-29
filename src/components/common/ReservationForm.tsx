@@ -384,7 +384,7 @@ export default function ReservationEngine({ locations, initialValues }: Reservat
             </label>
           </div>
 
-          <div className="flex w-full min-w-0 gap-[0.625rem]">
+          <div className="flex flex-col md:flex-row w-full min-w-0 gap-[0.625rem]">
             <LocationSelect
               value={pickupLocation}
               locations={locations}
@@ -446,7 +446,7 @@ export default function ReservationEngine({ locations, initialValues }: Reservat
             onChange={setLimitedMileage}
           />
         </div>
-        <Button variant="primary" type="submit">{t('reservation_form.search_button')}</Button>
+        <Button variant="primary" className="w-full sm:w-auto" type="submit">{t('reservation_form.search_button')}</Button>
       </div>
     </form>
   );
@@ -524,8 +524,8 @@ function AgeSelect({
                   setIsOpen(false);
                 }}
                 className={`flex w-full cursor-pointer items-center px-4 py-2 text-sm transition-colors ${isSelected
-                    ? 'bg-[#761B6F]/10 font-bold text-[#761B6F]'
-                    : 'font-normal text-gray-800 hover:bg-[#761B6F]/5'
+                  ? 'bg-[#761B6F]/10 font-bold text-[#761B6F]'
+                  : 'font-normal text-gray-800 hover:bg-[#761B6F]/5'
                   }`}
               >
                 {option.label}
@@ -656,8 +656,8 @@ function CountrySelect({
                       setSearchQuery('');
                     }}
                     className={`flex w-full cursor-pointer items-center justify-between px-4 py-2 text-left text-sm transition-colors ${isSelected
-                        ? 'bg-[#761B6F]/10 font-bold text-[#761B6F]'
-                        : 'font-normal text-gray-800 hover:bg-[#761B6F]/5'
+                      ? 'bg-[#761B6F]/10 font-bold text-[#761B6F]'
+                      : 'font-normal text-gray-800 hover:bg-[#761B6F]/5'
                       }`}
                   >
                     <span className="truncate">{country.label}</span>
@@ -732,9 +732,8 @@ function MileageSelect({
         </span>
         <ChevronDown
           size={14}
-          className={`text-gray-400 transition-transform duration-200 ${
-            isOpen ? 'rotate-180' : ''
-          }`}
+          className={`text-gray-400 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''
+            }`}
         />
       </button>
 
@@ -750,11 +749,10 @@ function MileageSelect({
                   onChange(option.value === 'true');
                   setIsOpen(false);
                 }}
-                className={`flex w-full cursor-pointer items-center px-4 py-2 text-sm transition-colors ${
-                  isSelected
-                    ? 'bg-[#761B6F]/10 font-bold text-[#761B6F]'
-                    : 'font-normal text-gray-800 hover:bg-[#761B6F]/5'
-                }`}
+                className={`flex w-full cursor-pointer items-center px-4 py-2 text-sm transition-colors ${isSelected
+                  ? 'bg-[#761B6F]/10 font-bold text-[#761B6F]'
+                  : 'font-normal text-gray-800 hover:bg-[#761B6F]/5'
+                  }`}
               >
                 {option.label}
               </button>
@@ -1511,8 +1509,8 @@ function TimeSelect({
                   setIsOpen(false);
                 }}
                 className={`flex w-full cursor-pointer items-center px-4 py-2 text-sm transition-colors ${isSelected
-                    ? 'bg-[#761B6F]/10 font-bold text-[#761B6F]'
-                    : 'font-normal text-gray-800 hover:bg-[#761B6F]/5'
+                  ? 'bg-[#761B6F]/10 font-bold text-[#761B6F]'
+                  : 'font-normal text-gray-800 hover:bg-[#761B6F]/5'
                   }`}
               >
                 {slot}

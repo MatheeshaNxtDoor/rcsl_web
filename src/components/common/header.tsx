@@ -243,7 +243,7 @@ export default function Header({ variant = 'white' }: HeaderProps) {
             >
                 <nav className="w-full">
                     <div className="section relative">
-                        <div className="relative max-w-[90rem] w-full flex flex-row items-center justify-between px-[3.125rem]">
+                        <div className="relative max-w-[90rem] w-full flex flex-row items-center justify-between px-4 sm:px-6 md:px-[3.125rem]">
                             {/* Logo */}
                             <Link href={localizedPath('/')} className="flex flex-row items-center">
                                 <Image
@@ -256,12 +256,12 @@ export default function Header({ variant = 'white' }: HeaderProps) {
                                     }
                                     alt="Rental Cars Sri Lanka"
                                     priority
-                                    className="object-contain w-[8.125rem] h-[5.125rem]"
+                                    className="object-contain w-[7rem] h-[4.25rem] sm:w-[8.125rem] sm:h-[5.125rem]"
                                 />
                             </Link>
 
                             {/* Right Side Icons & Texts */}
-                            <div className="flex flex-row items-center gap-7">
+                            <div className="flex flex-row items-center gap-4 sm:gap-5 md:gap-7">
                                 {/* Account / User Icon + Text */}
                                 <Link
                                     href={localizedPath('/account')}
@@ -269,13 +269,13 @@ export default function Header({ variant = 'white' }: HeaderProps) {
                                     className={`flex items-center gap-2 p-1 transition-colors ${textColorClass}`}
                                 >
                                     <User className="w-5 h-5 stroke-[1.8]" />
-                                    <span className="text-sm font-medium tracking-wide">
+                                    <span className="hidden md:inline text-sm font-medium tracking-wide">
                                         {userName || t('login')}
                                     </span>
                                 </Link>
 
-                                {/* Currency Selector Dropdown */}
-                                <div className="relative" ref={currencyRef}>
+                                {/* Currency Selector Dropdown (Hidden on mobile & tablet, available in menu drawer) */}
+                                <div className="relative hidden lg:block" ref={currencyRef}>
                                     <button
                                         type="button"
                                         onClick={() => setCurrencyOpen((prev) => !prev)}
@@ -306,11 +306,10 @@ export default function Header({ variant = 'white' }: HeaderProps) {
                                                             setSelectedCurrency(curr.code);
                                                             setCurrencyOpen(false);
                                                         }}
-                                                        className={`w-full flex items-center justify-between px-3.5 py-2 text-sm text-left transition-colors cursor-pointer ${
-                                                            isSelected
-                                                                ? 'bg-gray-100 font-semibold text-gray-900'
-                                                                : 'text-gray-700 hover:bg-gray-50'
-                                                        }`}
+                                                        className={`w-full flex items-center justify-between px-3.5 py-2 text-sm text-left transition-colors cursor-pointer ${isSelected
+                                                            ? 'bg-gray-100 font-semibold text-gray-900'
+                                                            : 'text-gray-700 hover:bg-gray-50'
+                                                            }`}
                                                     >
                                                         <div className="flex items-center gap-2.5">
                                                             <span className="w-9 font-bold text-xs text-gray-900">
@@ -330,8 +329,8 @@ export default function Header({ variant = 'white' }: HeaderProps) {
                                     )}
                                 </div>
 
-                                {/* Language Selector Dropdown + Text */}
-                                <div className="relative" ref={langRef}>
+                                {/* Language Selector Dropdown + Text (Hidden on mobile & tablet, available in menu drawer) */}
+                                <div className="relative hidden lg:block" ref={langRef}>
                                     <button
                                         type="button"
                                         onClick={() => setLangOpen((prev) => !prev)}
@@ -362,8 +361,8 @@ export default function Header({ variant = 'white' }: HeaderProps) {
                                                         type="button"
                                                         onClick={() => handleSelectLanguage(lang.code)}
                                                         className={`w-full flex items-center justify-between px-3.5 py-2 text-sm text-left transition-colors cursor-pointer ${isSelected
-                                                                ? 'bg-gray-100 font-semibold text-gray-900'
-                                                                : 'text-gray-700 hover:bg-gray-50'
+                                                            ? 'bg-gray-100 font-semibold text-gray-900'
+                                                            : 'text-gray-700 hover:bg-gray-50'
                                                             }`}
                                                     >
                                                         <div className="flex items-center gap-2.5">
@@ -392,7 +391,7 @@ export default function Header({ variant = 'white' }: HeaderProps) {
                                     aria-label={t('menu.button_text')}
                                 >
                                     <Menu className="w-6 h-6 stroke-[2]" />
-                                    <span className="text-sm font-medium tracking-wide">
+                                    <span className="hidden md:inline text-sm font-medium tracking-wide">
                                         {t('menu.button_text')}
                                     </span>
                                 </button>
@@ -442,6 +441,13 @@ export default function Header({ variant = 'white' }: HeaderProps) {
                                         className="text-lg font-medium text-gray-800 hover:text-black transition-colors"
                                     >
                                         {t('menu.home')}
+                                    </Link>
+                                    <Link
+                                        href={localizedPath('/business')}
+                                        onClick={closeMenu}
+                                        className="text-lg font-medium text-gray-800 hover:text-black transition-colors"
+                                    >
+                                        {t('menu.business_rentals')}
                                     </Link>
                                     <Link
                                         href={localizedPath('/reserve')}

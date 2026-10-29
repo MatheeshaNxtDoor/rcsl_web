@@ -26,7 +26,7 @@ export default async function FAQSection() {
     return (
         <section className="section relative">
             <div className="content-wrapper relative flex flex-col h-fit-content z-10 gap-[2.5rem] md:gap-[3.125rem] !py-[4rem] md:!py-[5rem]">
-                <div className="flex flex-col md:flex-row relative justify-between gap-4">
+                <div className="headings-wrapper">
                     <h2 className="text-black max-w-[28.125rem]">
                         {t('title')}
                     </h2>

@@ -178,7 +178,7 @@ export default function FiltersCard({
             : Math.max(0, SEATS_OPTIONS.indexOf(filters.minSeats));
 
     return (
-        <div className="relative max-w-[20.5rem] min-h-[100px] flex flex-col gap-[0.625rem] p-[0.9375rem] rounded-[0.625rem] border border-[#D9D9D9]">
+        <div className="relative w-full max-w-full lg:max-w-[20.5rem] min-h-[100px] flex flex-col gap-[0.625rem] p-[0.9375rem] rounded-[0.625rem] border border-[#D9D9D9] bg-white">
             <div className="relative w-full flex flex-row justify-between items-center gap-[0.625rem] pb-[0.625rem] border-b border-b-[#D9D9D9]">
                 <h5>Filters</h5>
                 <p className="cursor-pointer" onClick={onReset}>{t('clear_all')}</p>

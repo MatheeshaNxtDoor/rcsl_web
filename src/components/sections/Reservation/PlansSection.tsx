@@ -61,7 +61,7 @@ export default function PlansSection({
   }
 
   return (
-    <div className="grid grid-cols-3 relative w-full min-h-[100px] gap-[1.5625rem]">
+    <div className="grid grid-cols-1 md:grid-cols-3 relative w-full min-h-[100px] gap-4 md:gap-[1.5625rem]">
       {packages.map((pkg) => {
         const isSelected = selectedPackageId === pkg.packageId;
         const charge = additionalCharges.find(
@@ -73,7 +73,7 @@ export default function PlansSection({
           <div
             key={pkg.id}
             onClick={() => onSelectPackage(pkg.packageId)}
-            className={`w-full rounded-[0.625rem] border p-[1.5rem] flex flex-col gap-[1.25rem] cursor-pointer transition-all hover:border-[#761B6F]/60 ${isSelected
+            className={`w-full rounded-[0.625rem] border p-[1.25rem] sm:p-[1.5rem] flex flex-col gap-[1.25rem] cursor-pointer transition-all hover:border-[#761B6F]/60 ${isSelected
               ? 'border-[#761B6F] ring-1 ring-[#761B6F]'
               : 'border-[#D9D9D9]'
               }`}

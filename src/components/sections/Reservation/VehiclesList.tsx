@@ -96,21 +96,14 @@ export default function VehiclesList({
             {vehicles.map((vehicle) => {
 
                 return (
-                    <div key={vehicle.id} className="grid grid-cols-4 relative min-h-[16.875rem] rounded-[0.625rem] border border-[#D9D9D9] px-[1.5625rem] pt-[1.5625rem]">
-                        <div className="col-span-3 flex flex-col gap-[0.625rem] pr-[1.25rem]">
-
-
-
-
-
-
-                            <div className="relative grid grid-cols-2 gap-[1.5625rem]">
+                    <div key={vehicle.id} className="flex flex-col lg:grid lg:grid-cols-4 relative min-h-[16.875rem] rounded-[0.625rem] border border-[#D9D9D9] p-4 lg:px-[1.5625rem] lg:pt-[1.5625rem] gap-4 lg:gap-0">
+                        <div className="lg:col-span-3 flex flex-col gap-[0.625rem] lg:pr-[1.25rem] lg:border-r lg:border-[#D9D9D9]">
+                            <div className="relative flex flex-col sm:grid sm:grid-cols-2 gap-4 lg:gap-[1.5625rem]">
                                 <div className="col-span-1 flex flex-col h-full">
                                     <div className="flex flex-col gap-[1rem]">
                                         <div className="relative flex flex-col gap-[0.625rem]">
                                             <h4>{vehicle.name}</h4>
                                             <div className="group relative inline-flex items-center gap-[0.375rem] w-fit cursor-pointer">
-
                                                 <p className="!font-medium !text-[#6B6B6B] group-hover:text-[#333] transition-colors">
                                                     {t('reservation_page.vehicles_card.similar')}
                                                 </p>
@@ -128,7 +121,7 @@ export default function VehiclesList({
                                                 </div>
                                             </div>
                                         </div>
-                                        <div className="relative flex flex-row items-center gap-[1.5625rem]">
+                                        <div className="relative flex flex-wrap items-center gap-3 sm:gap-[1.5625rem]">
                                             <div className="relative flex max-h-[1.5625rem] flex-row items-center justify-center gap-[0.3125rem]">
                                                 <img src="/images/reservation/icons/air_conditioning.png" alt="" className="h-[1rem] object-contain" />
                                                 <p className="!text-[0.8125rem]">{vehicle.airConditioning ? "A/C" : "NO"}</p>
@@ -154,7 +147,7 @@ export default function VehiclesList({
                                     <img
                                         src={vehicle.imageUrl}
                                         alt={vehicle.name}
-                                        className="self-start w-full h-[12.5rem] object-contain"
+                                        className="self-center sm:self-start w-full max-w-[18rem] sm:max-w-none h-[10rem] sm:h-[12.5rem] object-contain my-2 sm:my-0"
                                     />
                                 </div>
                                 <div className="flex flex-col justify-center gap-[0.625rem]">
@@ -162,7 +155,6 @@ export default function VehiclesList({
                                         <div className="relative flex flex-row items-center gap-[0.3125rem]">
                                             {pickupLocation.is_airport ? (
                                                 <div className="flex flex-row gap-[0.3125rem]">
-
                                                     <PlaneTakeoff color="#601B59" className="shrink-0" />
                                                     <div className="flex flex-col">
                                                         <p className="!font-semibold !text-[#601B59]">
@@ -192,7 +184,6 @@ export default function VehiclesList({
                                             <p className="">
                                                 {t('reservation_page.vehicles_card.included_mileage', { distance: `${vehicle.dailyDistanceLimit * days}` })}
                                             </p>
-
                                         </div>
                                     ) : (
                                         <div className="relative flex flex-row gap-[0.3125rem]">
@@ -210,23 +201,23 @@ export default function VehiclesList({
                                         <Check color="#601B59" />
                                         <p>{t('reservation_page.vehicles_card.low_deposit')}</p>
                                     </div>
-
-
-
                                 </div>
                             </div>
-
                         </div>
 
-                        <div className="col-span-1 flex-col flex h-full justify-center pl-[1.25rem] ">
+                        <div className="lg:col-span-1 flex flex-col justify-center pt-4 lg:pt-0 border-t border-[#D9D9D9] lg:border-t-0 lg:pl-[1.25rem]">
                             <div className="flex flex-col gap-[0.625rem]">
-                                <p className="">{t('reservation_page.vehicles_card.total_for_n_days', { days })}</p>
-                                <h5 className="">{formatCurrency(vehicle.totalPriceWithoutTaxes)}</h5>
-                                <p className="">{t('reservation_page.vehicles_card.day', { amount: formatCurrency(vehicle.baseDailyPrice) })}</p>
-                                <p className="!text-[#601B59] !font-medium">{t('reservation_page.vehicles_card.free_cancellation')}</p>
+                                <div className="flex flex-row lg:flex-col justify-between items-baseline lg:items-start gap-1">
+                                    <p className="!text-[0.875rem] text-[#6B6B6B]">{t('reservation_page.vehicles_card.total_for_n_days', { days })}</p>
+                                    <h5 className="!text-[1.25rem] lg:!text-[1.5rem]">{formatCurrency(vehicle.totalPriceWithoutTaxes)}</h5>
+                                </div>
+                                <div className="flex flex-row lg:flex-col justify-between items-center lg:items-start">
+                                    <p className="!text-[0.8125rem] text-[#6B6B6B]">{t('reservation_page.vehicles_card.day', { amount: formatCurrency(vehicle.baseDailyPrice) })}</p>
+                                    <p className="!text-[#601B59] !font-medium !text-[0.875rem]">{t('reservation_page.vehicles_card.free_cancellation')}</p>
+                                </div>
 
                                 {vehicle.minimumDriverAge <= driverAge ? (
-                                    <Button variant="primary" type="button" onClick={() => onSelectVehicle(vehicle)} className="w-full">{t('reservation_page.select_vehicle')}</Button>
+                                    <Button variant="primary" type="button" onClick={() => onSelectVehicle(vehicle)} className="w-full mt-2 lg:mt-0">{t('reservation_page.select_vehicle')}</Button>
                                 ) : (
                                     <p className="text-[#8B0000] !font-medium">{t('reservation_page.vehicles_card.minimum_age')}: {vehicle.minimumDriverAge}</p>
                                 )}

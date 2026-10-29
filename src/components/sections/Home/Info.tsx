@@ -8,7 +8,7 @@ export default async function Info() {
     return (
         <div className="section relative">
             <div className="content-wrapper !py-[5rem] relative flex flex-col h-fit-content z-10 gap-[3.125rem]">
-                <div className="grid grid-cols-3 justify-between items-center relative gap-[2rem]">
+                <div className="grid grid-cols-1 lg:grid-cols-3 justify-between items-center relative gap-[2rem]">
 
                     <div className="relative flex flex-row gap-[1.5rem] items-center">
                         <MessageCircleText size={64} color="#601B59" />

@@ -1,4 +1,4 @@
-import { asc, desc } from "drizzle-orm";
+import { desc } from "drizzle-orm";
 import { getLocale, getTranslations } from "next-intl/server";
 import Link from "next/link";
 import GradientImage from "@/components/common/GradientImage";
@@ -15,26 +15,25 @@ export default async function Offers() {
     .from(offers)
     .orderBy(desc(offers.order), desc(offers.createdAt));
 
-  // If no offers in DB, don't break layout
   if (dbOffers.length === 0) {
     return null;
   }
 
   return (
-    <div className="section relative">
-      <div className="content-wrapper relative flex flex-col h-fit-content z-10 gap-[3.125rem]">
+    <div className="section relative overflow-hidden">
+      <div className="content-wrapper relative z-10 flex h-fit flex-col gap-8 sm:gap-10 lg:gap-[3.125rem]">
         {/* Header */}
-        <div className="flex flex-row relative justify-between">
+        <div className="headings-wrapper">
           <h2 className="text-black max-w-[28.125rem]">{t("offers_section.title")}</h2>
           <p className="text-black max-w-[27.5rem] !text-[1.25rem]">
             {t("offers_section.description")}
           </p>
         </div>
 
-        <div className="min-w-[1.25rem] min-h-[1.25rem] max-w-[1.25rem]"></div>
+        <div className="h-5 w-5"></div>
 
         {/* Offers Grid */}
-        <div className="relative grid grid-cols-3 grid-rows-4 w-full aspect-[1340/870.52] gap-[1.5625rem]">
+        <div className="relative grid w-full grid-cols-1 gap-4 sm:gap-5 lg:grid-cols-3 lg:grid-rows-4 lg:gap-[1.5625rem] lg:aspect-[1340/870.52]">
           {dbOffers.slice(0, 4).map((offer, index) => {
             const isFirst = index === 0;
             const isEnded = offer.endDate
@@ -47,11 +46,11 @@ export default async function Offers() {
               ? locale === "ru"
                 ? "Завершено"
                 : locale === "fr"
-                ? "Terminée"
-                : "Ended"
+                  ? "Terminée"
+                  : "Ended"
               : offer.offerEyebrowTag?.[locale] ||
-                offer.offerEyebrowTag?.en ||
-                "Special Offer";
+              offer.offerEyebrowTag?.en ||
+              "Special Offer";
             const bannerSrc = offer.bannerImage || "/images/offers/airport-offer.jpg";
             const targetLink =
               offer.externalLink && offer.externalLink.startsWith("http")
@@ -59,8 +58,8 @@ export default async function Offers() {
                 : `/${locale}/offers/${offer.id}`;
 
             const cardClass = isFirst
-              ? "col-span-3 row-span-2 p-[1.5625rem] rounded-[0.625rem]"
-              : "row-span-2 p-[1.5625rem] rounded-[0.625rem]";
+              ? "min-h-[22rem] lg:col-span-3 lg:row-span-2 lg:min-h-0"
+              : "min-h-[22rem] lg:col-span-1 lg:row-span-2 lg:min-h-0";
 
             return (
               <GradientImage
@@ -69,21 +68,20 @@ export default async function Offers() {
                 alt={title}
                 direction={isFirst ? "left" : "top"}
                 priority={isFirst}
-                className={`${cardClass} relative group overflow-hidden`}
+                className={`${cardClass} relative group overflow-hidden rounded-[0.625rem] p-5 sm:p-6 lg:p-[1.5625rem]`}
               >
                 {/* Content Overlay */}
-                <div className="relative flex flex-col gap-[0.625rem] justify-top items-left z-10 rounded-[0.625rem]">
+                <div className="relative z-10 flex h-full flex-col items-start justify-start gap-[0.625rem] rounded-[0.625rem]">
                   <div
-                    className={`relative flex flex-col justify-center w-fit h-fit items-center ${
-                      isEnded ? "bg-[#4A4A4A]" : "bg-[#9A0000]"
-                    } p-[0.625rem] rounded-[0.3125rem]`}
+                    className={`relative flex w-fit items-center justify-center rounded-[0.3125rem] p-[0.625rem] ${isEnded ? "bg-[#4A4A4A]" : "bg-[#9A0000]"
+                      }`}
                   >
-                    <p className="text-white text-xs md:text-sm font-medium">{tag}</p>
+                    <p className="text-xs font-medium text-white md:text-sm">{tag}</p>
                   </div>
-                  <h3 className="text-white text-lg md:text-xl font-bold leading-tight">
+                  <h3 className="text-lg font-bold leading-tight text-white md:text-xl">
                     {title}
                   </h3>
-                  <p className="text-white max-w-[31.25rem] text-sm md:text-base leading-relaxed opacity-95">
+                  <p className="max-w-[31.25rem] text-sm leading-relaxed text-white opacity-95 md:text-base">
                     {description}
                   </p>
                 </div>
@@ -100,10 +98,12 @@ export default async function Offers() {
         </div>
 
         {/* CTA Bar */}
-        <div className="flex flex-row gap-[1.5625rem] items-center">
-          <p className="text-black w-fit whitespace-nowrap">{t("offers_section.cta_line")}</p>
-          <div className="h-[1px] w-full bg-[#6B6B6B]"></div>
-          <Link href={`/${locale}/offers`}>
+        <div className="flex flex-col lg:flex-row gap-[1.5625rem] justify-between items-center">
+          <p className="text-black sm:w-fit sm:whitespace-nowrap">
+            {t("offers_section.cta_line")}
+          </p>
+          <div className="hidden h-px min-w-0 flex-1 bg-[#6B6B6B] sm:block"></div>
+          <Link href={`/${locale}/offers`} className="shrink-0">
             <Button variant="primary">{t("offers_section.cta_button_text")}</Button>
           </Link>
         </div>

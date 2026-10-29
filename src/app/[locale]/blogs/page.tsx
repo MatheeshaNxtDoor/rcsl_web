@@ -63,7 +63,7 @@ export default async function BlogsPage() {
             <main className="section relative">
                 <div className="content-wrapper relative flex flex-col h-fit-content z-10 gap-[3.125rem] !pt-[7rem] md:!pt-[8.5rem] !pb-[6rem]">
                     {/* Page Header */}
-                    <div className="relative flex flex-col md:flex-row justify-between items-start w-full gap-4">
+                    <div className="headings-wrapper">
                         <h1 className="text-black max-w-[28.125rem] text-[2.25rem] md:text-[2.75rem] font-semibold leading-[120%] tracking-tight">
                             {t("title")}
                         </h1>

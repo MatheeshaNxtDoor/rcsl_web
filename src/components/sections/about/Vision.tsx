@@ -5,8 +5,8 @@ export default async function Vision() {
 
     return (
         <div className="section relative">
-            <div className="content-wrapper flex flex-row gap-[3.125rem]">
-                <div className="grid grid-cols-6 grid-rows-5 gap-[1.5625rem] w-full min-h-[35.0625rem]">
+            <div className="content-wrapper flex flex-col lg:flex-row gap-[3.125rem] md:flex md:flex-col">
+                <div className="grid grid-cols-6 grid-rows-5 gap-[1.5625rem] lg:w-full lg:min-h-[35.0625rem] aspect-[645/561]">
                     <img src="/images/otherimgs/boats.jpg" alt="" className="col-span-3 row-span-3 rounded-[0.625rem] w-full h-full object-cover" />
                     <img src="/images/otherimgs/galle.jpg" alt="" className="col-span-2 row-span-2 rounded-[0.625rem] w-full h-full object-cover" />
                     <img src="/images/otherimgs/yala.jpg" alt="" className="col-span-3 row-span-3 rounded-[0.625rem] w-full h-full object-cover" />

@@ -62,7 +62,7 @@ export default async function Auth({
                     alt={placeName}
                     direction="bottom-left"
                     priority
-                    className="flex flex-col items-left justify-bottom"
+                    className="lg:flex lg:flex-col lg:items-left lg:justify-bottom block hidden"
                 >
                     <div className="flex flex-col items-left justify-end p-[4.6875rem] max-w-[22.625rem] h-full">
                         <p className="text-white !text-[1.5625rem] relative">{placeName}</p>

@@ -111,14 +111,14 @@ export default function PaymentSection({
       </div>
 
       <div className="flex flex-col gap-[0.625rem]">
-        <div className="flex flex-row gap-[1.5625rem] items-center">
-          <div className="w-full bg-[#D9D9D9] h-[1px]"></div>
+        <div className="flex flex-col sm:flex-row gap-4 sm:gap-[1.5625rem] items-center justify-end">
+          <div className="hidden sm:block w-full bg-[#D9D9D9] h-[1px]"></div>
           <Button
             variant="primary"
             type="button"
             disabled={submitting}
             onClick={onContinue}
-            className={submitting ? 'opacity-50 cursor-not-allowed' : ''}
+            className={`w-full sm:w-auto shrink-0 ${submitting ? 'opacity-50 cursor-not-allowed' : ''}`}
           >
             {submitting
               ? t('common.please_wait')

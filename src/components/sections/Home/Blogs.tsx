@@ -24,7 +24,7 @@ export default async function Blogs() {
         <section className="section relative">
             <div className="content-wrapper relative flex flex-col h-fit-content z-10 gap-[3.125rem]">
                 {/* Section Header */}
-                <div className="relative flex flex-col md:flex-row justify-between items-start w-full gap-4">
+                <div className="headings-wrapper">
                     <h2 className="text-black max-w-[28.125rem]">{t("title")}</h2>
                     <p className="text-black max-w-[28.125rem] !text-[1.125rem] md:!text-[1.25rem]">
                         {t("description")}
@@ -57,9 +57,9 @@ export default async function Blogs() {
                     })}
                 </div>
 
-                <div className="flex flex-row gap-[1.5625rem] items-center">
+                <div className="flex flex-col lg:flex-row gap-[1.5625rem] justify-between items-center">
                     <p className="text-black w-fit whitespace-nowrap">{t('cta_line')}</p>
-                    <div className='h-[1px] w-full bg-[#6B6B6B]'></div>
+                    <div className='h-[1px] lg:w-full w-20 bg-[#6B6B6B] lg:block hidden'></div>
                     <a href="/blogs">
                         <Button variant="primary" >{t('cta_button_text')}</Button>
                     </a>

@@ -47,28 +47,28 @@ export default function ImportantInfo({
   return (
     <div className="w-full rounded-[0.625rem] border border-[#D9D9D9] bg-white overflow-hidden">
       {/* Tab Navigation */}
-      <div className="flex border-b border-[#D9D9D9]">
+      <div className="flex border-b border-[#D9D9D9] overflow-x-auto min-w-0">
         <button
           type="button"
           onClick={() => setActiveTab('arrive')}
-          className={`flex-1 flex items-center justify-center gap-[0.625rem] py-[0.875rem] px-[1rem] border-b-2 font-medium text-[0.95rem] transition-colors ${activeTab === 'arrive'
+          className={`flex-1 flex items-center justify-center gap-[0.5rem] sm:gap-[0.625rem] py-[0.75rem] sm:py-[0.875rem] px-[0.75rem] sm:px-[1rem] border-b-2 font-medium text-[0.8125rem] sm:text-[0.95rem] whitespace-nowrap transition-colors ${activeTab === 'arrive'
               ? 'border-[#761B6F] text-[#761B6F]'
               : 'border-transparent text-[#666] hover:text-[#333]'
             }`}
         >
-          <AlarmClock size={20} strokeWidth={1.5} className="shrink-0" />
+          <AlarmClock size={18} strokeWidth={1.5} className="shrink-0" />
           <span>{t('reservation_page.important_info.arrive_on_time.title')}</span>
         </button>
 
         <button
           type="button"
           onClick={() => setActiveTab('bring')}
-          className={`flex-1 flex items-center justify-center gap-[0.625rem] py-[0.875rem] px-[1rem] border-b-2 font-medium text-[0.95rem] transition-colors ${activeTab === 'bring'
+          className={`flex-1 flex items-center justify-center gap-[0.5rem] sm:gap-[0.625rem] py-[0.75rem] sm:py-[0.875rem] px-[0.75rem] sm:px-[1rem] border-b-2 font-medium text-[0.8125rem] sm:text-[0.95rem] whitespace-nowrap transition-colors ${activeTab === 'bring'
               ? 'border-[#761B6F] text-[#761B6F]'
               : 'border-transparent text-[#666] hover:text-[#333]'
             }`}
         >
-          <IdCard size={20} strokeWidth={1.5} className="shrink-0" />
+          <IdCard size={18} strokeWidth={1.5} className="shrink-0" />
           <span>{t('reservation_page.important_info.bring_items.title')}</span>
         </button>
 
@@ -76,12 +76,12 @@ export default function ImportantInfo({
           <button
             type="button"
             onClick={() => setActiveTab('deposit')}
-            className={`flex-1 flex items-center justify-center gap-[0.625rem] py-[0.875rem] px-[1rem] border-b-2 font-medium text-[0.95rem] transition-colors ${activeTab === 'deposit'
+            className={`flex-1 flex items-center justify-center gap-[0.5rem] sm:gap-[0.625rem] py-[0.75rem] sm:py-[0.875rem] px-[0.75rem] sm:px-[1rem] border-b-2 font-medium text-[0.8125rem] sm:text-[0.95rem] whitespace-nowrap transition-colors ${activeTab === 'deposit'
                 ? 'border-[#761B6F] text-[#761B6F]'
                 : 'border-transparent text-[#666] hover:text-[#333]'
               }`}
           >
-            <CreditCard size={20} strokeWidth={1.5} className="shrink-0" />
+            <CreditCard size={18} strokeWidth={1.5} className="shrink-0" />
             <span>
               {t('reservation_page.important_info.security_deposit.title')}
             </span>

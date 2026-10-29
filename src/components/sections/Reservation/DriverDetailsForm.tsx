@@ -306,7 +306,7 @@ export default function DriverDetailsForm({
       <div className="flex flex-col gap-[1.25rem] rounded-[0.625rem] border border-[#D9D9D9] p-[1.25rem]">
         <h4>1. {t('reservation_page.driver_details.section_title')}</h4>
 
-        <div className="grid grid-cols-2 gap-[1.25rem]">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-[1.25rem]">
           <label className="flex flex-col gap-[0.3125rem]">
             <span className="!text-[0.85rem] !font-medium">
               {t('common.first_name')}*
@@ -588,7 +588,7 @@ export default function DriverDetailsForm({
           </p>
         </div>
 
-        <div className="grid grid-cols-2 gap-[1.25rem]">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-[1.25rem]">
           <label className="flex flex-col gap-[0.3125rem]">
             <span className="!text-[0.85rem] !font-medium">
               {t('reservation_page.driver_details.flight_number')}
@@ -609,14 +609,14 @@ export default function DriverDetailsForm({
 
       {/* Continue to Payment */}
       <div className="flex flex-col gap-[0.625rem]">
-        <div className="flex flex-row gap-[1.5625rem] items-center">
-          <div className="w-full bg-[#D9D9D9] h-[1px]"></div>
+        <div className="flex flex-col sm:flex-row gap-4 sm:gap-[1.5625rem] items-center justify-end">
+          <div className="hidden sm:block w-full bg-[#D9D9D9] h-[1px]"></div>
           <Button
             variant="primary"
             type="button"
             disabled={submitting}
             onClick={handleContinueToPayment}
-            className={submitting ? 'opacity-50 cursor-not-allowed' : ''}
+            className={`w-full sm:w-auto shrink-0 ${submitting ? 'opacity-50 cursor-not-allowed' : ''}`}
           >
             {submitting
               ? t('common.please_wait')

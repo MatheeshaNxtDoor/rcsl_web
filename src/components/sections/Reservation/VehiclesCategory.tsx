@@ -53,7 +53,7 @@ export default function VehiclesCategory({
     }
 
     return (
-        <div className="relative  min-h-[100px] grid grid-cols-6 gap-[.5625rem] w-full">
+        <div className="relative min-h-[100px] flex overflow-x-auto min-w-0 pb-2 lg:pb-0 lg:grid lg:grid-cols-6 gap-[.5625rem] w-full">
             {CAR_CATEGORY_OPTIONS.map((option) => {
                 const isSelected = filters.carCategory.includes(option.value);
 
@@ -63,7 +63,7 @@ export default function VehiclesCategory({
                         type="button"
                         aria-pressed={isSelected}
                         onClick={() => selectCategory(option.value)}
-                        className={`flex flex-col items-center justify-center gap-[0.75rem] py-[1rem] px-[0.625rem] rounded-[0.625rem] border cursor-pointer transition-colors ${isSelected
+                        className={`shrink-0 min-w-[6.5rem] lg:min-w-0 flex-1 flex flex-col items-center justify-center gap-[0.75rem] py-[1rem] px-[0.625rem] rounded-[0.625rem] border cursor-pointer transition-colors ${isSelected
                             ? "border-[var(--accent)] bg-[#f4e8f3]"
                             : "border-transparent bg-white hover:border-[#D9D9D9]"
                             }`}
@@ -75,7 +75,7 @@ export default function VehiclesCategory({
                             height={96}
                             className="h-[4rem] w-auto object-contain"
                         />
-                        <p className="!text-[0.875rem] font-medium">
+                        <p className="!text-[0.875rem] font-medium whitespace-nowrap lg:whitespace-normal">
                             {t(`filters.car_category.${option.labelKey}`)}
                         </p>
                     </button>
