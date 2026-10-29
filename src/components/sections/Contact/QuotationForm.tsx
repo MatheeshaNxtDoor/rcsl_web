@@ -173,26 +173,26 @@ export default function QuotationForm() {
   }
 
   return (
-    <div className="flex w-full max-w-[54rem] flex-col gap-[1.5625rem] rounded-[0.625rem] border border-[#D9D9D9] p-[1.5625rem]">
+    <div className="flex w-full max-w-[54rem] flex-col gap-4 sm:gap-[1.5625rem] rounded-[0.625rem] border border-[#D9D9D9] p-4 sm:p-[1.5625rem] bg-white">
       {/* Step indicator */}
-      <div className="flex items-center gap-[0.9375rem]">
+      <div className="flex flex-wrap sm:flex-nowrap items-center gap-3 sm:gap-[0.9375rem]">
         {(['rental-needs', 'contact-info'] as const).map((item, index) => {
           const isActive = step === item;
           const stepNumber = index + 1;
 
           return (
             <div key={item} className="flex items-center gap-[0.625rem]">
-              {index > 0 && <div className="h-[1px] w-[3.125rem] bg-[#D9D9D9]" />}
+              {index > 0 && <div className="hidden sm:block h-[1px] w-[2rem] md:w-[3.125rem] bg-[#D9D9D9]" />}
 
               <div
-                className={`flex h-[1.5625rem] w-[1.5625rem] items-center justify-center rounded-full !text-[0.85rem] !font-medium ${
+                className={`flex h-[1.5625rem] w-[1.5625rem] shrink-0 items-center justify-center rounded-full !text-[0.85rem] !font-medium ${
                   isActive ? 'bg-[#761B6F] text-white' : 'border border-[#D9D9D9] text-[#666]'
                 }`}
               >
                 {stepNumber}
               </div>
 
-              <p className={`!text-[0.95rem] ${isActive ? '!font-medium' : 'text-[#666]'}`}>
+              <p className={`!text-[0.875rem] sm:!text-[0.95rem] ${isActive ? '!font-medium text-black' : 'text-[#666]'}`}>
                 {index === 0
                   ? t('request_a_quotation_page.contact_form.first_step.title')
                   : t('request_a_quotation_page.contact_form.second_step.title')}
@@ -227,8 +227,12 @@ export default function QuotationForm() {
                 )}
               </p>
 
-              <div className="flex overflow-hidden rounded-[0.3125rem] border border-[#D9D9D9]">
-                {question.options.map((option, optionIndex) => {
+              <div className={`grid gap-[1px] bg-[#D9D9D9] border border-[#D9D9D9] rounded-[0.3125rem] overflow-hidden ${
+                question.options.length > 3
+                  ? 'grid-cols-2 sm:grid-cols-5'
+                  : 'grid-cols-3'
+              }`}>
+                {question.options.map((option) => {
                   const isSelected = question.multi
                     ? (question.value as string[]).includes(option.value)
                     : question.value === option.value;
@@ -238,9 +242,7 @@ export default function QuotationForm() {
                       key={option.value}
                       type="button"
                       onClick={() => question.onSelect(option.value)}
-                      className={`flex-1 px-[0.625rem] py-[0.75rem] !text-[0.9rem] transition-colors ${
-                        optionIndex > 0 ? 'border-l border-[#D9D9D9]' : ''
-                      } ${
+                      className={`w-full px-2 sm:px-[0.625rem] py-2.5 sm:py-[0.75rem] text-xs sm:text-[0.9rem] transition-colors text-center ${
                         isSelected
                           ? 'bg-[#F4E8F3] !font-medium text-[#761B6F]'
                           : 'bg-white text-[#333] hover:bg-[#FAF7FA]'
@@ -271,7 +273,7 @@ export default function QuotationForm() {
 
       {step === 'contact-info' && (
         <form onSubmit={handleSubmit} className="flex flex-col gap-[1.5625rem]">
-          <div className="grid grid-cols-2 gap-[1.25rem]">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-[1.25rem]">
             <label className="flex flex-col gap-[0.3125rem]">
               <span className="!text-[0.9rem] !font-medium">{t('common.full_name')}</span>
               <input

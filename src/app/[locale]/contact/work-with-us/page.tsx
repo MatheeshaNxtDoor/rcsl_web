@@ -50,15 +50,13 @@ export default async function Contact() {
         <>
             <Header variant="black" />
             <div className="section relative">
-                <div className="content-wrapper relative z-10 flex h-fit-content flex-col justify-center gap-[1.5625rem]">
-                    <div className="relative flex flex-col justify-center items-center gap-[1.5625rem]">
-                        <h1>{t('contact_form.title')}</h1>
-                        <p>{t('contact_form.description')}</p>
+                <div className="content-wrapper relative z-10 flex flex-col justify-center gap-[1.5625rem] py-[2rem] sm:py-[3.125rem]">
+                    <div className="relative flex flex-col justify-center items-center gap-3 sm:gap-[1.5625rem] text-center max-w-[48rem] mx-auto">
+                        <h1 className="text-center">{t('contact_form.title')}</h1>
+                        <p className="text-center !text-[1rem] sm:!text-[1.125rem] text-[#666]">{t('contact_form.description')}</p>
                     </div>
 
                     <ContactForm />
-
-
                 </div>
             </div>
             <Footer />

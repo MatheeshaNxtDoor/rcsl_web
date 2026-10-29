@@ -49,11 +49,13 @@ export default async function Quote() {
         <>
             <Header variant="black" />
             <section className="section relative">
-                <div className="content-wrapper relative z-10 flex flex-col items-center justify-center gap-[1.5625rem] py-[3.125rem]">
-                    <h1 className="text-center">{t("title")}</h1>
-                    <p className="text-center !text-[1.125rem] text-[#666]">
-                        {t("contact_form.description")}
-                    </p>
+                <div className="content-wrapper relative z-10 flex flex-col items-center justify-center gap-4 sm:gap-[1.5625rem] py-[2rem] sm:py-[3.125rem]">
+                    <div className="flex flex-col items-center text-center max-w-[48rem] mx-auto gap-2 sm:gap-3">
+                        <h1 className="text-center">{t("title")}</h1>
+                        <p className="text-center !text-[1rem] sm:!text-[1.125rem] text-[#666]">
+                            {t("contact_form.description")}
+                        </p>
+                    </div>
 
                     <QuotationForm />
                 </div>
