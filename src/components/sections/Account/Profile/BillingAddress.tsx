@@ -135,14 +135,14 @@ export default function BillingAddressForm({
     }
 
     return (
-        <section className="rounded-[0.625rem] p-[1.5625rem] w-full border border-[#D9D9D9]">
+        <section className="rounded-[0.625rem] p-4 sm:p-[1.5625rem] w-full border border-[#D9D9D9]">
             <h3 className="mb-6 text-xl font-semibold">
                 {t('reservation_page.driver_details.billing_address.title')}
             </h3>
 
             <form
                 onSubmit={handleSubmit}
-                className="grid gap-5 md:grid-cols-2"
+                className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5"
             >
                 <EditableField
                     label={t(
@@ -203,21 +203,21 @@ export default function BillingAddressForm({
                 />
 
                 {message && (
-                    <p className="text-sm text-[#1F7A3D]">{message}</p>
+                    <p className="text-sm text-[#1F7A3D] col-span-1 sm:col-span-2">{message}</p>
                 )}
 
                 {error && (
-                    <p className="text-sm text-[#8B0000]">{error}</p>
+                    <p className="text-sm text-[#8B0000] col-span-1 sm:col-span-2">{error}</p>
                 )}
 
-                <div className="w-fit col-span-2">
+                <div className="w-full sm:w-fit col-span-1 sm:col-span-2">
                     <Button
                         variant="primary"
                         type="submit"
                         disabled={saving}
-                        className={
+                        className={`w-full sm:w-auto ${
                             saving ? 'cursor-not-allowed opacity-50' : ''
-                        }
+                        }`}
                     >
                         Save Changes
                     </Button>

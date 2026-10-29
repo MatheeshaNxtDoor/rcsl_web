@@ -11,6 +11,8 @@ import { isModificationBlocked } from '@/lib/booking/cutoff';
 import WelcomeCard from "../WelcomeCard";
 import ProfileNavCard from "../ProfileNavCard";
 import SecurityNavCard from "../SecurityNavCard";
+import BookingsNavCard from "../BookingsNavCard";
+import LogOutNavCard from "../LogOutNavCard";
 import { CarFront, CalendarDays, MapPin, Shield, Globe, Gift, BadgeDollarSign, X, Info } from 'lucide-react';
 
 
@@ -262,14 +264,18 @@ export default function InduvidualBooking({ bookingId }: BookingClientViewProps)
     return (
         <div className="section relative">
             <LoadingOverlay show={isLoading} />
-            <div className="content-wrapper relative z-10 flex flex-row gap-[1.5625rem] py-[3.125rem]">
-                <aside className="flex w-full shrink-0 flex-col gap-[1.5625rem] lg:w-[18.75rem]">
+            <div className="content-wrapper relative z-10 flex flex-col lg:flex-row gap-[1.5625rem] py-[2rem] sm:py-[3.125rem]">
+                <aside className="hidden md:flex w-full shrink-0 flex-col gap-[1.5625rem] lg:w-[18.75rem]">
                     <WelcomeCard profile={profile} userEmail={userEmail} />
-                    <ProfileNavCard />
-                    <SecurityNavCard />
+                    <div className="hidden lg:flex lg:flex-col gap-[1.5625rem]">
+                        <BookingsNavCard />
+                        <ProfileNavCard />
+                        <SecurityNavCard />
+                        <LogOutNavCard />
+                    </div>
                 </aside>
 
-                <div className="flex flex-col p-[1.5625rem] border border-[#D9D9D9] rounded-[0.625rem] w-full">
+                <div className="flex flex-col p-4 sm:p-[1.5625rem] border border-[#D9D9D9] rounded-[0.625rem] w-full min-w-0">
                     <div className="flex flex-col gap-[1.5625rem] w-full">
                         <div className="flex flex-col gap-[1rem]">
                             <div className="relative flex flex-col gap-[0.625rem]">
@@ -292,7 +298,7 @@ export default function InduvidualBooking({ bookingId }: BookingClientViewProps)
                                     </div>
                                 </div>
                             </div>
-                            <div className="relative flex flex-row flex-wrap items-center gap-[1.5625rem]">
+                            <div className="relative flex flex-wrap items-center gap-3 sm:gap-[1.5625rem]">
                                 <div className="relative flex max-h-[1.5625rem] flex-row items-center justify-center gap-[0.3125rem]">
                                     <img src="/images/reservation/icons/air_conditioning.png" alt="" className="h-[1rem] object-contain" />
                                     <p className="!text-[0.8125rem]">{bookingData?.airConditioning ? "A/C" : "NO"}</p>
@@ -318,27 +324,27 @@ export default function InduvidualBooking({ bookingId }: BookingClientViewProps)
                         <img
                             src={bookingData?.vehicleImage}
                             alt={displayVehicleName}
-                            className="w-full h-[16rem] shrink-0 object-contain sm:block"
+                            className="w-full h-[10rem] sm:h-[13rem] md:h-[16rem] shrink-0 object-contain my-2 sm:my-0"
                         />
-                        <div className="w-full grid grid-cols-4 justify-between items-top">
-                            <div className="flex flex-col gap-[0.625rem]">
+                        <div className="w-full flex flex-col md:flex-row md:items-start justify-between gap-4">
+                            <div className="flex flex-col gap-[0.3125rem]">
                                 <h4>{t('booking_status_page.booking_confirmed.booking_details')}</h4>
-                                <p>{bookingData?.bookingNumber}</p>
+                                <p className="font-semibold text-black">{bookingData?.bookingNumber}</p>
                                 {bookingData?.status == "open" && (
-                                    <p>{t('account_page.upcoming')}</p>
+                                    <p className="text-[#601B59] font-medium">{t('account_page.upcoming')}</p>
                                 )}
 
                                 {bookingData?.status == "rental" && (
-                                    <p>{t('account_page.on_the_road.title')}</p>
+                                    <p className="text-[#601B59] font-medium">{t('account_page.on_the_road.title')}</p>
                                 )}
                             </div>
-                            <div className="grid grid-cols-3 col-span-3 gap-[1.5625rem] max-h-[2.8125]">
+                            <div className="flex flex-col sm:flex-row flex-wrap gap-2.5 sm:gap-3 md:gap-[1rem]">
                                 {canModify && (
                                     <Button
                                         variant="secondary"
                                         type="button"
                                         onClick={() => router.push(`/account/booking/${bookingId}/modify`)}
-                                        className="!w-full col-span-1 "
+                                        className="w-full sm:w-auto"
                                     >
                                         {t('induvidual_booking_page.modify_booking')}
                                     </Button>
@@ -349,7 +355,7 @@ export default function InduvidualBooking({ bookingId }: BookingClientViewProps)
                                         variant="secondary"
                                         type="button"
                                         onClick={() => router.push(`/account/booking/${bookingId}/modify?start=extras`)}
-                                        className="!w-full col-span-1"
+                                        className="w-full sm:w-auto"
                                     >
                                         {t('induvidual_booking_page.modify_extras')}
                                     </Button>
@@ -359,29 +365,26 @@ export default function InduvidualBooking({ bookingId }: BookingClientViewProps)
                                     <button
                                         type="button"
                                         onClick={openCancelModal}
-                                        className="col-span-1 min-h-[2.8125rem] w-full whitespace-nowrap rounded-[0.625rem] border border-red-600 bg-white px-[1.875rem] text-[1rem] font-medium text-red-600 transition-colors duration-300 hover:bg-red-600 hover:text-white"
+                                        className="min-h-[2.8125rem] w-full sm:w-auto whitespace-nowrap rounded-[0.625rem] border border-red-600 bg-white px-[1.5rem] text-[1rem] font-medium text-red-600 transition-colors duration-300 hover:bg-red-600 hover:text-white cursor-pointer"
                                     >
                                         {t('induvidual_booking_page.cancel_booking')}
                                     </button>
                                 )}
-
-
-
                             </div>
                         </div>
                         {showCheckIn && (
-                            <div className="w-full flex flex-col gap-[1.5652rem] p-[1.5652rem] border border-[#D9D9D9] rounded-[0.625rem]">
-                                <div className="grid grid-cols-4 gap-[1.5652rem] items-center">
-                                    <div className="col-span-3 gap-[0.625rem] flex flex-col">
+                            <div className="w-full flex flex-col gap-[1.5652rem] p-4 sm:p-[1.5652rem] border border-[#D9D9D9] rounded-[0.625rem]">
+                                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                                    <div className="gap-[0.625rem] flex flex-col flex-1">
                                         <h4>{t('navigation.menu.online_checkin')}</h4>
                                         <p>{t('online_check_in_page.description')}</p>
                                     </div>
-                                    <div className="col-span-1 max-h-[2.8125rem]">
+                                    <div className="w-full sm:w-auto shrink-0">
                                         <Button
                                             variant="primary"
                                             type="button"
                                             onClick={() => router.push(`/booking/online-check-in/${bookingId}`)}
-                                            className="!w-full"
+                                            className="w-full sm:w-auto"
                                         >
                                             {t('induvidual_booking_page.online_checkin')}
                                         </Button>
@@ -390,57 +393,47 @@ export default function InduvidualBooking({ bookingId }: BookingClientViewProps)
                             </div>
                         )}
 
-                        <div className="w-full flex flex-col gap-[1.5652rem] p-[1.5652rem] border border-[#D9D9D9] rounded-[0.625rem]">
+                        <div className="w-full flex flex-col gap-[1.5652rem] p-4 sm:p-[1.5652rem] border border-[#D9D9D9] rounded-[0.625rem]">
                             <h5>{t('induvidual_booking_page.your_trip')}</h5>
-                            <div className="grid grid-cols-2 grid-rows-2 min-h-[100px]">
-
-
-                                <div className="col-span-1 flex flex-row gap-[1.5652rem] items-center p-[0.625rem]">
-                                    <CarFront strokeWidth={1.5} width={60} height={35} className="object-contain" />
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 min-h-[100px]">
+                                <div className="col-span-1 flex flex-row gap-[1rem] sm:gap-[1.5652rem] items-center p-[0.625rem]">
+                                    <CarFront strokeWidth={1.5} width={45} height={30} className="shrink-0 object-contain sm:w-[60px] sm:h-[35px]" />
                                     <p className="!font-medium">{displayVehicleName}</p>
                                 </div>
 
-                                <div className="col-span-1 flex flex-row gap-[1.5652rem] items-center p-[0.625rem]">
-                                    <MapPin strokeWidth={1.5} width={60} height={35} className="object-contain" />
+                                <div className="col-span-1 flex flex-row gap-[1rem] sm:gap-[1.5652rem] items-center p-[0.625rem]">
+                                    <MapPin strokeWidth={1.5} width={45} height={30} className="shrink-0 object-contain sm:w-[60px] sm:h-[35px]" />
                                     <div>
                                         <p className="!text-[0.8125rem]">{t('induvidual_booking_page.pick_up')}</p>
                                         <p className="!font-medium">{bookingData?.pickUpLocation}</p>
                                         <p className="!text-[0.8125rem]"> {formatDate(bookingData?.pickUpDate)} {bookingData?.pickUpTime} </p>
                                     </div>
-
                                 </div>
 
-
-                                <div className="col-span-1 flex flex-row gap-[1.5652rem] items-center p-[0.625rem]">
-                                    <CalendarDays strokeWidth={1.5} width={60} height={35} className="object-contain" />
+                                <div className="col-span-1 flex flex-row gap-[1rem] sm:gap-[1.5652rem] items-center p-[0.625rem]">
+                                    <CalendarDays strokeWidth={1.5} width={45} height={30} className="shrink-0 object-contain sm:w-[60px] sm:h-[35px]" />
                                     <div>
                                         <p className="!text-[0.8125rem]">{t('induvidual_booking_page.rental_duration.title')}</p>
                                         <p className="!font-medium"> {t('induvidual_booking_page.rental_duration.days', { days: bookingData?.totalDays ?? 0 })}</p>
                                     </div>
-
                                 </div>
 
-                                <div className="col-span-1 flex flex-row gap-[1.5652rem] items-center p-[0.625rem]">
-                                    <MapPin strokeWidth={1.5} width={60} height={35} className="object-contain" />
+                                <div className="col-span-1 flex flex-row gap-[1rem] sm:gap-[1.5652rem] items-center p-[0.625rem]">
+                                    <MapPin strokeWidth={1.5} width={45} height={30} className="shrink-0 object-contain sm:w-[60px] sm:h-[35px]" />
                                     <div>
                                         <p className="!text-[0.8125rem]">{t('induvidual_booking_page.return')}</p>
                                         <p className="!font-medium">{bookingData?.returnLocation}</p>
                                         <p className="!text-[0.8125rem]"> {formatDate(bookingData?.returnDate)} {bookingData?.returnTime} </p>
                                     </div>
-
                                 </div>
-
-
-
                             </div>
-
                         </div>
 
-                        <div className="w-full flex flex-col gap-[1.5652rem] p-[1.5652rem] border border-[#D9D9D9] rounded-[0.625rem]">
-                            <div className="flex flex-row">
+                        <div className="w-full flex flex-col gap-[1.5652rem] p-4 sm:p-[1.5652rem] border border-[#D9D9D9] rounded-[0.625rem]">
+                            <div className="flex flex-col sm:flex-row gap-2 sm:gap-4">
                                 {rentalPackage && (
                                     <div className="flex flex-row gap-[0.625rem] min-h-[4.6875rem] p-[0.625rem] w-full items-center">
-                                        <Shield strokeWidth={1} width={60} height={35} />
+                                        <Shield strokeWidth={1} width={45} height={30} className="shrink-0 sm:w-[60px] sm:h-[35px]" />
                                         <div>
                                             <p className="!text-[0.8125rem]"> {t('induvidual_booking_page.plan')} </p>
                                             <p className="!font-medium"> {rentalPackage.name} </p>
@@ -448,7 +441,7 @@ export default function InduvidualBooking({ bookingId }: BookingClientViewProps)
                                     </div>
                                 )}
                                 <div className="flex flex-row gap-[0.625rem] min-h-[4.6875rem] p-[0.625rem] w-full items-center">
-                                    <Globe strokeWidth={1} width={60} height={35} />
+                                    <Globe strokeWidth={1} width={45} height={30} className="shrink-0 sm:w-[60px] sm:h-[35px]" />
                                     <div>
                                         <p className="!text-[0.8125rem]"> {t('induvidual_booking_page.Booked_Through')} </p>
                                         {bookingData?.platform == "rcsl_web" ? (
@@ -456,15 +449,12 @@ export default function InduvidualBooking({ bookingId }: BookingClientViewProps)
                                         ) : (
                                             <p className="!font-medium">{bookingData?.platform}</p>
                                         )}
-                                        <p className="!font-medium">  </p>
                                     </div>
                                 </div>
-
                             </div>
-
                         </div>
 
-                        <div className="w-full flex flex-col gap-[1.5652rem] p-[1.5652rem] border border-[#D9D9D9] rounded-[0.625rem]">
+                        <div className="w-full flex flex-col gap-[1.5652rem] p-4 sm:p-[1.5652rem] border border-[#D9D9D9] rounded-[0.625rem]">
                             <h5>{t('induvidual_booking_page.summary')}</h5>
 
                             <div className="w-full flex flex-row justify-between items-center">
@@ -599,28 +589,28 @@ export default function InduvidualBooking({ bookingId }: BookingClientViewProps)
 
 
                         {hasOutstanding && (
-                            <div className="w-full flex flex-col gap-[1.5652rem] p-[1.5652rem] border border-[#D9D9D9] rounded-[0.625rem]">
-                                <div className="w-full flex flex-row items-center justify-between">
+                            <div className="w-full flex flex-col gap-[1.5652rem] p-4 sm:p-[1.5652rem] border border-[#D9D9D9] rounded-[0.625rem]">
+                                <div className="w-full flex flex-row items-center justify-between text-center gap-1 sm:gap-2">
                                     {/* Total Amount */}
-                                    <div className="flex flex-1 flex-col items-center gap-[0.625rem]">
-                                        <p className="!text-[0.8125rem]">{t('induvidual_booking_page.total_amount')}</p>
-                                        <p className="!font-medium">USD {bookingData?.totalAmount?.amount}</p>
+                                    <div className="flex flex-1 flex-col items-center gap-[0.375rem] sm:gap-[0.625rem]">
+                                        <p className="!text-[0.6875rem] sm:!text-[0.8125rem]">{t('induvidual_booking_page.total_amount')}</p>
+                                        <p className="!font-medium !text-[0.8125rem] sm:!text-[1rem]">USD {bookingData?.totalAmount?.amount}</p>
                                     </div>
 
-                                    <p className="!font-medium">-</p>
+                                    <p className="!font-medium text-[#6B6B6B]">-</p>
 
                                     {/* Paid */}
-                                    <div className="flex flex-1 flex-col items-center gap-[0.625rem]">
-                                        <p className="!text-[0.8125rem]">{t('induvidual_booking_page.paid')}</p>
-                                        <p className="!font-medium">USD {bookingData?.totalPaid?.amount}</p>
+                                    <div className="flex flex-1 flex-col items-center gap-[0.375rem] sm:gap-[0.625rem]">
+                                        <p className="!text-[0.6875rem] sm:!text-[0.8125rem]">{t('induvidual_booking_page.paid')}</p>
+                                        <p className="!font-medium !text-[0.8125rem] sm:!text-[1rem]">USD {bookingData?.totalPaid?.amount}</p>
                                     </div>
 
-                                    <p className="!font-medium">=</p>
+                                    <p className="!font-medium text-[#6B6B6B]">=</p>
 
                                     {/* Outstanding */}
-                                    <div className="flex flex-1 flex-col items-center gap-[0.625rem]">
-                                        <p className="!text-[0.8125rem]">{t('induvidual_booking_page.outstanding_balance')}</p>
-                                        <p className="!font-medium">USD {bookingData?.outstandingBalance?.amount}</p>
+                                    <div className="flex flex-1 flex-col items-center gap-[0.375rem] sm:gap-[0.625rem]">
+                                        <p className="!text-[0.6875rem] sm:!text-[0.8125rem]">{t('induvidual_booking_page.outstanding_balance')}</p>
+                                        <p className="!font-medium !text-[0.8125rem] sm:!text-[1rem] text-[#601B59]">USD {bookingData?.outstandingBalance?.amount}</p>
                                     </div>
                                 </div>
                             </div>
@@ -636,7 +626,7 @@ export default function InduvidualBooking({ bookingId }: BookingClientViewProps)
                     onClick={closeCancelModal}
                 >
                     <div
-                        className="relative w-full max-w-[28rem] rounded-[0.625rem] bg-white p-[2.1875rem]"
+                        className="relative w-full max-w-[28rem] rounded-[0.625rem] bg-white p-5 sm:p-[2.1875rem]"
                         onClick={(event) => event.stopPropagation()}
                     >
                         <button

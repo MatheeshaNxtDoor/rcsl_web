@@ -110,6 +110,12 @@
     "navigation": {
         "login": "Войти",
         "help": "Помощь",
+        "hi_user": "Привет, {name}",
+        "my_bookings": "Мои бронирования",
+        "profile": "Профиль",
+        "settings": "Настройки",
+        "logout": "Выйти",
+        "account": "Аккаунт",
         "menu": {
             "button_text": "Меню",
             "home": "Главная",
@@ -676,6 +682,14 @@
         "welcome_back": "С возвращением,",
         "driver_id": "ID водителя : {id}",
         "book_a_new_car": "Забронировать авто",
+        "bookings_card": {
+            "title": "Мои бронирования",
+            "description": "Просмотр и управление бронированиями"
+        },
+        "logout_card": {
+            "title": "Выйти",
+            "description": "Выйти из своей учетной записи"
+        },
         "profile_card": {
             "title": "Профиль",
             "description": "Укажите личные данные и проездные документы"

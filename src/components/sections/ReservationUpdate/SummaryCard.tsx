@@ -145,7 +145,7 @@ export default function SummaryCard({
     pickupLocName;
 
   return (
-    <div className="col-span-2 self-start sticky top-[1.5rem]">
+    <div className="w-full lg:col-span-2 self-start lg:sticky lg:top-[1.5rem]">
       <div className="flex w-full flex-col gap-[1.25rem] rounded-[0.625rem] border border-[#D9D9D9] p-[1.25rem] bg-white">
         <h4>{t('reservation_page.summary')}</h4>
 
@@ -174,7 +174,7 @@ export default function SummaryCard({
             </div>
 
             {/* Vehicle Specs Icons */}
-            <div className="relative flex flex-row items-center gap-[1.5625rem]">
+            <div className="relative flex flex-wrap items-center gap-3 sm:gap-[1.5625rem]">
               <div className="relative flex max-h-[1.5625rem] flex-row items-center justify-center gap-[0.3125rem]">
                 <img src="/images/reservation/icons/air_conditioning.png" alt="" className="h-[1rem] object-contain" />
                 <p className="!text-[0.8125rem]">{vehicle.airConditioning ? 'A/C' : 'NO'}</p>

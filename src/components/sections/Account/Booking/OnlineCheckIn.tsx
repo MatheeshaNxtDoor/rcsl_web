@@ -28,6 +28,8 @@ import Button from '@/components/common/Button';
 import WelcomeCard from "../WelcomeCard";
 import ProfileNavCard from "../ProfileNavCard";
 import SecurityNavCard from "../SecurityNavCard";
+import BookingsNavCard from "../BookingsNavCard";
+import LogOutNavCard from "../LogOutNavCard";
 
 export type AllowedDocumentType =
     | 'drivers_license_front'
@@ -411,16 +413,20 @@ export default function OnlineCheckIn({ bookingId }: OnlineCheckInClientProps) {
     return (
         <div className="section relative">
             <LoadingOverlay show={isLoading} />
-            <div className="content-wrapper relative z-10 flex flex-row gap-[1.5625rem] py-[3.125rem] justify-center">
+            <div className="content-wrapper relative z-10 flex flex-col lg:flex-row gap-[1.5625rem] py-[2rem] sm:py-[3.125rem] justify-center">
                 {isAuthenticated && (
-                    <aside className="flex w-full shrink-0 flex-col gap-[1.5625rem] lg:w-[18.75rem]">
+                    <aside className="hidden md:flex w-full shrink-0 flex-col gap-[1.5625rem] lg:w-[18.75rem]">
                         <WelcomeCard profile={profile} userEmail={userEmail} />
-                        <ProfileNavCard />
-                        <SecurityNavCard />
+                        <div className="hidden lg:flex lg:flex-col gap-[1.5625rem]">
+                            <BookingsNavCard />
+                            <ProfileNavCard />
+                            <SecurityNavCard />
+                            <LogOutNavCard />
+                        </div>
                     </aside>
                 )}
 
-                <div className={`flex flex-col p-[1.5625rem] border border-[#D9D9D9] rounded-[0.625rem] gap-[1.5625rem] ${isAuthenticated ? "w-full" : "w-full max-w-[63.4375rem]"
+                <div className={`flex flex-col p-4 sm:p-[1.5625rem] border border-[#D9D9D9] rounded-[0.625rem] gap-[1.5625rem] min-w-0 ${isAuthenticated ? "w-full" : "w-full max-w-[63.4375rem]"
                     }`}>
                     <div className="flex flex-col gap-[1.5625rem] w-full">
                         <div className="flex flex-col gap-[1rem]">
@@ -444,7 +450,7 @@ export default function OnlineCheckIn({ bookingId }: OnlineCheckInClientProps) {
                                     </div>
                                 </div>
                             </div>
-                            <div className="relative flex flex-row flex-wrap items-center gap-[1.5625rem]">
+                            <div className="relative flex flex-wrap items-center gap-3 sm:gap-[1.5625rem]">
                                 <div className="relative flex max-h-[1.5625rem] flex-row items-center justify-center gap-[0.3125rem]">
                                     <img src="/images/reservation/icons/air_conditioning.png" alt="" className="h-[1rem] object-contain" />
                                     <p className="!text-[0.8125rem]">{airConditioning ? "A/C" : "NO"}</p>
@@ -469,11 +475,11 @@ export default function OnlineCheckIn({ bookingId }: OnlineCheckInClientProps) {
                         </div>
 
                         {vehicleImage && (
-                            <div className="w-full flex justify-center rounded-[0.625rem] p-4">
+                            <div className="w-full flex justify-center rounded-[0.625rem] p-2 sm:p-4">
                                 <img
                                     src={vehicleImage}
                                     alt={vehicleName ?? ''}
-                                    className="w-full max-h-[16rem] shrink-0 object-contain"
+                                    className="w-full max-h-[10rem] sm:max-h-[14rem] md:max-h-[16rem] shrink-0 object-contain"
                                 />
                             </div>
                         )}
@@ -988,10 +994,10 @@ export default function OnlineCheckIn({ bookingId }: OnlineCheckInClientProps) {
                                     )}
 
                                     {/* Submit Check-In Action */}
-                                    <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-[#E5E5E5] mt-2">
+                                    <div className="flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-4 border-t border-[#E5E5E5] mt-2">
                                         {isAuthenticated ? (
-                                            <Link href={`/account/booking/${bookingId}`}>
-                                                <Button variant="secondary" type="button">
+                                            <Link href={`/account/booking/${bookingId}`} className="w-full sm:w-auto">
+                                                <Button variant="secondary" type="button" className="w-full sm:w-auto">
                                                     <ArrowLeft size={16} className="inline mr-2" />
                                                     {t('online_check_in_page.back_to_booking')}
                                                 </Button>
@@ -1005,13 +1011,13 @@ export default function OnlineCheckIn({ bookingId }: OnlineCheckInClientProps) {
                                             type="button"
                                             disabled={uploadedFiles.length === 0 || isSubmitting}
                                             onClick={handleFileUpload}
-                                            className={`${uploadedFiles.length === 0 || isSubmitting
+                                            className={`w-full sm:w-auto ${uploadedFiles.length === 0 || isSubmitting
                                                 ? "!opacity-50 !cursor-not-allowed"
                                                 : ""
                                                 }`}
                                         >
                                             {isSubmitting ? (
-                                                <span className="flex items-center gap-2">
+                                                <span className="flex items-center justify-center gap-2">
                                                     <span className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
                                                     Submitting...
                                                 </span>

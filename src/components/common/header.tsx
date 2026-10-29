@@ -6,9 +6,10 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { useLocale, useTranslations } from 'next-intl';
-import { User, Menu, X, Check } from 'lucide-react';
+import { User, Menu, X, Check, CalendarRange, UserRound, Settings, LogOut } from 'lucide-react';
 import gsap from 'gsap';
 import { useCurrency } from '@/context/CurrencyContext';
+import { authClient } from '@/lib/auth/client';
 
 const LANGUAGES = [
     {
@@ -42,15 +43,19 @@ export default function Header({ variant = 'white' }: HeaderProps) {
 
     const [langOpen, setLangOpen] = useState(false);
     const [currencyOpen, setCurrencyOpen] = useState(false);
+    const [userDropdownOpen, setUserDropdownOpen] = useState(false);
     const [menuMounted, setMenuMounted] = useState(false);
     const [scrolled, setScrolled] = useState(false);
     const [mounted, setMounted] = useState(false);
     const [userName, setUserName] = useState<string | null>(null);
+    const [userGreetingName, setUserGreetingName] = useState<string>('');
+    const [isAuthenticated, setIsAuthenticated] = useState<boolean>(false);
 
     const { selectedCurrency, setSelectedCurrency, supportedCurrencies, currencyInfo } = useCurrency();
 
     const langRef = useRef<HTMLDivElement>(null);
     const currencyRef = useRef<HTMLDivElement>(null);
+    const userDropdownRef = useRef<HTMLDivElement>(null);
     const drawerRef = useRef<HTMLDivElement>(null);
     const backdropRef = useRef<HTMLDivElement>(null);
     const linksRef = useRef<HTMLDivElement>(null);
@@ -73,13 +78,21 @@ export default function Header({ variant = 'white' }: HeaderProps) {
                         data.user?.name ||
                         data.user?.email?.split('@')[0] ||
                         '';
-                    setUserName(rawName ? rawName.slice(0, 8) : null);
+                    setUserGreetingName(rawName);
+                    setUserName(rawName ? rawName.slice(0, 10) : null);
+                    setIsAuthenticated(true);
                 } else {
                     setUserName(null);
+                    setUserGreetingName('');
+                    setIsAuthenticated(false);
                 }
             })
             .catch(() => {
-                if (isMounted) setUserName(null);
+                if (isMounted) {
+                    setUserName(null);
+                    setUserGreetingName('');
+                    setIsAuthenticated(false);
+                }
             });
 
         return () => {
@@ -87,7 +100,7 @@ export default function Header({ variant = 'white' }: HeaderProps) {
         };
     }, []);
 
-    // Close language and currency dropdowns on click outside
+    // Close language, currency and user dropdowns on click outside
     useEffect(() => {
         function handleClickOutside(e: MouseEvent) {
             if (langRef.current && !langRef.current.contains(e.target as Node)) {
@@ -95,6 +108,9 @@ export default function Header({ variant = 'white' }: HeaderProps) {
             }
             if (currencyRef.current && !currencyRef.current.contains(e.target as Node)) {
                 setCurrencyOpen(false);
+            }
+            if (userDropdownRef.current && !userDropdownRef.current.contains(e.target as Node)) {
+                setUserDropdownOpen(false);
             }
         }
         document.addEventListener('mousedown', handleClickOutside);
@@ -227,6 +243,28 @@ export default function Header({ variant = 'white' }: HeaderProps) {
         return `/${currentLocale}${cleanPath === '/' ? '' : cleanPath}`;
     };
 
+    const handleUserClick = () => {
+        if (!isAuthenticated) {
+            router.push(localizedPath('/auth'));
+        } else {
+            setUserDropdownOpen((prev) => !prev);
+        }
+    };
+
+    const handleLogout = async () => {
+        setUserDropdownOpen(false);
+        try {
+            await authClient.signOut();
+        } catch (err) {
+            console.error('Logout error:', err);
+        } finally {
+            setIsAuthenticated(false);
+            setUserName(null);
+            setUserGreetingName('');
+            window.location.href = localizedPath('/auth');
+        }
+    };
+
     const textColorClass = isBlack
         ? 'text-black hover:text-black/70'
         : 'text-white hover:text-white/80';
@@ -262,17 +300,81 @@ export default function Header({ variant = 'white' }: HeaderProps) {
 
                             {/* Right Side Icons & Texts */}
                             <div className="flex flex-row items-center gap-4 sm:gap-5 md:gap-7">
-                                {/* Account / User Icon + Text */}
-                                <Link
-                                    href={localizedPath('/account')}
-                                    aria-label={userName || t('login')}
-                                    className={`flex items-center gap-2 p-1 transition-colors ${textColorClass}`}
-                                >
-                                    <User className="w-5 h-5 stroke-[1.8]" />
-                                    <span className="hidden md:inline text-sm font-medium tracking-wide">
-                                        {userName || t('login')}
-                                    </span>
-                                </Link>
+                                {/* Account / User Icon + Text / Dropdown */}
+                                <div className="relative" ref={userDropdownRef}>
+                                    <button
+                                        type="button"
+                                        onClick={handleUserClick}
+                                        aria-label={userName || t('login')}
+                                        aria-expanded={userDropdownOpen}
+                                        className={`flex items-center gap-2 p-1 transition-colors cursor-pointer ${textColorClass}`}
+                                    >
+                                        <User className="w-5 h-5 stroke-[1.8]" />
+                                        <span className="hidden md:inline text-sm font-medium tracking-wide">
+                                            {userName || t('login')}
+                                        </span>
+                                    </button>
+
+                                    {/* Authenticated Dropdown Menu */}
+                                    {isAuthenticated && userDropdownOpen && (
+                                        <div className="absolute right-0 mt-3 w-56 rounded-xl bg-white/95 backdrop-blur-md py-2 shadow-2xl ring-1 ring-black/10 z-50 animate-in fade-in zoom-in-95 duration-150">
+                                            {/* Greeting header: Hi {username} */}
+                                            <div className="px-4 py-2.5 border-b border-gray-100">
+                                                <p className="text-xs font-semibold text-gray-400 tracking-wider">
+                                                    {t('account')}
+                                                </p>
+                                                <p className="text-sm font-bold text-gray-900 truncate mt-0.5">
+                                                    {t('hi_user', { name: userGreetingName || userName || '' })}
+                                                </p>
+                                            </div>
+
+                                            {/* Navigation options */}
+                                            <div className="py-1">
+                                                <Link
+                                                    href={localizedPath('/account')}
+                                                    onClick={() => setUserDropdownOpen(false)}
+                                                    className="w-full flex items-center gap-3 px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-black transition-colors"
+                                                >
+                                                    <CalendarRange className="w-4 h-4 text-gray-500 shrink-0" />
+                                                    <span>{t('my_bookings')}</span>
+                                                </Link>
+
+                                                <Link
+                                                    href={localizedPath('/account/profile')}
+                                                    onClick={() => setUserDropdownOpen(false)}
+                                                    className="w-full flex items-center gap-3 px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-black transition-colors"
+                                                >
+                                                    <UserRound className="w-4 h-4 text-gray-500 shrink-0" />
+                                                    <span>{t('profile')}</span>
+                                                </Link>
+
+                                                <Link
+                                                    href={localizedPath('/account/settings')}
+                                                    onClick={() => setUserDropdownOpen(false)}
+                                                    className="w-full flex items-center gap-3 px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-black transition-colors"
+                                                >
+                                                    <Settings className="w-4 h-4 text-gray-500 shrink-0" />
+                                                    <span>{t('settings')}</span>
+                                                </Link>
+                                            </div>
+
+                                            {/* Divider */}
+                                            <div className="h-px bg-gray-100 my-1" />
+
+                                            {/* Logout */}
+                                            <div className="py-1">
+                                                <button
+                                                    type="button"
+                                                    onClick={handleLogout}
+                                                    className="w-full flex items-center gap-3 px-4 py-2 text-sm text-red-600 hover:bg-red-50 hover:text-red-700 transition-colors text-left cursor-pointer"
+                                                >
+                                                    <LogOut className="w-4 h-4 text-red-600 shrink-0" />
+                                                    <span>{t('logout')}</span>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    )}
+                                </div>
 
                                 {/* Currency Selector Dropdown (Hidden on mobile & tablet, available in menu drawer) */}
                                 <div className="relative hidden lg:block" ref={currencyRef}>
@@ -522,13 +624,26 @@ export default function Header({ variant = 'white' }: HeaderProps) {
                                 </div>
 
                                 <Link
-                                    href={localizedPath('/account')}
+                                    href={localizedPath(isAuthenticated ? '/account' : '/auth')}
                                     onClick={closeMenu}
                                     className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-[#601B59] border border-[#601B59] text-white font-medium hover:bg-white/90 hover:border-[#601B59] hover:text-black transition-colors"
                                 >
                                     <User className="w-5 h-5" />
                                     <span>{userName || t('login')}</span>
                                 </Link>
+                                {isAuthenticated && (
+                                    <button
+                                        type="button"
+                                        onClick={() => {
+                                            closeMenu();
+                                            handleLogout();
+                                        }}
+                                        className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl border border-red-200 text-red-600 font-medium hover:bg-red-50 transition-colors cursor-pointer text-sm"
+                                    >
+                                        <LogOut className="w-4 h-4" />
+                                        <span>{t('logout')}</span>
+                                    </button>
+                                )}
                             </div>
                         </div>
                     </div>,

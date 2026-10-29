@@ -10,6 +10,8 @@ import { authClient } from "@/lib/auth/client";
 import WelcomeCard from "../WelcomeCard";
 import ProfileNavCard from "../ProfileNavCard";
 import SecurityNavCard from "../SecurityNavCard";
+import BookingsNavCard from "../BookingsNavCard";
+import LogOutNavCard from "../LogOutNavCard";
 import type { Profile } from "@/components/sections/Account/types";
 
 type LinkedAccount = {
@@ -156,14 +158,18 @@ export default function SettingsPage() {
     return (
         <div className="section relative">
             <LoadingOverlay show={isLoading} />
-            <div className="content-wrapper relative z-10 flex flex-col gap-[1.5625rem] py-[3.125rem] lg:flex-row">
-                <aside className="flex w-full shrink-0 flex-col gap-[1.5625rem] lg:w-[18.75rem]">
+            <div className="content-wrapper relative z-10 flex flex-col gap-[1.5625rem] py-[2rem] sm:py-[3.125rem] lg:flex-row">
+                <aside className="hidden md:flex w-full shrink-0 flex-col gap-[1.5625rem] lg:w-[18.75rem]">
                     <WelcomeCard profile={profile} userEmail={userEmail} />
-                    <ProfileNavCard />
-                    <SecurityNavCard />
+                    <div className="hidden lg:flex lg:flex-col gap-[1.5625rem]">
+                        <BookingsNavCard />
+                        <ProfileNavCard />
+                        <SecurityNavCard />
+                        <LogOutNavCard />
+                    </div>
                 </aside>
 
-                <div className="flex flex-1 flex-col gap-[1.5625rem]">
+                <div className="flex flex-1 flex-col gap-[1.5625rem] min-w-0">
                     {/* Page header */}
                     <div className="flex flex-col gap-[0.3125rem]">
                         <h3>{t('account_settings_page.title')}</h3>
@@ -173,7 +179,7 @@ export default function SettingsPage() {
                     </div>
 
                     {/* ---------------------- Change password ---------------------- */}
-                    <div className="flex w-full flex-col gap-[1.25rem] rounded-[0.625rem] border border-[#D9D9D9] p-[1.5625rem]">
+                    <div className="flex w-full flex-col gap-[1.25rem] rounded-[0.625rem] border border-[#D9D9D9] p-4 sm:p-[1.5625rem]">
                         <div className="flex items-center gap-[0.625rem]">
                             <KeyRound
                                 size={22}
@@ -247,12 +253,12 @@ export default function SettingsPage() {
                                 </p>
                             )}
 
-                            <div className="w-fit">
+                            <div className="w-full sm:w-fit">
                                 <Button
                                     variant="primary"
                                     type="submit"
                                     disabled={passwordSubmitting}
-                                    className="disabled:opacity-50 disabled:cursor-not-allowed"
+                                    className="w-full sm:w-auto disabled:opacity-50 disabled:cursor-not-allowed"
                                 >
                                     {passwordSubmitting
                                         ? t('common.please_wait')
@@ -263,7 +269,7 @@ export default function SettingsPage() {
                     </div>
 
                     {/* ------------------------ Login methods ---------------------- */}
-                    <div className="flex w-full flex-col gap-[1.25rem] rounded-[0.625rem] border border-[#D9D9D9] p-[1.5625rem]">
+                    <div className="flex w-full flex-col gap-[1.25rem] rounded-[0.625rem] border border-[#D9D9D9] p-4 sm:p-[1.5625rem]">
                         <div className="flex items-center gap-[0.625rem]">
                             <Mail
                                 size={22}

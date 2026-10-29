@@ -11,6 +11,8 @@ import type { Profile } from './types';
 import WelcomeCard from './WelcomeCard';
 import ProfileNavCard from './ProfileNavCard';
 import SecurityNavCard from './SecurityNavCard';
+import BookingsNavCard from './BookingsNavCard';
+import LogOutNavCard from './LogOutNavCard';
 
 type BookingEntry = {
   id: string;
@@ -113,19 +115,23 @@ export default function AccountPage() {
     <div className="section relative">
       <LoadingOverlay show={isLoading} />
 
-      <div className="content-wrapper relative z-10 flex flex-col gap-[1.5625rem] py-[3.125rem] lg:flex-row">
+      <div className="content-wrapper relative z-10 flex flex-col gap-[1.5625rem] py-[2rem] sm:py-[3.125rem] lg:flex-row">
         {/* ------------------------------ Sidebar ------------------------------ */}
-        <aside className="flex w-full shrink-0 flex-col gap-[1.5625rem] lg:w-[18.75rem]">
+        <aside className="hidden md:flex w-full shrink-0 flex-col gap-[1.5625rem] lg:w-[18.75rem]">
           <WelcomeCard profile={profile} userEmail={userEmail} />
-          <ProfileNavCard />
-          <SecurityNavCard />
+          <div className="hidden lg:flex lg:flex-col gap-[1.5625rem]">
+            <BookingsNavCard />
+            <ProfileNavCard />
+            <SecurityNavCard />
+            <LogOutNavCard />
+          </div>
         </aside>
 
         {/* ------------------- On the road / upcoming / past ------------------- */}
-        <div className="flex flex-1 flex-col gap-[1.5625rem]">
+        <div className="flex flex-1 flex-col gap-[1.5625rem] min-w-0">
           {/* On the road — HQ status "rental" (rental in progress) */}
           {onTheRoadBookings.length > 0 && (
-            <section className="rounded-[0.625rem] border border-[#D9D9D9] p-[1.5625rem]">
+            <section className="rounded-[0.625rem] border border-[#D9D9D9] p-4 sm:p-[1.5625rem]">
               <h3>{t('account_page.on_the_road.title')}</h3>
               <p className="mt-[0.3125rem] !text-[0.95rem] text-[#6B6B6B] mb-[1.5625rem]">
                 {t('account_page.on_the_road.subtitle')}
@@ -135,10 +141,10 @@ export default function AccountPage() {
                 {onTheRoadBookings.map((booking) => (
                   <article
                     key={booking.id}
-                    className="flex items-center justify-between gap-[1.5625rem] rounded-[0.625rem] border border-[#D9D9D9] p-[1.5625rem]"
+                    className="flex flex-col-reverse sm:flex-row items-start sm:items-center justify-between gap-4 sm:gap-[1.5625rem] rounded-[0.625rem] border border-[#D9D9D9] p-4 sm:p-[1.5625rem]"
                   >
                     {/* Return details */}
-                    <div className="flex flex-col gap-[0.5rem]">
+                    <div className="flex flex-col gap-[0.5rem] w-full sm:w-auto">
                       <h5>{booking.vehicleName ?? t('account_page.vehicle_fallback')}</h5>
 
                       {booking.returnLocation && (
@@ -162,9 +168,9 @@ export default function AccountPage() {
                         </p>
                       </div>
 
-                      <div className="mt-[0.625rem] w-fit">
-                        <Link href={`/account/booking/${booking.id}`}>
-                          <Button variant="secondary" type="button">
+                      <div className="mt-[0.625rem] w-full sm:w-fit">
+                        <Link href={`/account/booking/${booking.id}`} className="w-full sm:w-auto block sm:inline-block">
+                          <Button variant="secondary" type="button" className="w-full sm:w-auto">
                             {t('account_page.manage_booking')}
                           </Button>
                         </Link>
@@ -176,7 +182,7 @@ export default function AccountPage() {
                       <img
                         src={booking.vehicleImage}
                         alt={booking.vehicleName ?? ''}
-                        className="hidden w-[16rem] shrink-0 object-contain sm:block"
+                        className="w-full max-w-[14rem] sm:max-w-none sm:w-[12rem] md:w-[16rem] shrink-0 object-contain self-center sm:self-auto"
                       />
                     )}
                   </article>
@@ -187,7 +193,7 @@ export default function AccountPage() {
 
           {/* Upcoming bookings — HQ status "open" */}
           {upcomingBookings.length > 0 && (
-            <section className="rounded-[0.625rem] border border-[#D9D9D9] p-[1.5625rem]">
+            <section className="rounded-[0.625rem] border border-[#D9D9D9] p-4 sm:p-[1.5625rem]">
               <h3>{t('account_page.upcoming_bookings.title')}</h3>
               <p className="mt-[0.3125rem] !text-[0.95rem] text-[#6B6B6B] mb-[1.5625rem]">
                 {t('account_page.upcoming_bookings.subtitle')}
@@ -197,10 +203,10 @@ export default function AccountPage() {
                 {upcomingBookings.map((booking) => (
                   <article
                     key={booking.id}
-                    className="flex items-center justify-between gap-[1.5625rem] rounded-[0.625rem] border border-[#D9D9D9] p-[1.5625rem]"
+                    className="flex flex-col-reverse sm:flex-row items-start sm:items-center justify-between gap-4 sm:gap-[1.5625rem] rounded-[0.625rem] border border-[#D9D9D9] p-4 sm:p-[1.5625rem]"
                   >
                     {/* Pick-up details */}
-                    <div className="flex flex-col gap-[0.5rem]">
+                    <div className="flex flex-col gap-[0.5rem] w-full sm:w-auto">
                       <h5>{booking.vehicleName ?? t('account_page.vehicle_fallback')}</h5>
 
                       {booking.pickUpLocation && (
@@ -224,17 +230,17 @@ export default function AccountPage() {
                         </p>
                       </div>
 
-                      <div className="mt-[0.625rem] flex flex-wrap gap-[0.625rem]">
+                      <div className="mt-[0.625rem] flex flex-col sm:flex-row flex-wrap gap-[0.625rem] w-full sm:w-auto">
                         {booking.checkInStatus !== "approved" && (
-                          <Link href={`/booking/online-check-in/${booking.id}`}>
-                            <Button variant="primary" type="button">
+                          <Link href={`/booking/online-check-in/${booking.id}`} className="w-full sm:w-auto">
+                            <Button variant="primary" type="button" className="w-full sm:w-auto">
                               {t('account_page.check_in')}
                             </Button>
                           </Link>
                         )}
 
-                        <Link href={`/account/booking/${booking.id}`}>
-                          <Button variant="secondary" type="button">
+                        <Link href={`/account/booking/${booking.id}`} className="w-full sm:w-auto">
+                          <Button variant="secondary" type="button" className="w-full sm:w-auto">
                             {t('account_page.manage_booking')}
                           </Button>
                         </Link>
@@ -246,7 +252,7 @@ export default function AccountPage() {
                       <img
                         src={booking.vehicleImage}
                         alt={booking.vehicleName ?? ''}
-                        className="hidden w-[16rem] shrink-0 object-contain sm:block"
+                        className="w-full max-w-[14rem] sm:max-w-none sm:w-[12rem] md:w-[16rem] shrink-0 object-contain self-center sm:self-auto"
                       />
                     )}
                   </article>
@@ -256,7 +262,7 @@ export default function AccountPage() {
           )}
 
           {/* Past bookings */}
-          <section className="rounded-[0.625rem] border border-[#D9D9D9] p-[1.5625rem]">
+          <section className="rounded-[0.625rem] border border-[#D9D9D9] p-4 sm:p-[1.5625rem]">
             <h3>{t('account_page.past_bookings.title')}</h3>
             <p className="mt-[0.3125rem] !text-[0.95rem] text-[#6B6B6B] mb-[1.5625rem]">
               {t('account_page.past_bookings.subtitle')}
@@ -279,10 +285,10 @@ export default function AccountPage() {
                 {pastBookings.map((booking) => (
                   <article
                     key={booking.id}
-                    className="flex items-center justify-between gap-[1.5625rem] border-b border-[#EBEBEB] py-[1.5625rem] last:border-b-0"
+                    className="flex flex-col-reverse sm:flex-row items-start sm:items-center justify-between gap-4 sm:gap-[1.5625rem] border-b border-[#EBEBEB] py-4 sm:py-[1.5625rem] last:border-b-0"
                   >
                     {/* Booking details */}
-                    <div className="flex flex-col gap-[0.5rem]">
+                    <div className="flex flex-col gap-[0.5rem] w-full sm:w-auto">
                       <h5>{booking.vehicleName ?? t('account_page.vehicle_fallback')}</h5>
 
                       {booking.pickUpLocation && (
@@ -316,9 +322,9 @@ export default function AccountPage() {
 
                       <Link
                         href={`/account/booking/${booking.id}`}
-                        className="mt-[0.625rem] w-fit"
+                        className="mt-[0.625rem] w-full sm:w-fit"
                       >
-                        <Button variant="secondary" type="button">
+                        <Button variant="secondary" type="button" className="w-full sm:w-auto">
                           {t('account_page.manage_booking')}
                         </Button>
                       </Link>
@@ -329,7 +335,7 @@ export default function AccountPage() {
                       <img
                         src={booking.vehicleImage}
                         alt={booking.vehicleName ?? ''}
-                        className="hidden w-[16rem] shrink-0 object-contain sm:block"
+                        className="w-full max-w-[14rem] sm:max-w-none sm:w-[12rem] md:w-[16rem] shrink-0 object-contain self-center sm:self-auto"
                       />
                     )}
                   </article>

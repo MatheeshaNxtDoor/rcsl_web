@@ -110,6 +110,12 @@
     "navigation": {
         "login": "Connexion",
         "help": "Aide",
+        "hi_user": "Bonjour, {name}",
+        "my_bookings": "Mes réservations",
+        "profile": "Profil",
+        "settings": "Paramètres",
+        "logout": "Se déconnecter",
+        "account": "Compte",
         "menu": {
             "button_text": "Menu",
             "home": "Accueil",
@@ -676,6 +682,14 @@
         "welcome_back": "Bon retour,",
         "driver_id": "ID conducteur : {id}",
         "book_a_new_car": "Réserver une voiture",
+        "bookings_card": {
+            "title": "Mes réservations",
+            "description": "Consultez et gérez vos réservations"
+        },
+        "logout_card": {
+            "title": "Se déconnecter",
+            "description": "Déconnectez-vous de votre compte"
+        },
         "profile_card": {
             "title": "Profil",
             "description": "Renseignez vos informations personnelles et vos documents de voyage"

@@ -3,7 +3,8 @@
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useState, useEffect, useMemo, useRef } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
-import { ArrowUpDown, X } from 'lucide-react';
+import { ArrowUpDown, SlidersHorizontal, X } from 'lucide-react';
+import { createPortal } from 'react-dom';
 
 import FiltersCard from './FiltersCard';
 import VehiclesCategory from '../Reservation/VehiclesCategory';
@@ -49,6 +50,11 @@ const initialFilters: Filters = {
 // HQ additional-charge category for rental plans (Standard / Plus /
 // Premium) — the charge label doubles as the plan key.
 const RENTAL_PACKAGE_CATEGORY_ID = 5;
+
+// "14:01:00" -> "14:01" (API expects HH:mm)
+function toHoursAndMinutes(time: string) {
+  return time.split(':').slice(0, 2).join(':');
+}
 
 type ReservationUpdateFlowProps = {
   bookingId: string;
@@ -256,6 +262,23 @@ export default function ReservationUpdateFlow({ bookingId }: ReservationUpdateFl
     useState<UpdateVehicle | null>(null);
   const [filters, setFilters] = useState<Filters>(initialFilters);
   const [sortBy, setSortBy] = useState<'price-asc' | 'price-desc'>('price-asc');
+  const [isMobileFiltersOpen, setIsMobileFiltersOpen] = useState(false);
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  useEffect(() => {
+    if (isMobileFiltersOpen) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+    }
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [isMobileFiltersOpen]);
 
   const [vehicles, setVehicles] = useState<UpdateVehicle[]>([]);
   const [loading, setLoading] = useState(false);
@@ -557,6 +580,19 @@ export default function ReservationUpdateFlow({ bookingId }: ReservationUpdateFl
     );
   }, [filters]);
 
+  const activeFiltersCount = useMemo(() => {
+    let count = 0;
+    count += filters.transmission.length;
+    count += filters.fuelType.length;
+    count += filters.carCategory.length;
+    if (filters.luggage !== null) count++;
+    if (filters.minPricePerDay !== null || filters.maxPricePerDay !== null) count++;
+    if (filters.minSeats !== null || filters.maxSeats !== null) count++;
+    if (filters.distanceLimit !== 'all') count++;
+    if (Boolean(filters.airConditioning)) count++;
+    return count;
+  }, [filters]);
+
   const filteredVehicles = useMemo(() => {
     const list = vehicles.filter((vehicle) => {
       const matchesTransmission =
@@ -642,10 +678,6 @@ export default function ReservationUpdateFlow({ bookingId }: ReservationUpdateFl
 
   /* -------------------------------- Helpers ------------------------------- */
 
-  // "14:01:00" -> "14:01" (API expects HH:mm)
-  function toHoursAndMinutes(time: string) {
-    return time.split(':').slice(0, 2).join(':');
-  }
 
   // Adds/removes a value in a multi-value filter (transmission, fuel, category)
   function toggleFilter(
@@ -961,7 +993,7 @@ export default function ReservationUpdateFlow({ bookingId }: ReservationUpdateFl
           </h3>
         </div>
 
-        <div className="w-full relative flex">
+        <div className="w-full relative flex min-w-0 max-w-full">
           <StepsWidget
             currentStep={step}
             pickUpLocationName={pickUpLocationDetails?.name ?? null}
@@ -1007,8 +1039,9 @@ export default function ReservationUpdateFlow({ bookingId }: ReservationUpdateFl
 
         {/* ---------------------- STEP: select a vehicle --------------------- */}
         {step == 'select-vehicle' && (
-          <div className="grid grid-cols-4 relative gap-[1.5625rem] w-full">
-            <div className="relative col-span-1">
+          <div className="flex flex-col lg:grid lg:grid-cols-4 relative gap-[1.5625rem] w-full">
+            {/* Desktop Filters Sidebar */}
+            <div className="hidden lg:block relative col-span-1">
               <FiltersCard
                 filters={filters}
                 onToggleFilter={toggleFilter}
@@ -1016,6 +1049,66 @@ export default function ReservationUpdateFlow({ bookingId }: ReservationUpdateFl
                 onReset={resetFilters}
               />
             </div>
+
+            {/* Mobile Filters Drawer Modal (Portaled to document.body to escape parent stacking context) */}
+            {mounted && isMobileFiltersOpen && createPortal(
+              <div className="fixed inset-0 z-[999999] flex lg:hidden">
+                {/* Backdrop */}
+                <div
+                  className="fixed inset-0 bg-black/50 transition-opacity"
+                  onClick={() => setIsMobileFiltersOpen(false)}
+                />
+
+                {/* Drawer Content */}
+                <div className="relative ml-auto flex h-full w-full max-w-sm flex-col bg-white shadow-2xl z-[1000000]">
+                  <div className="flex items-center justify-between border-b border-[#D9D9D9] px-4 py-3 bg-white">
+                    <div className="flex items-center gap-2">
+                      <SlidersHorizontal size={18} className="text-[#601B59]" />
+                      <h4 className="text-base font-semibold text-black">
+                        {locale === 'fr' ? 'Filtres' : locale === 'ru' ? 'Фильтры' : 'Filters'}
+                      </h4>
+                      {activeFiltersCount > 0 && (
+                        <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#601B59] text-[0.6875rem] font-bold text-white">
+                          {activeFiltersCount}
+                        </span>
+                      )}
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setIsMobileFiltersOpen(false)}
+                      className="rounded-lg p-1.5 text-gray-500 hover:bg-gray-100 cursor-pointer"
+                      aria-label="Close filters"
+                    >
+                      <X size={20} />
+                    </button>
+                  </div>
+
+                  <div className="flex-1 overflow-y-auto p-4">
+                    <FiltersCard
+                      filters={filters}
+                      onToggleFilter={toggleFilter}
+                      onUpdateFilter={updateFilter}
+                      onReset={resetFilters}
+                    />
+                  </div>
+
+                  <div className="border-t border-[#D9D9D9] p-4 bg-white">
+                    <button
+                      type="button"
+                      onClick={() => setIsMobileFiltersOpen(false)}
+                      className="w-full bg-[#601B59] hover:bg-[#761B6F] text-white py-2.5 px-4 rounded-[0.5rem] font-medium transition-colors cursor-pointer"
+                    >
+                      {locale === 'fr'
+                        ? `Afficher ${filteredVehicles.length} véhicules`
+                        : locale === 'ru'
+                          ? `Показать ${filteredVehicles.length} автомобилей`
+                          : `Show ${filteredVehicles.length} vehicles`}
+                    </button>
+                  </div>
+                </div>
+              </div>,
+              document.body
+            )}
 
             <div className="relative col-span-3 w-full flex flex-col gap-[1.5625rem]">
               <VehiclesCategory
@@ -1026,8 +1119,8 @@ export default function ReservationUpdateFlow({ bookingId }: ReservationUpdateFl
               />
 
               {/* Vehicle Results Header: Count on Left, Sort Filter on Right */}
-              <div className="flex flex-row items-center justify-between w-full pt-[0.25rem]">
-                <p className="text-black text-[0.9375rem] md:text-[1rem] font-medium">
+              <div className="flex flex-row items-center justify-between w-full pt-[0.25rem] gap-2">
+                <p className="text-black text-[0.875rem] sm:text-[0.9375rem] md:text-[1rem] font-medium">
                   {loading
                     ? (locale === 'fr'
                       ? 'Recherche de véhicules...'
@@ -1047,7 +1140,22 @@ export default function ReservationUpdateFlow({ bookingId }: ReservationUpdateFl
                           : `${filteredVehicles.length} of vehicles found`)}
                 </p>
 
-                <div className="flex items-center gap-[0.5rem]">
+                <div className="flex items-center gap-[0.5rem] shrink-0">
+                  {/* Mobile Filters Toggle Button */}
+                  <button
+                    type="button"
+                    onClick={() => setIsMobileFiltersOpen(true)}
+                    className="lg:hidden inline-flex items-center gap-1.5 rounded-[0.5rem] border border-[#D9D9D9] bg-white hover:border-[#601B59] px-2.5 sm:px-3 py-[0.4375rem] text-[0.8125rem] sm:text-[0.875rem] font-medium text-black transition-colors cursor-pointer"
+                  >
+                    <SlidersHorizontal size={14} className="text-[#601B59]" />
+                    <span>{locale === 'fr' ? 'Filtres' : locale === 'ru' ? 'Фильтры' : 'Filters'}</span>
+                    {activeFiltersCount > 0 && (
+                      <span className="flex h-4 w-4 sm:h-5 sm:w-5 items-center justify-center rounded-full bg-[#601B59] text-[0.625rem] sm:text-[0.6875rem] font-bold text-white">
+                        {activeFiltersCount}
+                      </span>
+                    )}
+                  </button>
+
                   <label
                     htmlFor="vehicle-sort-select"
                     className="text-[0.875rem] text-[#6B6B6B] font-medium hidden sm:inline"
@@ -1065,7 +1173,7 @@ export default function ReservationUpdateFlow({ bookingId }: ReservationUpdateFl
                       onChange={(e) =>
                         setSortBy(e.target.value as 'price-asc' | 'price-desc')
                       }
-                      className="appearance-none bg-white border border-[#D9D9D9] hover:border-[#601B59] focus:border-[#601B59] rounded-[0.5rem] py-[0.4375rem] pl-[0.875rem] pr-[2.25rem] text-[0.875rem] font-medium text-black cursor-pointer transition-colors focus:outline-none"
+                      className="appearance-none bg-white border border-[#D9D9D9] hover:border-[#601B59] focus:border-[#601B59] rounded-[0.5rem] py-[0.4375rem] pl-[0.625rem] sm:pl-[0.875rem] pr-[1.875rem] sm:pr-[2.25rem] text-[0.8125rem] sm:text-[0.875rem] font-medium text-black cursor-pointer transition-colors focus:outline-none"
                     >
                       <option value="price-asc">
                         {locale === 'fr'
@@ -1082,7 +1190,7 @@ export default function ReservationUpdateFlow({ bookingId }: ReservationUpdateFl
                             : 'Price high to low'}
                       </option>
                     </select>
-                    <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-[0.75rem] text-[#6B6B6B]">
+                    <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-[0.5rem] sm:pr-[0.75rem] text-[#6B6B6B]">
                       <ArrowUpDown size={14} />
                     </div>
                   </div>
@@ -1105,8 +1213,8 @@ export default function ReservationUpdateFlow({ bookingId }: ReservationUpdateFl
 
         {/* --------------------- STEP: plans & extras ------------------------ */}
         {step == 'extras' && (
-          <div className="grid grid-cols-6 relative gap-[1.5625rem] w-full min-h-[100px]">
-            <div className="col-span-4 w-full flex flex-col gap-[1.5625rem]">
+          <div className="flex flex-col lg:grid lg:grid-cols-6 relative gap-[1.5625rem] w-full min-h-[100px]">
+            <div className="w-full lg:col-span-4 flex flex-col gap-[1.5625rem]">
               <div className="w-full flex flex-col gap-[0.625rem]">
                 <h3>{t('reservation_page.plans_and_extras.title')}</h3>
                 <p>{t('reservation_page.plans_and_extras.description')}</p>
@@ -1140,23 +1248,25 @@ export default function ReservationUpdateFlow({ bookingId }: ReservationUpdateFl
               )}
             </div>
 
-            <SummaryCard
-              vehicle={selectedVehicle}
-              planPricing={selectedPlanPricing}
-              taxes={summaryTaxes}
-              totalPrice={summaryTotalPrice}
-              rentalDays={rentalDays}
-              extras={summaryExtras}
-              pickupLocation={pickUpLocationDetails}
-              dropoffLocation={dropOffLocationDetails}
-              pickupDate={pickUpDate}
-              dropoffDate={dropOffDate}
-              pickupTime={pickUpTime}
-              dropoffTime={dropOffTime}
-              onContinue={handleModifyBooking}
-              submitting={modificationSubmitting}
-              error={modificationError}
-            />
+            <div className="w-full lg:col-span-2 flex flex-col gap-[1.5625rem] lg:self-start lg:sticky lg:top-[1.5rem]">
+              <SummaryCard
+                vehicle={selectedVehicle}
+                planPricing={selectedPlanPricing}
+                taxes={summaryTaxes}
+                totalPrice={summaryTotalPrice}
+                rentalDays={rentalDays}
+                extras={summaryExtras}
+                pickupLocation={pickUpLocationDetails}
+                dropoffLocation={dropOffLocationDetails}
+                pickupDate={pickUpDate}
+                dropoffDate={dropOffDate}
+                pickupTime={pickUpTime}
+                dropoffTime={dropOffTime}
+                onContinue={handleModifyBooking}
+                submitting={modificationSubmitting}
+                error={modificationError}
+              />
+            </div>
           </div>
         )}
 

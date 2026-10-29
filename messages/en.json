@@ -110,6 +110,12 @@
     "navigation": {
         "login": "Login",
         "help": "Help",
+        "hi_user": "Hi, {name}",
+        "my_bookings": "My Bookings",
+        "profile": "Profile",
+        "settings": "Settings",
+        "logout": "Log Out",
+        "account": "Account",
         "menu": {
             "button_text": "Menu",
             "home": "Home",
@@ -676,6 +682,14 @@
         "welcome_back": "Welcome back,",
         "driver_id": "Driver ID : {id}",
         "book_a_new_car": "Book A New Car",
+        "bookings_card": {
+            "title": "My Bookings",
+            "description": "View and manage your car reservations"
+        },
+        "logout_card": {
+            "title": "Log Out",
+            "description": "Sign out of your account"
+        },
         "profile_card": {
             "title": "Profile",
             "description": "Provide your personal Details and Travel Documents"

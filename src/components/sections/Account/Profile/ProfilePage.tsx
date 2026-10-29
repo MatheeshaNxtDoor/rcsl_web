@@ -3,6 +3,8 @@
 import { useTranslations } from "next-intl";
 import ProfileNavCard from "../ProfileNavCard";
 import SecurityNavCard from "../SecurityNavCard";
+import BookingsNavCard from "../BookingsNavCard";
+import LogOutNavCard from "../LogOutNavCard";
 import { useEffect, useState } from "react";
 import LoadingOverlay from '@/components/common/LoadingOverlay';
 import WelcomeCard from "../WelcomeCard";
@@ -94,22 +96,26 @@ export default function ProfilePage() {
     return (
         <div className="section relative">
             <LoadingOverlay show={isLoading} />
-            <div className="content-wrapper relative z-10 flex flex-col gap-[1.5625rem] py-[3.125rem] lg:flex-row">
+            <div className="content-wrapper relative z-10 flex flex-col gap-[1.5625rem] py-[2rem] sm:py-[3.125rem] lg:flex-row">
                 {/* Sidebar */}
-                <aside className="flex w-full shrink-0 flex-col gap-[1.5625rem] lg:w-[18.75rem]">
+                <aside className="hidden md:flex w-full shrink-0 flex-col gap-[1.5625rem] lg:w-[18.75rem]">
                     <WelcomeCard profile={profile} userEmail={userEmail}/>
-                    <ProfileNavCard/>
-                    <SecurityNavCard/>
+                    <div className="hidden lg:flex lg:flex-col gap-[1.5625rem]">
+                        <BookingsNavCard/>
+                        <ProfileNavCard/>
+                        <SecurityNavCard/>
+                        <LogOutNavCard/>
+                    </div>
                 </aside>
 
 
-            <div className="relative flex flex-col gap-[1.5625rem] w-full">
-                <section className="rounded-[0.625rem] p-[1.5625rem] w-full border border-[#D9D9D9]">
+            <div className="relative flex flex-col gap-[1.5625rem] w-full min-w-0">
+                <section className="rounded-[0.625rem] p-4 sm:p-[1.5625rem] w-full border border-[#D9D9D9]">
                     <h3 className="mb-6 text-xl font-semibold">
                         {t('account_page.profile_section.profile_info')}
                     </h3>
 
-                    <div className="grid gap-5 md:grid-cols-2">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
                         <ReadOnlyField
                             label="First name"
                             value={profile?.firstName}
