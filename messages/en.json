@@ -445,6 +445,7 @@
             "security_deposit": "Security Deposit",
             "limited_mileage": "Limited Mileage",
             "included_mileage": "{distance} KM Mileage Included",
+            "extra_distance_price": "{amount} / extra km",
             "daily": "Daily",
             "weekly": "Weekly",
             "monthly": "Monthly",

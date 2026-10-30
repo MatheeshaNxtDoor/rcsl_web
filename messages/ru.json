@@ -445,6 +445,7 @@
             "security_deposit": "Страховой депозит",
             "limited_mileage": "Ограниченный пробег",
             "included_mileage": "Включен пробег {distance}КМ",
+            "extra_distance_price": "{amount} / доп. км",
             "daily": "В день",
             "weekly": "В неделю",
             "monthly": "В месяц",

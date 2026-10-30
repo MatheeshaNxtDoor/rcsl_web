@@ -180,10 +180,19 @@ export default function VehiclesList({
                                     {/* Daily Distance Limit is not null? */}
                                     {vehicle.dailyDistanceLimit > 0 ? (
                                         <div className="relative flex flex-row gap-[0.3125rem]">
-                                            <Check color="#601B59" />
-                                            <p className="">
-                                                {t('reservation_page.vehicles_card.included_mileage', { distance: `${vehicle.dailyDistanceLimit * days}` })}
-                                            </p>
+                                            <Check color="#601B59" className="shrink-0 mt-0.5" />
+                                            <div className="flex flex-col">
+                                                <p className="">
+                                                    {t('reservation_page.vehicles_card.included_mileage', { distance: `${vehicle.dailyDistanceLimit * days}` })}
+                                                </p>
+                                                {vehicle.distance_extra_price != null && vehicle.distance_extra_price > 0 && (
+                                                    <p className="!text-[0.875rem] text-[#6B6B6B]">
+                                                        {t('reservation_page.vehicles_card.extra_distance_price', {
+                                                            amount: formatCurrency(vehicle.distance_extra_price),
+                                                        })}
+                                                    </p>
+                                                )}
+                                            </div>
                                         </div>
                                     ) : (
                                         <div className="relative flex flex-row gap-[0.3125rem]">

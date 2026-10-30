@@ -33,6 +33,7 @@ type OtaVehicle = {
   };
   distance_limits: {
     distance_limit_per_day: number;
+    distance_extra_price: Money;
   };
   age_ranges: {
     youngest_age_driver: string | number;
@@ -74,6 +75,7 @@ type Vehicle = {
   fuelType: "petrol" | "diesel" | "electric" | "hybrid";
   minimumDriverAge: number;
   dailyDistanceLimit: number;
+  distance_extra_price: number;
   security_deposits: Record<string, number>;
 };
 
@@ -183,6 +185,7 @@ function mapVehicles(
       minimumDriverAge: Number(v.age_ranges?.youngest_age_driver ?? 0),
       dailyDistanceLimit: Number(v.distance_limits?.distance_limit_per_day ?? 0),
       security_deposits: classInfo?.securityDeposits ?? {},
+      distance_extra_price: Number(v.distance_limits?.distance_extra_price?.amount ?? 0),
     };
   });
 }

@@ -51,6 +51,7 @@ export type Vehicle = {
   fuelType: FuelType;
   minimumDriverAge: number;
   dailyDistanceLimit: number;
+  distance_extra_price?: number;
   security_deposits: Record<string, number>;
 };
 

@@ -445,6 +445,7 @@
             "security_deposit": "Dépôt de garantie",
             "limited_mileage": "Kilométrage limité",
             "included_mileage": "{distance}KM inclus",
+            "extra_distance_price": "{amount} / km supplémentaire",
             "daily": "Par jour",
             "weekly": "Par semaine",
             "monthly": "Par mois",
