@@ -452,23 +452,23 @@ export default function OnlineCheckIn({ bookingId }: OnlineCheckInClientProps) {
                             </div>
                             <div className="relative flex flex-wrap items-center gap-3 sm:gap-[1.5625rem]">
                                 <div className="relative flex max-h-[1.5625rem] flex-row items-center justify-center gap-[0.3125rem]">
-                                    <img src="/images/reservation/icons/air_conditioning.png" alt="" className="h-[1rem] object-contain" />
+                                    <img src="/images/reservation/icons/air_conditioning.png" alt="Air conditioning" className="h-[1rem] object-contain" />
                                     <p className="!text-[0.8125rem]">{airConditioning ? "A/C" : "NO"}</p>
                                 </div>
                                 <div className="relative flex max-h-[1.5625rem] flex-row items-center justify-center gap-[0.3125rem]">
-                                    <img src="/images/reservation/icons/doors.png" alt="" className="h-[1rem] object-contain" />
+                                    <img src="/images/reservation/icons/doors.png" alt="Doors" className="h-[1rem] object-contain" />
                                     <p className="!text-[0.8125rem]">{doors ?? 0}</p>
                                 </div>
                                 <div className="relative flex max-h-[1.5625rem] flex-row items-center justify-center gap-[0.3125rem]">
-                                    <img src="/images/reservation/icons/seats.png" alt="" className="h-[1rem] object-contain" />
+                                    <img src="/images/reservation/icons/seats.png" alt="Seats" className="h-[1rem] object-contain" />
                                     <p className="!text-[0.8125rem]">{seats ?? 0}</p>
                                 </div>
                                 <div className="relative flex max-h-[1.5625rem] flex-row items-center justify-center gap-[0.3125rem]">
-                                    <img src="/images/reservation/icons/transmission.png" alt="" className="h-[1rem] object-contain" />
+                                    <img src="/images/reservation/icons/transmission.png" alt="Transmission" className="h-[1rem] object-contain" />
                                     <p className="!text-[0.8125rem]">{transmission === "automatic" ? "AUTO" : "MAN"}</p>
                                 </div>
                                 <div className="relative flex max-h-[1.5625rem] flex-row items-center justify-center gap-[0.3125rem]">
-                                    <img src="/images/reservation/icons/suitcases.png" alt="" className="h-[1rem] object-contain" />
+                                    <img src="/images/reservation/icons/suitcases.png" alt="Luggage capacity" className="h-[1rem] object-contain" />
                                     <p className="!text-[0.8125rem]">{luggageCapacity ?? 0}</p>
                                 </div>
                             </div>
@@ -478,7 +478,7 @@ export default function OnlineCheckIn({ bookingId }: OnlineCheckInClientProps) {
                             <div className="w-full flex justify-center rounded-[0.625rem] p-2 sm:p-4">
                                 <img
                                     src={vehicleImage}
-                                    alt={vehicleName ?? ''}
+                                    alt={vehicleName || 'Rental Vehicle'}
                                     className="w-full max-h-[10rem] sm:max-h-[14rem] md:max-h-[16rem] shrink-0 object-contain"
                                 />
                             </div>

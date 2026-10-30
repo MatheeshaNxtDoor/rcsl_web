@@ -112,7 +112,7 @@ export default function VehiclesList({
                                             <div className="relative flex max-h-[1.5625rem] flex-row items-center justify-center gap-[0.3125rem]">
                                                 <img
                                                     src="/images/reservation/icons/air_conditioning.png"
-                                                    alt=""
+                                                    alt="Air conditioning"
                                                     className="h-[1rem] object-contain"
                                                 />
                                                 <p className="!text-[0.8125rem]">
@@ -122,7 +122,7 @@ export default function VehiclesList({
                                             <div className="relative flex max-h-[1.5625rem] flex-row items-center justify-center gap-[0.3125rem]">
                                                 <img
                                                     src="/images/reservation/icons/doors.png"
-                                                    alt=""
+                                                    alt="Doors"
                                                     className="h-[1rem] object-contain"
                                                 />
                                                 <p className="!text-[0.8125rem]">{vehicle.doors}</p>
@@ -130,7 +130,7 @@ export default function VehiclesList({
                                             <div className="relative flex max-h-[1.5625rem] flex-row items-center justify-center gap-[0.3125rem]">
                                                 <img
                                                     src="/images/reservation/icons/seats.png"
-                                                    alt=""
+                                                    alt="Seats"
                                                     className="h-[1rem] object-contain"
                                                 />
                                                 <p className="!text-[0.8125rem]">{vehicle.seats}</p>
@@ -138,7 +138,7 @@ export default function VehiclesList({
                                             <div className="relative flex max-h-[1.5625rem] flex-row items-center justify-center gap-[0.3125rem]">
                                                 <img
                                                     src="/images/reservation/icons/transmission.png"
-                                                    alt=""
+                                                    alt="Transmission"
                                                     className="h-[1rem] object-contain"
                                                 />
                                                 <p className="!text-[0.8125rem]">
@@ -148,7 +148,7 @@ export default function VehiclesList({
                                             <div className="relative flex max-h-[1.5625rem] flex-row items-center justify-center gap-[0.3125rem]">
                                                 <img
                                                     src="/images/reservation/icons/suitcases.png"
-                                                    alt=""
+                                                    alt="Luggage capacity"
                                                     className="h-[1rem] object-contain"
                                                 />
                                                 <p className="!text-[0.8125rem]">{vehicle.luggageCapacity}</p>

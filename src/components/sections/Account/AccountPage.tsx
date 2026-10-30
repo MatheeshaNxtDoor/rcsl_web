@@ -181,7 +181,7 @@ export default function AccountPage() {
                     {booking.vehicleImage && (
                       <img
                         src={booking.vehicleImage}
-                        alt={booking.vehicleName ?? ''}
+                        alt={booking.vehicleName || 'Rental Vehicle'}
                         className="w-full max-w-[14rem] sm:max-w-none sm:w-[12rem] md:w-[16rem] shrink-0 object-contain self-center sm:self-auto"
                       />
                     )}
@@ -251,7 +251,7 @@ export default function AccountPage() {
                     {booking.vehicleImage && (
                       <img
                         src={booking.vehicleImage}
-                        alt={booking.vehicleName ?? ''}
+                        alt={booking.vehicleName || 'Rental Vehicle'}
                         className="w-full max-w-[14rem] sm:max-w-none sm:w-[12rem] md:w-[16rem] shrink-0 object-contain self-center sm:self-auto"
                       />
                     )}
@@ -334,7 +334,7 @@ export default function AccountPage() {
                     {booking.vehicleImage && (
                       <img
                         src={booking.vehicleImage}
-                        alt={booking.vehicleName ?? ''}
+                        alt={booking.vehicleName || 'Rental Vehicle'}
                         className="w-full max-w-[14rem] sm:max-w-none sm:w-[12rem] md:w-[16rem] shrink-0 object-contain self-center sm:self-auto"
                       />
                     )}

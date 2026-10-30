@@ -10,7 +10,7 @@ interface IconButtonProps
 
 export default function IconButton({
   icon,
-  iconAlt = "",
+  iconAlt = "Button icon",
   children,
   className = "",
   type = "button",
