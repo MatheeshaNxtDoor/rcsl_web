@@ -160,7 +160,7 @@ export default function VehiclesList({
                                                         <p className="!font-semibold !text-[#601B59]">
                                                             {pickupLocation.name}{' '}
                                                         </p>
-                                                        <p className="!text-[0.875rem]">{t('reservation_page.vehicles_card.meet_and_greet')}</p>
+                                                        <p className="!text-[0.875rem]">{t('reservation_page.vehicles_card.desk_in_terminal')}</p>
                                                     </div>
                                                 </div>
                                             ) : (
