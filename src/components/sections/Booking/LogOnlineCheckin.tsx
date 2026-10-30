@@ -22,7 +22,9 @@ export default function OnlineCheckInForm() {
         setLoading(true);
         setError("");
 
-        const response = await fetch(`/api/booking/get/${bookingNumber}`, {
+        const cleanBookingNumber = bookingNumber.trim().toUpperCase();
+
+        const response = await fetch(`/api/booking/get/${encodeURIComponent(cleanBookingNumber)}`, {
             method: "GET",
             headers: {
                 "Content-Type": "application/json",
@@ -60,11 +62,11 @@ export default function OnlineCheckInForm() {
                     {/*<span className="mb-1 block text-[1rem]"> Email Address</span>*/}
                     <input type="text"
                         value={bookingNumber}
-                        onChange={(event) => setBookingNumber(event.target.value)}
+                        onChange={(event) => setBookingNumber(event.target.value.toUpperCase())}
                         required
                         autoComplete="bookingNumber"
                         placeholder={t('login_page.online_checkin.booking_number')}
-                        className="w-[21.875rem] relative h-[2.625rem] p-[0.625rem] rounded-[0.3125rem] border border-[#D9D9D9]"
+                        className="w-[21.875rem] relative h-[2.625rem] p-[0.625rem] rounded-[0.3125rem] border border-[#D9D9D9] uppercase placeholder:normal-case"
                     />
                 </label>
                 <Button variant="primary" className="!w-full !max-w-[21.875rem] disabled:opacity-50 disabled:cursor-not-allowed" type="submit" disabled={loading}>{loading ? t('common.please_wait') : t('common.cta_continue')}</Button>
