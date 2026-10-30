@@ -31,8 +31,6 @@ export default function BlogCard({
         )
         : null;
 
-    const isExternalImage = bannerImage?.startsWith("http");
-
     return (
         <Link
             href={`/${locale}/blogs/${slug}`}
@@ -45,7 +43,6 @@ export default function BlogCard({
                         src={bannerImage}
                         alt={title}
                         fill
-                        unoptimized={isExternalImage}
                         sizes="(max-width: 768px) 100vw, 50vw"
                         className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
                     />

@@ -117,8 +117,6 @@ export default async function SingleBlogPage({ params }: BlogPageProps) {
         )
         : null;
 
-    const isExternalImage = post.bannerImage?.startsWith("http");
-
     return (
         <>
             <Header variant="black" />
@@ -173,7 +171,6 @@ export default async function SingleBlogPage({ params }: BlogPageProps) {
                                 alt={title}
                                 fill
                                 priority
-                                unoptimized={isExternalImage}
                                 sizes="(max-width: 1024px) 100vw, 900px"
                                 className="object-cover"
                             />

@@ -17,6 +17,7 @@ interface GradientImageProps {
   direction?: GradientImageDirection;
   className?: string;
   priority?: boolean;
+  sizes?: string;
   /**
    * false (default): fills its parent in normal flow and crops to it — the
    * parent just needs a size (e.g. a grid cell, a fixed-height container).
@@ -59,11 +60,10 @@ export default function GradientImage({
   direction = "top",
   className = "",
   priority = false,
+  sizes,
   absolute = false,
   children,
 }: GradientImageProps) {
-  const isExternal = typeof src === "string" && (src.startsWith("http://") || src.startsWith("https://"));
-
   return (
     <div
       className={`${
@@ -76,7 +76,7 @@ export default function GradientImage({
         alt={alt}
         fill
         priority={priority}
-        unoptimized={isExternal}
+        sizes={sizes || (absolute ? "100vw" : "(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw")}
         className="object-cover"
       />
       {/* Progressive blur: 0px at the opposite side -> 10px at the direction edge */}

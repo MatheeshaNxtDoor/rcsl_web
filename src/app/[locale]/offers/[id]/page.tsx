@@ -124,7 +124,6 @@ export default async function SingleOfferPage({ params }: SingleOfferPageProps) 
 
     const bannerImage = offer.bannerImage || "/images/offers/airport-offer.jpg";
     const targetLink = offer.externalLink || "/reserve";
-    const isExternalImage = bannerImage.startsWith("http");
 
     const claimButtonText =
         locale === "ru"
@@ -211,7 +210,6 @@ export default async function SingleOfferPage({ params }: SingleOfferPageProps) 
                             alt={title}
                             fill
                             priority
-                            unoptimized={isExternalImage}
                             sizes="(max-width: 1024px) 100vw, 900px"
                             className="object-cover"
                         />
