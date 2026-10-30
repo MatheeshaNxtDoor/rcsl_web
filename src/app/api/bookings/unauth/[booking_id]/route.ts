@@ -168,9 +168,9 @@ export async function GET(
                         fleetVehicleClass?.transmission_type ?? null,
                     engineType: fleetVehicleClass?.engine_type ?? null,
                     pickUpDate:
-                        reservation?.pick_up_date?.slice(0, 10) ??
-                        cart.pickUpDate,
-                    pickUpTime: reservation?.pick_up_time ?? cart.pickUpTime,
+                        cart.pickUpDate ??
+                        reservation?.pick_up_date?.slice(0, 10),
+                    pickUpTime: cart.pickUpTime ?? reservation?.pick_up_time,
                 },
             },
             { status: 200 }

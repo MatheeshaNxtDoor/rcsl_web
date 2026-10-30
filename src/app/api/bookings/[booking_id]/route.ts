@@ -339,13 +339,13 @@ export async function GET(
                     returnLocation:
                         reservation?.return_location_label ?? null,
                     pickUpDate:
-                        reservation?.pick_up_date?.slice(0, 10) ??
-                        cart.pickUpDate,
-                    pickUpTime: reservation?.pick_up_time ?? cart.pickUpTime,
+                        cart.pickUpDate ??
+                        reservation?.pick_up_date?.slice(0, 10),
+                    pickUpTime: cart.pickUpTime ?? reservation?.pick_up_time,
                     returnDate:
-                        reservation?.return_date?.slice(0, 10) ??
-                        cart.returnDate,
-                    returnTime: reservation?.return_time ?? cart.returnTime,
+                        cart.returnDate ??
+                        reservation?.return_date?.slice(0, 10),
+                    returnTime: cart.returnTime ?? reservation?.return_time,
                     publicLink: reservation?.public_link ?? null,
                     totalDays:
                         vehiclePrice?.total_days ??

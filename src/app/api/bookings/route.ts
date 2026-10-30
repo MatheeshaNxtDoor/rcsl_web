@@ -143,15 +143,17 @@ export async function GET() {
                         returnLocation:
                             reservation?.return_location_label ?? null,
                         pickUpDate:
-                            reservation?.pick_up_date?.slice(0, 10) ??
-                            fallback.pickUpDate,
+                            fallback.pickUpDate ??
+                            reservation?.pick_up_date?.slice(0, 10),
                         pickUpTime:
-                            reservation?.pick_up_time ?? fallback.pickUpTime,
+                            fallback.pickUpTime ??
+                            reservation?.pick_up_time,
                         returnDate:
-                            reservation?.return_date?.slice(0, 10) ??
-                            fallback.returnDate,
+                            fallback.returnDate ??
+                            reservation?.return_date?.slice(0, 10),
                         returnTime:
-                            reservation?.return_time ?? fallback.returnTime,
+                            fallback.returnTime ??
+                            reservation?.return_time,
                         publicLink: null,
                     };
                 } catch {

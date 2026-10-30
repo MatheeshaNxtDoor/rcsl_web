@@ -406,7 +406,7 @@ export default function InduvidualBooking({ bookingId }: BookingClientViewProps)
                                     <div>
                                         <p className="!text-[0.8125rem]">{t('induvidual_booking_page.pick_up')}</p>
                                         <p className="!font-medium">{bookingData?.pickUpLocation}</p>
-                                        <p className="!text-[0.8125rem]"> {formatDate(bookingData?.pickUpDate)} {bookingData?.pickUpTime} </p>
+                                        <p className="!text-[0.8125rem]"> {formatDate(bookingData?.pickUpDate)} {bookingData?.pickUpTime?.slice(0, 5)} </p>
                                     </div>
                                 </div>
 
@@ -423,7 +423,7 @@ export default function InduvidualBooking({ bookingId }: BookingClientViewProps)
                                     <div>
                                         <p className="!text-[0.8125rem]">{t('induvidual_booking_page.return')}</p>
                                         <p className="!font-medium">{bookingData?.returnLocation}</p>
-                                        <p className="!text-[0.8125rem]"> {formatDate(bookingData?.returnDate)} {bookingData?.returnTime} </p>
+                                        <p className="!text-[0.8125rem]"> {formatDate(bookingData?.returnDate)} {bookingData?.returnTime?.slice(0, 5)} </p>
                                     </div>
                                 </div>
                             </div>
