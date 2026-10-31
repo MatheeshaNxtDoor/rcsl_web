@@ -88,19 +88,38 @@ export async function POST(request: NextRequest) {
         let cartId: string;
 
         if (cart_id) {
-            // Existing cart — update it (edit-then-return flow)
-            const [updated] = await db
-                .update(savedCarts)
-                .set(cartValues)
+            // Existing cart — check ownership before updating
+            const [existingCart] = await db
+                .select({
+                    id: savedCarts.id,
+                    customerId: savedCarts.customerId,
+                })
+                .from(savedCarts)
                 .where(eq(savedCarts.id, String(cart_id)))
-                .returning({ id: savedCarts.id });
+                .limit(1);
 
-            if (!updated) {
+            if (!existingCart) {
                 return NextResponse.json(
                     { error: "Cart not found" },
                     { status: 404 }
                 );
             }
+
+            // If the cart has an attached user_id, verify that the session user owns it
+            if (existingCart.customerId) {
+                if (!customerId || customerId !== existingCart.customerId) {
+                    return NextResponse.json(
+                        { error: "Unauthorized: You do not own this cart" },
+                        { status: 403 }
+                    );
+                }
+            }
+
+            const [updated] = await db
+                .update(savedCarts)
+                .set(cartValues)
+                .where(eq(savedCarts.id, String(cart_id)))
+                .returning({ id: savedCarts.id });
 
             cartId = updated.id;
 
@@ -170,6 +189,18 @@ export async function GET(request: NextRequest) {
                 { error: "Cart not found" },
                 { status: 404 }
             );
+        }
+
+        // If the cart has an attached user_id, verify that the session user owns it
+        if (cart.customerId) {
+            const customerId = await getCustomerProfileId();
+
+            if (!customerId || customerId !== cart.customerId) {
+                return NextResponse.json(
+                    { error: "Unauthorized: You do not own this cart" },
+                    { status: 403 }
+                );
+            }
         }
 
         const charges = await db
