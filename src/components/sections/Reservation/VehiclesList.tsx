@@ -239,10 +239,8 @@ export default function VehiclesList({
                                     >
                                         {t('reservation_page.vehicles_card.not_available')}
                                     </Button>
-                                ) : vehicle.minimumDriverAge <= driverAge ? (
-                                    <Button variant="primary" type="button" onClick={() => onSelectVehicle(vehicle)} className="w-full mt-2 lg:mt-0">{t('reservation_page.select_vehicle')}</Button>
                                 ) : (
-                                    <p className="text-[#8B0000] !font-medium">{t('reservation_page.vehicles_card.minimum_age')}: {vehicle.minimumDriverAge}</p>
+                                    <Button variant="primary" type="button" onClick={() => onSelectVehicle(vehicle)} className="w-full mt-2 lg:mt-0">{t('reservation_page.select_vehicle')}</Button>
                                 )}
                             </div>
                         </div>

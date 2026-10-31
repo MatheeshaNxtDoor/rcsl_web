@@ -266,6 +266,11 @@ export default function ReservationEngine({ locations, initialValues }: Reservat
   const [country, setCountry] = useState(initialValues?.country ?? "sri-lanka");
   const router = useRouter();
   const t = useTranslations('reservation_page.reservation_widget');
+  // When true the age was calculated from the logged-in user's profile and
+  // must not be changed by the user.
+  const [ageLocked, setAgeLocked] = useState(false);
+  // The actual numeric age (may exceed 26); sent to the API.
+  const [actualAge, setActualAge] = useState<number | null>(null);
 
   const [pickupLocation, setPickupLocation] = useState(
     initialValues?.pickupLocation ?? ''
@@ -296,6 +301,38 @@ export default function ReservationEngine({ locations, initialValues }: Reservat
   const [driverLiveInCountry, setDriverLiveInCountry] = useState('');
 
   const [couponCode, setCouponCode] = useState(searchParams.get('coupon_code') ?? '');
+
+  // On mount: if the user is logged in and has a profile with dateOfBirth,
+  // compute age, auto-fill the selector, and lock it.
+  useEffect(() => {
+    async function tryPrefillAge() {
+      try {
+        const res = await fetch('/api/auth/me');
+        if (!res.ok) return;
+        const data = await res.json();
+        const dob: string | undefined = data?.profile?.dateOfBirth;
+        if (!dob) return;
+
+        const today = new Date();
+        const birth = new Date(dob);
+        let computed = today.getFullYear() - birth.getFullYear();
+        const m = today.getMonth() - birth.getMonth();
+        if (m < 0 || (m === 0 && today.getDate() < birth.getDate())) computed -= 1;
+        if (computed < 18) return; // below minimum — don't lock
+
+        setActualAge(computed);
+        // Display value: cap at "26" so the selector shows "26+" for older drivers
+        const displayValue = computed >= 26 ? "26" : String(computed);
+        setAge(displayValue);
+        setAgeLocked(true);
+      } catch {
+        // Silently ignore — the user can still pick their age manually
+      }
+    }
+
+    tryPrefillAge();
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   function handlePickupChange(value: string) {
     setPickupLocation(value);
@@ -345,7 +382,7 @@ export default function ReservationEngine({ locations, initialValues }: Reservat
 
     params.set('pick_up_date', pickupDate);
     params.set('drop_off_date', dropoffDate);
-    params.set('driver_age', age);
+    params.set('driver_age', actualAge !== null ? String(actualAge) : age);
     params.set('driver_live_in_country', country);
 
     params.set(
@@ -439,7 +476,8 @@ export default function ReservationEngine({ locations, initialValues }: Reservat
             label="I am"
             value={age}
             options={ageOptions}
-            onChange={setAge}
+            onChange={ageLocked ? () => {} : setAge}
+            disabled={ageLocked}
           />
 
           <CountrySelect
@@ -466,11 +504,13 @@ function AgeSelect({
   value,
   options,
   onChange,
+  disabled = false,
 }: {
   label: string;
   value: string;
   options: { label: string; value: string }[];
   onChange: (value: string) => void;
+  disabled?: boolean;
 }) {
   const [isOpen, setIsOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -508,16 +548,23 @@ function AgeSelect({
     <div ref={containerRef} className="relative">
       <button
         type="button"
-        onClick={() => setIsOpen((prev) => !prev)}
-        className="flex cursor-pointer items-center gap-2 rounded-[0.3125rem] border border-[#D9D9D9] bg-white px-3 py-2 text-sm text-[#666] transition-colors hover:border-[#761B6F] focus:border-[#761B6F] focus:outline-none"
+        disabled={disabled}
+        onClick={() => !disabled && setIsOpen((prev) => !prev)}
+        className={`flex items-center gap-2 rounded-[0.3125rem] border px-3 py-2 text-sm text-[#666] transition-colors focus:outline-none ${
+          disabled
+            ? 'border-[#D9D9D9] bg-[#F5F5F5] cursor-not-allowed opacity-75'
+            : 'cursor-pointer border-[#D9D9D9] bg-white hover:border-[#761B6F] focus:border-[#761B6F]'
+        }`}
+        title={disabled ? 'Age is set from your account profile' : undefined}
       >
         <span className="shrink-0 text-sm font-normal text-[#666]">{label}</span>
         <span className="font-semibold text-gray-900">{selectedOption?.label || value}</span>
-        <ChevronDown
-          size={14}
-          className={`text-gray-400 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''
-            }`}
-        />
+        {!disabled && (
+          <ChevronDown
+            size={14}
+            className={`text-gray-400 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`}
+          />
+        )}
       </button>
 
       {isOpen && (

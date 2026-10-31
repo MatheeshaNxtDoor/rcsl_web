@@ -9,6 +9,8 @@ import type { ExtrasCharge } from './types';
 type ExtrasSectionProps = {
     addons: ExtrasCharge[];
     selectedExtras: Record<number, number>;
+    /** When > 0, this charge ID is forced/locked due to young driver age rule. */
+    youngDriverForcedId?: number;
     onToggleExtra: (chargeId: number) => void;
     onQuantityChange: (chargeId: number, quantity: number) => void;
 };
@@ -16,6 +18,7 @@ type ExtrasSectionProps = {
 export default function ExtrasSection({
     addons,
     selectedExtras,
+    youngDriverForcedId = 0,
     onToggleExtra,
     onQuantityChange,
 }: ExtrasSectionProps) {
@@ -31,12 +34,14 @@ export default function ExtrasSection({
                 const isSelected = quantity > 0;
                 const isDaily = charge.chargeType === 'daily';
                 const isMandatory = charge.mandatory;
+                const isYoungDriverLocked =
+                    youngDriverForcedId > 0 && charge.id === youngDriverForcedId;
                 // "Only one" charges have no quantity stepper
                 const isOnlyOne = charge.selectionType === 'only_one';
                 const canIncrease =
                     charge.maxQuantity === null || quantity < charge.maxQuantity;
-                // Mandatory addons can't be reduced below one
-                const canDecrease = !isMandatory || quantity > 1;
+                // Mandatory addons and forced young driver charge can't be reduced below one
+                const canDecrease = (!isMandatory && !isYoungDriverLocked) || quantity > 1;
 
                 return (
                     <div
@@ -76,7 +81,12 @@ export default function ExtrasSection({
 
                         {/* Right side: Included badge or Quantity Stepper */}
                         <div className="flex items-center gap-[0.75rem] shrink-0">
-                            {isMandatory && (
+                            {isYoungDriverLocked && (
+                                <span className="rounded-full bg-amber-100 px-[0.625rem] py-[0.25rem] text-[0.75rem] font-medium text-amber-700">
+                                    Required
+                                </span>
+                            )}
+                            {!isYoungDriverLocked && isMandatory && (
                                 <span className="rounded-full bg-[#761B6F]/10 px-[0.625rem] py-[0.25rem] text-[0.75rem] font-medium text-[#761B6F]">
                                     {t('reservation_page.plans_and_extras.included')}
                                 </span>

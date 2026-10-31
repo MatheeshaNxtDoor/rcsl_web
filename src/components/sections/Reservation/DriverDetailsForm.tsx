@@ -33,6 +33,10 @@ type DriverDetailsFormProps = {
   onFlightNumberChange?: (flightNumber: string) => void;
   /** Called after a successful booking initiation (advance to payment). */
   onInitiated: () => void;
+  /** Vehicle's minimum driver age — used for DOB mismatch validation. */
+  minimumDriverAge?: number;
+  /** Navigate back to date selection on age mismatch confirmation. */
+  onRestartFromStep1?: () => void;
 };
 
 type MeResponse = {
@@ -66,6 +70,8 @@ export default function DriverDetailsForm({
   flightNumber: initialFlightNumber,
   onFlightNumberChange,
   onInitiated,
+  minimumDriverAge = 0,
+  onRestartFromStep1,
 }: DriverDetailsFormProps) {
   const t = useTranslations('');
 
@@ -100,6 +106,8 @@ export default function DriverDetailsForm({
 
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState('');
+  // Age mismatch modal: shown when guest DOB doesn't satisfy minimumDriverAge
+  const [ageCheckModalOpen, setAgeCheckModalOpen] = useState(false);
 
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
@@ -238,6 +246,22 @@ export default function DriverDetailsForm({
       return;
     }
 
+    // For guest users (no profile lock), validate actual age from DOB against
+    // the vehicle's minimum driver age requirement.
+    if (!profileLocked && minimumDriverAge > 0 && dateOfBirth) {
+      const today = new Date();
+      const dob = new Date(dateOfBirth);
+      let actualAge = today.getFullYear() - dob.getFullYear();
+      const monthDiff = today.getMonth() - dob.getMonth();
+      if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < dob.getDate())) {
+        actualAge -= 1;
+      }
+      if (actualAge < minimumDriverAge) {
+        setAgeCheckModalOpen(true);
+        return;
+      }
+    }
+
     const fullPhone = phone.trim().startsWith('+')
       ? phone.trim()
       : `${selectedPhoneCountry.dial}${phone.trim()}`;
@@ -286,6 +310,7 @@ export default function DriverDetailsForm({
   }
 
   return (
+    <>
     <div className="flex w-full flex-col gap-[1.5625rem]">
       {/* Account bar */}
       <div className="flex items-center justify-between gap-[1.25rem] rounded-[0.625rem] border border-[#D9D9D9] p-[1.25rem]">
@@ -632,5 +657,51 @@ export default function DriverDetailsForm({
       </div>
 
     </div>
+
+      {/* Age mismatch modal */}
+      {ageCheckModalOpen && (
+        <div className="fixed inset-0 z-[9999] flex items-center justify-center p-4">
+          {/* Backdrop */}
+          <div
+            className="absolute inset-0 bg-black/50"
+            onClick={() => setAgeCheckModalOpen(false)}
+          />
+          <div className="relative z-10 flex w-full max-w-[26rem] flex-col gap-4 rounded-xl bg-white p-6 shadow-2xl">
+            <div className="flex items-start gap-3">
+              <span className="mt-0.5 shrink-0 text-amber-500">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="h-6 w-6">
+                  <path fillRule="evenodd" d="M9.401 3.003c1.155-2 4.043-2 5.197 0l7.355 12.748c1.154 2-.29 4.5-2.599 4.5H4.645c-2.309 0-3.752-2.5-2.598-4.5L9.4 3.003ZM12 8.25a.75.75 0 0 1 .75.75v3.75a.75.75 0 0 1-1.5 0V9a.75.75 0 0 1 .75-.75Zm0 8.25a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Z" clipRule="evenodd" />
+                </svg>
+              </span>
+              <div>
+                <h4 className="mb-1 font-semibold text-gray-900">Age Verification Failed</h4>
+                <p className="text-sm text-gray-600">
+                  Your birthdate does not match with the age you provided. Please restart from Step 2.
+                </p>
+              </div>
+            </div>
+            <div className="flex justify-end gap-3">
+              <button
+                type="button"
+                onClick={() => setAgeCheckModalOpen(false)}
+                className="rounded-md border border-gray-200 px-4 py-2 text-sm text-gray-600 hover:bg-gray-50 transition-colors cursor-pointer"
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setAgeCheckModalOpen(false);
+                  onRestartFromStep1?.();
+                }}
+                className="rounded-md bg-[#761B6F] px-4 py-2 text-sm font-medium text-white hover:bg-[#601B59] transition-colors cursor-pointer"
+              >
+                Restart from Step 1
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+    </>
   );
 }

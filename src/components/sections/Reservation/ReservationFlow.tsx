@@ -51,6 +51,10 @@ const initialFilters: Filters = {
   airConditioning: false,
 };
 
+const YOUNG_DRIVER_CHARGE_ID = Number(
+  process.env.NEXT_PUBLIC_YOUNG_DRIVER_CHARGE_ID ?? '0'
+);
+
 export default function ReservationFlow() {
   const t = useTranslations('');
   const locale = useLocale();
@@ -204,6 +208,8 @@ export default function ReservationFlow() {
   const [filters, setFilters] = useState<Filters>(initialFilters);
   const [sortBy, setSortBy] = useState<'recommended' | 'price-asc' | 'price-desc'>('price-asc');
   const [isMobileFiltersOpen, setIsMobileFiltersOpen] = useState(false);
+  // True when the driver's age is below the selected vehicle's minimumDriverAge
+  const [youngDriverForced, setYoungDriverForced] = useState(false);
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
@@ -631,9 +637,20 @@ export default function ReservationFlow() {
               if (nextExtras === currentExtras) {
                 nextExtras = { ...currentExtras };
               }
-
               nextExtras[charge.id] = 1;
             }
+          }
+
+          // If the driver is younger than the vehicle's minimum age, force-add
+          // the young driver surcharge (regardless of HQ mandatory flag).
+          if (
+            youngDriverForced &&
+            YOUNG_DRIVER_CHARGE_ID &&
+            charges.some((c) => c.id === YOUNG_DRIVER_CHARGE_ID) &&
+            !nextExtras[YOUNG_DRIVER_CHARGE_ID]
+          ) {
+            if (nextExtras === currentExtras) nextExtras = { ...currentExtras };
+            nextExtras[YOUNG_DRIVER_CHARGE_ID] = 1;
           }
 
           return nextExtras;
@@ -993,6 +1010,24 @@ export default function ReservationFlow() {
   // Stores the picked vehicle and advances to the plans & extras step
   function handleSelectVehicle(vehicle: Vehicle) {
     setSelectedVehicle(vehicle);
+    const ageNum = Number(driverAge);
+    const isYoungDriver =
+      YOUNG_DRIVER_CHARGE_ID > 0 &&
+      ageNum > 0 &&
+      vehicle.minimumDriverAge > 0 &&
+      ageNum < vehicle.minimumDriverAge;
+    setYoungDriverForced(isYoungDriver);
+    // Reset any previously forced young driver selection if not applicable
+    if (!isYoungDriver) {
+      setSelectedExtras((prev) => {
+        if (!prev[YOUNG_DRIVER_CHARGE_ID]) return prev;
+        const next = { ...prev };
+        // Only remove if it wasn't HQ-mandatory (we re-apply mandatory ones on
+        // extras load anyway)
+        delete next[YOUNG_DRIVER_CHARGE_ID];
+        return next;
+      });
+    }
     setStep('extras');
   }
 
@@ -1083,15 +1118,24 @@ export default function ReservationFlow() {
   const addonCharges = useMemo(() => {
     const packageIds = new Set(rentalPackages.map((pkg) => pkg.packageId));
 
-    return additionalCharges.filter((charge) => !packageIds.has(charge.id));
-  }, [additionalCharges, rentalPackages]);
+    return additionalCharges.filter((charge) => {
+      if (packageIds.has(charge.id)) return false;
+      // Hide the young driver charge unless it's been force-triggered by the
+      // driver's age being below the vehicle's minimumDriverAge.
+      if (YOUNG_DRIVER_CHARGE_ID && charge.id === YOUNG_DRIVER_CHARGE_ID && !youngDriverForced) return false;
+      return true;
+    });
+  }, [additionalCharges, rentalPackages, youngDriverForced]);
 
   // Toggling a card selects it with quantity 1; quantity 0 deselects it.
-  // Mandatory addons stay selected.
+  // Mandatory addons AND forced young driver charge stay selected.
   function handleToggleExtra(chargeId: number) {
     const charge = additionalCharges.find((item) => item.id === chargeId);
-
-    if (charge?.mandatory && selectedExtras[chargeId]) return;
+    // Protect HQ-mandatory charges and the forced young driver surcharge
+    const isProtected =
+      (charge?.mandatory && selectedExtras[chargeId]) ||
+      (youngDriverForced && chargeId === YOUNG_DRIVER_CHARGE_ID);
+    if (isProtected) return;
 
     setSelectedExtras((currentExtras) => {
       const nextExtras = { ...currentExtras };
@@ -1109,8 +1153,11 @@ export default function ReservationFlow() {
   function handleExtraQuantityChange(chargeId: number, quantity: number) {
     const charge = additionalCharges.find((item) => item.id === chargeId);
 
-    // Mandatory addons can't drop below one
-    if (charge?.mandatory && quantity < 1) return;
+    // Mandatory addons and forced young driver charge can't drop below one
+    const isProtected =
+      (charge?.mandatory && quantity < 1) ||
+      (youngDriverForced && chargeId === YOUNG_DRIVER_CHARGE_ID && quantity < 1);
+    if (isProtected) return;
 
     setSelectedExtras((currentExtras) => {
       const nextExtras = { ...currentExtras };
@@ -1518,9 +1565,25 @@ export default function ReservationFlow() {
                 <div className="w-full flex flex-col gap-[0.625rem]">
                   <h5>{t('reservation_page.plans_and_extras.extras')}</h5>
 
+                  {youngDriverForced && selectedVehicle && (
+                    <div className="flex items-start gap-3 rounded-[0.5rem] border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900">
+                      <span className="mt-0.5 shrink-0 text-amber-500">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="h-5 w-5">
+                          <path fillRule="evenodd" d="M9.401 3.003c1.155-2 4.043-2 5.197 0l7.355 12.748c1.154 2-.29 4.5-2.599 4.5H4.645c-2.309 0-3.752-2.5-2.598-4.5L9.4 3.003ZM12 8.25a.75.75 0 0 1 .75.75v3.75a.75.75 0 0 1-1.5 0V9a.75.75 0 0 1 .75-.75Zm0 8.25a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Z" clipRule="evenodd" />
+                        </svg>
+                      </span>
+                      <p>
+                        <strong>Young Driver Surcharge applied.</strong>{' '}The selected vehicle requires a minimum driver age of{' '}
+                        <strong>{selectedVehicle.minimumDriverAge}</strong>, but your declared age is{' '}
+                        <strong>{driverAge}</strong>. A Young Driver surcharge has been automatically added and cannot be removed.
+                      </p>
+                    </div>
+                  )}
+
                   <ExtrasSection
                     addons={addonCharges}
                     selectedExtras={selectedExtras}
+                    youngDriverForcedId={youngDriverForced ? YOUNG_DRIVER_CHARGE_ID : 0}
                     onToggleExtra={handleToggleExtra}
                     onQuantityChange={handleExtraQuantityChange}
                   />
@@ -1581,6 +1644,15 @@ export default function ReservationFlow() {
                 flightNumber={flightNumber}
                 onFlightNumberChange={setFlightNumber}
                 onInitiated={() => setStep('finalize-payment')}
+                minimumDriverAge={selectedVehicle?.minimumDriverAge ?? 0}
+                onRestartFromStep1={() => {
+                  setSelectedVehicle(null);
+                  setSelectedPackageId(null);
+                  setSelectedPlanPricing(null);
+                  setSelectedExtras({});
+                  setYoungDriverForced(false);
+                  setStep('date-selection');
+                }}
               />
 
             </div>
