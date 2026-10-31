@@ -42,22 +42,20 @@ export default function ExtrasSection({
                     <div
                         key={charge.id}
                         onClick={() => onToggleExtra(charge.id)}
-                        className={`w-full rounded-[0.5rem] border p-[1rem] sm:p-[1.125rem] flex items-center justify-between gap-[1rem] cursor-pointer transition-all hover:border-[#761B6F]/60 ${
-                            isSelected
+                        className={`w-full rounded-[0.5rem] border p-[1rem] sm:p-[1.125rem] flex items-center justify-between gap-[1rem] cursor-pointer transition-all hover:border-[#761B6F]/60 ${isSelected
                                 ? 'border-[#761B6F] bg-[#FAF7FA]'
-                                : 'border-[#CBD5E1] bg-white'
-                        }`}
+                                : 'border-[#D9D9D9] bg-white'
+                            }`}
                     >
                         {/* Checkbox and Text */}
                         <div className="flex items-center gap-[0.875rem] sm:gap-[1rem] min-w-0 flex-1">
                             {/* Square Checkbox matching the design */}
                             <span
                                 aria-hidden="true"
-                                className={`flex h-[1.375rem] w-[1.375rem] shrink-0 items-center justify-center rounded-[0.25rem] border-2 transition-colors ${
-                                    isSelected
+                                className={`flex h-[1.375rem] w-[1.375rem] shrink-0 items-center justify-center rounded-[0.25rem] border-2 transition-colors ${isSelected
                                         ? 'border-[#761B6F] bg-[#761B6F]'
                                         : 'border-black bg-white'
-                                }`}
+                                    }`}
                             >
                                 {isSelected && (
                                     <Check size={14} strokeWidth={3} className="text-white" />
@@ -96,11 +94,10 @@ export default function ExtrasSection({
                                                 onQuantityChange(charge.id, quantity - 1);
                                             }
                                         }}
-                                        className={`flex h-[2.25rem] w-[2.25rem] items-center justify-center text-[#333] transition-colors ${
-                                            canDecrease
+                                        className={`flex h-[2.25rem] w-[2.25rem] items-center justify-center text-[#333] transition-colors ${canDecrease
                                                 ? 'hover:bg-[#F4E8F3]'
                                                 : 'cursor-not-allowed opacity-40'
-                                        }`}
+                                            }`}
                                     >
                                         <Minus size={14} strokeWidth={2} />
                                     </button>
@@ -119,11 +116,10 @@ export default function ExtrasSection({
                                                 onQuantityChange(charge.id, quantity + 1);
                                             }
                                         }}
-                                        className={`flex h-[2.25rem] w-[2.25rem] items-center justify-center text-[#333] transition-colors ${
-                                            canIncrease
+                                        className={`flex h-[2.25rem] w-[2.25rem] items-center justify-center text-[#333] transition-colors ${canIncrease
                                                 ? 'hover:bg-[#F4E8F3]'
                                                 : 'cursor-not-allowed opacity-40'
-                                        }`}
+                                            }`}
                                     >
                                         <Plus size={14} strokeWidth={2} />
                                     </button>
