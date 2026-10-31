@@ -1,7 +1,10 @@
+import * as React from "react";
 import { NextRequest, NextResponse } from "next/server";
 
 import { db } from "@/db/index";
 import { quotationRequests } from "@/db/schema";
+import AdminQuotationNotification from "@/components/email-templates/AdminQuotationNotification";
+import { getBaseUrl, sendAdminNotification } from "@/lib/email/admin-notifications";
 
 // POST — stores a "Request a quotation" submission (rental needs + company info).
 export async function POST(request: NextRequest) {
@@ -62,6 +65,25 @@ export async function POST(request: NextRequest) {
                 employees,
             })
             .returning();
+
+        // Notify admins via email
+        const baseUrl = getBaseUrl(request.nextUrl.origin);
+        await sendAdminNotification({
+            subject: `New Quotation Request from ${fullName}${companyName ? ` (${companyName})` : ""}`,
+            react: React.createElement(AdminQuotationNotification, {
+                fullName,
+                email,
+                phone: phone || null,
+                companyName: companyName || null,
+                position: position || null,
+                employees,
+                averageRentals,
+                averageDuration,
+                vehicleTypes: vehicleTypes.join(", "),
+                message,
+                adminUrl: `${baseUrl}/en/admin/quotations`,
+            }),
+        });
 
         return NextResponse.json(
             {

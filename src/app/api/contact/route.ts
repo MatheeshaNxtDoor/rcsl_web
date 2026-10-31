@@ -1,7 +1,10 @@
+import * as React from "react";
 import { NextRequest, NextResponse } from "next/server";
 
 import { db } from "@/db/index";
 import { contactSubmissions } from "@/db/schema";
+import AdminContactNotification from "@/components/email-templates/AdminContactNotification";
+import { getBaseUrl, sendAdminNotification } from "@/lib/email/admin-notifications";
 
 // POST — stores a "Send us a message" contact form submission.
 export async function POST(request: NextRequest) {
@@ -38,6 +41,20 @@ export async function POST(request: NextRequest) {
                 message,
             })
             .returning();
+
+        // Notify admins via email
+        const baseUrl = getBaseUrl(request.nextUrl.origin);
+        await sendAdminNotification({
+            subject: `New Contact Form Submission: ${subject} (${fullName})`,
+            react: React.createElement(AdminContactNotification, {
+                fullName,
+                email,
+                subject,
+                message,
+                bookingReference: bookingReference || null,
+                adminUrl: `${baseUrl}/en/admin/contacts`,
+            }),
+        });
 
         return NextResponse.json(
             {

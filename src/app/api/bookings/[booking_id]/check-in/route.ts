@@ -1,14 +1,18 @@
+import * as React from "react";
 import { NextRequest, NextResponse } from "next/server";
-import { eq, desc } from "drizzle-orm";
+import { eq, desc, sql } from "drizzle-orm";
 
 import { db } from "@/db/index";
 import {
     bookings,
     customerProfiles,
+    neonAuthUsers,
     onlineCheckInDocuments,
     onlineCheckIns,
     savedCarts,
 } from "@/db/schema";
+import AdminNewCheckinNotification from "@/components/email-templates/AdminNewCheckinNotification";
+import { getBaseUrl, sendAdminNotification } from "@/lib/email/admin-notifications";
 
 const HQ_URL = process.env.RESERVATION_API_URL!;
 const HQ_KEY = process.env.RESERVATION_API_KEY!;
@@ -59,12 +63,17 @@ export async function POST(
                 booking: bookings,
                 cart: savedCarts,
                 customerProfile: customerProfiles,
+                user: neonAuthUsers,
             })
             .from(bookings)
             .innerJoin(savedCarts, eq(bookings.cartId, savedCarts.id))
             .innerJoin(
                 customerProfiles,
                 eq(savedCarts.customerId, customerProfiles.id)
+            )
+            .leftJoin(
+                neonAuthUsers,
+                sql`${customerProfiles.authUserId} = ${neonAuthUsers.id}::text`
             )
             .where(eq(bookings.id, booking_id))
             .limit(1);
@@ -208,6 +217,30 @@ export async function POST(
                 recordId: createdDoc.id,
             });
         }
+
+        // 5. Notify all admins in the database via email
+        const bookingNumber = row.booking.bookingNumber || row.booking.id;
+        const customerName = [
+            row.customerProfile.firstName,
+            row.customerProfile.lastName,
+        ]
+            .filter(Boolean)
+            .join(" ");
+
+        const baseUrl = getBaseUrl(request.nextUrl.origin);
+        const reviewUrl = `${baseUrl}/en/admin/check-ins`;
+
+        await sendAdminNotification({
+            subject: `New online check-in request for booking ${bookingNumber}`,
+            react: React.createElement(AdminNewCheckinNotification, {
+                bookingNumber,
+                customerName,
+                customerEmail: row.user?.email,
+                customerPhone: row.customerProfile.phone,
+                documentCount: uploadedResults.length,
+                reviewUrl,
+            }),
+        });
 
         return NextResponse.json(
             {
