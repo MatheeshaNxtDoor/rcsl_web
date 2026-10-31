@@ -52,7 +52,7 @@ const initialFilters: Filters = {
 };
 
 const YOUNG_DRIVER_CHARGE_ID = Number(
-  process.env.NEXT_PUBLIC_YOUNG_DRIVER_CHARGE_ID ?? '0'
+  '26'
 );
 
 export default function ReservationFlow() {
