@@ -194,7 +194,7 @@ export default function ReservationFlow() {
 
   const [selectedVehicle, setSelectedVehicle] = useState<Vehicle | null>(null);
   const [filters, setFilters] = useState<Filters>(initialFilters);
-  const [sortBy, setSortBy] = useState<'price-asc' | 'price-desc'>('price-asc');
+  const [sortBy, setSortBy] = useState<'recommended' | 'price-asc' | 'price-desc'>('price-asc');
   const [isMobileFiltersOpen, setIsMobileFiltersOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
 
@@ -893,6 +893,16 @@ export default function ReservationFlow() {
     });
 
     return [...list].sort((a, b) => {
+      if (sortBy === 'recommended') {
+        const recA = a.recommended ? 1 : 0;
+        const recB = b.recommended ? 1 : 0;
+        if (recA !== recB) {
+          return recB - recA;
+        }
+        const priceA = a.totalPriceWithoutTaxes ?? a.baseDailyPrice ?? 0;
+        const priceB = b.totalPriceWithoutTaxes ?? b.baseDailyPrice ?? 0;
+        return priceA - priceB;
+      }
       const priceA = a.totalPriceWithoutTaxes ?? a.baseDailyPrice ?? 0;
       const priceB = b.totalPriceWithoutTaxes ?? b.baseDailyPrice ?? 0;
       return sortBy === 'price-desc' ? priceB - priceA : priceA - priceB;
@@ -1389,10 +1399,19 @@ export default function ReservationFlow() {
                       id="vehicle-sort-select"
                       value={sortBy}
                       onChange={(e) =>
-                        setSortBy(e.target.value as 'price-asc' | 'price-desc')
+                        setSortBy(
+                          e.target.value as 'recommended' | 'price-asc' | 'price-desc'
+                        )
                       }
                       className="appearance-none bg-white border border-[#D9D9D9] hover:border-[#601B59] focus:border-[#601B59] rounded-[0.5rem] py-[0.4375rem] pl-[0.625rem] sm:pl-[0.875rem] pr-[1.875rem] sm:pr-[2.25rem] text-[0.8125rem] sm:text-[0.875rem] font-medium text-black cursor-pointer transition-colors focus:outline-none"
                     >
+                      <option value="recommended">
+                        {locale === 'fr'
+                          ? 'Recommandé'
+                          : locale === 'ru'
+                            ? 'Рекомендуемые'
+                            : 'Recommended'}
+                      </option>
                       <option value="price-asc">
                         {locale === 'fr'
                           ? 'Prix : croissant'

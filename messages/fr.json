@@ -465,6 +465,7 @@
             "low_deposit": "Faible dépôt de garantie",
             "meet_and_greet": "Service d'accueil (Meet & Greet)",
             "desk_in_terminal": "Comptoir dans le terminal",
+            "not_available": "Non disponible",
             "security_deposit_note": {
                 "title": "Dépôt de garantie",
                 "description": "L'agence de location retiendra un dépôt de garantie sur la carte de crédit du conducteur principal lors de la prise en charge. Si aucun frais supplémentaire n'est constaté après la location, il sera débloqué."

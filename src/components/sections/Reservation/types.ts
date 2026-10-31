@@ -52,6 +52,8 @@ export type Vehicle = {
   minimumDriverAge: number;
   dailyDistanceLimit: number;
   distance_extra_price?: number;
+  quantity?: number;
+  recommended?: boolean;
   security_deposits: Record<string, number>;
 };
 

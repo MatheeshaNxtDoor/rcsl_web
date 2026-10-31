@@ -216,6 +216,11 @@ export default function VehiclesList({
 
                         <div className="lg:col-span-1 flex flex-col justify-center pt-4 lg:pt-0 border-t border-[#D9D9D9] lg:border-t-0 lg:pl-[1.25rem]">
                             <div className="flex flex-col gap-[0.625rem]">
+                                {vehicle.recommended && (
+                                    <span className="w-fit rounded-full bg-[#761B6F]/10 px-2.5 py-0.5 text-xs font-semibold text-[#761B6F]">
+                                        {t('reservation_page.recommended')}
+                                    </span>
+                                )}
                                 <div className="flex flex-row lg:flex-col justify-between items-baseline lg:items-start gap-1">
                                     <p className="!text-[0.875rem] text-[#6B6B6B]">{t('reservation_page.vehicles_card.total_for_n_days', { days })}</p>
                                     <h5 className="!text-[1.25rem] lg:!text-[1.5rem]">{formatCurrency(vehicle.totalPriceWithoutTaxes)}</h5>
@@ -225,7 +230,16 @@ export default function VehiclesList({
                                     <p className="!text-[#601B59] !font-medium !text-[0.875rem]">{t('reservation_page.vehicles_card.free_cancellation')}</p>
                                 </div>
 
-                                {vehicle.minimumDriverAge <= driverAge ? (
+                                {vehicle.quantity === 0 ? (
+                                    <Button
+                                        variant="primary"
+                                        type="button"
+                                        disabled
+                                        className="w-full mt-2 lg:mt-0 !bg-[#E5E5E5] !text-[#737373] !border-[#D4D4D4] hover:!bg-[#E5E5E5] hover:!text-[#737373] hover:!border-[#D4D4D4] cursor-not-allowed opacity-80"
+                                    >
+                                        {t('reservation_page.vehicles_card.not_available')}
+                                    </Button>
+                                ) : vehicle.minimumDriverAge <= driverAge ? (
                                     <Button variant="primary" type="button" onClick={() => onSelectVehicle(vehicle)} className="w-full mt-2 lg:mt-0">{t('reservation_page.select_vehicle')}</Button>
                                 ) : (
                                     <p className="text-[#8B0000] !font-medium">{t('reservation_page.vehicles_card.minimum_age')}: {vehicle.minimumDriverAge}</p>

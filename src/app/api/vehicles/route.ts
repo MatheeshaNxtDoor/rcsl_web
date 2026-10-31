@@ -44,6 +44,10 @@ type VehiclesApiResponse = {
   data?: {
     applicable_classes?: {
       vehicle_class_id: number;
+      availability?: {
+        quantity?: number;
+        recommended?: boolean;
+      }
       vehicle_class?: {
         label?: string;
         image?: string;
@@ -76,6 +80,8 @@ type Vehicle = {
   minimumDriverAge: number;
   dailyDistanceLimit: number;
   distance_extra_price: number;
+  quantity: number;
+  recommended: boolean;
   security_deposits: Record<string, number>;
 };
 
@@ -150,7 +156,7 @@ function mapVehicles(
 
   const classInfoByClassId = new Map<
     number,
-    { image: string; securityDeposits: Record<string, number> }
+    { image: string; securityDeposits: Record<string, number>; quantity: number; recommended: boolean }
   >();
 
   for (const cls of applicableClasses) {
@@ -159,6 +165,8 @@ function mapVehicles(
     classInfoByClassId.set(cls.vehicle_class_id, {
       image: cls.vehicle_class?.image ?? "",
       securityDeposits: parseSecurityDeposits(cls.vehicle_class?.features),
+      quantity: Number(cls.availability?.quantity ?? 0),
+      recommended: Boolean(cls.availability?.recommended ?? false),
     });
   }
 
@@ -185,6 +193,8 @@ function mapVehicles(
       minimumDriverAge: Number(v.age_ranges?.youngest_age_driver ?? 0),
       dailyDistanceLimit: Number(v.distance_limits?.distance_limit_per_day ?? 0),
       security_deposits: classInfo?.securityDeposits ?? {},
+      quantity: Number(classInfo?.quantity ?? 0),
+      recommended: Boolean(classInfo?.recommended ?? false),
       distance_extra_price: Number(v.distance_limits?.distance_extra_price?.amount ?? 0),
     };
   });

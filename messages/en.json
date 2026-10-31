@@ -465,6 +465,7 @@
             "free_cancellation": "Free Cancellation",
             "meet_and_greet": "Meet & Greet pick-up",
             "desk_in_terminal": "Desk In Terminal",
+            "not_available": "Not Available",
             "security_deposit_note": {
                 "title": "Security Deposit",
                 "description": "The car rental company will hold a deposit on the main driver's credit card at pick-up. If no charges are incurred after the rental, it will be released."
