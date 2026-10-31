@@ -95,6 +95,9 @@ export default function ReservationUpdateFlow({ bookingId }: ReservationUpdateFl
   // selectable when the selected dates still match these.
   const [bookedPickUpDate, setBookedPickUpDate] = useState('');
   const [bookedReturnDate, setBookedReturnDate] = useState('');
+  const [limitedMileage, setLimitedMileage] = useState(
+    searchParams.get('limited_mileage') === 'true'
+  );
 
   // Current selections on the booking — used once to prefill the extras
   // step the first time it loads.
@@ -171,6 +174,7 @@ export default function ReservationUpdateFlow({ bookingId }: ReservationUpdateFl
         );
         setBookedPickUpDate(String(cart?.pickUpDate ?? ''));
         setBookedReturnDate(String(cart?.returnDate ?? ''));
+        setLimitedMileage(Boolean(cart?.limitedMileage));
 
         // Current plan (category 5) and the rest of the booked charges.
         const charges: { id: number; quantity: number; categoryId: number | null }[] =
@@ -335,6 +339,7 @@ export default function ReservationUpdateFlow({ bookingId }: ReservationUpdateFl
             drop_off_time: toHoursAndMinutes(dropOffTime),
             pick_up_location: pickUpLocation,
             drop_off_location: effectiveDropOffLocation,
+            ...(limitedMileage ? { limited_mileage: true } : {}),
           }),
         });
 
@@ -379,6 +384,7 @@ export default function ReservationUpdateFlow({ bookingId }: ReservationUpdateFl
     dropOffDate,
     pickUpTime,
     dropOffTime,
+    limitedMileage,
   ]);
 
   /* -------- ?start=extras: land directly on the extras step --------------- */
@@ -441,6 +447,7 @@ export default function ReservationUpdateFlow({ bookingId }: ReservationUpdateFl
               pick_up_location: pickUpLocation,
               drop_off_location: effectiveDropOffLocation,
               vehicle_class_id: selectedVehicle!.id,
+              ...(limitedMileage ? { limited_mileage: true } : {}),
             }),
           }),
         ]);
@@ -539,6 +546,7 @@ export default function ReservationUpdateFlow({ bookingId }: ReservationUpdateFl
     dropOffDate,
     pickUpTime,
     dropOffTime,
+    limitedMileage,
   ]);
 
   /* -- Keep the selected plan's pricing snapshot in sync with the charges -- */
@@ -1050,6 +1058,7 @@ export default function ReservationUpdateFlow({ bookingId }: ReservationUpdateFl
                 age: driverAge || undefined,
                 country:
                   searchParams.get('driver_live_in_country') || undefined,
+                limitedMileage,
               }}
             />
           </div>

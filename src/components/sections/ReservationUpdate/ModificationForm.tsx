@@ -29,6 +29,7 @@ type ModificationEngineInitialValues = {
   dropoffTime?: string;
   age?: string;
   country?: string;
+  limitedMileage?: boolean;
 };
 
 type ModificationEngineProps = {
@@ -338,6 +339,10 @@ export default function ModificationEngine({ bookingId, locations, initialValues
       'drop_off_time',
       dropoffTime.includes(':') ? `${dropoffTime}:00` : dropoffTime,
     );
+
+    if (initialValues?.limitedMileage !== undefined) {
+      params.set('limited_mileage', String(initialValues.limitedMileage));
+    }
 
     router.push(`/account/booking/${bookingId}/modify?${params.toString()}`);
   }
