@@ -55,7 +55,11 @@ export default function VehiclesList({
         );
     }
 
-    if (vehicles.length === 0) {
+    const displayedVehicles = vehicles.filter(
+        (v) => (v.quantity ?? 1) > 0 || v.id === currentVehicleClassId
+    );
+
+    if (displayedVehicles.length === 0) {
         return (
             <div className="relative h-[45.25rem] flex flex-col items-center justify-center gap-[0.625rem]">
                 <div className="relative max-w-[40rem] flex flex-col items-center justify-center gap-[0.625rem]">
@@ -68,7 +72,7 @@ export default function VehiclesList({
 
     return (
         <div className="relative flex flex-col gap-[1.5625rem] w-full">
-            {vehicles.map((vehicle) => {
+            {displayedVehicles.map((vehicle) => {
                 const isCurrentVehicle = vehicle.id === currentVehicleClassId;
 
                 return (
@@ -231,6 +235,11 @@ export default function VehiclesList({
 
                         <div className="lg:col-span-1 flex flex-col justify-center pt-4 lg:pt-0 border-t border-[#D9D9D9] lg:border-t-0 lg:pl-[1.25rem]">
                             <div className="flex flex-col gap-[0.625rem]">
+                                {vehicle.recommended && (
+                                    <span className="w-fit rounded-full bg-[#761B6F]/10 px-2.5 py-0.5 text-xs font-semibold text-[#761B6F]">
+                                        {t('reservation_page.recommended')}
+                                    </span>
+                                )}
                                 <div className="flex flex-row lg:flex-col justify-between items-baseline lg:items-start gap-1">
                                     <p className="!text-[0.875rem] text-[#6B6B6B]">{t('reservation_page.vehicles_card.total_for_n_days', { days })}</p>
                                     <h5 className="!text-[1.25rem] lg:!text-[1.5rem]">{formatCurrency(vehicle.totalPriceWithoutTaxes)}</h5>
@@ -246,7 +255,16 @@ export default function VehiclesList({
                                     </p>
                                 </div>
 
-                                {vehicle.minimumDriverAge <= driverAge ? (
+                                {vehicle.notAvailable || (vehicle.quantity === 0 && !isCurrentVehicle) ? (
+                                    <Button
+                                        variant="primary"
+                                        type="button"
+                                        disabled
+                                        className="w-full mt-2 lg:mt-0 !bg-[#E5E5E5] !text-[#737373] !border-[#D4D4D4] hover:!bg-[#E5E5E5] hover:!text-[#737373] hover:!border-[#D4D4D4] cursor-not-allowed opacity-80"
+                                    >
+                                        {t('reservation_page.vehicles_card.not_available')}
+                                    </Button>
+                                ) : vehicle.minimumDriverAge <= driverAge ? (
                                     <Button
                                         variant="primary"
                                         type="button"

@@ -1,4 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
+import { and, eq, gte, lte, ne } from "drizzle-orm";
+import { db } from "@/db/index";
+import { bookings, savedCarts } from "@/db/schema";
 
 type Money = {
   currency: string;
@@ -212,6 +215,7 @@ export async function POST(request: NextRequest) {
       pick_up_location,
       drop_off_location,
       limited_mileage,
+      booking_id,
     } = body;
 
     // Validate required values
@@ -328,12 +332,124 @@ export async function POST(request: NextRequest) {
     }
 
     /*
-     * Return only the mapped Vehicle fields
+     * Return mapped Vehicle fields, checking local database availability for
+     * currently selected vehicle if booking_id was provided.
      */
-    const vehicles = mapVehicles(
+    let currentVehicleClassId: number | null = null;
+    let isCurrentVehicleUnavailable = false;
+
+    const UUID_RE =
+      /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+    if (booking_id && typeof booking_id === "string" && UUID_RE.test(booking_id)) {
+      try {
+        const [bookingRow] = await db
+          .select({
+            bookingId: bookings.id,
+            status: bookings.status,
+            cart: savedCarts,
+          })
+          .from(bookings)
+          .innerJoin(savedCarts, eq(bookings.cartId, savedCarts.id))
+          .where(eq(bookings.id, booking_id))
+          .limit(1);
+
+        if (bookingRow?.cart) {
+          currentVehicleClassId = Number(bookingRow.cart.vehicleClassId);
+
+          const bookedPickUpDate = String(bookingRow.cart.pickUpDate);
+          const bookedReturnDate = String(bookingRow.cart.returnDate);
+          const bookedPickUpTime = String(bookingRow.cart.pickUpTime).slice(0, 5);
+          const bookedReturnTime = String(bookingRow.cart.returnTime).slice(0, 5);
+
+          const newPickUpTime = String(pick_up_time).slice(0, 5);
+          const newReturnTime = String(drop_off_time).slice(0, 5);
+
+          const datesChanged =
+            String(pick_up_date) !== bookedPickUpDate ||
+            String(drop_off_date) !== bookedReturnDate ||
+            newPickUpTime !== bookedPickUpTime ||
+            newReturnTime !== bookedReturnTime;
+
+          if (datesChanged) {
+            // Check local database: whether there are any other reservations which are
+            // booking.status confirmed within or inside the newly selected dates for that vehicle Id.
+            const conflicting = await db
+              .select({
+                id: bookings.id,
+                pickUpDate: savedCarts.pickUpDate,
+                pickUpTime: savedCarts.pickUpTime,
+                returnDate: savedCarts.returnDate,
+                returnTime: savedCarts.returnTime,
+              })
+              .from(bookings)
+              .innerJoin(savedCarts, eq(bookings.cartId, savedCarts.id))
+              .where(
+                and(
+                  eq(bookings.status, "confirmed"),
+                  eq(savedCarts.vehicleClassId, currentVehicleClassId),
+                  ne(bookings.id, booking_id),
+                  lte(savedCarts.pickUpDate, String(drop_off_date)),
+                  gte(savedCarts.returnDate, String(pick_up_date))
+                )
+              );
+
+            const reqStart = new Date(
+              `${pick_up_date}T${newPickUpTime}:00`
+            ).getTime();
+            const reqEnd = new Date(
+              `${drop_off_date}T${newReturnTime}:00`
+            ).getTime();
+
+            const hasOverlap = conflicting.some((c) => {
+              const cPickTime = String(c.pickUpTime).slice(0, 5);
+              const cRetTime = String(c.returnTime).slice(0, 5);
+              const cStart = new Date(
+                `${c.pickUpDate}T${cPickTime || "00:00"}:00`
+              ).getTime();
+              const cEnd = new Date(
+                `${c.returnDate}T${cRetTime || "23:59"}:00`
+              ).getTime();
+
+              return (
+                !isNaN(cStart) &&
+                !isNaN(cEnd) &&
+                cStart < reqEnd &&
+                cEnd > reqStart
+              );
+            });
+
+            if (hasOverlap) {
+              isCurrentVehicleUnavailable = true;
+            }
+          }
+        }
+      } catch (err) {
+        console.error("Error checking vehicle availability from DB:", err);
+      }
+    }
+
+    const mappedVehicles = mapVehicles(
       vehiclesData as VehiclesApiResponse,
       otaData as OtaApiResponse
     );
+
+    const vehicles = mappedVehicles.map((v) => {
+      const isCurrent =
+        currentVehicleClassId !== null && v.id === currentVehicleClassId;
+      if (isCurrent && v.quantity === 0) {
+        return {
+          ...v,
+          isCurrentVehicle: true,
+          notAvailable: isCurrentVehicleUnavailable,
+        };
+      }
+      return {
+        ...v,
+        isCurrentVehicle: isCurrent,
+        notAvailable: false,
+      };
+    });
 
     return NextResponse.json(
       {

@@ -261,7 +261,7 @@ export default function ReservationUpdateFlow({ bookingId }: ReservationUpdateFl
   const [selectedVehicle, setSelectedVehicle] =
     useState<UpdateVehicle | null>(null);
   const [filters, setFilters] = useState<Filters>(initialFilters);
-  const [sortBy, setSortBy] = useState<'price-asc' | 'price-desc'>('price-asc');
+  const [sortBy, setSortBy] = useState<'recommended' | 'price-asc' | 'price-desc'>('price-asc');
   const [isMobileFiltersOpen, setIsMobileFiltersOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
 
@@ -328,6 +328,7 @@ export default function ReservationUpdateFlow({ bookingId }: ReservationUpdateFl
             'Content-Type': 'application/json',
           },
           body: JSON.stringify({
+            booking_id: bookingId,
             pick_up_date: pickUpDate,
             drop_off_date: dropOffDate,
             pick_up_time: toHoursAndMinutes(pickUpTime),
@@ -593,8 +594,14 @@ export default function ReservationUpdateFlow({ bookingId }: ReservationUpdateFl
     return count;
   }, [filters]);
 
+  const availableVehicles = useMemo(() => {
+    return vehicles.filter(
+      (v) => (v.quantity ?? 1) > 0 || v.id === currentVehicleClassId
+    );
+  }, [vehicles, currentVehicleClassId]);
+
   const filteredVehicles = useMemo(() => {
-    const list = vehicles.filter((vehicle) => {
+    const list = availableVehicles.filter((vehicle) => {
       const matchesTransmission =
         filters.transmission.length === 0 ||
         filters.transmission.includes(vehicle.transmission);
@@ -670,11 +677,21 @@ export default function ReservationUpdateFlow({ bookingId }: ReservationUpdateFl
     });
 
     return [...list].sort((a, b) => {
+      if (sortBy === 'recommended') {
+        const recA = a.recommended ? 1 : 0;
+        const recB = b.recommended ? 1 : 0;
+        if (recA !== recB) {
+          return recB - recA;
+        }
+        const priceA = a.totalPriceWithoutTaxes ?? a.baseDailyPrice ?? 0;
+        const priceB = b.totalPriceWithoutTaxes ?? b.baseDailyPrice ?? 0;
+        return priceA - priceB;
+      }
       const priceA = a.totalPriceWithoutTaxes ?? a.baseDailyPrice ?? 0;
       const priceB = b.totalPriceWithoutTaxes ?? b.baseDailyPrice ?? 0;
       return sortBy === 'price-desc' ? priceB - priceA : priceA - priceB;
     });
-  }, [vehicles, filters, sortBy]);
+  }, [availableVehicles, filters, sortBy]);
 
   /* -------------------------------- Helpers ------------------------------- */
 
@@ -711,6 +728,7 @@ export default function ReservationUpdateFlow({ bookingId }: ReservationUpdateFl
 
   // Stores the picked vehicle and advances to the plans & extras step
   function handleSelectVehicle(vehicle: UpdateVehicle) {
+    if (vehicle.notAvailable) return;
     setSelectedVehicle(vehicle);
     setStep('extras');
   }
@@ -1129,10 +1147,10 @@ export default function ReservationUpdateFlow({ bookingId }: ReservationUpdateFl
                         : 'Searching vehicles...')
                     : hasSelectedFilters
                       ? (locale === 'fr'
-                        ? `Affichage de ${filteredVehicles.length} sur ${vehicles.length} offres`
+                        ? `Affichage de ${filteredVehicles.length} sur ${availableVehicles.length} offres`
                         : locale === 'ru'
-                          ? `Показано ${filteredVehicles.length} из ${vehicles.length} предложений`
-                          : `Showing ${filteredVehicles.length} out of ${vehicles.length} offers`)
+                          ? `Показано ${filteredVehicles.length} из ${availableVehicles.length} предложений`
+                          : `Showing ${filteredVehicles.length} out of ${availableVehicles.length} offers`)
                       : (locale === 'fr'
                         ? `${filteredVehicles.length} véhicules trouvés`
                         : locale === 'ru'
@@ -1171,10 +1189,19 @@ export default function ReservationUpdateFlow({ bookingId }: ReservationUpdateFl
                       id="vehicle-sort-select"
                       value={sortBy}
                       onChange={(e) =>
-                        setSortBy(e.target.value as 'price-asc' | 'price-desc')
+                        setSortBy(
+                          e.target.value as 'recommended' | 'price-asc' | 'price-desc'
+                        )
                       }
                       className="appearance-none bg-white border border-[#D9D9D9] hover:border-[#601B59] focus:border-[#601B59] rounded-[0.5rem] py-[0.4375rem] pl-[0.625rem] sm:pl-[0.875rem] pr-[1.875rem] sm:pr-[2.25rem] text-[0.8125rem] sm:text-[0.875rem] font-medium text-black cursor-pointer transition-colors focus:outline-none"
                     >
+                      <option value="recommended">
+                        {locale === 'fr'
+                          ? 'Recommandé'
+                          : locale === 'ru'
+                            ? 'Рекомендуемые'
+                            : 'Recommended'}
+                      </option>
                       <option value="price-asc">
                         {locale === 'fr'
                           ? 'Prix : croissant'

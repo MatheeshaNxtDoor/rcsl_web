@@ -54,6 +54,8 @@ export type Vehicle = {
   distance_extra_price?: number;
   quantity?: number;
   recommended?: boolean;
+  notAvailable?: boolean;
+  isCurrentVehicle?: boolean;
   security_deposits: Record<string, number>;
 };
 

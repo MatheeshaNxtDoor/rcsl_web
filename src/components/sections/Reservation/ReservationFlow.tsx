@@ -814,8 +814,12 @@ export default function ReservationFlow() {
     return count;
   }, [filters]);
 
+  const availableVehicles = useMemo(() => {
+    return vehicles.filter((v) => v.quantity === undefined || v.quantity > 0);
+  }, [vehicles]);
+
   const filteredVehicles = useMemo(() => {
-    const list = vehicles.filter((vehicle) => {
+    const list = availableVehicles.filter((vehicle) => {
       const matchesTransmission =
         filters.transmission.length === 0 ||
         filters.transmission.includes(vehicle.transmission);
@@ -907,7 +911,7 @@ export default function ReservationFlow() {
       const priceB = b.totalPriceWithoutTaxes ?? b.baseDailyPrice ?? 0;
       return sortBy === 'price-desc' ? priceB - priceA : priceA - priceB;
     });
-  }, [vehicles, filters, sortBy]);
+  }, [availableVehicles, filters, sortBy]);
 
   /* -------------------------------- Helpers ------------------------------- */
 
@@ -1357,10 +1361,10 @@ export default function ReservationFlow() {
                         : 'Searching vehicles...')
                     : hasSelectedFilters
                       ? (locale === 'fr'
-                        ? `Affichage de ${filteredVehicles.length} sur ${vehicles.length} offres`
+                        ? `Affichage de ${filteredVehicles.length} sur ${availableVehicles.length} offres`
                         : locale === 'ru'
-                          ? `Показано ${filteredVehicles.length} из ${vehicles.length} предложений`
-                          : `Showing ${filteredVehicles.length} out of ${vehicles.length} offers`)
+                          ? `Показано ${filteredVehicles.length} из ${availableVehicles.length} предложений`
+                          : `Showing ${filteredVehicles.length} out of ${availableVehicles.length} offers`)
                       : (locale === 'fr'
                         ? `${filteredVehicles.length} véhicules trouvés`
                         : locale === 'ru'
