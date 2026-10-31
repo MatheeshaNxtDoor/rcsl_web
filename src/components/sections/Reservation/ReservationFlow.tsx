@@ -163,6 +163,14 @@ export default function ReservationFlow() {
     searchParams.get('limited_mileage') ?? '',
   ].join('|');
 
+
+  const queryCouponCode =
+    searchParams.get('coupon_code')?.trim() ||
+    searchParams.get('coupon')?.trim() ||
+    '';
+
+
+
   // router.push('/reserve?...') is a soft navigation: the useState
   // initializers above do NOT re-run, so re-read the params here.
   useEffect(() => {
@@ -308,6 +316,38 @@ export default function ReservationFlow() {
     appliedCouponCode,
     cartId,
   ]);
+
+
+  /* -------- Apply query coupon only when the fourth step is reached -------- */
+
+  useEffect(() => {
+    const isFourthStep = step === 'finalize-kyc';
+
+    if (!isFourthStep || !queryCouponCode) {
+      return;
+    }
+
+    // Avoid triggering validation repeatedly for the same code.
+    if (
+      appliedCouponCode === queryCouponCode &&
+      (couponStatus === 'validating' || couponStatus === 'applied')
+    ) {
+      return;
+    }
+
+    setCouponCode(queryCouponCode);
+    setCouponError('');
+    setCouponStatus('validating');
+    setAppliedCouponCode(queryCouponCode);
+    setAppliedDiscountNames([]);
+    setAppliedSavings(null);
+  }, [
+    step,
+    queryCouponCode,
+    appliedCouponCode,
+    couponStatus,
+  ]);
+
 
   // Saves (or updates) the cart with the current selection and pins its id
   // on the URL. Also used to claim the guest cart right after modal login,

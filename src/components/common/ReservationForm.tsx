@@ -1,7 +1,7 @@
 'use client';
 
 import { FormEvent, useEffect, useRef, useState } from 'react';
-import { useRouter } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import {
   ArrowLeft,
@@ -259,6 +259,9 @@ const countryOptions = [
 
 export default function ReservationEngine({ locations, initialValues }: ReservationEngineProps) {
 
+  const searchParams = useSearchParams();
+
+
   const [age, setAge] = useState(initialValues?.age ?? "21");
   const [country, setCountry] = useState(initialValues?.country ?? "sri-lanka");
   const router = useRouter();
@@ -291,6 +294,8 @@ export default function ReservationEngine({ locations, initialValues }: Reservat
 
   const [driverAge, setDriverAge] = useState('');
   const [driverLiveInCountry, setDriverLiveInCountry] = useState('');
+
+  const [couponCode, setCouponCode] = useState(searchParams.get('coupon_code') ?? '');
 
   function handlePickupChange(value: string) {
     setPickupLocation(value);
@@ -352,6 +357,10 @@ export default function ReservationEngine({ locations, initialValues }: Reservat
       'drop_off_time',
       dropoffTime.includes(':') ? `${dropoffTime}:00` : dropoffTime,
     );
+
+    if (couponCode) {
+      params.set('coupon_code', couponCode);
+    }
 
     router.push(`/reserve?${params.toString()}`);
   }
