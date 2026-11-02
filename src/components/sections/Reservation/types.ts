@@ -7,12 +7,12 @@ export type FuelType =
   | "hybrid";
 
 export type CarCategory =
-  | "city_cars"
-  | "station_wagon"
-  | "suv"
+  | "minivan"
+  | "people_carrier"
   | "premium"
-  | "vans"
-  | "minivans";
+  | "suvs"
+  | "medium_cars"
+  | "small_cars";
 
 export type Filters = {
   transmission: Transmission[];
@@ -57,6 +57,7 @@ export type Vehicle = {
   notAvailable?: boolean;
   isCurrentVehicle?: boolean;
   security_deposits: Record<string, number>;
+  category?: CarCategory | string | null;
 };
 
 export type LocalizedText = {

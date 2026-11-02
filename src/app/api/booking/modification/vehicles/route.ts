@@ -50,7 +50,18 @@ type OtaApiResponse = {
 type FleetVehicleClass = {
   id?: number;
   public_image_link?: string;
-  features?: { label?: string }[];
+  features?: {
+    label?: string;
+    label_for_website?:
+      | {
+          en?: string;
+          es?: string;
+          pt?: string;
+          [key: string]: string | undefined;
+        }
+      | string
+      | null;
+  }[];
 };
 
 type FleetClassesResponse = {
@@ -73,6 +84,90 @@ function parseSecurityDeposits(
   }
 
   return deposits;
+}
+
+const VALID_CAR_CATEGORIES = new Set<string>([
+  "minivan",
+  "people_carrier",
+  "premium",
+  "suvs",
+  "medium_cars",
+  "small_cars",
+]);
+
+const CATEGORY_MAP: Record<string, string> = {
+  minivan: "minivan",
+  minivans: "minivan",
+  "mini van": "minivan",
+  "mini vans": "minivan",
+  people_carrier: "people_carrier",
+  "people carrier": "people_carrier",
+  van: "people_carrier",
+  vans: "people_carrier",
+  premium: "premium",
+  suvs: "suvs",
+  suv: "suvs",
+  medium_cars: "medium_cars",
+  medium_car: "medium_cars",
+  "medium cars": "medium_cars",
+  "medium car": "medium_cars",
+  station_wagon: "medium_cars",
+  station_wagons: "medium_cars",
+  small_cars: "small_cars",
+  small_car: "small_cars",
+  "small cars": "small_cars",
+  "small car": "small_cars",
+  city_cars: "small_cars",
+  city_car: "small_cars",
+};
+
+function parseCarCategory(
+  features:
+    | {
+        label?: string;
+        label_for_website?:
+          | {
+              en?: string;
+              [key: string]: string | undefined;
+            }
+          | string
+          | null;
+      }[]
+    | undefined
+): string | null {
+  for (const feature of features ?? []) {
+    let websiteVal = "";
+    if (
+      typeof feature?.label_for_website === "object" &&
+      feature?.label_for_website !== null
+    ) {
+      websiteVal = feature.label_for_website.en ?? "";
+    } else if (typeof feature?.label_for_website === "string") {
+      websiteVal = feature.label_for_website;
+    }
+
+    const normalizedWebsite = websiteVal.trim().toLowerCase();
+    if (normalizedWebsite) {
+      if (VALID_CAR_CATEGORIES.has(normalizedWebsite)) {
+        return normalizedWebsite;
+      }
+      if (CATEGORY_MAP[normalizedWebsite]) {
+        return CATEGORY_MAP[normalizedWebsite];
+      }
+    }
+
+    const normalizedLabel = (feature?.label ?? "").trim().toLowerCase();
+    if (normalizedLabel) {
+      if (VALID_CAR_CATEGORIES.has(normalizedLabel)) {
+        return normalizedLabel;
+      }
+      if (CATEGORY_MAP[normalizedLabel]) {
+        return CATEGORY_MAP[normalizedLabel];
+      }
+    }
+  }
+
+  return null;
 }
 
 function mapFuelType(
@@ -179,7 +274,11 @@ export async function POST(request: NextRequest) {
 
     const classInfoByClassId = new Map<
       number,
-      { image: string; securityDeposits: Record<string, number> }
+      {
+        image: string;
+        securityDeposits: Record<string, number>;
+        category: string | null;
+      }
     >();
 
     for (const fleetClass of fleetData?.fleets_vehicle_classes ?? []) {
@@ -188,6 +287,7 @@ export async function POST(request: NextRequest) {
       classInfoByClassId.set(fleetClass.id, {
         image: fleetClass.public_image_link ?? "",
         securityDeposits: parseSecurityDeposits(fleetClass.features),
+        category: parseCarCategory(fleetClass.features),
       });
     }
 
@@ -260,6 +360,7 @@ export async function POST(request: NextRequest) {
           v.distance_limits?.distance_extra_price?.amount ?? 0
         ),
         security_deposits: classInfo?.securityDeposits ?? {},
+        category: classInfo?.category ?? null,
         // Unavailable vehicles keep their pricing but can't be selected.
         available: String(v.status ?? "").toLowerCase() !== "unavailable",
       };

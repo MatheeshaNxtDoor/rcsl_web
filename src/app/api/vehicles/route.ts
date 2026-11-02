@@ -55,7 +55,17 @@ type VehiclesApiResponse = {
         label?: string;
         image?: string;
         features?: {
+          id?: number;
           label?: string;
+          label_for_website?:
+            | {
+                en?: string;
+                es?: string;
+                pt?: string;
+                [key: string]: string | undefined;
+              }
+            | string
+            | null;
         }[];
       };
     }[];
@@ -86,6 +96,7 @@ type Vehicle = {
   quantity: number;
   recommended: boolean;
   security_deposits: Record<string, number>;
+  category: string | null;
 };
 
 function mapFuelType(
@@ -139,7 +150,89 @@ function parseSecurityDeposits(
   return deposits;
 }
 
+const VALID_CAR_CATEGORIES = new Set<string>([
+  "minivan",
+  "people_carrier",
+  "premium",
+  "suvs",
+  "medium_cars",
+  "small_cars",
+]);
 
+const CATEGORY_MAP: Record<string, string> = {
+  minivan: "minivan",
+  minivans: "minivan",
+  "mini van": "minivan",
+  "mini vans": "minivan",
+  people_carrier: "people_carrier",
+  "people carrier": "people_carrier",
+  van: "people_carrier",
+  vans: "people_carrier",
+  premium: "premium",
+  suvs: "suvs",
+  suv: "suvs",
+  medium_cars: "medium_cars",
+  medium_car: "medium_cars",
+  "medium cars": "medium_cars",
+  "medium car": "medium_cars",
+  station_wagon: "medium_cars",
+  station_wagons: "medium_cars",
+  small_cars: "small_cars",
+  small_car: "small_cars",
+  "small cars": "small_cars",
+  "small car": "small_cars",
+  city_cars: "small_cars",
+  city_car: "small_cars",
+};
+
+function parseCarCategory(
+  features:
+    | {
+        label?: string;
+        label_for_website?:
+          | {
+              en?: string;
+              [key: string]: string | undefined;
+            }
+          | string
+          | null;
+      }[]
+    | undefined
+): string | null {
+  for (const feature of features ?? []) {
+    let websiteVal = "";
+    if (
+      typeof feature?.label_for_website === "object" &&
+      feature?.label_for_website !== null
+    ) {
+      websiteVal = feature.label_for_website.en ?? "";
+    } else if (typeof feature?.label_for_website === "string") {
+      websiteVal = feature.label_for_website;
+    }
+
+    const normalizedWebsite = websiteVal.trim().toLowerCase();
+    if (normalizedWebsite) {
+      if (VALID_CAR_CATEGORIES.has(normalizedWebsite)) {
+        return normalizedWebsite;
+      }
+      if (CATEGORY_MAP[normalizedWebsite]) {
+        return CATEGORY_MAP[normalizedWebsite];
+      }
+    }
+
+    const normalizedLabel = (feature?.label ?? "").trim().toLowerCase();
+    if (normalizedLabel) {
+      if (VALID_CAR_CATEGORIES.has(normalizedLabel)) {
+        return normalizedLabel;
+      }
+      if (CATEGORY_MAP[normalizedLabel]) {
+        return CATEGORY_MAP[normalizedLabel];
+      }
+    }
+  }
+
+  return null;
+}
 
 function stripOrSimilar(vehicleName: string): string {
   return vehicleName
@@ -159,7 +252,13 @@ function mapVehicles(
 
   const classInfoByClassId = new Map<
     number,
-    { image: string; securityDeposits: Record<string, number>; quantity: number; recommended: boolean }
+    {
+      image: string;
+      securityDeposits: Record<string, number>;
+      quantity: number;
+      recommended: boolean;
+      category: string | null;
+    }
   >();
 
   for (const cls of applicableClasses) {
@@ -170,6 +269,7 @@ function mapVehicles(
       securityDeposits: parseSecurityDeposits(cls.vehicle_class?.features),
       quantity: Number(cls.availability?.quantity ?? 0),
       recommended: Boolean(cls.availability?.recommended ?? false),
+      category: parseCarCategory(cls.vehicle_class?.features),
     });
   }
 
@@ -199,6 +299,7 @@ function mapVehicles(
       quantity: Number(classInfo?.quantity ?? 0),
       recommended: Boolean(classInfo?.recommended ?? false),
       distance_extra_price: Number(v.distance_limits?.distance_extra_price?.amount ?? 0),
+      category: classInfo?.category ?? null,
     };
   });
 }
@@ -216,6 +317,9 @@ export async function POST(request: NextRequest) {
       drop_off_location,
       limited_mileage,
       booking_id,
+      category,
+      car_category,
+      carCategory,
     } = body;
 
     // Validate required values
@@ -451,10 +555,39 @@ export async function POST(request: NextRequest) {
       };
     });
 
+    const requestedCategories: string[] = [];
+    if (category) {
+      if (Array.isArray(category)) requestedCategories.push(...category);
+      else requestedCategories.push(category);
+    }
+    if (car_category) {
+      if (Array.isArray(car_category)) requestedCategories.push(...car_category);
+      else requestedCategories.push(car_category);
+    }
+    if (carCategory) {
+      if (Array.isArray(carCategory)) requestedCategories.push(...carCategory);
+      else requestedCategories.push(carCategory);
+    }
+
+    const resultVehicles =
+      requestedCategories.length > 0
+        ? vehicles.filter((v) => {
+            if (!v.category) return false;
+            const normalized =
+              CATEGORY_MAP[v.category.toLowerCase()] ?? v.category.toLowerCase();
+            return requestedCategories.some((reqCat) => {
+              const normalizedReq =
+                CATEGORY_MAP[String(reqCat).toLowerCase()] ??
+                String(reqCat).toLowerCase();
+              return normalized === normalizedReq;
+            });
+          })
+        : vehicles;
+
     return NextResponse.json(
       {
         success: true,
-        vehicles,
+        vehicles: resultVehicles,
       },
       { status: 200 }
     );

@@ -335,45 +335,45 @@ export default function FiltersCard({
                         <input
                             type="checkbox"
                             checked={filters.carCategory.includes(
-                                "city_cars"
+                                "small_cars"
                             )}
                             onChange={() =>
                                 onToggleFilter(
                                     "carCategory",
-                                    "city_cars"
+                                    "small_cars"
                                 )
                             }></input>
-                        {t('car_category.city_cars')}
+                        {t('car_category.small_cars')}
                     </label>
 
                     <label className="flex flex-row gap-[0.625rem] relative items-center">
                         <input
                             type="checkbox"
                             checked={filters.carCategory.includes(
-                                "suv"
+                                "medium_cars"
                             )}
                             onChange={() =>
                                 onToggleFilter(
                                     "carCategory",
-                                    "suv"
+                                    "medium_cars"
+                                )
+                            }></input>
+                        {t('car_category.medium_cars')}
+                    </label>
+
+                    <label className="flex flex-row gap-[0.625rem] relative items-center">
+                        <input
+                            type="checkbox"
+                            checked={filters.carCategory.includes(
+                                "suvs"
+                            )}
+                            onChange={() =>
+                                onToggleFilter(
+                                    "carCategory",
+                                    "suvs"
                                 )
                             }></input>
                         {t('car_category.suvs')}
-                    </label>
-
-                    <label className="flex flex-row gap-[0.625rem] relative items-center">
-                        <input
-                            type="checkbox"
-                            checked={filters.carCategory.includes(
-                                "station_wagon"
-                            )}
-                            onChange={() =>
-                                onToggleFilter(
-                                    "carCategory",
-                                    "station_wagon"
-                                )
-                            }></input>
-                        {t('car_category.station_wagon')}
                     </label>
 
                     <label className="flex flex-row gap-[0.625rem] relative items-center">
@@ -395,30 +395,30 @@ export default function FiltersCard({
                         <input
                             type="checkbox"
                             checked={filters.carCategory.includes(
-                                "vans"
+                                "people_carrier"
                             )}
                             onChange={() =>
                                 onToggleFilter(
                                     "carCategory",
-                                    "vans"
+                                    "people_carrier"
                                 )
                             }></input>
-                        {t('car_category.vans')}
+                        {t('car_category.people_carrier')}
                     </label>
 
                     <label className="flex flex-row gap-[0.625rem] relative items-center">
                         <input
                             type="checkbox"
                             checked={filters.carCategory.includes(
-                                "minivans"
+                                "minivan"
                             )}
                             onChange={() =>
                                 onToggleFilter(
                                     "carCategory",
-                                    "minivans"
+                                    "minivan"
                                 )
                             }></input>
-                        {t('car_category.minivans')}
+                        {t('car_category.minivan')}
                     </label>
 
                 </div>

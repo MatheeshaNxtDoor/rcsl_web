@@ -15,8 +15,6 @@ import StepsWidget from './StepsWidget';
 import VehiclesList from './VehiclesList';
 import SummaryCard from './SummaryCard';
 import LoadingOverlay from '@/components/common/LoadingOverlay';
-
-import { CAR_CATEGORY_SIPP_CODES } from '../Reservation/constants';
 import type { FleetLocation } from '@/lib/hq-api/location-fetcher';
 import type {
   ExtrasCharge,
@@ -620,9 +618,8 @@ export default function ReservationUpdateFlow({ bookingId }: ReservationUpdateFl
 
       const matchesCarCategory =
         filters.carCategory.length === 0 ||
-        filters.carCategory.some((category) =>
-          CAR_CATEGORY_SIPP_CODES[category].includes(vehicle.sippCode)
-        );
+        (Boolean(vehicle.category) &&
+          filters.carCategory.includes(vehicle.category as any));
 
       const matchesAirConditioning =
         !filters.airConditioning || vehicle.airConditioning;

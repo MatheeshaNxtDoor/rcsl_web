@@ -30,12 +30,12 @@ const CAR_CATEGORY_OPTIONS: {
     labelKey: string;
     image: string;
 }[] = [
-        { value: "city_cars", labelKey: "city_cars", image: "/images/reservation/city_cars.png" },
-        { value: "station_wagon", labelKey: "station_wagon", image: "/images/reservation/station_wagons.png" },
-        { value: "suv", labelKey: "suvs", image: "/images/reservation/suvs.png" },
+        { value: "small_cars", labelKey: "small_cars", image: "/images/reservation/city_cars.png" },
+        { value: "medium_cars", labelKey: "medium_cars", image: "/images/reservation/station_wagons.png" },
+        { value: "suvs", labelKey: "suvs", image: "/images/reservation/suvs.png" },
         { value: "premium", labelKey: "premium", image: "/images/reservation/premium.png" },
-        { value: "vans", labelKey: "vans", image: "/images/reservation/vans.png" },
-        { value: "minivans", labelKey: "minivans", image: "/images/reservation/minivans.png" },
+        { value: "people_carrier", labelKey: "people_carrier", image: "/images/reservation/vans.png" },
+        { value: "minivan", labelKey: "minivan", image: "/images/reservation/minivans.png" },
     ];
 
 

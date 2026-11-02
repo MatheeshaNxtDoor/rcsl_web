@@ -419,10 +419,14 @@
             },
             "car_category": {
                 "title": "Catégorie de voiture",
-                "city_cars": "Petite voiture",
-                "station_wagon": "Moyenne",
+                "small_cars": "Petite voiture",
+                "medium_cars": "Moyenne",
                 "suvs": "SUV",
                 "premium": "Premium",
+                "people_carrier": "Monospace",
+                "minivan": "Minivans",
+                "city_cars": "Petite voiture",
+                "station_wagon": "Moyenne",
                 "vans": "Monospace",
                 "minivans": "Minivans"
             },

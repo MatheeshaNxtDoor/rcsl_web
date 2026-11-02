@@ -419,12 +419,16 @@
             },
             "car_category": {
                 "title": "Car Category",
-                "city_cars": "Small Cars",
-                "station_wagon": "Medium",
+                "small_cars": "Small Cars",
+                "medium_cars": "Medium Cars",
                 "suvs": "SUVs",
                 "premium": "Premium",
+                "people_carrier": "People Carrier",
+                "minivan": "Minivans",
+                "city_cars": "Small Cars",
+                "station_wagon": "Medium Cars",
                 "vans": "People Carrier",
-                "minivans": "Mini Vans"
+                "minivans": "Minivans"
             },
             "price_per_day": {
                 "title": "Price Per Day"

@@ -21,8 +21,6 @@ import ReservationEngine from '@/components/common/ReservationForm';
 import AuthModal from '@/components/common/AuthModal';
 import LoadingOverlay from '@/components/common/LoadingOverlay';
 import Button from '@/components/common/Button';
-
-import { CAR_CATEGORY_SIPP_CODES } from './constants';
 import type { FleetLocation } from '@/lib/hq-api/location-fetcher';
 import type {
   ExtrasCharge,
@@ -893,9 +891,8 @@ export default function ReservationFlow() {
 
       const matchesCarCategory =
         filters.carCategory.length === 0 ||
-        filters.carCategory.some((category) =>
-          CAR_CATEGORY_SIPP_CODES[category].includes(vehicle.sippCode)
-        );
+        (Boolean(vehicle.category) &&
+          filters.carCategory.includes(vehicle.category as any));
 
       const matchesAirConditioning =
         !filters.airConditioning || vehicle.airConditioning;
