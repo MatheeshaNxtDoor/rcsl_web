@@ -119,7 +119,7 @@ export default function ReservationFlow() {
   // When "same return location" is checked, the form omits drop_off_location
   // from the URL — fall back to the pickup location so the API always gets one.
   const sameReturnLocation =
-    searchParams.get('same_return_location') === 'true';
+    searchParams.get('same_return_location') === 'true' || true;
   const effectiveDropOffLocation = sameReturnLocation
     ? pickUpLocation
     : dropOffLocation;
