@@ -1,5 +1,6 @@
 'use client';
 
+import { useMemo } from 'react';
 import { useTranslations } from 'next-intl';
 import { Check, Minus, Plus } from 'lucide-react';
 
@@ -25,17 +26,26 @@ export default function ExtrasSection({
     const t = useTranslations('');
     const { formatCurrency } = useCurrency();
 
-    if (addons.length === 0) return null;
+    const sortedAddons = useMemo(() => {
+        return [...addons].sort((a, b) => {
+            if (a.id === 20) return -1;
+            if (b.id === 20) return 1;
+            return 0;
+        });
+    }, [addons]);
+
+    if (sortedAddons.length === 0) return null;
 
     return (
         <div className="flex flex-col gap-[0.75rem] w-full">
-            {addons.map((charge) => {
+            {sortedAddons.map((charge) => {
                 const quantity = selectedExtras[charge.id] ?? 0;
                 const isSelected = quantity > 0;
                 const isDaily = charge.chargeType === 'daily';
                 const isMandatory = charge.mandatory;
                 const isYoungDriverLocked =
                     youngDriverForcedId > 0 && charge.id === youngDriverForcedId;
+                const isPermitCharge = charge.id === 20;
                 // "Only one" charges have no quantity stepper
                 const isOnlyOne = charge.selectionType === 'only_one';
                 const canIncrease =
@@ -53,11 +63,11 @@ export default function ExtrasSection({
                             }`}
                     >
                         {/* Checkbox and Text */}
-                        <div className="flex items-center gap-[0.875rem] sm:gap-[1rem] min-w-0 flex-1">
+                        <div className={`flex ${isPermitCharge ? 'items-start' : 'items-center'} gap-[0.875rem] sm:gap-[1rem] min-w-0 flex-1`}>
                             {/* Square Checkbox matching the design */}
                             <span
                                 aria-hidden="true"
-                                className={`flex h-[1.375rem] w-[1.375rem] shrink-0 items-center justify-center rounded-[0.25rem] border-2 transition-colors ${isSelected
+                                className={`flex h-[1.375rem] w-[1.375rem] shrink-0 items-center justify-center rounded-[0.25rem] border-2 transition-colors ${isPermitCharge ? 'mt-[0.125rem]' : ''} ${isSelected
                                         ? 'border-[#761B6F] bg-[#761B6F]'
                                         : 'border-black bg-white'
                                     }`}
@@ -69,10 +79,22 @@ export default function ExtrasSection({
 
                             {/* Label + Price */}
                             <div className="flex flex-col min-w-0">
-                                <p className="text-[0.9375rem] sm:text-[1rem] font-bold text-black leading-snug">
-                                    {charge.label}
-                                </p>
-                                <p className="text-[0.8125rem] sm:text-[0.875rem] text-[#4A4A4A] mt-[0.125rem]">
+                                <div className="flex items-center gap-[0.5rem] flex-wrap">
+                                    <p className="text-[0.9375rem] sm:text-[1rem] font-bold text-black leading-snug">
+                                        {charge.label}
+                                    </p>
+                                    {isPermitCharge && (
+                                        <span className="rounded-full bg-[#761B6F]/10 px-[0.625rem] py-[0.1875rem] text-[0.75rem] font-semibold text-[#761B6F]">
+                                            {t('reservation_page.recommended')}
+                                        </span>
+                                    )}
+                                </div>
+                                {isPermitCharge && (
+                                    <p className="text-[0.8125rem] text-[#6B6B6B] mt-[0.25rem] leading-relaxed">
+                                        {t('reservation_page.plans_and_extras.driving_permit_description')}
+                                    </p>
+                                )}
+                                <p className="text-[0.8125rem] sm:text-[0.875rem] text-[#4A4A4A] mt-[0.25rem]">
                                     {formatCurrency(charge.basePrice.withoutTaxes.amount)}
                                     {isDaily && ` / ${t('reservation_page.day')}`}
                                 </p>

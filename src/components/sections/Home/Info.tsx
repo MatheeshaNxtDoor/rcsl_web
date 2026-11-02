@@ -1,6 +1,6 @@
 import { getTranslations } from "next-intl/server";
 
-import { MessageCircleText, ShieldCheck, CircleX } from "lucide-react"
+import { MessageCircleText, ShieldCheck, CircleX, HandHeart } from "lucide-react"
 
 export default async function Info() {
     const t = await getTranslations('home_page.info_section')
@@ -11,7 +11,7 @@ export default async function Info() {
                 <div className="grid grid-cols-1 lg:grid-cols-3 justify-between items-center relative gap-[2rem]">
 
                     <div className="relative flex flex-row gap-[1.5rem] items-center">
-                        <MessageCircleText size={64} color="#601B59" />
+                        <HandHeart size={64} color="#601B59" />
                         <div className="flex flex-col gap-[0.625rem]">
                             <h5>{t('support.title')}</h5>
                             <p>{t('support.description')}</p>
