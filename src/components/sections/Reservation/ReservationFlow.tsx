@@ -1,10 +1,11 @@
 'use client';
 
+import Link from 'next/link';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { useState, useEffect, useMemo, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { useLocale, useTranslations } from 'next-intl';
-import { ArrowUpDown, SlidersHorizontal, X } from 'lucide-react';
+import { ArrowUpDown, SlidersHorizontal, X, Clock } from 'lucide-react';
 
 import FiltersCard from './FiltersCard';
 import VehiclesCategory from './VehiclesCategory';
@@ -19,6 +20,7 @@ import PaymentSection from './PaymentSection';
 import ReservationEngine from '@/components/common/ReservationForm';
 import AuthModal from '@/components/common/AuthModal';
 import LoadingOverlay from '@/components/common/LoadingOverlay';
+import Button from '@/components/common/Button';
 
 import { CAR_CATEGORY_SIPP_CODES } from './constants';
 import type { FleetLocation } from '@/lib/hq-api/location-fetcher';
@@ -211,6 +213,10 @@ export default function ReservationFlow() {
   // True when the driver's age is below the selected vehicle's minimumDriverAge
   const [youngDriverForced, setYoungDriverForced] = useState(false);
   const [mounted, setMounted] = useState(false);
+  const [pendingBookingData, setPendingBookingData] = useState<{
+    bookingNumber: string;
+    message: string;
+  } | null>(null);
 
   useEffect(() => {
     setMounted(true);
@@ -1062,6 +1068,7 @@ export default function ReservationFlow() {
           cartId,
           paymentType,
           locale,
+          totalAmount: summaryTotalPrice,
           flightNumber: flightNumber || undefined,
           ...(limitedMileage ? { limited_mileage: true } : {}),
         }),
@@ -1071,6 +1078,18 @@ export default function ReservationFlow() {
 
       if (!response.ok) {
         throw new Error(data.error || 'Booking confirmation failed');
+      }
+
+      if (data.exceedsLimit || !data.paymentLink) {
+        setPendingBookingData({
+          bookingNumber: data.bookingNumber || '',
+          message:
+            data.message ||
+            'This booking exceeds the 2000 USD limit that supported by our payment gateway. Your booking is placed as "Pending" and one of our support agent will reach to you',
+        });
+        setPaymentSubmitting(false);
+        busyStop();
+        return;
       }
 
       window.location.href = data.paymentLink;
@@ -1762,6 +1781,47 @@ export default function ReservationFlow() {
             </div>
 
           </div>
+        )}
+
+        {/* Pending Booking Notice Modal (when booking exceeds gateway limit) */}
+        {mounted && pendingBookingData && createPortal(
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-in fade-in duration-200">
+            <div className="w-full max-w-lg bg-white rounded-2xl shadow-2xl border border-gray-100 p-6 md:p-8 flex flex-col items-center text-center gap-5">
+              <div className="w-16 h-16 rounded-full bg-[#F4E8F3] text-[#761B6F] flex items-center justify-center">
+                <Clock size={32} strokeWidth={2.5} />
+              </div>
+
+              <div className="flex flex-col gap-2">
+                <h3 className="text-xl md:text-2xl font-bold text-gray-900">
+                  Booking Placed as Pending
+                </h3>
+                {pendingBookingData.bookingNumber && (
+                  <div className="inline-flex items-center justify-center gap-2 border border-[#D9D9D9] px-3.5 py-1.5 rounded-full text-sm font-semibold text-[#761B6F] mx-auto">
+                    <span>Booking Reference:</span>
+                    <span className="font-mono">{pendingBookingData.bookingNumber}</span>
+                  </div>
+                )}
+              </div>
+
+              <p className="text-gray-700 text-sm leading-relaxed border border-[#D9D9D9] rounded-xl p-4 font-medium">
+                {pendingBookingData.message}
+              </p>
+
+              <div className="flex flex-col sm:flex-row gap-3 w-full mt-2">
+                <Link href="/account" className="flex-1">
+                  <Button variant="primary" type="button" className="w-full">
+                    View My Bookings
+                  </Button>
+                </Link>
+                <Link href="/" className="flex-1">
+                  <Button variant="secondary" type="button" className="w-full">
+                    Back to Home
+                  </Button>
+                </Link>
+              </div>
+            </div>
+          </div>,
+          document.body
         )}
 
       </div>

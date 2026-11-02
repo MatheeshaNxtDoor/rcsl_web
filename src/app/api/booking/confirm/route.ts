@@ -1,3 +1,4 @@
+import * as React from "react";
 import { NextRequest, NextResponse } from "next/server";
 import { desc, eq } from "drizzle-orm";
 
@@ -7,9 +8,12 @@ import {
     bookings,
     cartAdditionalCharges,
     customerProfiles,
+    neonAuthUsers,
     savedCarts,
     transactions,
 } from "@/db/schema";
+import AdminPendingBookingNotification from "@/components/email-templates/AdminPendingBookingNotification";
+import { getBaseUrl, sendAdminNotification } from "@/lib/email/admin-notifications";
 
 const HQ_URL = process.env.RESERVATION_API_URL!;
 const HQ_KEY = process.env.RESERVATION_API_KEY!;
@@ -25,7 +29,7 @@ const HQ_KEY = process.env.RESERVATION_API_KEY!;
 export async function POST(request: NextRequest) {
     try {
         const body = await request.json();
-        const { cartId, paymentType } = body;
+        const { cartId, paymentType, totalAmount } = body;
 
         if (!cartId || (paymentType !== "full" && paymentType !== "partial")) {
             return NextResponse.json(
@@ -33,6 +37,14 @@ export async function POST(request: NextRequest) {
                 { status: 400 }
             );
         }
+
+        const totalNum = Number(totalAmount ?? 0);
+        const partialNum = totalNum * 0.5;
+        // If partial payment is possible (<= 2000), allow online payment link.
+        // If neither partial nor full payment is possible (> 2000) OR paymentType is full and totalNum > 2000,
+        // mark as exceedsLimit so HQ is called without generating a payment link.
+        const isPartialPossible = totalNum > 0 ? partialNum <= 2000 : true;
+        const exceedsLimit = !isPartialPossible || (paymentType === "full" && totalNum > 2000);
 
         // ---- Load the cart ---------------------------------------------
         const [cart] = await db
@@ -50,6 +62,8 @@ export async function POST(request: NextRequest) {
 
         // ---- Customer profile (holds the HQ customer id) ---------------
         let hqCustomerId: number | null = null;
+        let customerProfile: typeof customerProfiles.$inferSelect | null = null;
+        let customerEmail: string | null = null;
 
         if (cart.customerId) {
             const [profile] = await db
@@ -58,7 +72,18 @@ export async function POST(request: NextRequest) {
                 .where(eq(customerProfiles.id, cart.customerId))
                 .limit(1);
 
+            customerProfile = profile ?? null;
             hqCustomerId = profile?.hq_id ? Number(profile.hq_id) : null;
+
+            if (profile?.authUserId) {
+                const [neonUser] = await db
+                    .select({ email: neonAuthUsers.email })
+                    .from(neonAuthUsers)
+                    .where(eq(neonAuthUsers.id, profile.authUserId))
+                    .limit(1);
+
+                customerEmail = neonUser?.email ?? null;
+            }
         }
 
         if (!hqCustomerId) {
@@ -91,7 +116,7 @@ export async function POST(request: NextRequest) {
             vehicle_class_id: String(cart.vehicleClassId),
             pick_up_location: String(cart.pickUpLocation),
             return_location: String(cart.returnLocation),
-            return_payment_link: "1",
+            return_payment_link: exceedsLimit ? "0" : "1",
             payment_method_id: "3",
             payment_external_redirect: `${origin}/${locale}/booking/confirmed?cart=${cart.id}`,
             set_amount_to_pay_online_from_settings:
@@ -139,7 +164,11 @@ export async function POST(request: NextRequest) {
         const reservation = data?.data?.reservation;
         const transaction = data?.data?.transaction;
 
-        if (!reservation?.id || !transaction?.uuid || !transaction?.payment_link) {
+        if (!reservation?.id) {
+            throw new Error("HQ did not return a reservation");
+        }
+
+        if (!exceedsLimit && (!transaction?.uuid || !transaction?.payment_link)) {
             throw new Error("HQ did not return a reservation and payment link");
         }
 
@@ -206,7 +235,7 @@ export async function POST(request: NextRequest) {
             .values({
                 cartId: cart.id,
                 hq_id: String(reservation.id),
-                status: "pending",
+                status: exceedsLimit ? "confirmed" : "pending",
                 billingAddress: billingAddressId,
             })
             .returning();
@@ -218,30 +247,80 @@ export async function POST(request: NextRequest) {
             .set({ bookingNumber })
             .where(eq(bookings.id, booking.id));
 
-        // ---- Record the HQ transaction ----------------------------------
-        const [transactionRow] = await db
-            .insert(transactions)
-            .values({
-                hqTransId: transaction.uuid,
-                partialPayment: paymentType === "partial",
-                currency: transaction.amount?.currency ?? "usd",
-                amount: String(transaction.amount?.amount ?? "0"),
-                paymentLink: transaction.payment_link,
-                status: "pending",
-            })
-            .returning();
+        // ---- Record the HQ transaction (if online payment link was issued) --
+        let transactionId: string | null = null;
 
-        await db
-            .update(savedCarts)
-            .set({ transactionId: transactionRow.id })
-            .where(eq(savedCarts.id, cart.id));
+        if (!exceedsLimit && transaction?.uuid && transaction?.payment_link) {
+            const [transactionRow] = await db
+                .insert(transactions)
+                .values({
+                    hqTransId: transaction.uuid,
+                    partialPayment: paymentType === "partial",
+                    currency: transaction.amount?.currency ?? "usd",
+                    amount: String(transaction.amount?.amount ?? "0"),
+                    paymentLink: transaction.payment_link,
+                    status: "pending",
+                })
+                .returning();
+
+            transactionId = transactionRow.id;
+
+            await db
+                .update(savedCarts)
+                .set({ transactionId: transactionRow.id })
+                .where(eq(savedCarts.id, cart.id));
+        }
+
+        const chargedAmount = Number(transaction?.amount?.amount ?? 0);
+        if (exceedsLimit || (!isPartialPossible && chargedAmount > 2000)) {
+            if (!exceedsLimit) {
+                await db
+                    .update(bookings)
+                    .set({ status: "confirmed" })
+                    .where(eq(bookings.id, booking.id));
+            }
+
+            // Notify all admins via email
+            const baseUrl = getBaseUrl(request.nextUrl.origin);
+            const customerName = customerProfile
+                ? `${customerProfile.firstName} ${customerProfile.lastName}`.trim()
+                : undefined;
+
+            await sendAdminNotification({
+                subject: `⚠️ Pending Booking (#${bookingNumber}): Action Required`,
+                react: React.createElement(AdminPendingBookingNotification, {
+                    bookingNumber: String(bookingNumber),
+                    customerName: customerName || undefined,
+                    customerEmail: customerEmail ?? undefined,
+                    customerPhone: customerProfile?.phone ?? undefined,
+                    totalAmount: totalNum > 0 ? `USD ${totalNum.toFixed(2)}` : undefined,
+                    pickUpDate: `${cart.pickUpDate} ${cart.pickUpTime}`,
+                    returnDate: `${cart.returnDate} ${cart.returnTime}`,
+                    flightNumber: flightNumber || undefined,
+                    adminUrl: `${baseUrl}/en/admin/carts`,
+                }),
+            });
+
+            return NextResponse.json(
+                {
+                    success: true,
+                    exceedsLimit: true,
+                    paymentLink: null,
+                    bookingNumber,
+                    message:
+                        'This booking exceeds the 2000 USD limit that supported by our payment gateway. Your booking is placed as "Pending" and one of our support agent will reach to you',
+                },
+                { status: 200 }
+            );
+        }
 
         return NextResponse.json(
             {
                 success: true,
-                paymentLink: transaction.payment_link,
+                exceedsLimit: false,
+                paymentLink: transaction?.payment_link ?? null,
                 bookingNumber,
-                transactionId: transactionRow.id,
+                transactionId,
             },
             { status: 200 }
         );

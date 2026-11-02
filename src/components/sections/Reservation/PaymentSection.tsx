@@ -1,5 +1,6 @@
 'use client';
 
+import { useEffect } from 'react';
 import { useTranslations } from 'next-intl';
 import { Check } from 'lucide-react';
 
@@ -29,18 +30,31 @@ export default function PaymentSection({
 
   const partialPrice = totalPrice * 0.5;
 
+  const isFullOverLimit = totalPrice > 2000;
+  const isPartialOverLimit = partialPrice > 2000;
+  const isPartialPossible = !isPartialOverLimit;
+
+  // If Full exceeds 2000 but Partial is possible, auto-select partial
+  useEffect(() => {
+    if (isFullOverLimit && isPartialPossible && paymentType === 'full') {
+      onSelect('partial');
+    }
+  }, [isFullOverLimit, isPartialPossible, paymentType, onSelect]);
+
   const options = [
     {
       type: 'full' as const,
       title: t('reservation_page.how_you_pay.pay_in_full.title'),
       description: t('reservation_page.how_you_pay.pay_in_full.description'),
       amount: totalPrice,
+      disabled: isFullOverLimit,
     },
     {
       type: 'partial' as const,
       title: t('reservation_page.how_you_pay.pay_partial.title'),
       description: t('reservation_page.how_you_pay.pay_partial.description'),
       amount: partialPrice,
+      disabled: isPartialOverLimit,
     },
   ];
 
@@ -50,27 +64,27 @@ export default function PaymentSection({
 
       <div className="flex flex-col gap-[0.9375rem]">
         {options.map((option) => {
-          const isSelected = paymentType === option.type;
+          const isSelected = !option.disabled && paymentType === option.type;
 
           return (
             <div
               key={option.type}
-              onClick={() => onSelect(option.type)}
-              className={`flex items-center justify-between gap-[1.25rem] rounded-[0.625rem] border p-[1.25rem] cursor-pointer transition-all ${
-                isSelected
-                  ? 'border-[#761B6F] ring-1 ring-[#761B6F]'
-                  : 'border-[#D9D9D9] hover:border-[#761B6F]/60'
-              }`}
+              onClick={option.disabled ? undefined : () => onSelect(option.type)}
+              className={`flex items-center justify-between gap-[1.25rem] rounded-[0.625rem] border p-[1.25rem] transition-all ${option.disabled
+                  ? 'border-[#D9D9D9] bg-gray-50/70 opacity-60 cursor-not-allowed'
+                  : isSelected
+                    ? 'border-[#761B6F] ring-1 ring-[#761B6F] cursor-pointer'
+                    : 'border-[#D9D9D9] hover:border-[#761B6F]/60 cursor-pointer'
+                }`}
             >
               <div className="flex items-start gap-[0.625rem]">
                 {/* Radio circle */}
                 <span
                   aria-hidden="true"
-                  className={`mt-[0.125rem] flex h-[1.125rem] w-[1.125rem] shrink-0 items-center justify-center rounded-full border ${
-                    isSelected
+                  className={`mt-[0.125rem] flex h-[1.125rem] w-[1.125rem] shrink-0 items-center justify-center rounded-full border ${isSelected
                       ? 'border-[#761B6F] bg-[#761B6F]'
                       : 'border-[#D9D9D9] bg-white'
-                  }`}
+                    }`}
                 >
                   {isSelected && (
                     <Check size={12} strokeWidth={3} className="text-white" />
@@ -78,7 +92,14 @@ export default function PaymentSection({
                 </span>
 
                 <div className="flex flex-col">
-                  <p className="!font-medium">{option.title}</p>
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <p className="!font-medium">{option.title}</p>
+                    {option.disabled && (
+                      <span className="text-[0.75rem] font-semibold text-[#8B0000] bg-[#FFEEEE] px-2 py-0.5 rounded-full">
+                        Exceeds 2000 USD
+                      </span>
+                    )}
+                  </div>
                   <p className="!text-[0.85rem] text-[#6B6B6B]">
                     {option.description}
                   </p>
@@ -103,6 +124,13 @@ export default function PaymentSection({
           {t('reservation_page.how_you_pay.description')}
         </p>
 
+        {/* Warning banner ONLY when neither partial nor full payment is possible */}
+        {!isPartialPossible && (
+          <div className="rounded-[0.625rem] border border-[#D9D9D9] p-4 text-[0.875rem] font-medium leading-relaxed">
+            This booking exceeds the 2000 USD limit that supported by our payment gateway. Your booking is placed as &quot;Pending&quot; and one of our support agent will reach to you.
+          </div>
+        )}
+
         {selectedCurrency !== 'USD' && (
           <p className="!text-[0.8125rem] text-[#761B6F] font-medium bg-[#F4E8F3] p-2.5 rounded-md">
             All transactions are processed in USD. The converted amounts in {selectedCurrency} are estimates based on live exchange rates.
@@ -122,7 +150,9 @@ export default function PaymentSection({
           >
             {submitting
               ? t('common.please_wait')
-              : t('reservation_page.cta_continue_to_payment')}
+              : !isPartialPossible
+                ? 'Place booking as pending'
+                : t('reservation_page.cta_continue_to_payment')}
           </Button>
         </div>
 
