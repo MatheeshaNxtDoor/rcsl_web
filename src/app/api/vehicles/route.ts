@@ -58,14 +58,14 @@ type VehiclesApiResponse = {
           id?: number;
           label?: string;
           label_for_website?:
-            | {
-                en?: string;
-                es?: string;
-                pt?: string;
-                [key: string]: string | undefined;
-              }
-            | string
-            | null;
+          | {
+            en?: string;
+            es?: string;
+            pt?: string;
+            [key: string]: string | undefined;
+          }
+          | string
+          | null;
         }[];
       };
     }[];
@@ -188,15 +188,15 @@ const CATEGORY_MAP: Record<string, string> = {
 function parseCarCategory(
   features:
     | {
-        label?: string;
-        label_for_website?:
-          | {
-              en?: string;
-              [key: string]: string | undefined;
-            }
-          | string
-          | null;
-      }[]
+      label?: string;
+      label_for_website?:
+      | {
+        en?: string;
+        [key: string]: string | undefined;
+      }
+      | string
+      | null;
+    }[]
     | undefined
 ): string | null {
   for (const feature of features ?? []) {
@@ -354,6 +354,8 @@ export async function POST(request: NextRequest) {
     formData.append("brand_id", "1");
     if (limited_mileage === true) {
       formData.append("rate_code", String(process.env.LIMITED_MILEAGE_CODE));
+    } else {
+      formData.append("rate_code", String(process.env.UNLIMITED_MILEAGE_CODE))
     }
 
     const vehiclesResponse = await fetch(
@@ -402,6 +404,8 @@ export async function POST(request: NextRequest) {
 
     if (limited_mileage === true) {
       params.set("rate_code", String(process.env.LIMITED_MILEAGE_CODE));
+    } else {
+      params.set("rate_code", String(process.env.UNLIMITED_MILEAGE_CODE))
     }
 
     const otaResponse = await fetch(
@@ -572,16 +576,16 @@ export async function POST(request: NextRequest) {
     const resultVehicles =
       requestedCategories.length > 0
         ? vehicles.filter((v) => {
-            if (!v.category) return false;
-            const normalized =
-              CATEGORY_MAP[v.category.toLowerCase()] ?? v.category.toLowerCase();
-            return requestedCategories.some((reqCat) => {
-              const normalizedReq =
-                CATEGORY_MAP[String(reqCat).toLowerCase()] ??
-                String(reqCat).toLowerCase();
-              return normalized === normalizedReq;
-            });
-          })
+          if (!v.category) return false;
+          const normalized =
+            CATEGORY_MAP[v.category.toLowerCase()] ?? v.category.toLowerCase();
+          return requestedCategories.some((reqCat) => {
+            const normalizedReq =
+              CATEGORY_MAP[String(reqCat).toLowerCase()] ??
+              String(reqCat).toLowerCase();
+            return normalized === normalizedReq;
+          });
+        })
         : vehicles;
 
     return NextResponse.json(

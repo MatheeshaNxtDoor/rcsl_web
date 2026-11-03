@@ -55,6 +55,8 @@ export async function POST(request: NextRequest) {
 
         if (limited_mileage === true) {
             params.set("rate_code", String(process.env.LIMITED_MILEAGE_CODE));
+        } else {
+            params.set("rate_code", String(process.env.UNLIMITED_MILEAGE_CODE))
         }
 
         // One parameter per selected charge: "16" (plan / qty 1)

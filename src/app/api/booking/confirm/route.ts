@@ -125,6 +125,8 @@ export async function POST(request: NextRequest) {
 
         if (body.limited_mileage === true || cart.limitedMileage === true) {
             params.set("rate_code", String(process.env.LIMITED_MILEAGE_CODE));
+        } else {
+            params.set("rate_code", String(process.env.UNLIMITED_MILEAGE_CODE))
         }
 
         for (const charge of chargeRows) {
@@ -287,7 +289,7 @@ export async function POST(request: NextRequest) {
                 : undefined;
 
             await sendAdminNotification({
-                subject: `⚠️ Pending Booking (#${bookingNumber}): Action Required`,
+                subject: ` Pending Booking (#${bookingNumber}): Action Required`,
                 react: React.createElement(AdminPendingBookingNotification, {
                     bookingNumber: String(bookingNumber),
                     customerName: customerName || undefined,
