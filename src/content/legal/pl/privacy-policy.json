@@ -1,0 +1,53 @@
+{
+    "title": "Polityka prywatności",
+    "lastUpdated": "2026-10-21",
+    "sections": [
+        {
+            "heading": "Prywatność w skrócie",
+            "paragraphs": [
+                "• R.C.S.L. jest niezależną lankijską firmą wynajmu samochodów. Nie należymy do międzynarodowych sieci franczyzowych i samodzielnie decydujemy o przetwarzaniu danych.",
+                "• Zbieramy wyłącznie dane niezbędne do bezpiecznego wynajmu pojazdu, obsługi płatności i spełnienia wymogów prawnych Sri Lanki.",
+                "• Nigdy nie sprzedajemy Twoich danych osobowych.",
+                "• Nie przechowujemy pełnych numerów kart płatniczych ani kodów CVV. Płatności są obsługiwane przez certyfikowanych operatorów PCI DSS.",
+                "• Masz prawo wglądu, sprostowania lub usunięcia swoich danych w dowolnym momencie.",
+                "• Przestrzegamy Ustawy o ochronie danych osobowych nr 9 z 2022 r. Sri Lanki (PDPA)."
+            ]
+        },
+        {
+            "heading": "1. Administrator danych",
+            "paragraphs": [
+                "Rental Cars Sri Lanka (R.C.S.L.), nr rej. V15098, z siedzibą pod adresem: 155/3, Minuwangoda Road, Bolawalana, Negombo, Sri Lanka. R.C.S.L. jest administratorem Twoich danych osobowych."
+            ]
+        },
+        {
+            "heading": "2. Zakres zbieranych danych",
+            "paragraphs": [
+                "• Dane identyfikacyjne i kontaktowe: imię i nazwisko, data urodzenia, obywatelstwo, e-mail, telefon/WhatsApp, adres zamieszkania oraz adres pobytu na Sri Lance.",
+                "• Dokumenty tożsamości: dane paszportu (dla turystów zagranicznych) lub krajowego dowodu tożsamości oraz kopie dokumentów.",
+                "• Dane prawa jazdy: numer, kraj wydania, kategorie, data ważności, Międzynarodowe Prawo Jazdy (IDP) i tymczasowe zezwolenie na prowadzenie pojazdu na Sri Lance (poświadczenie AAC).",
+                "• Dane rezerwacji i telemetria: model pojazdu, daty, miejsca odbioru/zwrotu, protokół stanu pojazdu ze zdjęciami oraz sygnały GPS telematyki pokładowej służące pomocy drogowej i ochronie przed kradzieżą."
+            ]
+        },
+        {
+            "heading": "3. Cele i podstawy przetwarzania",
+            "paragraphs": [
+                "Przetwarzamy dane w celu realizacji umowy najmu pojazdu, weryfikacji uprawnień kierowcy (wymóg prawny na podstawie Motor Traffic Act), obsługi płatności i kaucji oraz zapewnienia bezpieczeństwa pojazdu i wsparcia klienta."
+            ]
+        },
+        {
+            "heading": "4. Okres przechowywania danych",
+            "paragraphs": [
+                "Umowy najmu i dokumenty księgowe: 7 lat (zgodnie z przepisami podatkowymi Sri Lanki); kopie paszportów i praw jazdy: 12 miesięcy od zakończenia wynajmu; dane GPS: 90 dni."
+            ]
+        },
+        {
+            "heading": "5. Prawa użytkownika i kontakt",
+            "paragraphs": [
+                "W celu skorzystania ze swoich praw prosimy o kontakt z Inspektorem Ochrony Danych:",
+                "R.C.S.L. - 155/3, Minuwangoda Road, Bolawalana, Negombo, Sri Lanka",
+                "E-mail: info@rentalcarssrilanka.com | Telefon / WhatsApp: +94 70 222 7219",
+                "Możesz również złożyć skargę do Urzędu Ochrony Danych Sri Lanki (www.dpa.gov.lk)."
+            ]
+        }
+    ]
+}

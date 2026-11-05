@@ -22,7 +22,13 @@ async function getDocument(locale: string, slug: string): Promise<LegalDocument 
         const fileContent = await fs.readFile(filePath, "utf-8");
         return JSON.parse(fileContent) as LegalDocument;
     } catch {
-        return null;
+        try {
+            const fallbackPath = path.join(process.cwd(), "src/content/legal", "en", `${slug}.json`);
+            const fallbackContent = await fs.readFile(fallbackPath, "utf-8");
+            return JSON.parse(fallbackContent) as LegalDocument;
+        } catch {
+            return null;
+        }
     }
 }
 

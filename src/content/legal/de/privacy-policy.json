@@ -1,0 +1,81 @@
+{
+    "title": "Datenschutzerklärung",
+    "lastUpdated": "2026-10-21",
+    "sections": [
+        {
+            "heading": "Datenschutz auf einen Blick",
+            "paragraphs": [
+                "• R.C.S.L. ist ein unabhängiges sri-lankisches Mietwagenunternehmen. Wir gehören keinem internationalen Konzern an und entscheiden eigenverantwortlich über die Datenverarbeitung.",
+                "• Wir erheben ausschließlich Daten, die für die sichere Bereitstellung Ihres Mietfahrzeugs, die Zahlungsabwicklung und die Erfüllung gesetzlicher Vorgaben in Sri Lanka erforderlich sind.",
+                "• Wir verkaufen Ihre personenbezogenen Daten niemals an Dritte.",
+                "• Wir speichern keine vollständigen Kreditkartennummern oder Prüfziffern (CVV). Zahlungen erfolgen über PCI-DSS-zertifizierte Dienstleister.",
+                "• Sie können jederzeit Auskunft, Korrektur oder Löschung Ihrer Daten verlangen.",
+                "• Wir befolgen den Personal Data Protection Act Nr. 9 von 2022 von Sri Lanka (PDPA)."
+            ]
+        },
+        {
+            "heading": "1. Wer wir sind",
+            "paragraphs": [
+                "Diese Datenschutzerklärung erläutert die Verarbeitung personenbezogener Daten durch Rental Cars Sri Lanka, handelnd als R.C.S.L. (Unternehmensnummer V15098, Sitz: 155/3, Minuwangoda Road, Bolawalana, Negombo, Sri Lanka). Nach dem sri-lankischen Datenschutzrecht ist R.C.S.L. die verantwortliche Stelle für Ihre Daten."
+            ]
+        },
+        {
+            "heading": "2. Anwendbares Recht",
+            "paragraphs": [
+                "Wir verarbeiten Daten nach dem Personal Data Protection Act Nr. 9 von 2022 (PDPA) sowie den relevanten Bestimmungen des Motor Traffic Act, des Electronic Transactions Act und des Steuerrechts von Sri Lanka."
+            ]
+        },
+        {
+            "heading": "3. Erhobene personenbezogene Daten",
+            "paragraphs": [
+                "• Identitäts- und Kontaktdaten: Vollständiger Name, Geburtsdatum, Nationalität, E-Mail-Adresse, Telefon-/WhatsApp-Nummer, Heimatadresse sowie Aufenthaltsadresse in Sri Lanka.",
+                "• Ausweisdokumente: Reisepassdaten (bei ausländischen Gästen) bzw. National Identity Card (bei Inländern) und Dokumentkopien.",
+                "• Führerscheindaten: Führerscheinnummer, Ausstellungsland, Fahrzeugklassen, Gültigkeitsdauer, Internationaler Führerschein und temporäre sri-lankische Fahrerlaubnis (AAC-Endorsement).",
+                "• Buchungs- und Mietdaten: Fahrzeug, Mietdaten, Abhol- und Rückgabeorte, Zusatzleistungen, Mietvertrag, Übergabefotos und Kilometerstände.",
+                "• Rechnungs- und Zahlungsdaten: Kartentyp, letzte 4 Ziffern, Rechnungen und Kautionsbelege.",
+                "• Telematik- und Standortdaten: GPS-Signale unserer Mietfahrzeuge für Notfall-Pannenhilfe und Diebstahlschutz."
+            ]
+        },
+        {
+            "heading": "4. Zwecke der Datenverarbeitung",
+            "paragraphs": [
+                "• Durchführung von Reservierungen und Mietverträgen (Vertragserfüllung);",
+                "• Führerscheinprüfung und Einholen behördlicher Fahrgenehmigungen in Sri Lanka (Gesetzliche Pflicht);",
+                "• Zahlungsabwicklung und Kautionsverwaltung (Vertragserfüllung);",
+                "• Fahrzeugsicherheit und Pannenhilfe (Berechtigtes Interesse);",
+                "• Abwicklung von Bußgeldern und Autobahngebühren (Gesetzliche Verpflichtung);",
+                "• Kundensupport per WhatsApp, Telefon und E-Mail (Vertragserfüllung)."
+            ]
+        },
+        {
+            "heading": "5. Weitergabe von Daten",
+            "paragraphs": [
+                "Eine Weitergabe erfolgt ausschließlich an unabdingbare Dienstleister: Chaffeure/Zustellfahrer zur Abholung, Versicherungsgesellschaften im Schadensfall, zertifizierte Zahlungsanbieter sowie sri-lankische Polizeibehörden bei Verkehrsverstößen."
+            ]
+        },
+        {
+            "heading": "6. Speicherdauer",
+            "paragraphs": [
+                "• Mietverträge und steuerliche Belege: 7 Jahre (gesetzliche Buchführungspflicht);",
+                "• Kopien von Reisepässen und Führerscheinen: 12 Monate nach Mietende;",
+                "• Telematik-/GPS-Daten: 90 Tage;",
+                "• Versicherungsakten: 6 Jahre nach Abschluss des Schadenfalls."
+            ]
+        },
+        {
+            "heading": "7. Ihre Rechte",
+            "paragraphs": [
+                "Sie haben nach dem PDPA das Recht auf Auskunft, Berichtigung, Löschung und Widerspruch gegen die Datenverarbeitung. Anfragen richten Sie bitte an info@rentalcarssrilanka.com."
+            ]
+        },
+        {
+            "heading": "8. Kontakt",
+            "paragraphs": [
+                "Datenschutzbeauftragter von R.C.S.L.:",
+                "Adresse: 155/3, Minuwangoda Road, Bolawalana, Negombo, Sri Lanka",
+                "E-Mail: info@rentalcarssrilanka.com | Telefon / WhatsApp: +94 70 222 7219",
+                "Sie haben zudem das Recht, sich an die Data Protection Authority of Sri Lanka (www.dpa.gov.lk) zu wenden."
+            ]
+        }
+    ]
+}
