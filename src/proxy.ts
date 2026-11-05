@@ -4,6 +4,7 @@ import createMiddleware from 'next-intl/middleware';
 
 import { routing } from '../i18n/routing';
 import { auth } from '@/lib/auth/server';
+import { getCurrencyFromCountry, getLocaleFromCountry } from '@/lib/geo';
 
 const intlMiddleware = createMiddleware(routing);
 
@@ -27,6 +28,19 @@ const OAUTH_CHALLENGE_COOKIES = [
 
 export default async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
+
+  const country =
+    request.headers.get('x-vercel-ip-country') ||
+    request.headers.get('x-real-ip-country') ||
+    null;
+
+  const hasLocaleCookie = request.cookies.has('NEXT_LOCALE');
+
+  // If no locale cookie exists, supply the IP-detected locale to next-intl
+  if (!hasLocaleCookie && country) {
+    const detectedLocale = getLocaleFromCountry(country);
+    request.cookies.set('NEXT_LOCALE', detectedLocale);
+  }
 
   // Supports both:
   // /account
@@ -60,6 +74,27 @@ export default async function proxy(request: NextRequest) {
     OAUTH_CHALLENGE_COOKIES.some((name) => request.cookies.has(name));
 
   const intlResponse = intlMiddleware(request);
+
+  // Persist detected locale cookie if the visitor didn't have one
+  if (!hasLocaleCookie && country) {
+    const detectedLocale = getLocaleFromCountry(country);
+    intlResponse.cookies.set('NEXT_LOCALE', detectedLocale, {
+      path: '/',
+      maxAge: 60 * 60 * 24 * 365,
+      sameSite: 'lax',
+    });
+  }
+
+  // Set default currency based on IP if the visitor has no currency cookie yet
+  const hasCurrencyCookie = request.cookies.has('rcsl_selected_currency');
+  if (!hasCurrencyCookie && country) {
+    const detectedCurrency = getCurrencyFromCountry(country);
+    intlResponse.cookies.set('rcsl_selected_currency', detectedCurrency, {
+      path: '/',
+      maxAge: 60 * 60 * 24 * 365,
+      sameSite: 'lax',
+    });
+  }
 
   // If next-intl needs to redirect or rewrite the URL, preserve that response.
   if (intlResponse.status >= 300 && intlResponse.status < 400) {

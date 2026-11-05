@@ -27,17 +27,44 @@ const CurrencyContext = createContext<CurrencyContextValue | null>(null);
 
 const STORAGE_KEY = 'rcsl_selected_currency';
 
+function getCookie(name: string): string | null {
+  if (typeof document === 'undefined') return null;
+  const match = document.cookie.match(
+    new RegExp('(?:^|;\\s*)' + name.replace(/([.$?*|{}()[\]\\/+^])/g, '\\$1') + '=([^;]*)')
+  );
+  return match ? decodeURIComponent(match[1]) : null;
+}
+
 export function CurrencyProvider({ children }: { children: React.ReactNode }) {
   const [selectedCurrency, setSelectedCurrencyState] = useState<string>('USD');
   const [rates, setRates] = useState<Record<string, number>>(FALLBACK_RATES);
   const [loadingRates, setLoadingRates] = useState<boolean>(true);
 
-  // Restore saved currency from localStorage on mount
+  // Restore saved currency from localStorage or cookie on mount
   useEffect(() => {
     try {
-      const saved = localStorage.getItem(STORAGE_KEY);
+      const saved = localStorage.getItem(STORAGE_KEY) || getCookie(STORAGE_KEY);
       if (saved && CURRENCIES_BY_CODE.has(saved)) {
         setSelectedCurrencyState(saved);
+        localStorage.setItem(STORAGE_KEY, saved);
+      } else {
+        // Fallback: If neither is set yet, query the geo API endpoint
+        fetch('/api/geo')
+          .then((res) => (res.ok ? res.json() : null))
+          .then((data) => {
+            if (data?.detectedCurrency && CURRENCIES_BY_CODE.has(data.detectedCurrency)) {
+              setSelectedCurrencyState(data.detectedCurrency);
+              try {
+                localStorage.setItem(STORAGE_KEY, data.detectedCurrency);
+                document.cookie = `${STORAGE_KEY}=${encodeURIComponent(
+                  data.detectedCurrency
+                )}; path=/; max-age=31536000; SameSite=Lax`;
+              } catch {
+                // Ignore storage errors
+              }
+            }
+          })
+          .catch(() => {});
       }
     } catch {
       // localStorage may fail in private mode
@@ -73,6 +100,9 @@ export function CurrencyProvider({ children }: { children: React.ReactNode }) {
     setSelectedCurrencyState(code);
     try {
       localStorage.setItem(STORAGE_KEY, code);
+      document.cookie = `${STORAGE_KEY}=${encodeURIComponent(
+        code
+      )}; path=/; max-age=31536000; SameSite=Lax`;
     } catch {
       // Ignore storage errors
     }

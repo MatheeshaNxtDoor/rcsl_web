@@ -643,7 +643,7 @@
         "important_info": {
             "arrive_on_time": {
                 "title": "Arrive on Time",
-                "description": "We only allow you to get your keys at your allocated pick-up time, we'll usually hold your car for a limited time after you're due to pick it up - then it's likely to be passed to another customer.",
+                "description": "We’ll hold your vehicle for up to 3 hours after your pick-up time. If your flight is delayed or changed for reasons beyond your control, please contact us as soon as possible so we can keep your car ready for you.",
                 "pickup_time": "Your pick-up time is <bold>{time}</bold>"
             },
             "bring_items": {

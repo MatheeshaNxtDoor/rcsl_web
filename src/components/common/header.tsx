@@ -211,6 +211,14 @@ export default function Header({ variant = 'white' }: HeaderProps) {
         setLangOpen(false);
         if (newLocale === currentLocale) return;
 
+        try {
+            document.cookie = `NEXT_LOCALE=${encodeURIComponent(
+                newLocale
+            )}; path=/; max-age=31536000; SameSite=Lax`;
+        } catch {
+            // Ignore cookie errors
+        }
+
         const path = pathname || (typeof window !== 'undefined' ? window.location.pathname : '/');
         const segments = path.split('/').filter(Boolean);
         const supportedLocales = ['en', 'fr', 'ru'];

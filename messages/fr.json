@@ -643,7 +643,7 @@
         "important_info": {
             "arrive_on_time": {
                 "title": "Arrivez à l'heure",
-                "description": "Nous ne vous remettons les clés qu'à l'heure de prise en charge prévue. Nous conservons généralement votre voiture pendant une durée limitée après l'heure prévue, après quoi elle sera probablement proposée à un autre client.",
+                "description": "Nous conserverons votre véhicule jusqu'à 3 heures après votre heure de prise en charge. Si votre vol est retardé ou modifié pour des raisons indépendantes de votre volonté, veuillez nous contacter dès que possible afin que nous puissions garder votre voiture prête pour vous.",
                 "pickup_time": "Votre heure de prise en charge est <bold>{time}</bold>"
             },
             "bring_items": {
