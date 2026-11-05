@@ -47,7 +47,7 @@ export async function generateMetadata({
 }
 
 export default async function BlogsPage() {
-    const locale = (await getLocale()) as keyof LocalizedText;
+    const locale = await getLocale();
     const t = await getTranslations("home_page.blogs_section");
 
     const allBlogs = await db

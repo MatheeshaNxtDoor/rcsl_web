@@ -6,7 +6,7 @@ import BlogCard from "@/components/common/BlogCard";
 import Button from "@/components/common/Button";
 
 export default async function Blogs() {
-    const locale = (await getLocale()) as keyof LocalizedText;
+    const locale = await getLocale();
     const t = await getTranslations("home_page.blogs_section");
 
     const allBlogs = await db
