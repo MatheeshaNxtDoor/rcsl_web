@@ -1,0 +1,957 @@
+{
+    "home_page": {
+        "title": "Strona główna",
+        "description": "Rezerwuj bezpośrednio i zaoszczędź do 40% na wynajmie samochodów",
+        "seo_title": "Wynajem Samochodów Sri Lanka | Auta na Własną Rękę i Odbiór z Lotniska | RCSL",
+        "seo_description": "Wynajmij samochód na Sri Lance z Rental Cars Sri Lanka. Samodzielna jazda, dostawa na lotnisko w Kolombo, ubezpieczenie z wkładem własnym 0$, wsparcie 24/7 i brak ukrytych opłat.",
+        "hero_section": {
+            "title": "Rezerwuj bezpośrednio i zaoszczędź do 40% na wynajmie samochodów",
+            "description": "Bezstresowo, bezpiecznie i bez ukrytych kosztów"
+        },
+        "info_section": {
+            "support": {
+                "title": "Wsparcie 24/7",
+                "description": "Dostępni zawsze i wszędzie"
+            },
+            "insurance": {
+                "title": "Oferty z wkładem własnym 0$",
+                "description": "Pełna ochrona i spokój ducha"
+            },
+            "cancellation": {
+                "title": "Elastyczne anulowanie",
+                "description": "Anuluj lub zmień rezerwację bez dodatkowych kosztów"
+            }
+        },
+        "offers_section": {
+            "title": "Jedź więcej, płać mniej",
+            "description": "Oferujemy szeroki wybór samochodów na wynajem w konkurencyjnych cenach i z elastycznymi opcjami rezerwacji.",
+            "cta_line": "Odkryj więcej ofert czekających na Ciebie",
+            "cta_button_text": "Zobacz więcej ofert"
+        },
+        "fleet_section": {
+            "title": "Odpowiedni samochód na każdą podróż",
+            "description": "Wybieraj spośród naszych niezawodnych, doskonale utrzymanych pojazdów, aby wygodnie podróżować po Sri Lance.",
+            "city_car": {
+                "title": "Samochody miejskie",
+                "description": "Idealne dla dwóch osób podróżujących po wyspie."
+            },
+            "station_wagon": {
+                "title": "Kombi",
+                "description": "Oszczędne samochody hybrydowe, idealne na długie podróże z dodatkową przestrzenią."
+            },
+            "suv": {
+                "title": "SUV",
+                "description": "Podróżuj wygodnie po wyspie średnimi i pełnowymiarowymi SUV-ami."
+            },
+            "premium": {
+                "title": "Premium",
+                "description": "Podróżuj stylowo w pojazdach wiodących marek."
+            },
+            "vans": {
+                "title": "Vany",
+                "description": "Praktyczne vany o dużej przestrzeni, idealne dla grup, na bagaże i komfortowe transfery lotniskowe."
+            },
+            "mini_vans": {
+                "title": "Minivany",
+                "description": "Wygodne minivany oferujące elastyczny układ siedzeń i dodatkową przestrzeń dla rodzin i małych grup."
+            }
+        },
+        "blogs_section": {
+            "title": "Jedź z pewnością siebie",
+            "description": "Przydatne przewodniki po przepisach drogowych na Sri Lance, pielęgnacji pojazdów, bezpieczeństwie i wszystkim, czego potrzebujesz do udanej podróży.",
+            "cta_line": "Poznaj więcej przewodników czekających na Ciebie",
+            "cta_button_text": "Czytaj więcej artykułów"
+        },
+        "faq_section": {
+            "title": "Często Zadawane Pytania",
+            "description": "Znajdź szybkie odpowiedzi na najczęstsze pytania dotyczące zasad wynajmu, procesu rezerwacji i wymagań dla kierowców."
+        },
+        "metrics_section": {
+            "title": "Zaufały nam tysiące podróżnych",
+            "description": "Od zadbanej floty po niezawodną obsługę – nasze liczby odzwierciedlają zaufanie, jakim obdarzają nas klienci przy każdej podróży.",
+            "metric_values": {
+                "int_travellers": {
+                    "title": "Międzynarodowych podróżnych",
+                    "value": "50K+"
+                },
+                "coporate_clients": {
+                    "title": "Klientów korporacyjnych",
+                    "value": "20K+"
+                },
+                "hotel_partners": {
+                    "title": "Partnerów hotelowych",
+                    "value": "15+"
+                },
+                "ngos": {
+                    "title": "Organizacje międzynarodowe",
+                    "value": "7+"
+                }
+            }
+        }
+    },
+    "common": {
+        "email": "Adres e-mail",
+        "password": "Hasło",
+        "cta_continue": "Kontynuuj",
+        "cta_learn_more": "Dowiedz się więcej",
+        "cta_send_message": "Wyślij wiadomość",
+        "message": "Wiadomość",
+        "please_wait": "Proszę czekać...",
+        "first_name": "Imię",
+        "last_name": "Nazwisko",
+        "full_name": "Imię i nazwisko",
+        "date_of_birth": "Data urodzenia",
+        "phone_number": "Numer telefonu",
+        "search_country": "Szukaj kraju",
+        "no_countries_found": "Nie znaleziono krajów",
+        "country_of_residence": "Kraj zamieszkania",
+        "select_country": "Wybierz kraj"
+    },
+    "navigation": {
+        "login": "Zaloguj się",
+        "help": "Pomoc",
+        "hi_user": "Cześć, {name}",
+        "my_bookings": "Moje rezerwacje",
+        "profile": "Profil",
+        "settings": "Ustawienia",
+        "logout": "Wyloguj się",
+        "account": "Konto",
+        "menu": {
+            "button_text": "Menu",
+            "home": "Strona główna",
+            "about": "O nas",
+            "contact": "Kontakt",
+            "work_with_us": "Współpraca",
+            "my_bookings": "Moje rezerwacje",
+            "fleet": "Pojazdy",
+            "business_rentals": "Wynajem dla firm",
+            "blogs": "Blog",
+            "online_checkin": "Odprawa online"
+        }
+    },
+    "footer": {
+        "title": "Rental Cars Sri Lanka",
+        "description": "Ułatwiamy odkrywanie wyspy dzięki niezawodnym pojazdom, elastycznym opcjom wynajmu i przyjaznej obsłudze na każdym etapie podróży.",
+        "address": "Bandaranaike International Airport, Canada Friendship Rd, Katunayake 11450, Sri Lanka",
+        "main_page": {
+            "title": "Główna strona",
+            "home": "Strona główna",
+            "reservation": "Rezerwacja",
+            "about": "O nas",
+            "blogs": "Blog",
+            "work_with_us": "Współpraca",
+            "contact": "Kontakt"
+        },
+        "legal_documents": {
+            "title": "Dokumenty prawne",
+            "legal_info": "Informacje prawne",
+            "car_rental_agreement": "Umowa najmu pojazdu",
+            "privacy_policy": "Polityka prywatności",
+            "deposit_policy": "Polityka kaucji"
+        },
+        "cookies_policy": "Polityka cookies",
+        "contact_us": "Skontaktuj się z nami"
+    },
+    "login_page": {
+        "title": "Logowanie",
+        "description": "Rezerwuj bezpośrednio i zaoszczędź do 40% na wynajmie samochodów",
+        "seo_title": "Logowanie klienta i portal | Rental Cars Sri Lanka",
+        "seo_description": "Zaloguj się na konto Rental Cars Sri Lanka, aby zarządzać rezerwacjami, modyfikować szczegóły i przejść szybką odprawę online.",
+        "email_page": {
+            "title": "Zaloguj się lub Zarejestruj",
+            "google_button": "Kontynuuj z Google"
+        },
+        "password_page": {
+            "title": "Potwierdź, że to Ty",
+            "description": "Wprowadź swoje hasło. Nie pamiętasz? Zresetuj tutaj",
+            "forgot_password": "Nie pamiętasz hasła?"
+        },
+        "reset_password": {
+            "title": "Zresetuj hasło",
+            "description": "Wprowadź swój adres e-mail, a wyślemy Ci link do ustawienia nowego hasła",
+            "otp_title": "Zresetuj swoje hasło",
+            "otp_description": "Wysłaliśmy 6-cyfrowy kod weryfikacyjny na adres {email}. Wprowadź go poniżej, aby ustawić nowe hasło.",
+            "new_password_title": "Utwórz nowe hasło",
+            "new_password_description": "Wybierz nowe hasło do swojego konta."
+        },
+        "create_password": {
+            "title": "Utwórz hasło",
+            "description": "Wprowadź bezpieczne hasło, aby kontynuować tworzenie konta",
+            "password": "Hasło",
+            "confirm_password": "Potwierdź hasło",
+            "cta_button": "Kontynuuj"
+        },
+        "claim_account": {
+            "title": "Aktywuj swoje konto",
+            "description": "Wysłaliśmy 6-cyfrowy kod weryfikacyjny na adres {email}. Wprowadź go poniżej, aby ustawić hasło i aktywować konto.",
+            "password_title": "Utwórz hasło",
+            "password_description": "Wybierz bezpieczne hasło, aby zakończyć aktywację konta."
+        },
+        "account_verification": {
+            "title": "Zweryfikujmy Twoje konto",
+            "description": "Wysłaliśmy 6-cyfrowy kod weryfikacyjny na adres {email}. Wprowadź go poniżej. Jeśli nie możesz go znaleźć, sprawdź folder spam.",
+            "otp_code": "6-cyfrowy kod OTP",
+            "resend_otp": "Nie otrzymałeś kodu? <resend_trigger> Wyślij ponownie </resend_trigger>",
+            "resend_cooldown": "Ponowne wysłanie dostępne za {seconds}s",
+            "resend_failed": "Nie udało się ponownie wysłać kodu weryfikacyjnego."
+        },
+        "create_account": {
+            "title": "Utwórzmy Twoje konto",
+            "description": "Te informacje są wymagane do dokonania rezerwacji.",
+            "legal_name": {
+                "title": "Imię i nazwisko prawne",
+                "description": "Upewnij się, że są identyczne z danymi w urzędowym prawie jazdy"
+            },
+            "select_date": "Wybierz datę",
+            "agreement": "Wybierając <bold>Zgadzam się i kontynuuj</bold>, akceptuję <terms>Regulamin</terms> Rental Cars Sri Lanka i przyjmuję do wiadomości <privacy>Politykę prywatności</privacy>.",
+            "cta_button_text": "Zgadzam się i kontynuuj"
+        },
+        "online_checkin": {
+            "title": "Odprawa online",
+            "description": "Wprowadź numer swojej rezerwacji",
+            "booking_number": "Numer rezerwacji"
+        }
+    },
+    "business_page": {
+        "title": "Wynajem samochodów dla firm",
+        "description": "Rezerwuj bezpośrednio i zaoszczędź do 40% na wynajmie samochodów",
+        "seo_title": "Wynajem Samochodów dla Firm Sri Lanka | Flota RCSL",
+        "seo_description": "Elastyczny wynajem korporacyjny i długoterminowy leasing floty dla firm, organizacji pozarządowych i ekspatów na Sri Lance. Faktury i dedykowany opiekun konta.",
+        "hero_section": {
+            "title": "Mobilność biznesowa w prostym wydaniu.",
+            "description": "Niezawodne samochody i vany dla zespołów, spotkań z klientami i codziennych podróży służbowych na Sri Lance.",
+            "cta_button_text_for_quote": "Uzyskaj ofertę dla firm",
+            "cta_button_for_booking": "Zarezerwuj pojazd"
+        },
+        "features_section": {
+            "title": "Stworzone z myślą o dynamice Twojego biznesu",
+            "description": "Ułatwiamy podróże służbowe dzięki elastycznym warunkom wynajmu, przejrzystym cenom i niezawodnemu lokalnemu wsparciu.",
+            "content": {
+                "flexible_rental_terms": {
+                    "title": "Elastyczne warunki wynajmu",
+                    "description": "Wynajmij na dzień, tydzień lub dłużej bez konieczności angażowania kapitału w zakup pojazdów."
+                },
+                "business_ready_rates": {
+                    "title": "Stawki biznesowe",
+                    "description": "Jasne ceny i indywidualne wyceny dla stałych potrzeb transportowych."
+                },
+                "dedicated_support": {
+                    "title": "Dedykowane wsparcie",
+                    "description": "Lokalny zespół gotowy pomóc w rezerwacjach, zmianach i wszelkich pytaniach."
+                },
+                "online_checkin": {
+                    "title": "Odprawa online",
+                    "description": "Prześlij prawo jazdy przed przyjazdem, aby odebrać samochód jeszcze szybciej."
+                },
+                "e_invoicing": {
+                    "title": "E-fakturowanie",
+                    "description": "Otrzymuj przejrzyste faktury elektroniczne, dzięki którym rozliczanie kosztów jest proste i wygodne."
+                }
+            }
+        }
+    },
+    "about_us_page": {
+        "title": "O nas",
+        "seo_title": "O nas | Rental Cars Sri Lanka – Zaufany Partner Podróży",
+        "seo_description": "Poznaj Rental Cars Sri Lanka, naszą niezawodną flotę, obsługę klienta 24/7 oraz misję oferowania przystępnego i przejrzystego wynajmu aut na Sri Lance.",
+        "hero": {
+            "title": "Wynajmij samochód z łatwością i odkrywaj świat bez ograniczeń",
+            "subtitle": "Prosty wynajem aut zaprojektowany tak, aby każda podróż była wygodna, bezpieczna i bezstresowa."
+        },
+        "heading": "Nasza firma powstała z prostym celem: wspierać lokalne społeczności poprzez turystykę i tworzyć wartościowe możliwości dla mieszkańców Sri Lanki.",
+        "values": {
+            "title": "Więcej niż podróż",
+            "description": "W Rentalcars – Sri Lanka wierzymy, że turystyka powinna pomagać w odkrywaniu wspaniałych miejsc, jednocześnie wnosząc pozytywny wkład w życie lokalnych społeczności.",
+            "families": "Wspieranie lokalnych rodzin",
+            "children": "Pomoc dzieciom w nauce",
+            "giving_back": "Pomoc każdego dnia"
+        },
+        "vision": {
+            "mission_title": "Nasza misja",
+            "mission_description": "Naszą misją jest pomaganie podróżnym w odkrywaniu serca Sri Lanki poprzez samodzielną jazdę, przy jednoczesnym wywieraniu pozytywnego wpływu na społeczności lokalne.",
+            "vision_title": "Nasza wizja",
+            "vision_description": "Być najlepszą i najbardziej zaufaną firmą wynajmu pojazdów na Sri Lance dla podróżnych z całego świata."
+        }
+    },
+    "contact_us_page": {
+        "title": "Kontakt",
+        "description": "Rezerwuj bezpośrednio i zaoszczędź do 40% na wynajmie samochodów",
+        "seo_title": "Kontakt i Pomoc Drogowa 24/7 | Rental Cars Sri Lanka",
+        "seo_description": "Masz pytania lub potrzebujesz pomocy przy rezerwacji? Skontaktuj się z Rental Cars Sri Lanka telefonicznie, przez WhatsApp lub e-mail. Wsparcie 24/7.",
+        "contact_form": {
+            "title": "Skontaktuj się z nami",
+            "description": "Chętnie pomożemy w sprawie rezerwacji, pojazdu lub planów podróży",
+            "send_message": "Wyślij nam wiadomość",
+            "booking_number": "Numer rezerwacji (opcjonalnie)",
+            "subject": "W czym możemy pomóc? (Temat)",
+            "success_message": "Twoja wiadomość została wysłana. Odpowiemy w ciągu 1 dnia roboczego.",
+            "error_message": "Coś poszło nie tak. Spróbuj ponownie.",
+            "received_title": "Otrzymaliśmy Twoją wiadomość",
+            "send_another": "Wyślij kolejną wiadomość"
+        },
+        "contact_options": {
+            "call_us": "Zadzwoń do nas",
+            "email_us": "Napisz do nas (odpowiedź w ciągu 1 dnia)",
+            "visit_us": "Odwiedź nas",
+            "address": "Bandaranaike International Airport, Canada Friendship Rd, Katunayake 11450, Sri Lanka",
+            "already_booked": {
+                "title": "Masz już rezerwację?",
+                "description": "Znajdź odpowiedzi i zarządzaj rezerwacją z poziomu panelu klienta",
+                "cta_button_text": "Przejdź do panelu"
+            }
+        }
+    },
+    "work_with_us_page": {
+        "title": "Współpraca",
+        "description": "Dołącz do naszego zespołu i pomóż nam ułatwiać podróże dzięki elastycznemu wynajmowi, przejrzystym cenom i profesjonalnej obsłudze.",
+        "seo_title": "Zostań Partnerem i Dołącz do Floty | Rental Cars Sri Lanka",
+        "seo_description": "Odkryj możliwości partnerstwa i kariery w Rental Cars Sri Lanka. Dołącz do naszej rosnącej sieci dostawców pojazdów, kierowców i partnerów turystycznych.",
+        "contact_form": {
+            "title": "Dołącz do nas",
+            "description": "Skontaktuj się z nami, aby rozpocząć współpracę z Rental Cars Sri Lanka już dziś.",
+            "send_message": "Wyślij wiadomość",
+            "company_name": "Nazwa firmy",
+            "company_type": "Typ działalności",
+            "individual": "Osoba prywatna",
+            "business": "Firma",
+            "website": "Strona internetowa (URL)"
+        },
+        "contact_options": {
+            "call_us": "Zadzwoń do nas",
+            "email_us": "Napisz do nas (odpowiedź w ciągu 1 dnia)",
+            "visit_us": "Odwiedź nas",
+            "address": "Bandaranaike International Airport, Canada Friendship Rd, Katunayake 11450, Sri Lanka"
+        }
+    },
+    "request_a_quotation_page": {
+        "title": "Zapytaj o wycenę",
+        "description": "Uzyskaj szybką wycenę wynajmu samochodów dla potrzeb Twojej firmy.",
+        "seo_title": "Uzyskaj Bezpłatną Wycenę Wynajmu | Rental Cars Sri Lanka",
+        "seo_description": "Zamów indywidualną wycenę krótko- i długoterminowego wynajmu pojazdów na Sri Lance. Konkurencyjne stawki dla grup, wyjazdów służbowych i turystów.",
+        "contact_form": {
+            "title": "Zapytaj o wycenę",
+            "description": "Opowiedz nam o potrzebach transportowych Twojej firmy, a my przygotujemy ofertę szytą na miarę",
+            "success_message": "Twoje zapytanie zostało wysłane. Przygotujemy dla Ciebie indywidualną wycenę.",
+            "error_message": "Coś poszło nie tak. Spróbuj ponownie.",
+            "received_title": "Otrzymaliśmy Twoje zapytanie",
+            "send_another": "Wyślij kolejne zapytanie",
+            "answer_all": "Odpowiedz na wszystkie pytania, aby kontynuować",
+            "select_many": "Możesz wybrać kilka opcji",
+            "first_step": {
+                "title": "Potrzeby w zakresie wynajmu",
+                "average_number_of_rentals": {
+                    "title": "Średnia liczba wynajmów miesięcznie?",
+                    "answer_one": "Od 1 do 4 wynajmów miesięcznie",
+                    "answer_two": "Od 5 do 10 wynajmów miesięcznie",
+                    "answer_three": "Powyżej 10 wynajmów miesięcznie"
+                },
+                "average_rental_duration": {
+                    "title": "Średni czas trwania wynajmu?",
+                    "answer_one": "Od 1 do 4 dni",
+                    "answer_two": "Od 5 do 27 dni",
+                    "answer_three": "Powyżej 28 dni"
+                },
+                "what_type_of_vehicles": {
+                    "title": "Jakie typy pojazdów wynajmujesz?",
+                    "city_cars": "Samochody miejskie",
+                    "suv": "SUV",
+                    "premium": "Premium",
+                    "vans": "Vany",
+                    "other": "Inne"
+                },
+                "how_many_employees": {
+                    "title": "Ilu pracowników liczy Twoja firma?",
+                    "answer_one": "Od 1 do 20 osób",
+                    "answer_two": "Od 20 do 50 osób",
+                    "answer_three": "Powyżej 50 osób"
+                },
+                "cta_button": "Kontynuuj"
+            },
+            "second_step": {
+                "title": "Dane firmy",
+                "company_name": "Nazwa firmy",
+                "position": "Stanowisko",
+                "business_phone_number": "Służbowy numer telefonu"
+            }
+        }
+    },
+    "reservation_page": {
+        "title": "Rezerwacja",
+        "description": "Rezerwuj bezpośrednio i zaoszczędź do 40% na wynajmie samochodów",
+        "seo_title": "Zarezerwuj Samochód na Sri Lance | Natychmiastowa Rezerwacja Online",
+        "seo_description": "Wybierz spośród naszej floty aut miejskich, sedanów, SUV-ów i vanów na Sri Lance. Przejrzyste ceny, natychmiastowe potwierdzenie i odbiór na lotnisku.",
+        "filters": {
+            "clear_all": "Wyczyść wszystko",
+            "location": {
+                "title": "Lokalizacja",
+                "airport_meet_and_greet": "Lotnisko (Powitanie na hali przylotów)",
+                "airport_outside_terminal": "Lotnisko (Poza terminalem)"
+            },
+            "transmission": {
+                "title": "Skrzynia biegów",
+                "automatic": "Automatyczna",
+                "manual": "Manualna"
+            },
+            "mileage": {
+                "title": "Limit kilometrów",
+                "unlimited": "Bez limitu",
+                "limited": "Z limitem"
+            },
+            "distance_limit": {
+                "title": "Limit odległości",
+                "per_day": "Dzienny",
+                "per_week": "Tygodniowy",
+                "per_month": "Miesięczny"
+            },
+            "fuel_type": {
+                "title": "Rodzaj paliwa",
+                "petrol": "Benzyna",
+                "hybrid": "Hybryda",
+                "diesel": "Diesel",
+                "electric": "Elektryczny"
+            },
+            "luggage_capacity": {
+                "title": "Pojemność bagażnika",
+                "example": "na torbę: 62 x 42 x 25 cm",
+                "one_bag": "1 torba",
+                "two_bag": "2 torby",
+                "three_bag": "3+ torby"
+            },
+            "car_category": {
+                "title": "Kategoria samochodu",
+                "small_cars": "Małe auta",
+                "medium_cars": "Średnie auta",
+                "suvs": "SUV",
+                "premium": "Premium",
+                "people_carrier": "Vany osobowe",
+                "minivan": "Minivany",
+                "city_cars": "Małe auta",
+                "station_wagon": "Średnie auta",
+                "vans": "Vany osobowe",
+                "minivans": "Minivany"
+            },
+            "price_per_day": {
+                "title": "Cena za dzień"
+            },
+            "seats": {
+                "title": "Liczba miejsc"
+            },
+            "car_specs": {
+                "title": "Wyposażenie samochodu",
+                "ac": "Klimatyzacja",
+                "bluetooth": "Bluetooth",
+                "auto_windows": "Elektryczne szyby"
+            }
+        },
+        "vehicles_card": {
+            "hide_details": "Ukryj szczegóły",
+            "view_details": "Pokaż szczegóły",
+            "security_deposit": "Kaucja gwarancyjna",
+            "limited_mileage": "Ograniczony przebieg",
+            "included_mileage": "W cenie {distance} km przebiegu",
+            "extra_distance_price": "{amount} / dodatkowy km",
+            "daily": "Dziennie",
+            "weekly": "Tygodniowo",
+            "monthly": "Miesięcznie",
+            "total": "Razem {amount}",
+            "day": "{amount} / dzień",
+            "similar": "Lub podobny model",
+            "similar_tooltip": {
+                "title": "Co oznacza \"lub podobny\"?",
+                "description": "Jeśli dokładny model nie będzie dostępny, otrzymasz pojazd z tej samej kategorii o tych samych wymiarach, liczbie drzwi, typie skrzyni biegów i wyposażeniu. Jest to standardowa procedura w wypożyczalniach samochodów."
+            },
+            "mileage": "Przebieg",
+            "unlimited_mileage": "Nielimitowany przebieg",
+            "minimum_age": "Minimalny wiek",
+            "total_for_n_days": "{days, plural, one {Razem za # dzień} few {Razem za # dni} many {Razem za # dni} other {Razem za # dni}}",
+            "instant_confirmation": "Natychmiastowe potwierdzenie",
+            "low_deposit": "Niska kaucja",
+            "free_cancellation": "Bezpłatne anulowanie",
+            "meet_and_greet": "Odbiór z powitaniem (Meet & Greet)",
+            "desk_in_terminal": "Stanowisko w terminalu",
+            "not_available": "Niedostępne",
+            "security_deposit_note": {
+                "title": "Kaucja zwrotna",
+                "description": "Wypożyczalnia zablokuje depozyt na karcie kredytowej głównego kierowcy podczas odbioru auta. Zostanie on odblokowany, jeśli po zakończeniu wynajmu nie powstaną żadne dodatkowe opłaty."
+            }
+        },
+        "page_loading": {
+            "title": "Szukamy idealnego pojazdu dla Ciebie!",
+            "description": "Chwileczkę! Sprawdzamy najlepsze dostępne oferty!"
+        },
+        "page_error": {
+            "title": "Coś poszło nie tak!",
+            "description": "Wystąpił błąd podczas wyszukiwania samochodów. Zmień daty, lokalizację lub preferencje pojazdu i spróbuj ponownie."
+        },
+        "page_not_found": {
+            "title": "Brak dostępnych pojazdów",
+            "description": "Nie znaleźliśmy samochodów spełniających Twoje kryteria. Zmień daty, miejsce odbioru lub preferencje auta, aby zobaczyć więcej opcji."
+        },
+        "plans_loading": {
+            "title": "Twój spokój jest naszym priorytetem!",
+            "description": "Chwileczkę! Przygotowujemy najlepsze pakiety ubezpieczeń i dodatki!"
+        },
+        "plans_error": {
+            "title": "Coś poszło nie tak!",
+            "description": "Wystąpił błąd podczas ładowania pakietów i dodatków. Wróć, dostosuj wyszukiwanie i spróbuj ponownie."
+        },
+        "day": "Dzień",
+        "total": "Razem",
+        "all_taxes_included": "Wszystkie podatki wliczone",
+        "car_hire_charge": "Koszt wynajmu pojazdu",
+        "rental_days": "{count, plural, one {# dzień} few {# dni} many {# dni} other {# dni}}",
+        "extras_count": "{count, plural, one {# dodatek} few {# dodatki} many {# dodatków} other {# dodatków}}",
+        "total_price": "Cena całkowita",
+        "discount_code": "Kod rabatowy",
+        "discount_code_placeholder": "Wpisz kod",
+        "apply": "Zastosuj",
+        "validating_coupon": "Weryfikacja kodu rabatowego...",
+        "coupon_applied": "Kod rabatowy został zastosowany",
+        "remove_coupon": "Usuń",
+        "you_save": "Oszczędzasz",
+        "select_vehicle": "Wybierz pojazd",
+        "summary": "Podsumowanie",
+        "pickup_and_dropoff": "Odbiór i zwrot",
+        "view_pickup_instructions": "Zobacz instrukcje odbioru",
+        "view_dropoff_instructions": "Zobacz instrukcje zwrotu",
+        "to_pay_at_pickup": "Do zapłaty przy odbiorze",
+        "security_deposit_label": "Kaucja gwarancyjna",
+        "security_deposit_short_desc": "Zwrotna kaucja blokowana na karcie kredytowej głównego kierowcy podczas odbioru. Zostaje w pełni zwrócona po oddaniu pojazdu bez uszkodzeń i dodatkowych opłat.",
+        "instructions_modal": {
+            "pickup_title": "Instrukcje odbioru",
+            "dropoff_title": "Instrukcje zwrotu",
+            "pickup_location_time": "Miejsce i czas odbioru",
+            "dropoff_location_time": "Miejsce i czas zwrotu",
+            "meeting_point_title": "Miejsce spotkania",
+            "meeting_point_airport": "Po odebraniu bagażu udaj się do Stanowiska Taxi nr 3 w hali przylotów, w pobliżu wyjścia. Nasz przedstawiciel pomoże Ci odebrać pojazd.",
+            "meeting_point_branch": "O wyznaczonej godzinie odbioru zgłoś się do naszego wskazanego punktu obsługi. Nasz przedstawiciel będzie miał przygotowany pojazd i dokumenty.",
+            "documents_title": "Wymagane dokumenty",
+            "documents_desc": "Przynieś kartę kredytową wystawioną na imię i nazwisko głównego kierowcy w celu zablokowania kaucji. Jeśli nie uzyskałeś tymczasowego zezwolenia na prowadzenie pojazdów za naszym pośrednictwem, weź również paszport, prawo jazdy oraz pozwolenie (jeśli zostało wydane).",
+            "online_checkin_title": "Odprawa online",
+            "online_checkin_airport": "Wypełnij odprawę online przed przyjazdem, aby przyspieszyć odbiór pojazdu i skrócić czas oczekiwania na lotnisku.",
+            "online_checkin_branch": "Wypełnij odprawę online przed przyjazdem, aby przyspieszyć procedurę odbioru pojazdu i skrócić czas oczekiwania.",
+            "flight_delays_title": "Opóźnienia lotów",
+            "flight_delays_desc": "Podaj numer lotu podczas rezerwacji. Śledzimy Twój lot w czasie rzeczywistym i automatycznie dostosujemy godzinę odbioru w przypadku opóźnienia, bez żadnych dodatkowych opłat.",
+            "schedule_changes_title": "Zmiany w planie podróży",
+            "schedule_changes_desc": "Jeśli Twoje plany ulegną zmianie lub napotkasz nieoczekiwane opóźnienia, powiadom nasz zespół z wyprzedzeniem – dostosujemy czas odbioru bez dodatkowych kosztów.",
+            "handover_title": "Procedura zwrotu pojazdu",
+            "handover_desc": "Zwróć pojazd w uzgodnionym punkcie zwrotu. Chcesz go zmienić? Daj nam znać wcześniej. W przypadku zwrotów na lotnisku prosimy o kontakt 20–30 minut przed przybyciem.",
+            "deposit_title": "Zwrot kaucji gwarancyjnej",
+            "deposit_desc": "Gdy kontrola pojazdu zakończy się pomyślnie, bez stwierdzenia uszkodzeń czy braków paliwa, natychmiast zwalniamy blokadę kaucji na Twojej karcie i przesyłamy potwierdzenie.",
+            "running_late_title": "Spóźnisz się?",
+            "running_late_desc": "W przypadku niespodziewanych korków lub zmian godzin lotu prosimy o jak najszybszy kontakt z naszym zespołem pod numerem",
+            "got_it": "Rozumiem"
+        },
+        "applicable_taxes": "Obowiązujące podatki",
+        "recommended": "Polecane",
+        "continue_to_review": "Przejdź do podsumowania",
+        "reservation_widget": {
+            "rental_location_and_dates": {
+                "title": "Miejsce i terminy wynajmu",
+                "description": "Wybierz lokalizację oraz daty wynajmu",
+                "pick_up": "Odbiór",
+                "drop_off": "Zwrot"
+            },
+            "vehicle": {
+                "title": "Pojazd",
+                "description": "Wybierz preferowany samochód"
+            },
+            "insuarance_and_extras": {
+                "title": "Pakiet i dodatki",
+                "description": "Będziesz mógł wybrać pakiet ochrony i dodatki po wybraniu pojazdu"
+            },
+            "review": "Przegląd",
+            "reservation_form": {
+                "type_of_vehicle": {
+                    "title": "Jaki typ pojazdu?",
+                    "cars": "Samochody osobowe",
+                    "vans": "Vany i busy"
+                },
+                "pickup_and_dropoff_location": {
+                    "title": "Miejsce odbioru i zwrotu",
+                    "select_location": "Wybierz lokalizację",
+                    "same_return_location": "To samo miejsce zwrotu"
+                },
+                "pick_up_and_drop_off_time": {
+                    "pick_up": "Data i godzina odbioru",
+                    "drop_off": "Data i godzina zwrotu",
+                    "date": "Wybierz datę",
+                    "time": "Godzina"
+                },
+                "age_and_country": {
+                    "age": "Mam",
+                    "country": "Mieszkam w"
+                },
+                "search_button": "Szukaj"
+            }
+        },
+        "plans_and_extras": {
+            "title": "Pakiety i dodatki",
+            "description": "Wybierz pakiet ochrony i dodatki potrzebne na czas podróży",
+            "plans": "Pakiety",
+            "included": "W cenie",
+            "extras": "Dodatki",
+            "selected": "Wybrano",
+            "driving_permit_description": "Tymczasowe lankijskie prawo jazdy jest wymagane dla obcokrajowców prowadzących pojazdy na Sri Lance.",
+            "plan_names": {
+                "standard": "Standard",
+                "plus": "Plus",
+                "premium": "Premium"
+            }
+        },
+        "driver_details": {
+            "title": "Dokończ rezerwację",
+            "section_title": "Dane kierowcy",
+            "travelling_by_plane": "Podróżujesz samolotem?",
+            "travelling_by_plane_desc": "Daj nam znać, kiedy Cię oczekiwać",
+            "flight_number": "Numer lotu",
+            "flight_number_placeholder": "np. LO051",
+            "account_creation_prompt": "Załóż konto lub zaloguj się",
+            "missing_fields": "Proszę wypełnić wymagane pola",
+            "submit_failed": "Coś poszło nie tak. Spróbuj ponownie.",
+            "billing_address": {
+                "title": "Adres rozliczeniowy",
+                "country": "Kraj",
+                "Address": "Adres",
+                "Address_optional": "Adres c.d. (opcjonalnie)",
+                "city": "Miasto",
+                "state": "Województwo / Region",
+                "zip": "Kod pocztowy",
+                "business_booking_prompt": {
+                    "title": "Czy to rezerwacja firmowa?",
+                    "yes": "Tak",
+                    "no": "Nie"
+                },
+                "company_name": "Nazwa firmy"
+            }
+        },
+        "how_you_pay": {
+            "title": "Jak chcesz zapłacić?",
+            "description": "Zostaniesz przekierowany do naszej bezpiecznej bramki płatności, aby sfinalizować transakcję",
+            "pay_in_full": {
+                "title": "Zapłać całość",
+                "description": "Opłać całą kwotę wynajmu teraz"
+            },
+            "pay_partial": {
+                "title": "Reserve Now, Pay at Pick-up",
+                "description": "Wpłać zaliczkę teraz, a resztę ureguluj przy odbiorze",
+                "pay_now": "Pay now: {amount}",
+                "pay_at_pickup": "Pay at pick-up: {amount}"
+            }
+        },
+        "cta_continue_to_payment": "Przejdź do płatności",
+        "important_info": {
+            "arrive_on_time": {
+                "title": "Przyjedź na czas",
+                "description": "Przytrzymamy Twój samochód do 3 godzin po planowanej godzinie odbioru. Jeśli Twój lot jest opóźniony lub zmieniony z przyczyn niezależnych od Ciebie, skontaktuj się z nami jak najszybciej, abyśmy mogli utrzymać rezerwację auta.",
+                "pickup_time": "Twoja godzina odbioru to <bold>{time}</bold>"
+            },
+            "bring_items": {
+                "title": "Co należy ze sobą zabrać",
+                "description": "Przy odbiorze samochodu wymagane będą:",
+                "id_or_passport": "Paszport lub dowód osobisty",
+                "idp": "Międzynarodowe Prawo Jazdy (IDP)",
+                "all_drivers_licenses": "Krajowe prawo jazdy każdego z kierowców",
+                "security_card": "Karta kredytowa wystawiona na imię i nazwisko głównego kierowcy do blokady kaucji"
+            },
+            "security_deposit": {
+                "title": "Kaucja zwrotna",
+                "description": "Podczas odbioru główny kierowca musi posiadać limit co najmniej <bold>{amount}</bold> na karcie kredytowej na poczet zwrotnej kaucji. Gotówka i karty debetowe nie są akceptowane."
+            }
+        }
+    },
+    "booking_status_page": {
+        "title": "Rezerwacja",
+        "description": "Szczegóły Twojej rezerwacji | Rezerwuj bezpośrednio i zaoszczędź do 40% na wynajmie samochodów",
+        "seo_title": "Zobacz i Zarządzaj Swoją Rezerwacją | Rental Cars Sri Lanka",
+        "seo_description": "Sprawdź szczegóły rezerwacji, harmonogram odbioru, wybrane dodatki i podsumowanie płatności w Rental Cars Sri Lanka.",
+        "booking_confirmed": {
+            "title": "Rezerwacja potwierdzona",
+            "description": "Dziękujemy, Twoja rezerwacja została pomyślnie potwierdzona.",
+            "confirmation_email_sent": "Potwierdzenie zostało wysłane na adres {email}",
+            "booking_reference": {
+                "title": "Numer rezerwacji"
+            },
+            "booking_details": "Szczegóły rezerwacji",
+            "paid_full": "Opłacono w całości",
+            "paid_half": "Opłacono zaliczkę",
+            "cta_view_booking_details": "Pokaż szczegóły rezerwacji",
+            "cta_back_to_home": "Powrót do strony głównej"
+        },
+        "booking_failed": {
+            "title": "Rezerwacja nie powiodła się",
+            "description": "Przepraszamy, nie udało się przetworzyć rezerwacji. Spróbuj ponownie.",
+            "cta_back_to_home": "Powrót do strony głównej"
+        }
+    },
+    "cta": {
+        "title": "Gotowy na odkrywanie Sri Lanki?",
+        "description": "Zarezerwuj idealny samochód już dziś i rozpocznij swoją wyspiarską przygodę ze spokojem i pewnością.",
+        "cta_button_text": "Zarezerwuj swój pojazd"
+    },
+    "account_page": {
+        "title": "Moje konto",
+        "description": "Zarządzaj swoimi rezerwacjami i ustawieniami konta",
+        "welcome_back": "Witaj ponownie,",
+        "driver_id": "ID Kierowcy : {id}",
+        "book_a_new_car": "Zarezerwuj nowe auto",
+        "bookings_card": {
+            "title": "Moje rezerwacje",
+            "description": "Przeglądaj i zarządzaj swoimi rezerwacjami samochodów"
+        },
+        "logout_card": {
+            "title": "Wyloguj się",
+            "description": "Wyloguj się ze swojego konta"
+        },
+        "profile_card": {
+            "title": "Profil",
+            "description": "Podaj swoje dane osobowe i dokumenty podróży"
+        },
+        "security_card": {
+            "title": "Bezpieczeństwo i ustawienia",
+            "description": "Zaktualizuj swój adres e-mail lub hasło"
+        },
+        "on_the_road": {
+            "title": "W trasie",
+            "subtitle": "Twój wynajem trwa — poniżej szczegóły zwrotu"
+        },
+        "upcoming_bookings": {
+            "title": "Nadchodzące rezerwacje",
+            "subtitle": "Przygotuj się na kolejną podróż"
+        },
+        "upcoming": "Nadchodzące",
+        "past_bookings": {
+            "title": "Poprzednie rezerwacje",
+            "subtitle": "Twoje ostatnie podróże z Rental Cars Sri Lanka",
+            "empty": "Brak wcześniejszych rezerwacji."
+        },
+        "check_in": "Odprawa",
+        "pick_up_at": "Odbiór: {location}",
+        "return_to": "Zwrot: {location}",
+        "date_at_time": "{date} o {time}",
+        "manage_booking": "Zarządzaj rezerwacją",
+        "vehicle_fallback": "Wynajmowany pojazd",
+        "empty": "Brak rezerwacji. Kiedy zarezerwujesz samochód, szczegóły pojawią się tutaj.",
+        "error": "Nie udało się pobrać Twoich rezerwacji. Spróbuj ponownie później.",
+        "status": {
+            "confirmed": "Potwierdzona",
+            "completed": "Zakończona",
+            "cancelled": "Anulowana",
+            "pending": "Oczekująca",
+            "open": "Aktywna",
+            "rental": "Trwa wynajem"
+        },
+        "profile_section": {
+            "profile_info": "Informacje profilowe",
+            "profile_disclaimer": "Aby zachować bezpieczeństwo konta, w sprawie zmiany imienia, nazwiska lub daty urodzenia skontaktuj się z działem obsługi klienta."
+        }
+    },
+    "account_settings_page": {
+        "title": "Ustawienia",
+        "description": "Zarządzaj bezpieczeństwem logowania",
+        "password_card": {
+            "title": "Zmień hasło",
+            "current_password": "Obecne hasło",
+            "new_password": "Nowe hasło",
+            "confirm_password": "Potwierdź nowe hasło",
+            "submit": "Zaktualizuj hasło",
+            "success": "Twoje hasło zostało zaktualizowane.",
+            "error": "Nie udało się zaktualizować hasła. Spróbuj ponownie."
+        },
+        "login_methods": {
+            "title": "Metody logowania",
+            "email_password": "E-mail i hasło",
+            "google": "Google",
+            "connected": "Połączono",
+            "not_connected": "Niepołączono",
+            "link_note": "Wyświetlono stan logowania przez Google dla Twojego konta. Łączenie lub rozłączanie konta Google nie jest jeszcze dostępne."
+        }
+    },
+    "induvidual_booking_page": {
+        "title": "Szczegóły rezerwacji",
+        "description": "Przeglądaj i zarządzaj szczegółami swojej rezerwacji",
+        "your_trip": "Twoja podróż",
+        "rental_duration": {
+            "title": "Czas trwania wynajmu",
+            "days": "{days} dni"
+        },
+        "pick_up": "Odbiór",
+        "return": "Zwrot do",
+        "plan": "Pakiet",
+        "Booked_Through": "Zarezerwowano przez",
+        "summary": "Podsumowanie",
+        "cancel_booking": "Anuluj rezerwację",
+        "online_checkin": "Odprawa online",
+        "modify_booking": "Modyfikuj rezerwację",
+        "modify_extras": "Zmień dodatki",
+        "ota_management": "Ten pojazd został zarezerwowany przez platformę {platform}. Zaloguj się na odpowiednią platformę, aby zmodyfikować rezerwację.",
+        "total_amount": "Całkowita kwota",
+        "paid": "Zapłacono",
+        "outstanding_balance": "Pozostała kwota do zapłaty",
+        "cancellation_modal": {
+            "title": "Anuluj rezerwację",
+            "refund_notice": "Jeśli anulujesz tę rezerwację, otrzymasz {refund}. Przetwarzanie zwrotu środków może potrwać od 2 do 5 dni roboczych.",
+            "refund_full": "pełny zwrot kosztów",
+            "refund_none": "brak zwrotu kosztów",
+            "refund_partial": "zwrot w wysokości {percentage}%",
+            "booking_number": "Numer rezerwacji",
+            "confirm_prompt": "Wpisz numer rezerwacji, aby potwierdzić jej anulowanie",
+            "booking_number_placeholder": "Numer rezerwacji",
+            "confirm": "Potwierdź anulowanie",
+            "keep_booking": "Zatrzymaj rezerwację",
+            "load_failed": "Nie udało się pobrać zasad anulowania rezerwacji. Spróbuj ponownie.",
+            "error": "Nie udało się anulować rezerwacji. Spróbuj ponownie.",
+            "success_title": "Rezerwacja anulowana",
+            "success_description": "Twoja rezerwacja została anulowana. Ewentualny zwrot środków zostanie przetworzony w ciągu 2 do 5 dni.",
+            "back_to_bookings": "Wróć do moich rezerwacji"
+        }
+    },
+    "reservation_update": {
+        "title": "Zmień rezerwację",
+        "description": "Zmień terminy i szczegóły swojej rezerwacji",
+        "heading": "Modyfikujesz rezerwację {bookingNumber}",
+        "current_vehicle": "Obecny pojazd",
+        "not_available_title": "Niedostępne w wybranych terminach",
+        "not_available_dates": "Niedostępne od {pickUpDate} do {returnDate}",
+        "modify_booking": "Zmień rezerwację",
+        "modify_failed": "Nie udało się zmodyfikować rezerwacji. Spróbuj ponownie.",
+        "modal_title": "Rezerwacja zmodyfikowana",
+        "modal_description": "Twoja rezerwacja została zaktualizowana. Ewentualne dopłaty lub korekty zostaną uregulowane przy odbiorze pojazdu",
+        "back_to_booking": "Wróć do mojej rezerwacji"
+    },
+    "online_check_in_page": {
+        "title": "Odprawa online do rezerwacji - Rental Cars Sri Lanka",
+        "description": "Prześlij dokumenty, aby skrócić czas odbioru auta",
+        "seo_title": "Odprawa Online i Weryfikacja Dokumentów | Rental Cars Sri Lanka",
+        "seo_description": "Przyspiesz odbiór samochodu. Bezpiecznie prześlij prawo jazdy i dokumenty podróżne przed przyjazdem, aby szybko i sprawnie odebrać auto w RCSL.",
+        "check_in": "Odprawa",
+        "upload_docs": "Prześlij wymagane dokumenty, aby zakończyć odprawę online",
+        "drivers_license_front": "Prawo jazdy - przód",
+        "drivers_license_back": "Prawo jazdy - tył",
+        "international_driving_permit": "Międzynarodowe Prawo Jazdy (IDP)",
+        "passport_copy": "Kopia paszportu",
+        "photograph": "Zdjęcie w formacie paszportowym",
+        "select_doc_type": "Wybierz typ dokumentu",
+        "approved": "Zatwierdzono",
+        "rejected": "Odrzucono",
+        "important": "Ważne!",
+        "notice": "Upewnij się, że zabierzesz ze sobą następujące dokumenty na czas podróży na Sri Lankę. Są one niezbędne do uzyskania lankijskiego tymczasowego prawa jazdy, uprawniającego do prowadzenia wynajętego pojazdu.",
+        "notice_doc_idp": "Międzynarodowe Prawo Jazdy (IDP)",
+        "notice_doc_passport": "Kopia paszportu",
+        "notice_doc_photograph": "Aktualne zdjęcie (format paszportowy)",
+        "notice_doc_license": "Kopia krajowego prawa jazdy",
+        "notice_secondary": "Upewnij się, że masz te dokumenty pod ręką po przylocie na Sri Lankę, aby uniknąć opóźnień przy odbiorze pojazdu.",
+        "complete_checkin": "Zakończ odprawę",
+        "back_to_booking": "Wróć do rezerwacji",
+        "secured": "Twój dokument jest bezpiecznie przechowywany i używany wyłącznie do weryfikacji rezerwacji",
+        "sizes": "JPG, PNG lub PDF. Maksymalnie 10 MB na plik",
+        "choose_file": "Wybierz plik",
+        "need_help": "Potrzebujesz pomocy?",
+        "contact_us": "Skontaktuj się z nami",
+        "remove_document": "Usuń",
+        "preview_document": "Podgląd",
+        "replace_document": "Zastąp",
+        "min_document_required": "Prześlij co najmniej 1 dokument, aby zakończyć odprawę.",
+        "checkin_submitted_title": "Odprawa wysłana pomyślnie!",
+        "checkin_submitted_desc": "Twoje dokumenty zostały odebrane i oczekują na weryfikację.",
+        "documents_uploaded_count": "Załączone dokumenty ({count})",
+        "drop_file_here": "Przeciągnij i upuść plik tutaj lub kliknij, aby przeglądać",
+        "please_select_type": "Najpierw wybierz typ dokumentu",
+        "file_too_large": "Rozmiar pliku przekracza limit 10 MB.",
+        "invalid_file_type": "Nieprawidłowy format pliku. Prześlij plik JPG, PNG lub PDF.",
+        "ready_to_upload": "Gotowy do przesłania",
+        "already_added": "Już dodany",
+        "pending": "Oczekuje na weryfikację",
+        "previously_uploaded": "Wcześniej przesłane dokumenty",
+        "rejection_reason": "Powód odrzucenia",
+        "view_document": "Zobacz dokument",
+        "checkin_status": "Status odprawy"
+    },
+    "not_found_page": {
+        "badge": "Błąd 404",
+        "title": "Nie znaleziono strony",
+        "description": "Przepraszamy, strona której szukasz nie istnieje, została usunięta lub link jest uszkodzony.",
+        "back_home": "Wróć do strony głównej",
+        "browse_fleet": "Przeglądaj pojazdy"
+    },
+    "email_templates": {
+        "otp_verification": {
+            "subject": "Twój kod weryfikacyjny",
+            "preview": "Twój kod weryfikacyjny to {otp}",
+            "title": "Kod weryfikacyjny",
+            "body": "Użyj poniższego kodu OTP, aby dokończyć czynność",
+            "expires_in": "Ten kod wygaśnie za {minutes} minut.",
+            "did_not_request": "Jeśli to nie Ty prosiłeś o ten kod, możesz bezpiecznie zignorować tę wiadomość.",
+            "company_name": "Rental Cars Sri Lanka",
+            "all_rights_reserved": "Wszelkie prawa zastrzeżone."
+        },
+        "welcome": {
+            "subject": "Witamy w Rental Cars Sri Lanka",
+            "preview": "Administrator utworzył dla Ciebie rezerwację oraz nowe konto.",
+            "title": "Witamy w Rental Cars Sri Lanka",
+            "body": "Administrator utworzył dla Ciebie rezerwację oraz konto klienta. Możesz zalogować się na swoje konto już teraz.",
+            "login_button": "Zaloguj się na swoje konto",
+            "support_note": "Jeśli masz pytania lub potrzebujesz pomocy, skontaktuj się z naszym działem wsparcia.",
+            "company_name": "Rental Cars Sri Lanka",
+            "all_rights_reserved": "Wszelkie prawa zastrzeżone."
+        },
+        "online_checkin": {
+            "subject": "Odprawa online dostępna dla rezerwacji {booking_number}",
+            "preview": "Możesz już przejść odprawę online dla rezerwacji {booking_number}.",
+            "title": "Odprawa online jest otwarta dla rezerwacji {booking_number}",
+            "body": "Możesz już przejść odprawę online dla rezerwacji {booking_number}. Zweryfikuj dokumenty z wyprzedzeniem, aby uniknąć kolejek przy stanowisku i szybciej wyruszyć w drogę.",
+            "booking_reference_label": "Numer rezerwacji",
+            "button": "Przejdź do odprawy online",
+            "support_note": "Jeśli masz pytania lub potrzebujesz pomocy, skontaktuj się z naszym działem wsparcia.",
+            "company_name": "Rental Cars Sri Lanka",
+            "all_rights_reserved": "Wszelkie prawa zastrzeżone."
+        },
+        "document_rejected": {
+            "subject": "Uwaga: Część Twoich dokumentów została odrzucona",
+            "preview": "Uwaga: Część dokumentów dla rezerwacji {booking_number} została odrzucona.",
+            "title": "Uwaga! Niektóre dokumenty zostały odrzucone",
+            "body": "Podczas weryfikacji Twojej odprawy online jeden lub więcej dokumentów nie mogło zostać zatwierdzonych. Sprawdź szczegóły poniżej i prześlij czytelne, ważne pliki przed odbiorem, aby zapewnić sprawną procedurę na miejscu.",
+            "booking_reference_label": "Numer rezerwacji",
+            "rejected_documents_label": "Odrzucone dokumenty / Powód",
+            "default_reason": "Przesłany dokument był nieczytelny, stracił ważność lub nie zgadzał się ze szczegółami rezerwacji.",
+            "button": "Prześlij dokumenty ponownie",
+            "support_note": "Jeśli masz pytania lub potrzebujesz pomocy, skontaktuj się z naszym działem wsparcia.",
+            "company_name": "Rental Cars Sri Lanka",
+            "all_rights_reserved": "Wszelkie prawa zastrzeżone."
+        },
+        "checkin_approved": {
+            "subject": "Twoja odprawa online została zatwierdzona",
+            "preview": "Twoja odprawa online dla rezerwacji {booking_number} została pomyślnie zatwierdzona.",
+            "title": "Twoja odprawa online została zatwierdzona",
+            "body": "Świetna wiadomość! Wszystkie przesłane dokumenty zostały pomyślnie zweryfikowane, a Twoja odprawa online jest kompletna. Po przybyciu do naszego punktu wystarczy okazać numer rezerwacji oraz oryginały dokumentów, aby bezzwłocznie odebrać pojazd.",
+            "booking_reference_label": "Numer rezerwacji",
+            "pickup_details_label": "Informacje o odbiorze",
+            "button": "Zobacz szczegóły rezerwacji",
+            "support_note": "Jeśli masz pytania lub potrzebujesz pomocy, skontaktuj się z naszym działem wsparcia.",
+            "company_name": "Rental Cars Sri Lanka",
+            "all_rights_reserved": "Wszelkie prawa zastrzeżone."
+        },
+        "booking_modified": {
+            "subject": "Rezerwacja zmodyfikowana: {booking_number}",
+            "preview": "Zmodyfikowano rezerwację {booking_number}.",
+            "title": "Zmodyfikowano Twoją rezerwację",
+            "body": "Twoja rezerwacja {booking_number} została zmodyfikowana. Wszelkie dopłaty lub korekty salda zostaną uregulowane przy odbiorze pojazdu.",
+            "booking_reference_label": "Numer rezerwacji",
+            "button": "Zobacz zaktualizowaną rezerwację",
+            "support_note": "Jeśli masz pytania lub modyfikacja nie była zlecona przez Ciebie, skontaktuj się z naszym działem wsparcia.",
+            "company_name": "Rental Cars Sri Lanka",
+            "all_rights_reserved": "Wszelkie prawa zastrzeżone."
+        },
+        "booking_cancelled": {
+            "subject": "Rezerwacja anulowana: {booking_number}",
+            "preview": "Twoja rezerwacja {booking_number} została anulowana.",
+            "title": "Twoja rezerwacja została anulowana",
+            "body": "Twoja rezerwacja {booking_number} została pomyślnie anulowana. Wszelkie przysługujące zwroty zostaną zrealizowane zgodnie z naszą polityką anulowania. Mamy nadzieję powitać Cię na drogach Sri Lanki w przyszłości.",
+            "booking_reference_label": "Numer rezerwacji",
+            "button": "Zarezerwuj inny pojazd",
+            "support_note": "Jeśli masz jakiekolwiek pytania dotyczące statusu anulowania lub zwrotu, skontaktuj się z naszym zespołem wsparcia.",
+            "company_name": "Rental Cars Sri Lanka",
+            "all_rights_reserved": "Wszelkie prawa zastrzeżone."
+        }
+    }
+}

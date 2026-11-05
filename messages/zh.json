@@ -1,0 +1,957 @@
+{
+    "home_page": {
+        "title": "首页",
+        "description": "直接预订，租车立省高达40%",
+        "seo_title": "斯里兰卡租车 | 自驾与机场取车 | RCSL",
+        "seo_description": "通过 Rental Cars Sri Lanka 租车，畅享自驾游、科伦坡机场送车、$0起赔额全保、24/7全天候中文客服及无隐形费用。",
+        "hero_section": {
+            "title": "直接预订，租车立省高达40%",
+            "description": "省心、值得信赖、绝无隐藏费用"
+        },
+        "info_section": {
+            "support": {
+                "title": "24/7全天候支持",
+                "description": "随时随地为您服务"
+            },
+            "insurance": {
+                "title": "$0起赔额保障",
+                "description": "全面保障，让您全程安心无忧"
+            },
+            "cancellation": {
+                "title": "灵活取消",
+                "description": "无需额外费用即可取消或修改预订"
+            }
+        },
+        "offers_section": {
+            "title": "走得更远，花费更少",
+            "description": "我们提供种类丰富的租赁车型，价格实惠且预订灵活。",
+            "cta_line": "探索更多为您准备的独家优惠",
+            "cta_button_text": "查看更多优惠"
+        },
+        "fleet_section": {
+            "title": "适合每段旅程的理想座驾",
+            "description": "精选车况优良、定期保养的可靠车辆，为您的斯里兰卡之行提供舒适保障。",
+            "city_car": {
+                "title": "经济型轿车",
+                "description": "适合两人畅游全岛的经济之选。"
+            },
+            "station_wagon": {
+                "title": "旅行车",
+                "description": "省油的混动车型，超大后备箱空间，长途旅行的最佳搭档。"
+            },
+            "suv": {
+                "title": "SUV 越野车",
+                "description": "紧凑型至全尺寸 SUV，带您轻松征服全岛多样路况。"
+            },
+            "premium": {
+                "title": "豪华车型",
+                "description": "尊贵品牌车型，为您的旅程增添非凡格调与舒适体验。"
+            },
+            "vans": {
+                "title": "多座商务车",
+                "description": "宽敞实用，适合家庭团队出行、携带大量行李及机场接送。"
+            },
+            "mini_vans": {
+                "title": "小型客车",
+                "description": "舒适的多功能客车，座椅灵活多变，专为家庭和小团体打造。"
+            }
+        },
+        "blogs_section": {
+            "title": "安心驾驶，从容出行",
+            "description": "为您提供斯里兰卡交通法规、车辆保养、道路安全等实用指南，助您旅途顺畅无忧。",
+            "cta_line": "探索更多自驾旅行指南",
+            "cta_button_text": "阅读更多博客"
+        },
+        "faq_section": {
+            "title": "常见问题解答",
+            "description": "快速解答关于租车条款、预订流程和驾照要求的常见问题。"
+        },
+        "metrics_section": {
+            "title": "成千上万旅行者的信赖之选",
+            "description": "从高品质车辆到全方位服务，数字见证了每一位客户对我们的坚定信任。",
+            "metric_values": {
+                "int_travellers": {
+                    "title": "国际旅行者",
+                    "value": "50K+"
+                },
+                "coporate_clients": {
+                    "title": "企业客户",
+                    "value": "20K+"
+                },
+                "hotel_partners": {
+                    "title": "酒店合作伙伴",
+                    "value": "15+"
+                },
+                "ngos": {
+                    "title": "国际合作组织",
+                    "value": "7+"
+                }
+            }
+        }
+    },
+    "common": {
+        "email": "电子邮箱",
+        "password": "密码",
+        "cta_continue": "继续",
+        "cta_learn_more": "了解更多",
+        "cta_send_message": "发送消息",
+        "message": "留言内容",
+        "please_wait": "请稍候...",
+        "first_name": "名",
+        "last_name": "姓",
+        "full_name": "姓名",
+        "date_of_birth": "出生日期",
+        "phone_number": "电话号码",
+        "search_country": "搜索国家/地区",
+        "no_countries_found": "未找到相关国家",
+        "country_of_residence": "居住国家/地区",
+        "select_country": "选择国家/地区"
+    },
+    "navigation": {
+        "login": "登录",
+        "help": "帮助",
+        "hi_user": "您好，{name}",
+        "my_bookings": "我的预订",
+        "profile": "个人资料",
+        "settings": "账户设置",
+        "logout": "退出登录",
+        "account": "我的账户",
+        "menu": {
+            "button_text": "菜单",
+            "home": "首页",
+            "about": "关于我们",
+            "contact": "联系我们",
+            "work_with_us": "加入我们",
+            "my_bookings": "我的预订",
+            "fleet": "所有车型",
+            "business_rentals": "企业租车",
+            "blogs": "旅行博客",
+            "online_checkin": "在线值机"
+        }
+    },
+    "footer": {
+        "title": "Rental Cars Sri Lanka",
+        "description": "可靠的车况、灵活的租赁方案以及贴心的本土服务，让您的斯里兰卡环岛探索轻松无忧。",
+        "address": "Bandaranaike International Airport, Canada Friendship Rd, Katunayake 11450, Sri Lanka",
+        "main_page": {
+            "title": "导航",
+            "home": "首页",
+            "reservation": "租车预订",
+            "about": "关于我们",
+            "blogs": "旅行博客",
+            "work_with_us": "商务合作",
+            "contact": "联系我们"
+        },
+        "legal_documents": {
+            "title": "法律文件",
+            "legal_info": "法律声明",
+            "car_rental_agreement": "租车服务协议",
+            "privacy_policy": "隐私政策",
+            "deposit_policy": "押金政策"
+        },
+        "cookies_policy": "Cookie 政策",
+        "contact_us": "联系我们"
+    },
+    "login_page": {
+        "title": "登录",
+        "description": "直接预订，租车立省高达40%",
+        "seo_title": "客户登录与管理入口 | Rental Cars Sri Lanka",
+        "seo_description": "登录您的 Rental Cars Sri Lanka 账户，轻松管理您的租车预订、修改行程并完成快速在线值机。",
+        "email_page": {
+            "title": "登录或注册",
+            "google_button": "使用 Google 账号登录"
+        },
+        "password_page": {
+            "title": "身份验证",
+            "description": "请输入您的密码。忘记密码？点击此处重置",
+            "forgot_password": "忘记密码？"
+        },
+        "reset_password": {
+            "title": "重置密码",
+            "description": "请输入您的电子邮箱，我们将发送重置链接以设置新密码",
+            "otp_title": "重置您的密码",
+            "otp_description": "我们已向 {email} 发送了6位数验证码，请在下方输入以设置新密码。",
+            "new_password_title": "创建新密码",
+            "new_password_description": "请为您的账户设置一个新密码。"
+        },
+        "create_password": {
+            "title": "创建密码",
+            "description": "请输入安全密码以完成账户创建",
+            "password": "密码",
+            "confirm_password": "确认密码",
+            "cta_button": "继续"
+        },
+        "claim_account": {
+            "title": "激活您的账户",
+            "description": "我们已向 {email} 发送了6位数验证码，请在下方输入以设置密码并激活账户。",
+            "password_title": "创建密码",
+            "password_description": "设置一个安全密码以完成账户激活。"
+        },
+        "account_verification": {
+            "title": "验证您的账户",
+            "description": "我们已向 {email} 发送了6位数验证码，请在下方输入。如果未收到，请检查垃圾邮件箱。",
+            "otp_code": "6位数验证码",
+            "resend_otp": "未收到验证码？ <resend_trigger> 重新发送 </resend_trigger>",
+            "resend_cooldown": "{seconds}秒后可重新发送",
+            "resend_failed": "无法重新发送验证码，请稍后再试。"
+        },
+        "create_account": {
+            "title": "创建您的账户",
+            "description": "完成预订需要填写以下信息。",
+            "legal_name": {
+                "title": "法定姓名",
+                "description": "请确保与您政府签发的有效驾驶执照上的姓名完全一致"
+            },
+            "select_date": "选择日期",
+            "agreement": "点击<bold>同意并继续</bold>，即表示我同意 Rental Cars Sri Lanka 的<terms>服务条款</terms>并已知晓<privacy>隐私政策</privacy>。",
+            "cta_button_text": "同意并继续"
+        },
+        "online_checkin": {
+            "title": "在线值机",
+            "description": "请输入您的预订编号",
+            "booking_number": "预订编号"
+        }
+    },
+    "business_page": {
+        "title": "企业商务租车",
+        "description": "直接预订，租车立省高达40%",
+        "seo_title": "斯里兰卡企业及长租租车服务 | RCSL 车队",
+        "seo_description": "为在斯里兰卡的企业、国际组织及外籍人士提供灵活的企业租车和长期车队租赁服务，配备专属客户经理与正规电子发票。",
+        "hero_section": {
+            "title": "商务出行，化繁为简。",
+            "description": "高品质轿车与多座客车，满足团队考察、客户拜访及日常商务出行的各项需求。",
+            "cta_button_text_for_quote": "获取企业报价",
+            "cta_button_for_booking": "立即预约车辆"
+        },
+        "features_section": {
+            "title": "专为企业高效运转量身打造",
+            "description": "以灵活的租期、透明的价格和可靠的本地支持，让商务出行更轻松。",
+            "content": {
+                "flexible_rental_terms": {
+                    "title": "灵活的租车期限",
+                    "description": "支持按日、按周或长租，无需承担购车与重资产运维成本。"
+                },
+                "business_ready_rates": {
+                    "title": "企业专属优惠费率",
+                    "description": "价格清晰透明，针对长期及高频出行提供定制化价格方案。"
+                },
+                "dedicated_support": {
+                    "title": "专属客服支持",
+                    "description": "本土专业团队随时协助处理预订、行程变更及租车咨询。"
+                },
+                "online_checkin": {
+                    "title": "快速在线值机",
+                    "description": "到达前在线上传驾照证件，大幅缩短现场取车等待时间。"
+                },
+                "e_invoicing": {
+                    "title": "规范电子发票",
+                    "description": "提供清晰正规的数字化发票，让企业财务报销与费用管理更简便。"
+                }
+            }
+        }
+    },
+    "about_us_page": {
+        "title": "关于我们",
+        "seo_title": "关于我们 | Rental Cars Sri Lanka – 值得信赖的出行伙伴",
+        "seo_description": "了解 Rental Cars Sri Lanka 的品牌故事、现代化车队、24/7客服保障以及为全球旅行者提供透明租车服务的使命。",
+        "hero": {
+            "title": "轻松租车，自在探索",
+            "subtitle": "用贴心简约的租车服务，让每一次出行都舒适、便捷、安心。"
+        },
+        "heading": "我们创立公司的初衷十分简单：通过负责任的旅游业支持当地社区，并为斯里兰卡人民创造有意义的发展机遇。",
+        "values": {
+            "title": "不仅是一场旅行",
+            "description": "在 Rentalcars – Sri Lanka，我们坚信旅游不仅是欣赏美景，更应为当地社区的生活带来积极的改变。",
+            "families": "支持当地家庭",
+            "children": "助力儿童教育",
+            "giving_back": "每日回馈社会"
+        },
+        "vision": {
+            "mission_title": "我们的使命",
+            "mission_description": "通过高品质自驾体验带领旅行者领略斯里兰卡的风土人情，同时持续为当地社区创造美好改变。",
+            "vision_title": "我们的愿景",
+            "vision_description": "成为国际旅行者在斯里兰卡首选且最值得信赖的出行服务品牌。"
+        }
+    },
+    "contact_us_page": {
+        "title": "联系我们",
+        "description": "直接预订，租车立省高达40%",
+        "seo_title": "联系我们与24小时道路救援 | Rental Cars Sri Lanka",
+        "seo_description": "有疑问或需要预订协助？欢迎通过电话、WhatsApp 或邮件联系我们。提供 24/7 客户支持及全岛紧急道路救援。",
+        "contact_form": {
+            "title": "联系我们",
+            "description": "无论是预订、车型还是旅行计划，我们随时为您解答",
+            "send_message": "发送留言",
+            "booking_number": "预订参考号 (可选)",
+            "subject": "咨询主题",
+            "success_message": "您的消息已成功发送，我们将在24小时内给您答复。",
+            "error_message": "出现错误，请稍后重试。",
+            "received_title": "我们已收到您的消息",
+            "send_another": "发送另一条消息"
+        },
+        "contact_options": {
+            "call_us": "电话咨询",
+            "email_us": "邮件咨询 (24小时内回复)",
+            "visit_us": "实体门店",
+            "address": "Bandaranaike International Airport, Canada Friendship Rd, Katunayake 11450, Sri Lanka",
+            "already_booked": {
+                "title": "已有预订？",
+                "description": "前往您的客户控制面板，轻松管理行程与查看详情",
+                "cta_button_text": "进入控制面板"
+            }
+        }
+    },
+    "work_with_us_page": {
+        "title": "商务合作",
+        "description": "加入我们的合作伙伴网络，共同以优质车源与贴心服务推动斯里兰卡自驾游发展。",
+        "seo_title": "车队加盟与商务合作 | Rental Cars Sri Lanka",
+        "seo_description": "探索与 Rental Cars Sri Lanka 的合作机遇。欢迎车队供应商、专业司导和旅游行业伙伴加入我们的网络。",
+        "contact_form": {
+            "title": "与我们合作",
+            "description": "立即与我们取得联系，开启合作共赢之旅。",
+            "send_message": "提交合作意向",
+            "company_name": "公司名称",
+            "company_type": "合作类型",
+            "individual": "个人合作伙伴",
+            "business": "企业/机构",
+            "website": "公司网站 (URL)"
+        },
+        "contact_options": {
+            "call_us": "致电我们",
+            "email_us": "发送邮件 (24小时内回复)",
+            "visit_us": "拜访我们",
+            "address": "Bandaranaike International Airport, Canada Friendship Rd, Katunayake 11450, Sri Lanka"
+        }
+    },
+    "request_a_quotation_page": {
+        "title": "索取报价",
+        "description": "快速获取针对您企业租车需求的定制化报价方案。",
+        "seo_title": "免费获取租车报价 | Rental Cars Sri Lanka",
+        "seo_description": "申请斯里兰卡长短期租车定制报价。针对旅游团队、商务考察和个人长途出行提供优惠费率。",
+        "contact_form": {
+            "title": "索取定制报价",
+            "description": "告诉我们您的用车需求，我们将为您量身定制最合适的报价方案",
+            "success_message": "您的需求已提交，我们将在短时间内为您提供详细报价。",
+            "error_message": "提交失败，请检查并重试。",
+            "received_title": "已成功收到您的需求",
+            "send_another": "发送另一份需求",
+            "answer_all": "请完整填写以下问题以继续",
+            "select_many": "可多选",
+            "first_step": {
+                "title": "用车需求",
+                "average_number_of_rentals": {
+                    "title": "每月平均用车频次？",
+                    "answer_one": "每月 1 至 4 次",
+                    "answer_two": "每月 5 至 10 次",
+                    "answer_three": "每月 10 次以上"
+                },
+                "average_rental_duration": {
+                    "title": "平均单次租车时长？",
+                    "answer_one": "1 至 4 天",
+                    "answer_two": "5 至 27 天",
+                    "answer_three": "28 天以上"
+                },
+                "what_type_of_vehicles": {
+                    "title": "主要需要哪些类型的车辆？",
+                    "city_cars": "经济轿车",
+                    "suv": "SUV 越野车",
+                    "premium": "豪华轿车",
+                    "vans": "商务客车",
+                    "other": "其他车型"
+                },
+                "how_many_employees": {
+                    "title": "贵公司员工规模？",
+                    "answer_one": "1 至 20 人",
+                    "answer_two": "20 至 50 人",
+                    "answer_three": "50 人以上"
+                },
+                "cta_button": "继续"
+            },
+            "second_step": {
+                "title": "企业信息",
+                "company_name": "公司名称",
+                "position": "职务",
+                "business_phone_number": "工作联系电话"
+            }
+        }
+    },
+    "reservation_page": {
+        "title": "预订租车",
+        "description": "直接预订，租车立省高达40%",
+        "seo_title": "在线预订斯里兰卡租车 | 即时确认",
+        "seo_description": "选择经济型轿车、中级轿车、SUV与多座客车。价格透明、即时确认、免费取消，支持科伦坡机场免排队取车。",
+        "filters": {
+            "clear_all": "清除所有筛选",
+            "location": {
+                "title": "取车地点",
+                "airport_meet_and_greet": "机场 (接机专员举牌迎候)",
+                "airport_outside_terminal": "机场 (航站楼外服务点)"
+            },
+            "transmission": {
+                "title": "变速箱",
+                "automatic": "自动挡",
+                "manual": "手动挡"
+            },
+            "mileage": {
+                "title": "里程方案",
+                "unlimited": "无限里程",
+                "limited": "有限里程"
+            },
+            "distance_limit": {
+                "title": "限额周期",
+                "per_day": "每日",
+                "per_week": "每周",
+                "per_month": "每月"
+            },
+            "fuel_type": {
+                "title": "燃油类型",
+                "petrol": "汽油",
+                "hybrid": "油电混合",
+                "diesel": "柴油",
+                "electric": "纯电动"
+            },
+            "luggage_capacity": {
+                "title": "行李容纳",
+                "example": "单件尺寸参考: 62 x 42 x 25 厘米",
+                "one_bag": "1件行李",
+                "two_bag": "2件行李",
+                "three_bag": "3件及以上"
+            },
+            "car_category": {
+                "title": "车辆类别",
+                "small_cars": "紧凑型轿车",
+                "medium_cars": "中型轿车",
+                "suvs": "SUV 越野车",
+                "premium": "豪华轿车",
+                "people_carrier": "多座载客车",
+                "minivan": "小型客车",
+                "city_cars": "紧凑型轿车",
+                "station_wagon": "旅行轿车",
+                "vans": "多座商务车",
+                "minivans": "小型客车"
+            },
+            "price_per_day": {
+                "title": "每日租金"
+            },
+            "seats": {
+                "title": "座位数"
+            },
+            "car_specs": {
+                "title": "车辆配置",
+                "ac": "车载空调",
+                "bluetooth": "蓝牙连接",
+                "auto_windows": "电动车窗"
+            }
+        },
+        "vehicles_card": {
+            "hide_details": "收起详情",
+            "view_details": "查看详情",
+            "security_deposit": "租车押金",
+            "limited_mileage": "有限里程",
+            "included_mileage": "包含 {distance} 公里里程",
+            "extra_distance_price": "超里程费 {amount} / 公里",
+            "daily": "每日",
+            "weekly": "每周",
+            "monthly": "每月",
+            "total": "总计 {amount}",
+            "day": "{amount} / 天",
+            "similar": "或同级车",
+            "similar_tooltip": {
+                "title": "什么是“同级车”？",
+                "description": "如预订的具体车型现场缺货，您将免费升级或获得同级别、同尺寸、相同车门数、相同挡位及相近配置的车型。这是国际汽车租赁行业的标准惯例。"
+            },
+            "mileage": "里程",
+            "unlimited_mileage": "无限里程",
+            "minimum_age": "最低驾龄年龄",
+            "total_for_n_days": "{days, plural, one {共计 # 天} other {共计 # 天}}",
+            "instant_confirmation": "即时出单",
+            "low_deposit": "超低押金",
+            "free_cancellation": "免费取消",
+            "meet_and_greet": "专员接机取车",
+            "desk_in_terminal": "航站楼内柜台",
+            "not_available": "当前已订满",
+            "security_deposit_note": {
+                "title": "押金说明",
+                "description": "取车时租车公司将在主驾驶员的信用卡上冻结一笔预授权押金。还车且无任何违章与车损后将立即解冻。"
+            }
+        },
+        "page_loading": {
+            "title": "正在为您寻找理想座驾！",
+            "description": "请稍候，我们正在全网搜索最优惠的价格！"
+        },
+        "page_error": {
+            "title": "搜索遇到问题！",
+            "description": "获取可用车辆时出错，请尝试调整取还车日期、地点或车型偏好后重试。"
+        },
+        "page_not_found": {
+            "title": "未找到可用车辆",
+            "description": "未找到符合您搜索条件的车辆。请尝试更改您的出行日期或取车地点。"
+        },
+        "plans_loading": {
+            "title": "您的安心出行是我们的第一追求！",
+            "description": "请稍候，正在为您加载超值保障套餐及加装配件！"
+        },
+        "plans_error": {
+            "title": "加载失败！",
+            "description": "加载套餐与配件时出错。请返回上一步并重新尝试。"
+        },
+        "day": "天",
+        "total": "总计",
+        "all_taxes_included": "已含所有税费",
+        "car_hire_charge": "车辆租赁费",
+        "rental_days": "{count, plural, one {# 天} other {# 天}}",
+        "extras_count": "{count, plural, one {# 项附加服务} other {# 项附加服务}}",
+        "total_price": "费用总计",
+        "discount_code": "优惠券代码",
+        "discount_code_placeholder": "请输入代码",
+        "apply": "使用",
+        "validating_coupon": "正在验证优惠码...",
+        "coupon_applied": "优惠码已成功应用",
+        "remove_coupon": "移除",
+        "you_save": "已节省",
+        "select_vehicle": "选择车辆",
+        "summary": "预订总览",
+        "pickup_and_dropoff": "取车与还车",
+        "view_pickup_instructions": "查看取车指南",
+        "view_dropoff_instructions": "查看还车指南",
+        "to_pay_at_pickup": "到店支付金额",
+        "security_deposit_label": "租车安全押金",
+        "security_deposit_short_desc": "取车时由主驾驶员信用卡预授权冻结的可退还押金。在车辆完好无损还车后全额解冻。",
+        "instructions_modal": {
+            "pickup_title": "取车说明指南",
+            "dropoff_title": "还车说明指南",
+            "pickup_location_time": "取车地点与时间",
+            "dropoff_location_time": "还车地点与时间",
+            "meeting_point_title": "会合点",
+            "meeting_point_airport": "提取行李后，请前往靠近出口处的到达大厅3号出租车柜台（Taxi Counter 3）。我们的代表将举牌协助您办理车辆交接。",
+            "meeting_point_branch": "请在约定取车时间前往指定柜台，我们的工作人员已为您备好车辆和交接手续。",
+            "documents_title": "所需证件材料",
+            "documents_desc": "请携带主驾驶员名下的国际信用卡以办理押金预授权。如果您未通过我们代办临时驾照，还需出示护照原件、本国驾照原件及有效驾驶许可。",
+            "online_checkin_title": "在线值机提醒",
+            "online_checkin_airport": "在抵达前完成在线值机上传证件，可大幅缩短机场取车等待时间，即到即走。",
+            "online_checkin_branch": "提前在线办理值机，让您到店即可快速完成交接并出发。",
+            "flight_delays_title": "航班延误保障",
+            "flight_delays_desc": "预订时填写您的航班号。我们将实时追踪航班动态，如遇延误将免费自动顺延您的取车时间。",
+            "schedule_changes_title": "行程变更",
+            "schedule_changes_desc": "如遇行程调整或突发延误，请提前告知我们，我们将免费为您协调调整取车时间。",
+            "handover_title": "还车交接流程",
+            "handover_desc": "请将车辆开至约定还车点。如需临时更改地点，请提前通知我们。机场还车请在抵达前20-30分钟告知。",
+            "deposit_title": "押金解冻返还",
+            "deposit_desc": "验车确认无新增车损且油量符合规定后，我们将即刻撤销信用卡预授权，并向您发送凭据。",
+            "running_late_title": "遇到延误？",
+            "running_late_desc": "若因交通拥堵或航班变动延误，请尽快通过以下方式联系我们：",
+            "got_it": "我知道了"
+        },
+        "applicable_taxes": "适用税费",
+        "recommended": "推荐首选",
+        "continue_to_review": "前往确认核对",
+        "reservation_widget": {
+            "rental_location_and_dates": {
+                "title": "取还车地点与日期",
+                "description": "请选择您的用车地点和起止日期",
+                "pick_up": "取车",
+                "drop_off": "还车"
+            },
+            "vehicle": {
+                "title": "选择车辆",
+                "description": "挑选最符合您心意的车型"
+            },
+            "insuarance_and_extras": {
+                "title": "保障方案与配件",
+                "description": "选车完成后即可配置超值保障方案与各类实用配件"
+            },
+            "review": "核对",
+            "reservation_form": {
+                "type_of_vehicle": {
+                    "title": "车辆类型",
+                    "cars": "轿车 / SUV",
+                    "vans": "商务客车"
+                },
+                "pickup_and_dropoff_location": {
+                    "title": "取车与还车地点",
+                    "select_location": "选择地点",
+                    "same_return_location": "同地还车"
+                },
+                "pick_up_and_drop_off_time": {
+                    "pick_up": "取车日期与时间",
+                    "drop_off": "还车日期与时间",
+                    "date": "选择日期",
+                    "time": "时间"
+                },
+                "age_and_country": {
+                    "age": "年龄",
+                    "country": "居住地"
+                },
+                "search_button": "搜索车辆"
+            }
+        },
+        "plans_and_extras": {
+            "title": "保障套餐与增值配件",
+            "description": "为您的精彩旅程选择贴合的保险与出行配件",
+            "plans": "保险套餐",
+            "included": "已包含",
+            "extras": "实用配件",
+            "selected": "已选择",
+            "driving_permit_description": "外国游客在斯里兰卡自驾，依法必须持有斯里兰卡临时驾驶许可（Temporary Driving Permit）。",
+            "plan_names": {
+                "standard": "基础版",
+                "plus": "超值版",
+                "premium": "尊享全保版"
+            }
+        },
+        "driver_details": {
+            "title": "完善预订信息",
+            "section_title": "主驾驶员信息",
+            "travelling_by_plane": "您是否乘坐飞机抵达？",
+            "travelling_by_plane_desc": "告知航班信息以便我们准时迎候您",
+            "flight_number": "航班号",
+            "flight_number_placeholder": "例如：MU231 / CA425",
+            "account_creation_prompt": "创建账户或登录",
+            "missing_fields": "请完整填写所有必填项",
+            "submit_failed": "提交失败，请重试。",
+            "billing_address": {
+                "title": "账单地址",
+                "country": "国家/地区",
+                "Address": "详细地址",
+                "Address_optional": "地址第二行 (选填)",
+                "city": "城市",
+                "state": "省/州",
+                "zip": "邮政编码",
+                "business_booking_prompt": {
+                    "title": "是否为企业出差用车？",
+                    "yes": "是",
+                    "no": "否"
+                },
+                "company_name": "企业全称"
+            }
+        },
+        "how_you_pay": {
+            "title": "选择支付方式",
+            "description": "您将被安全重定向至第三方认证支付网关完成付款",
+            "pay_in_full": {
+                "title": "全额预付",
+                "description": "现在全额在线支付全部租金"
+            },
+            "pay_partial": {
+                "title": "Reserve Now, Pay at Pick-up",
+                "description": "现在支付定金，余款在现场取车时结清",
+                "pay_now": "立即支付: {amount}",
+                "pay_at_pickup": "到店支付: {amount}"
+            }
+        },
+        "cta_continue_to_payment": "前往安全支付",
+        "important_info": {
+            "arrive_on_time": {
+                "title": "准时取车说明",
+                "description": "我们将为您保留车辆至约定取车时间后最长3小时。若因不可抗力导致航班延误或变动，请尽快通知我们，以便我们持续为您备好车辆。",
+                "pickup_time": "您的约定取车时间为：<bold>{time}</bold>"
+            },
+            "bring_items": {
+                "title": "取车必备材料",
+                "description": "办理取车交接时请务必携带：",
+                "id_or_passport": "护照原件或国民身份证件",
+                "idp": "国际驾照 (IDP) 或本国合法驾照",
+                "all_drivers_licenses": "所有登记驾驶员的有效本国驾照原件",
+                "security_card": "主驾驶员名下的国际信用卡（用于冻结押金）"
+            },
+            "security_deposit": {
+                "title": "可全额退还押金",
+                "description": "取车时主驾驶员信用卡需具备至少 <bold>{amount}</bold> 的可用额度以完成押金预授权。恕不支持现金与借记卡。"
+            }
+        }
+    },
+    "booking_status_page": {
+        "title": "预订状态",
+        "description": "预订详情 | 直接预订，租车立省高达40%",
+        "seo_title": "查看与管理您的租车预订 | Rental Cars Sri Lanka",
+        "seo_description": "在 Rental Cars Sri Lanka 查看您的租车订单详情、取车时间表、加装配件与支付结算凭据。",
+        "booking_confirmed": {
+            "title": "预订成功确认",
+            "description": "感谢您！您的租车订单已成功确认。",
+            "confirmation_email_sent": "订单确认函已发送至邮箱 {email}",
+            "booking_reference": {
+                "title": "订单参考编号"
+            },
+            "booking_details": "订单明细",
+            "paid_full": "已全额付清",
+            "paid_half": "已付定金",
+            "cta_view_booking_details": "查看订单详情",
+            "cta_back_to_home": "返回网站首页"
+        },
+        "booking_failed": {
+            "title": "预订未能成功",
+            "description": "很抱歉，您的预订处理失败，请稍后重新尝试。",
+            "cta_back_to_home": "返回网站首页"
+        }
+    },
+    "cta": {
+        "title": "准备好开启斯里兰卡奇幻之旅了吗？",
+        "description": "立即预订您的专属座驾，踏上畅快自由的海岛自驾冒险。",
+        "cta_button_text": "立即预约租车"
+    },
+    "account_page": {
+        "title": "我的账户",
+        "description": "管理您的预订行程与个人账户信息",
+        "welcome_back": "欢迎回来，",
+        "driver_id": "驾驶员 ID: {id}",
+        "book_a_new_car": "预订新车",
+        "bookings_card": {
+            "title": "我的订单",
+            "description": "查看并管理您的全部租车记录"
+        },
+        "logout_card": {
+            "title": "退出登录",
+            "description": "安全退出当前登录账户"
+        },
+        "profile_card": {
+            "title": "个人资料",
+            "description": "完善个人基本资料与出境证件"
+        },
+        "security_card": {
+            "title": "安全与设置",
+            "description": "修改绑定的电子邮箱或登录密码"
+        },
+        "on_the_road": {
+            "title": "旅途进行中",
+            "subtitle": "您的车辆正在租赁使用中 — 查看还车详情"
+        },
+        "upcoming_bookings": {
+            "title": "即将开始的行程",
+            "subtitle": "为接下来的自驾之旅做好准备"
+        },
+        "upcoming": "待出行",
+        "past_bookings": {
+            "title": "历史行程",
+            "subtitle": "您过往与 Rental Cars Sri Lanka 的美好回忆",
+            "empty": "暂无历史行程记录。"
+        },
+        "check_in": "在线值机",
+        "pick_up_at": "取车地点：{location}",
+        "return_to": "还车地点：{location}",
+        "date_at_time": "{date} {time}",
+        "manage_booking": "管理此订单",
+        "vehicle_fallback": "租赁车辆",
+        "empty": "暂无预订。预订车辆后，您的行程将在此显示。",
+        "error": "无法加载预订列表，请稍后刷新重试。",
+        "status": {
+            "confirmed": "已确认",
+            "completed": "已完成",
+            "cancelled": "已取消",
+            "pending": "处理中",
+            "open": "未开始",
+            "rental": "用车中"
+        },
+        "profile_section": {
+            "profile_info": "个人基本信息",
+            "profile_disclaimer": "为确保您的账户与身份安全，如需修改姓名或出生日期，请直接联系我们的官方客服协助办理。"
+        }
+    },
+    "account_settings_page": {
+        "title": "账户设置",
+        "description": "管理您的登录方式与账户安全",
+        "password_card": {
+            "title": "修改密码",
+            "current_password": "当前密码",
+            "new_password": "新密码",
+            "confirm_password": "确认新密码",
+            "submit": "保存新密码",
+            "success": "您的登录密码已成功更新。",
+            "error": "更新密码失败，请核对后重试。"
+        },
+        "login_methods": {
+            "title": "快捷登录方式",
+            "email_password": "邮箱及密码",
+            "google": "Google 账号",
+            "connected": "已绑定",
+            "not_connected": "未绑定",
+            "link_note": "此处显示 Google 快捷登录状态。当前暂不支持手动解绑或更换授权。"
+        }
+    },
+    "induvidual_booking_page": {
+        "title": "预订详情",
+        "description": "查看并管理您的租车订单详细信息",
+        "your_trip": "您的行程",
+        "rental_duration": {
+            "title": "租用时长",
+            "days": "{days} 天"
+        },
+        "pick_up": "取车点",
+        "return": "还车点",
+        "plan": "保障方案",
+        "Booked_Through": "预订渠道",
+        "summary": "费用总览",
+        "cancel_booking": "取消订单",
+        "online_checkin": "在线值机",
+        "modify_booking": "修改订单",
+        "modify_extras": "修改附加服务",
+        "ota_management": "此车辆系通过第三方平台 {platform} 预订。如需变更或取消，请登录原预订平台操作。",
+        "total_amount": "订单总额",
+        "paid": "已付金额",
+        "outstanding_balance": "剩余待付",
+        "cancellation_modal": {
+            "title": "取消租车预订",
+            "refund_notice": "取消此预订后，您将获得 {refund}。款项通常需要 2 至 5 个工作日退回原支付账户。",
+            "refund_full": "全额退款",
+            "refund_none": "无退款",
+            "refund_partial": "{percentage}% 比例退款",
+            "booking_number": "预订编号",
+            "confirm_prompt": "请输入您的预订编号以确认取消",
+            "booking_number_placeholder": "输入预订编号",
+            "confirm": "确认取消订单",
+            "keep_booking": "保留此预订",
+            "load_failed": "无法获取退订取消政策，请稍后重试。",
+            "error": "取消订单失败，请联系客服处理。",
+            "success_title": "订单已成功取消",
+            "success_description": "您的预订已完成取消手续。退款将于 2 至 5 个工作日内退回原账户。",
+            "back_to_bookings": "返回我的预订"
+        }
+    },
+    "reservation_update": {
+        "title": "修改订单",
+        "description": "变更用车日期及其他详细信息",
+        "heading": "您正在修改订单 {bookingNumber}",
+        "current_vehicle": "当前已选车型",
+        "not_available_title": "所选新日期内不可用",
+        "not_available_dates": "{pickUpDate} 至 {returnDate} 期间已订满",
+        "modify_booking": "提交订单修改",
+        "modify_failed": "订单修改失败，请重试。",
+        "modal_title": "订单已更新",
+        "modal_description": "您的预订已成功修改。如有费用差额，将在现场取车时进行多退少补。",
+        "back_to_booking": "返回订单详情"
+    },
+    "online_check_in_page": {
+        "title": "在线值机 - Rental Cars Sri Lanka",
+        "description": "提前上传证件，大幅缩短现场取车等待时间",
+        "seo_title": "在线值机与证件预审 | Rental Cars Sri Lanka",
+        "seo_description": "提速您的取车交接。到店前安全上传驾照及护照证件，免去现场复印填表烦恼，即刻上路。",
+        "check_in": "在线值机",
+        "upload_docs": "上传有效旅行证件以完成在线值机",
+        "drivers_license_front": "驾驶执照 - 正面",
+        "drivers_license_back": "驾驶执照 - 反面",
+        "international_driving_permit": "国际驾照 (IDP)",
+        "passport_copy": "护照个人信息页扫描件/照片",
+        "photograph": "护照规格白底证件照片",
+        "select_doc_type": "选择证件类型",
+        "approved": "已通过审核",
+        "rejected": "未通过审核",
+        "important": "重要提醒！",
+        "notice": "前往斯里兰卡时，请务必随身携带以下纸质原件。这是现场申领斯里兰卡临时驾驶许可并在当地合法驾车所必需的材料。",
+        "notice_doc_idp": "国际驾照 (IDP) 或合法驾驶许可原件",
+        "notice_doc_passport": "有效护照原件",
+        "notice_doc_photograph": "近期白底证件照",
+        "notice_doc_license": "本国有效驾驶执照原件",
+        "notice_secondary": "请确保抵达斯里兰卡时随身携带这些证件原件，以免延误车辆交接。",
+        "complete_checkin": "完成在线值机",
+        "back_to_booking": "返回订单",
+        "secured": "您的证件信息将采用银行级加密存储，仅严格用于身份审核与交车验证",
+        "sizes": "支持 JPG、PNG 或 PDF。单个文件不超过 10MB",
+        "choose_file": "选择文件",
+        "need_help": "需要帮助？",
+        "contact_us": "联系客服",
+        "remove_document": "删除",
+        "preview_document": "预览",
+        "replace_document": "更换",
+        "min_document_required": "请至少上传 1 份有效证件以完成值机。",
+        "checkin_submitted_title": "值机材料已成功提交！",
+        "checkin_submitted_desc": "我们已收到您的证件材料，工作人员正在进行审核。",
+        "documents_uploaded_count": "已上传附件 ({count})",
+        "drop_file_here": "拖拽文件至此处，或点击浏览上传",
+        "please_select_type": "请先选择需要上传的证件类型",
+        "file_too_large": "文件过大，不能超过 10MB 限制。",
+        "invalid_file_type": "不支持的文件格式。仅支持 JPG、PNG 或 PDF。",
+        "ready_to_upload": "准备就绪",
+        "already_added": "已添加",
+        "pending": "审核中",
+        "previously_uploaded": "历史已上传证件",
+        "rejection_reason": "审核不通过原因",
+        "view_document": "查看证件",
+        "checkin_status": "值机审核状态"
+    },
+    "not_found_page": {
+        "badge": "404 错误",
+        "title": "页面未找到",
+        "description": "抱歉，您访问的页面不存在、已被移除或链接已失效。",
+        "back_home": "返回网站首页",
+        "browse_fleet": "浏览全部车型"
+    },
+    "email_templates": {
+        "otp_verification": {
+            "subject": "您的验证码",
+            "preview": "您的验证码为 {otp}",
+            "title": "身份验证码",
+            "body": "请使用以下一次性动态验证码完成操作：",
+            "expires_in": "此验证码将在 {minutes} 分钟后失效。",
+            "did_not_request": "如果您未发起此操作，可直接忽略此邮件。",
+            "company_name": "Rental Cars Sri Lanka",
+            "all_rights_reserved": "版权所有。"
+        },
+        "welcome": {
+            "subject": "欢迎使用 Rental Cars Sri Lanka",
+            "preview": "管理员已为您建立预订并创建了用户账户。",
+            "title": "欢迎加入 Rental Cars Sri Lanka",
+            "body": "我们已为您完成预订登记，并已同步创建您的专属客户账户。您现在可以直接登录使用。",
+            "login_button": "立即登录账户",
+            "support_note": "如有任何疑问，欢迎随时联系我们的客服团队。",
+            "company_name": "Rental Cars Sri Lanka",
+            "all_rights_reserved": "版权所有。"
+        },
+        "online_checkin": {
+            "subject": "订单 {booking_number} 已开放快速在线值机",
+            "preview": "您现在可以为订单 {booking_number} 办理在线值机。",
+            "title": "订单 {booking_number} 在线值机通道已开启",
+            "body": "您现在可以为订单 {booking_number} 办理在线值机。提前上传出行证件，免去现场排队等待，即刻提车出发。",
+            "booking_reference_label": "订单参考号",
+            "button": "立即在线值机",
+            "support_note": "如有任何疑问，欢迎随时联系我们的客服团队。",
+            "company_name": "Rental Cars Sri Lanka",
+            "all_rights_reserved": "版权所有。"
+        },
+        "document_rejected": {
+            "subject": "提醒：您上传的部分值机材料未能通过审核",
+            "preview": "提醒：订单 {booking_number} 的部分证件未能通过审核。",
+            "title": "请注意！部分证件未能通过审核",
+            "body": "在对您在线值机材料的复核过程中，发现部分证件无法通过系统验证。请查看下方原因并于取车前重新上传清晰有效的证件。",
+            "booking_reference_label": "订单参考号",
+            "rejected_documents_label": "未通过证件及原因",
+            "default_reason": "上传的文件不够清晰、已过期或与订单填报信息不一致。",
+            "button": "重新上传证件",
+            "support_note": "如有任何疑问，欢迎随时联系我们的客服团队。",
+            "company_name": "Rental Cars Sri Lanka",
+            "all_rights_reserved": "版权所有。"
+        },
+        "checkin_approved": {
+            "subject": "您的在线值机已顺利通过审核",
+            "preview": "订单 {booking_number} 的在线值机已成功审核通过。",
+            "title": "您的在线值机已通过审核",
+            "body": "好消息！您提交的全部证件均已通过人工验证，在线值机现已完成。到达门店后，仅需出示预订号和原件即可快速提车。",
+            "booking_reference_label": "订单参考号",
+            "pickup_details_label": "取车指南",
+            "button": "查看订单详情",
+            "support_note": "如有任何疑问，欢迎随时联系我们的客服团队。",
+            "company_name": "Rental Cars Sri Lanka",
+            "all_rights_reserved": "版权所有。"
+        },
+        "booking_modified": {
+            "subject": "订单已变更：{booking_number}",
+            "preview": "您已修改订单 {booking_number}。",
+            "title": "您的订单已完成修改",
+            "body": "订单 {booking_number} 已更新。如有差额，将在取车现场统一结算结清。",
+            "booking_reference_label": "订单参考号",
+            "button": "查看更新后的订单",
+            "support_note": "若此操作非您本人发起，请立即与我们的客服团队取得联系。",
+            "company_name": "Rental Cars Sri Lanka",
+            "all_rights_reserved": "版权所有。"
+        },
+        "booking_cancelled": {
+            "subject": "订单已成功取消：{booking_number}",
+            "preview": "订单 {booking_number} 已完成取消。",
+            "title": "您的订单已成功取消",
+            "body": "订单 {booking_number} 已成功取消。符合退款政策的款项将按规定退回。期待未来能有机会为您在斯里兰卡的自驾之旅保驾护航。",
+            "booking_reference_label": "订单参考号",
+            "button": "重新挑选车辆",
+            "support_note": "关于取消退款如有任何疑问，请随时联系我们的客服团队。",
+            "company_name": "Rental Cars Sri Lanka",
+            "all_rights_reserved": "版权所有。"
+        }
+    }
+}

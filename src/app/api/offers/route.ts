@@ -10,18 +10,44 @@ function normalizeLocalized(
 ): LocalizedText {
     if (typeof input === "string") {
         const val = input.trim() || fallbackText;
-        return { en: val, fr: val, ru: val };
+        return {
+            en: val,
+            fr: val,
+            ru: val,
+            de: val,
+            tr: val,
+            zh: val,
+            hi: val,
+            ja: val,
+            it: val,
+            pl: val,
+        };
     }
 
     if (input && typeof input === "object") {
         const obj = input as Record<string, unknown>;
         const en = String(obj.en || fallbackText).trim();
-        const fr = String(obj.fr || en || fallbackText).trim();
-        const ru = String(obj.ru || en || fallbackText).trim();
-        return { en, fr, ru };
+        const result: LocalizedText = { en };
+
+        const recognized = ["fr", "ru", "de", "tr", "zh", "hi", "ja", "it", "pl"] as const;
+        for (const loc of recognized) {
+            if (obj[loc] !== undefined && String(obj[loc]).trim() !== "") {
+                result[loc] = String(obj[loc]).trim();
+            } else if (fallbackText) {
+                result[loc] = fallbackText;
+            }
+        }
+
+        for (const [k, v] of Object.entries(obj)) {
+            if (v !== undefined && v !== null && String(v).trim() !== "" && result[k] === undefined) {
+                result[k] = String(v).trim();
+            }
+        }
+
+        return result;
     }
 
-    return { en: fallbackText, fr: fallbackText, ru: fallbackText };
+    return { en: fallbackText };
 }
 
 function mergeLocalized(
@@ -31,15 +57,17 @@ function mergeLocalized(
     if (!input) return existing;
     if (typeof input === "string") {
         const val = input.trim() || existing.en;
-        return { en: val, fr: val, ru: val };
+        return { ...existing, en: val };
     }
     if (typeof input === "object") {
         const obj = input as Record<string, unknown>;
-        return {
-            en: obj.en !== undefined ? String(obj.en).trim() : existing.en,
-            fr: obj.fr !== undefined ? String(obj.fr).trim() : existing.fr,
-            ru: obj.ru !== undefined ? String(obj.ru).trim() : existing.ru,
-        };
+        const result: LocalizedText = { ...existing };
+        for (const [key, val] of Object.entries(obj)) {
+            if (val !== undefined && val !== null) {
+                result[key] = String(val).trim();
+            }
+        }
+        return result;
     }
     return existing;
 }
@@ -77,6 +105,7 @@ export async function GET(req: NextRequest) {
             update: "PUT /api/offers (specify 'id' or 'order')",
             delete: "DELETE /api/offers (specify 'id' or 'order')",
         },
+        supportedLanguages: ["en", "fr", "ru", "de", "tr", "zh", "hi", "ja", "it", "pl"],
         bannerImageOptions: [
             "/images/offers/airport-offer.jpg",
             "/images/offers/weekly-rental.jpg",

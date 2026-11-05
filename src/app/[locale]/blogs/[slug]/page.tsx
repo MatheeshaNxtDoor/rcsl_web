@@ -106,9 +106,20 @@ export default async function SingleBlogPage({ params }: BlogPageProps) {
     const ctaText =
         post.ctaButtonText?.[loc] || post.ctaButtonText?.en || "Book Now";
 
+    const localeMap: Record<string, string> = {
+        ru: "ru-RU",
+        fr: "fr-FR",
+        de: "de-DE",
+        tr: "tr-TR",
+        zh: "zh-CN",
+        hi: "hi-IN",
+        ja: "ja-JP",
+        it: "it-IT",
+        pl: "pl-PL",
+    };
     const formattedDate = post.createdAt
         ? new Date(post.createdAt).toLocaleDateString(
-            locale === "ru" ? "ru-RU" : locale === "fr" ? "fr-FR" : "en-US",
+            localeMap[locale] || "en-US",
             {
                 year: "numeric",
                 month: "long",
@@ -211,7 +222,21 @@ export default async function SingleBlogPage({ params }: BlogPageProps) {
                                         ? "Читайте также"
                                         : locale === "fr"
                                             ? "À lire aussi"
-                                            : "Read More"}
+                                            : locale === "de"
+                                                ? "Weiterlesen"
+                                                : locale === "tr"
+                                                    ? "Daha Fazlası"
+                                                    : locale === "zh"
+                                                        ? "阅读更多"
+                                                        : locale === "hi"
+                                                            ? "और पढ़ें"
+                                                            : locale === "ja"
+                                                                ? "おすすめ記事"
+                                                                : locale === "it"
+                                                                    ? "Leggi di più"
+                                                                    : locale === "pl"
+                                                                        ? "Czytaj więcej"
+                                                                        : "Read More"}
                                 </h2>
                                 <Link
                                     href={`/${locale}/blogs`}
@@ -221,7 +246,21 @@ export default async function SingleBlogPage({ params }: BlogPageProps) {
                                         ? "Все статьи →"
                                         : locale === "fr"
                                             ? "Tous les articles →"
-                                            : "View all articles →"}
+                                            : locale === "de"
+                                                ? "Alle Artikel anzeigen →"
+                                                : locale === "tr"
+                                                    ? "Tüm makaleleri gör →"
+                                                    : locale === "zh"
+                                                        ? "查看所有文章 →"
+                                                        : locale === "hi"
+                                                            ? "सभी लेख देखें →"
+                                                            : locale === "ja"
+                                                                ? "すべての記事を見る →"
+                                                                : locale === "it"
+                                                                        ? "Tutti gli articoli →"
+                                                                        : locale === "pl"
+                                                                            ? "Zobacz wszystkie artykuły →"
+                                                                            : "View all articles →"}
                                 </Link>
                             </div>
 

@@ -72,7 +72,18 @@ function formatTimelineDate(dateStr?: string, timeStr?: string, locale = 'en') {
 
     if (isNaN(d.getTime())) return dateStr;
 
-    const loc = locale === 'ru' ? 'ru-RU' : locale === 'fr' ? 'fr-FR' : 'en-US';
+    const localeMap: Record<string, string> = {
+        ru: 'ru-RU',
+        fr: 'fr-FR',
+        de: 'de-DE',
+        tr: 'tr-TR',
+        zh: 'zh-CN',
+        hi: 'hi-IN',
+        ja: 'ja-JP',
+        it: 'it-IT',
+        pl: 'pl-PL',
+    };
+    const loc = localeMap[locale] || 'en-US';
     const weekday = d.toLocaleDateString(loc, { weekday: 'short' });
     const monthName = d.toLocaleDateString(loc, { month: 'short' });
     const dayNum = d.getDate();

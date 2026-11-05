@@ -1,0 +1,957 @@
+{
+    "home_page": {
+        "title": "ホーム",
+        "description": "直前予約でレンタカーが最大40%お得に",
+        "seo_title": "スリランカ レンタカー | セルフドライブ＆空港ピックアップ | RCSL",
+        "seo_description": "Rental Cars Sri Lankaでスリランカのレンタカーをお得に予約。セルフドライブ、コロンボ空港配車、$0免責補償、24時間年中無休サポート、隠れた追加費用なし。",
+        "hero_section": {
+            "title": "直接予約でレンタカーが最大40%お得に",
+            "description": "ストレスフリー、安心の信頼性、隠れた追加料金一切なし"
+        },
+        "info_section": {
+            "support": {
+                "title": "24時間年中無休サポート",
+                "description": "いつでも、どこでも迅速に対応"
+            },
+            "insurance": {
+                "title": "$0免責プラン",
+                "description": "手厚い補償で心から安心のドライブを"
+            },
+            "cancellation": {
+                "title": "柔軟なキャンセル",
+                "description": "追加料金なしで予約のキャンセルや変更が可能"
+            }
+        },
+        "offers_section": {
+            "title": "もっと自由に、もっとお得に走ろう",
+            "description": "お手頃な料金設定と柔軟な予約オプションで、豊富なレンタカーを取り揃えています。",
+            "cta_line": "あなたにぴったりの特別プランを見る",
+            "cta_button_text": "プラン一覧を見る"
+        },
+        "fleet_section": {
+            "title": "あらゆる旅に最適な一台を",
+            "description": "スリランカ全土での快適なドライブを実現する、整備の行き届いた安全な車両をご用意。",
+            "city_car": {
+                "title": "コンパクトカー",
+                "description": "島内を巡る2人旅にぴったりの手軽なモデル。"
+            },
+            "station_wagon": {
+                "title": "ステーションワゴン",
+                "description": "燃費の良いハイブリッド車。荷物もたっぷり積める長距離ドライブの最適解。"
+            },
+            "suv": {
+                "title": "SUV",
+                "description": "中型から大型SUVまで、あらゆる路面で快適なアイランドクルーズを。"
+            },
+            "premium": {
+                "title": "プレミアム",
+                "description": "憧れのプレミアムブランド車で、ワンランク上の優雅な旅を演出。"
+            },
+            "vans": {
+                "title": "バン",
+                "description": "グループ旅行、大きな荷物、快適な空港送迎に最適な大容量バン。"
+            },
+            "mini_vans": {
+                "title": "ミニバン",
+                "description": "多彩なシートアレンジと広々とした室内で、ファミリーや小グループに最適。"
+            }
+        },
+        "blogs_section": {
+            "title": "安心と自信を持ってドライブを",
+            "description": "スリランカの交通ルール、車両管理、道路の安全対策など、快適な旅をサポートする情報をお届け。",
+            "cta_line": "旅に役立つガイドをチェック",
+            "cta_button_text": "ブログをもっと読む"
+        },
+        "faq_section": {
+            "title": "よくあるご質問",
+            "description": "レンタカーの利用規約、予約の流れ、免許要件に関する疑問を素早く解決します。"
+        },
+        "metrics_section": {
+            "title": "数万人の旅行者からの信頼の実績",
+            "description": "徹底した車両メンテナンスから確かなサービスまで、数字が証明する安心のクオリティ。",
+            "metric_values": {
+                "int_travellers": {
+                    "title": "海外からのご利用者数",
+                    "value": "50K+"
+                },
+                "coporate_clients": {
+                    "title": "法人顧客数",
+                    "value": "20K+"
+                },
+                "hotel_partners": {
+                    "title": "提携ホテル数",
+                    "value": "15+"
+                },
+                "ngos": {
+                    "title": "国際機関パートナー",
+                    "value": "7+"
+                }
+            }
+        }
+    },
+    "common": {
+        "email": "メールアドレス",
+        "password": "パスワード",
+        "cta_continue": "続ける",
+        "cta_learn_more": "詳細を見る",
+        "cta_send_message": "メッセージを送信",
+        "message": "メッセージ",
+        "please_wait": "少々お待ちください...",
+        "first_name": "名",
+        "last_name": "姓",
+        "full_name": "氏名",
+        "date_of_birth": "生年月日",
+        "phone_number": "電話番号",
+        "search_country": "国を検索",
+        "no_countries_found": "見つかりませんでした",
+        "country_of_residence": "居住国",
+        "select_country": "国を選択"
+    },
+    "navigation": {
+        "login": "ログイン",
+        "help": "ヘルプ",
+        "hi_user": "こんにちは、{name}様",
+        "my_bookings": "予約履歴",
+        "profile": "プロフィール",
+        "settings": "設定",
+        "logout": "ログアウト",
+        "account": "マイアカウント",
+        "menu": {
+            "button_text": "メニュー",
+            "home": "ホーム",
+            "about": "会社概要",
+            "contact": "お問い合わせ",
+            "work_with_us": "採用・パートナーシップ",
+            "my_bookings": "予約履歴",
+            "fleet": "車種一覧",
+            "business_rentals": "法人向けレンタカー",
+            "blogs": "ブログ",
+            "online_checkin": "オンラインチェックイン"
+        }
+    },
+    "footer": {
+        "title": "Rental Cars Sri Lanka",
+        "description": "信頼できる車両と柔軟なプラン、心のこもったサービスで、スリランカの旅を快適にサポートします。",
+        "address": "Bandaranaike International Airport, Canada Friendship Rd, Katunayake 11450, Sri Lanka",
+        "main_page": {
+            "title": "メインページ",
+            "home": "ホーム",
+            "reservation": "レンタカー予約",
+            "about": "会社概要",
+            "blogs": "ブログ",
+            "work_with_us": "パートナー募集",
+            "contact": "お問い合わせ"
+        },
+        "legal_documents": {
+            "title": "利用規約・各種ポリシー",
+            "legal_info": "法的情報",
+            "car_rental_agreement": "レンタカー利用規約",
+            "privacy_policy": "プライバシーポリシー",
+            "deposit_policy": "デポジット（保証金）規定"
+        },
+        "cookies_policy": "Cookieポリシー",
+        "contact_us": "お問い合わせ"
+    },
+    "login_page": {
+        "title": "ログイン",
+        "description": "直接予約でレンタカーが最大40%お得に",
+        "seo_title": "お客様ログイン | Rental Cars Sri Lanka",
+        "seo_description": "Rental Cars Sri Lankaアカウントにサインインして、予約の確認・変更や便利なオンラインチェックインをご利用ください。",
+        "email_page": {
+            "title": "ログインまたは新規登録",
+            "google_button": "Googleでログイン"
+        },
+        "password_page": {
+            "title": "本人確認",
+            "description": "パスワードを入力してください。お忘れですか？こちらから再設定",
+            "forgot_password": "パスワードをお忘れですか？"
+        },
+        "reset_password": {
+            "title": "パスワード再設定",
+            "description": "メールアドレスを入力してください。パスワード再設定用のリンクをお送りします。",
+            "otp_title": "パスワードを再設定",
+            "otp_description": "{email} 宛てに6桁の認証コードを送信しました。下記に入力して新しいパスワードを設定してください。",
+            "new_password_title": "新しいパスワードを設定",
+            "new_password_description": "新しいパスワードを入力してください。"
+        },
+        "create_password": {
+            "title": "パスワードの設定",
+            "description": "アカウント作成を完了するため、安全なパスワードを入力してください",
+            "password": "パスワード",
+            "confirm_password": "パスワードの再確認",
+            "cta_button": "次へ進む"
+        },
+        "claim_account": {
+            "title": "アカウントの有効化",
+            "description": "{email} 宛てに6桁の認証コードを送信しました。コードを入力してパスワードを設定し、アカウントを有効化してください。",
+            "password_title": "パスワードの設定",
+            "password_description": "アカウントを有効化するためのパスワードを設定してください。"
+        },
+        "account_verification": {
+            "title": "アカウントの認証",
+            "description": "{email} 宛てに6桁の認証コードを送信しました。届かない場合は迷惑メールフォルダもご確認ください。",
+            "otp_code": "6桁の認証コード",
+            "resend_otp": "コードが届きませんか？ <resend_trigger> 再送信する </resend_trigger>",
+            "resend_cooldown": "{seconds}秒後に再送信できます",
+            "resend_failed": "認証コードを再送信できませんでした。"
+        },
+        "create_account": {
+            "title": "アカウントの作成",
+            "description": "予約を完了するために以下の情報が必要です。",
+            "legal_name": {
+                "title": "公的氏名",
+                "description": "運転免許証に記載されている氏名と完全に一致するように入力してください"
+            },
+            "select_date": "日付を選択",
+            "agreement": "<bold>同意して続ける</bold>を選択することにより、Rental Cars Sri Lankaの<terms>利用規約</terms>に同意し、<privacy>プライバシーポリシー</privacy>を確認したものとみなされます。",
+            "cta_button_text": "同意して続ける"
+        },
+        "online_checkin": {
+            "title": "オンラインチェックイン",
+            "description": "予約番号を入力してください",
+            "booking_number": "予約番号"
+        }
+    },
+    "business_page": {
+        "title": "法人向けレンタカー",
+        "description": "直接予約でレンタカーが最大40%お得に",
+        "seo_title": "スリランカ 法人向け・ビジネスレンタカー | RCSLフリート",
+        "seo_description": "スリランカの企業、NGO、駐在員向けの法人レンタカー＆長期リース。専用の請求書発行と専任アカウントマネージャーがサポート。",
+        "hero_section": {
+            "title": "ビジネスの移動を、もっとスムーズに。",
+            "description": "現地での出張、視察、日々の移動を支える信頼の乗用車＆バンラインナップ。",
+            "cta_button_text_for_quote": "法人向けお見積もり",
+            "cta_button_for_booking": "車両を予約する"
+        },
+        "features_section": {
+            "title": "ビジネスの機動力を加速するサービス",
+            "description": "柔軟なレンタル期間、明瞭な価格体系、確かな現地サポートでビジネスの移動を快適に。",
+            "content": {
+                "flexible_rental_terms": {
+                    "title": "柔軟なレンタル期間",
+                    "description": "1日、1週間、長期まで、資産を保有することなく柔軟に利用可能。"
+                },
+                "business_ready_rates": {
+                    "title": "法人特別優待レート",
+                    "description": "継続的なご利用に合わせた明確な価格設定と専用お見積もり。"
+                },
+                "dedicated_support": {
+                    "title": "専任サポート体制",
+                    "description": "予約、変更、急なご相談にも現地の専任チームが迅速に対応。"
+                },
+                "online_checkin": {
+                    "title": "オンライン事前チェックイン",
+                    "description": "事前に免許証をアップロードすることで、現地カウンターでの引き渡しがよりスピーディに。"
+                },
+                "e_invoicing": {
+                    "title": "電子インボイス対応",
+                    "description": "経費精算を効率化する明瞭な電子請求書を発行します。"
+                }
+            }
+        }
+    },
+    "about_us_page": {
+        "title": "会社概要",
+        "seo_title": "会社概要 | Rental Cars Sri Lanka – 信頼のモビリティパートナー",
+        "seo_description": "Rental Cars Sri Lankaのビジョン、安全な車両ラインナップ、24時間年中無休のサポート、透明性の高いレンタカーサービスへの取り組みをご紹介します。",
+        "hero": {
+            "title": "手軽に借りて、自由に旅する",
+            "subtitle": "すべての旅を快適で便利、そして安心なものにするスマートなレンタカー体験。"
+        },
+        "heading": "私たちの原点はシンプルです。観光を通じて地域社会を支え、スリランカの人々に有意義な機会を創出することを目指しています。",
+        "values": {
+            "title": "単なるドライブ以上の価値を",
+            "description": "Rentalcars – Sri Lankaは、美しい観光地を巡る感動をお届けすると同時に、地域コミュニティへポジティブな変化をもたらす観光を目指しています。",
+            "families": "現地の家庭を支える",
+            "children": "子どもたちの学びを支援",
+            "giving_back": "日々の社会還元"
+        },
+        "vision": {
+            "mission_title": "私たちの使命",
+            "mission_description": "シームレスなセルフドライブ体験を通じてスリランカの魅力を届け、同時に地域社会へ持続的な貢献を行うこと。",
+            "vision_title": "私たちのビジョン",
+            "vision_description": "海外からの旅行者にとって、スリランカで最も信頼されるナンバーワンのレンタカー会社になること。"
+        }
+    },
+    "contact_us_page": {
+        "title": "お問い合わせ",
+        "description": "直接予約でレンタカーが最大40%お得に",
+        "seo_title": "お問い合わせ＆24時間ロードサービス | Rental Cars Sri Lanka",
+        "seo_description": "ご質問や予約のサポートが必要ですか？お電話、WhatsApp、メールでお気軽にご連絡ください。24時間対応のロードサービスも完備。",
+        "contact_form": {
+            "title": "お問い合わせフォーム",
+            "description": "ご予約、車両、旅のプランについて、お気軽にご相談ください",
+            "send_message": "メッセージを送信",
+            "booking_number": "予約番号（お持ちの場合）",
+            "subject": "お問い合わせの件名",
+            "success_message": "メッセージが送信されました。24時間以内にご返答いたします。",
+            "error_message": "エラーが発生しました。もう一度お試しください。",
+            "received_title": "メッセージを受け付けました",
+            "send_another": "別のメッセージを送信する"
+        },
+        "contact_options": {
+            "call_us": "お電話でのお問い合わせ",
+            "email_us": "メールでのお問い合わせ（24時間以内返信）",
+            "visit_us": "カウンター案内",
+            "address": "Bandaranaike International Airport, Canada Friendship Rd, Katunayake 11450, Sri Lanka",
+            "already_booked": {
+                "title": "すでにご予約済みですか？",
+                "description": "マイページからご予約内容の確認や変更をスムーズに行えます",
+                "cta_button_text": "マイページへ"
+            }
+        }
+    },
+    "work_with_us_page": {
+        "title": "パートナー募集",
+        "description": "私たちのチームに加わり、柔軟で明瞭なレンタカーサービスを一緒に広げませんか。",
+        "seo_title": "パートナー募集＆フリート提携 | Rental Cars Sri Lanka",
+        "seo_description": "Rental Cars Sri Lankaとの提携・採用機会。車両サプライヤー、認定ドライバー、観光パートナーのネットワークに参加しませんか。",
+        "contact_form": {
+            "title": "パートナーシップのお問い合わせ",
+            "description": "提携に関するご提案やご相談はこちらからお寄せください。",
+            "send_message": "お問い合わせを送信",
+            "company_name": "会社名",
+            "company_type": "組織形態",
+            "individual": "個人事業主",
+            "business": "法人",
+            "website": "ウェブサイト（URL）"
+        },
+        "contact_options": {
+            "call_us": "お電話",
+            "email_us": "メール（24時間以内返信）",
+            "visit_us": "オフィス所在地",
+            "address": "Bandaranaike International Airport, Canada Friendship Rd, Katunayake 11450, Sri Lanka"
+        }
+    },
+    "request_a_quotation_page": {
+        "title": "お見積もり依頼",
+        "description": "法人レンタカーの最適なプランとお見積もりを迅速にご提示します。",
+        "seo_title": "無料レンタカー見積もり | Rental Cars Sri Lanka",
+        "seo_description": "スリランカでの短期・長期レンタカーのカスタム見積もりをご依頼ください。ツアー、出張、個人利用に最適な価格プランをご提案。",
+        "contact_form": {
+            "title": "お見積もりフォーム",
+            "description": "貴社の利用ニーズをお聞かせください。専任担当が最適な見積もりを作成します",
+            "success_message": "ご依頼を受け付けました。内容を確認のうえ、迅速にお見積もりをお送りします。",
+            "error_message": "送信に失敗しました。もう一度お試しください。",
+            "received_title": "ご依頼を受け付けました",
+            "send_another": "別の見積もりを依頼する",
+            "answer_all": "次へ進むにはすべての質問にお答えください",
+            "select_many": "複数選択可",
+            "first_step": {
+                "title": "ご利用要件",
+                "average_number_of_rentals": {
+                    "title": "月間の平均レンタル頻度は？",
+                    "answer_one": "月1〜4回",
+                    "answer_two": "月5〜10回",
+                    "answer_three": "月10回以上"
+                },
+                "average_rental_duration": {
+                    "title": "1回あたりの平均利用日数は？",
+                    "answer_one": "1〜4日間",
+                    "answer_two": "5〜27日間",
+                    "answer_three": "28日以上"
+                },
+                "what_type_of_vehicles": {
+                    "title": "希望される車種タイプは？",
+                    "city_cars": "コンパクトカー",
+                    "suv": "SUV",
+                    "premium": "プレミアム",
+                    "vans": "バン",
+                    "other": "その他"
+                },
+                "how_many_employees": {
+                    "title": "貴社の従業員規模は？",
+                    "answer_one": "1〜20名",
+                    "answer_two": "20〜50名",
+                    "answer_three": "50名以上"
+                },
+                "cta_button": "次へ進む"
+            },
+            "second_step": {
+                "title": "企業情報",
+                "company_name": "会社名",
+                "position": "役職・部署",
+                "business_phone_number": "会社電話番号"
+            }
+        }
+    },
+    "reservation_page": {
+        "title": "レンタカー予約",
+        "description": "直接予約でレンタカーが最大40%お得に",
+        "seo_title": "スリランカのレンタカー予約 | 即時確定オンライン予約",
+        "seo_description": "スリランカのコンパクトカー、セダン、SUV、バンから自由に選択。明瞭会計、即時予約確定、無料キャンセル、空港配車対応。",
+        "filters": {
+            "clear_all": "すべてクリア",
+            "location": {
+                "title": "場所",
+                "airport_meet_and_greet": "空港（スタッフ出迎え）",
+                "airport_outside_terminal": "空港（ターミナル外）"
+            },
+            "transmission": {
+                "title": "トランスミッション",
+                "automatic": "オートマ（AT）",
+                "manual": "マニュアル（MT）"
+            },
+            "mileage": {
+                "title": "走行距離",
+                "unlimited": "無制限",
+                "limited": "上限あり"
+            },
+            "distance_limit": {
+                "title": "走行距離上限基準",
+                "per_day": "1日あたり",
+                "per_week": "週間",
+                "per_month": "月間"
+            },
+            "fuel_type": {
+                "title": "燃料タイプ",
+                "petrol": "ガソリン",
+                "hybrid": "ハイブリッド",
+                "diesel": "ディーゼル",
+                "electric": "電気（EV）"
+            },
+            "luggage_capacity": {
+                "title": "荷物積載量",
+                "example": "スーツケース目安: 62 x 42 x 25 cm",
+                "one_bag": "1個",
+                "two_bag": "2個",
+                "three_bag": "3個以上"
+            },
+            "car_category": {
+                "title": "車両カテゴリー",
+                "small_cars": "スモールカー",
+                "medium_cars": "ミディアムカー",
+                "suvs": "SUV",
+                "premium": "プレミアム",
+                "people_carrier": "ピープルキャリア",
+                "minivan": "ミニバン",
+                "city_cars": "コンパクトカー",
+                "station_wagon": "ステーションワゴン",
+                "vans": "バン",
+                "minivans": "ミニバン"
+            },
+            "price_per_day": {
+                "title": "1日あたりの料金"
+            },
+            "seats": {
+                "title": "乗車人数"
+            },
+            "car_specs": {
+                "title": "車両仕様",
+                "ac": "エアコン完備",
+                "bluetooth": "Bluetooth接続",
+                "auto_windows": "パワーウィンドウ"
+            }
+        },
+        "vehicles_card": {
+            "hide_details": "詳細を隠す",
+            "view_details": "詳細を見る",
+            "security_deposit": "保証金（デポジット）",
+            "limited_mileage": "走行距離制限あり",
+            "included_mileage": "{distance} KM分の走行距離込み",
+            "extra_distance_price": "追加1kmあたり {amount}",
+            "daily": "1日あたり",
+            "weekly": "週間",
+            "monthly": "月間",
+            "total": "合計 {amount}",
+            "day": "1日あたり {amount}",
+            "similar": "または同等クラス車種",
+            "similar_tooltip": {
+                "title": "「または同等クラス」とは？",
+                "description": "該当モデルが満車の場合、同カテゴリーで同一サイズ、同等のドア数、シフト仕様、装備を備えた同等以上の代替車両をご提供します。世界基準のレンタカー運用ルールです。"
+            },
+            "mileage": "走行距離",
+            "unlimited_mileage": "走行距離無制限",
+            "minimum_age": "対象最低年齢",
+            "total_for_n_days": "{days, plural, one {#日間の合計} other {#日間の合計}}",
+            "instant_confirmation": "即時予約確定",
+            "low_deposit": "低額デポジット",
+            "free_cancellation": "無料キャンセル",
+            "meet_and_greet": "ミート＆グリート受け取り",
+            "desk_in_terminal": "ターミナル内カウンター",
+            "not_available": "満車・利用不可",
+            "security_deposit_note": {
+                "title": "保証金（デポジット）について",
+                "description": "車両受取時に主運転者名義のクレジットカードで保証金の仮押さえを行います。無事故・返却条件を満たしていれば返却後に全額解除されます。"
+            }
+        },
+        "page_loading": {
+            "title": "最適な車両を検索中...",
+            "description": "少々お待ちください。最新の空き状況と最安値を検索しています！"
+        },
+        "page_error": {
+            "title": "エラーが発生しました",
+            "description": "車両検索中に問題が発生しました。日時や場所、条件を変更して再度お試しください。"
+        },
+        "page_not_found": {
+            "title": "利用可能な車両がありません",
+            "description": "指定された条件に一致する空き車両が見つかりませんでした。日程や受取場所の変更をお試しください。"
+        },
+        "plans_loading": {
+            "title": "安心・安全な旅をお届けするために",
+            "description": "おすすめの補償プランと追加オプションを読み込んでいます..."
+        },
+        "plans_error": {
+            "title": "読み込みに失敗しました",
+            "description": "プランとオプションの取得中にエラーが発生しました。前の画面に戻り、再度お試しください。"
+        },
+        "day": "日",
+        "total": "合計",
+        "all_taxes_included": "全税金込み",
+        "car_hire_charge": "車両レンタル基本料金",
+        "rental_days": "{count, plural, one {#日間} other {#日間}}",
+        "extras_count": "{count, plural, one {#個のオプション} other {#個のオプション}}",
+        "total_price": "お支払い総額",
+        "discount_code": "クーポンコード",
+        "discount_code_placeholder": "コードを入力",
+        "apply": "適用",
+        "validating_coupon": "クーポンを確認中...",
+        "coupon_applied": "クーポンが適用されました",
+        "remove_coupon": "解除",
+        "you_save": "割引額",
+        "select_vehicle": "この車を選択",
+        "summary": "予約サマリー",
+        "pickup_and_dropoff": "受取・返却場所",
+        "view_pickup_instructions": "受取案内を見る",
+        "view_dropoff_instructions": "返却案内を見る",
+        "to_pay_at_pickup": "現地受取時のお支払い",
+        "security_deposit_label": "保証金（デポジット）",
+        "security_deposit_short_desc": "車両受取時に主運転者のクレジットカードで仮押さえされる返金可能な保証金。無事故で返却後、全額解除されます。",
+        "instructions_modal": {
+            "pickup_title": "受取手続きのご案内",
+            "dropoff_title": "返却手続きのご案内",
+            "pickup_location_time": "受取場所と時間",
+            "dropoff_location_time": "返却場所と時間",
+            "meeting_point_title": "集合・受取場所",
+            "meeting_point_airport": "お荷物をお受け取り後、到着ロビー出口付近の「タクシーカウンター3」へお越しください。専任スタッフが車両受け渡しをお手伝いします。",
+            "meeting_point_branch": "ご予約時間に指定カウンターへお越しください。車両と手続きの準備を整えてお待ちしております。",
+            "documents_title": "必要な書類",
+            "documents_desc": "デポジット用の主運転者名義のクレジットカードをご持参ください。当社で臨時運転許可証を手配されていない場合は、パスポート、原本免許証、許可証をお持ちください。",
+            "online_checkin_title": "事前オンラインチェックイン",
+            "online_checkin_airport": "ご到着前にオンラインチェックインを済ませておくと、空港カウンターでの待ち時間を大幅に短縮できます。",
+            "online_checkin_branch": "事前にオンラインチェックインを完了することで、スムーズに出発していただけます。",
+            "flight_delays_title": "フライトの遅延について",
+            "flight_delays_desc": "予約時にフライト便名をご入力ください。リアルタイムで運行状況を追跡し、遅延が発生した場合も追加料金なしで受取時間を自動調整します。",
+            "schedule_changes_title": "スケジュールの変更",
+            "schedule_changes_desc": "旅程の変更や予期せぬ遅延が生じた場合は事前にご連絡ください。追加料金なしで調整いたします。",
+            "handover_title": "返却手順",
+            "handover_desc": "合意した返却場所へ車両をお戻しください。変更が必要な場合は事前にご連絡ください。空港返却の場合は到着の20〜30分前にお知らせください。",
+            "deposit_title": "保証金の解除・返還",
+            "deposit_desc": "車両の損傷やガソリン不足がないことを確認後、速やかにクレジットカードの仮押さえを解除し、領収書をお送りします。",
+            "running_late_title": "お時間に遅れそうな場合",
+            "running_late_desc": "渋滞やフライト変更で遅れる場合は、速やかに以下へご連絡ください：",
+            "got_it": "了解しました"
+        },
+        "applicable_taxes": "適用される諸税",
+        "recommended": "おすすめ",
+        "continue_to_review": "最終確認へ進む",
+        "reservation_widget": {
+            "rental_location_and_dates": {
+                "title": "レンタル場所と日時",
+                "description": "受取・返却の場所と日時を選択してください",
+                "pick_up": "出発（受取）",
+                "drop_off": "返却"
+            },
+            "vehicle": {
+                "title": "車両",
+                "description": "お好みの車種をお選びください"
+            },
+            "insuarance_and_extras": {
+                "title": "補償プラン＆オプション",
+                "description": "車両決定後、安心の補償プランや便利な追加装備をお選びいただけます"
+            },
+            "review": "最終確認",
+            "reservation_form": {
+                "type_of_vehicle": {
+                    "title": "車両タイプ",
+                    "cars": "乗用車 / SUV",
+                    "vans": "バン＆トラック"
+                },
+                "pickup_and_dropoff_location": {
+                    "title": "受取・返却場所",
+                    "select_location": "場所を選択",
+                    "same_return_location": "同じ場所へ返却"
+                },
+                "pick_up_and_drop_off_time": {
+                    "pick_up": "受取日時",
+                    "drop_off": "返却日時",
+                    "date": "日付を選択",
+                    "time": "時間"
+                },
+                "age_and_country": {
+                    "age": "運転者の年齢",
+                    "country": "お住まいの国"
+                },
+                "search_button": "空車を検索"
+            }
+        },
+        "plans_and_extras": {
+            "title": "補償プランとオプション",
+            "description": "旅の安心と快適さを高めるプランや追加アイテムをお選びください",
+            "plans": "補償プラン",
+            "included": "標準装備",
+            "extras": "オプション",
+            "selected": "選択中",
+            "driving_permit_description": "外国籍の旅行者がスリランカ国内で運転する場合、スリランカ臨時運転許可証（Temporary Driving Permit）の取得が法律で義務付けられています。",
+            "plan_names": {
+                "standard": "スタンダード",
+                "plus": "プラス",
+                "premium": "プレミアム（全免責補償）"
+            }
+        },
+        "driver_details": {
+            "title": "予約情報の入力",
+            "section_title": "運転者情報",
+            "travelling_by_plane": "飛行機でお越しですか？",
+            "travelling_by_plane_desc": "到着便名をお知らせいただくことで、確実にお出迎えいたします",
+            "flight_number": "到着便名",
+            "flight_number_placeholder": "例: JL707 / SQ468",
+            "account_creation_prompt": "アカウントを作成またはログイン",
+            "missing_fields": "必須項目をすべてご入力ください",
+            "submit_failed": "送信に失敗しました。もう一度お試しください。",
+            "billing_address": {
+                "title": "請求先住所",
+                "country": "国",
+                "Address": "住所（町名・番地）",
+                "Address_optional": "建物名・部屋番号（任意）",
+                "city": "市区町村",
+                "state": "都道府県・州",
+                "zip": "郵便番号",
+                "business_booking_prompt": {
+                    "title": "法人でのご予約ですか？",
+                    "yes": "はい",
+                    "no": "いいえ"
+                },
+                "company_name": "会社名"
+            }
+        },
+        "how_you_pay": {
+            "title": "お支払い方法の選択",
+            "description": "暗号化された安全な決済ゲートウェイにリダイレクトされます",
+            "pay_in_full": {
+                "title": "全額今すぐ支払う",
+                "description": "レンタル料金の全額をオンラインで前払い"
+            },
+            "pay_partial": {
+                "title": "Reserve Now, Pay at Pick-up",
+                "description": "今すぐ予約金をお支払い、残金は現地受取時に精算",
+                "pay_now": "今すぐ支払う金額: {amount}",
+                "pay_at_pickup": "現地受取時のお支払い: {amount}"
+            }
+        },
+        "cta_continue_to_payment": "お支払い画面へ進む",
+        "important_info": {
+            "arrive_on_time": {
+                "title": "受取時間について",
+                "description": "ご予約いただいた受取時間から最長3時間まで車両を確保いたします。フライトの遅延などやむを得ない事情が発生した場合は、速やかにご連絡いただければ車両を確保し続けます。",
+                "pickup_time": "ご指定の受取時間: <bold>{time}</bold>"
+            },
+            "bring_items": {
+                "title": "受取当日の持ち物",
+                "description": "車両をお受け取りの際、以下の書類が必要となります：",
+                "id_or_passport": "パスポート原本",
+                "idp": "国際運転免許証（または有効な運転資格証）",
+                "all_drivers_licenses": "すべての運転者の原本運転免許証",
+                "security_card": "保証金（デポジット）用の主運転者名義のクレジットカード"
+            },
+            "security_deposit": {
+                "title": "返金可能な保証金について",
+                "description": "受取時に主運転者のクレジットカードに、返金可能なデポジットとして最低 <bold>{amount}</bold> の枠を確保（仮押さえ）させていただきます。現金およびデビットカードはご利用いただけません。"
+            }
+        }
+    },
+    "booking_status_page": {
+        "title": "予約状況",
+        "description": "ご予約内容 | 直接予約でレンタカーが最大40%お得に",
+        "seo_title": "ご予約内容の確認・管理 | Rental Cars Sri Lanka",
+        "seo_description": "Rental Cars Sri Lankaでのレンタカー予約内容、受取時間、オプション、お支払い明細をご確認いただけます。",
+        "booking_confirmed": {
+            "title": "ご予約が確定しました",
+            "description": "ご予約ありがとうございます。予約手続きが正常に完了しました。",
+            "confirmation_email_sent": "確認メールを {email} 宛てに送信しました",
+            "booking_reference": {
+                "title": "予約番号"
+            },
+            "booking_details": "ご予約詳細",
+            "paid_full": "全額支払い済み",
+            "paid_half": "予約金支払い済み",
+            "cta_view_booking_details": "予約内容を確認する",
+            "cta_back_to_home": "トップページへ戻る"
+        },
+        "booking_failed": {
+            "title": "予約手続きに失敗しました",
+            "description": "申し訳ございません。予約処理を完了できませんでした。もう一度お試しください。",
+            "cta_back_to_home": "トップページへ戻る"
+        }
+    },
+    "cta": {
+        "title": "スリランカの冒険へ出発しませんか？",
+        "description": "理想のレンタカーを今すぐ予約して、自由で快適なアイランドドライブを始めましょう。",
+        "cta_button_text": "今すぐ車を予約する"
+    },
+    "account_page": {
+        "title": "マイアカウント",
+        "description": "予約履歴の確認とアカウント設定",
+        "welcome_back": "おかえりなさい、",
+        "driver_id": "ドライバーID: {id}",
+        "book_a_new_car": "新しく車を予約する",
+        "bookings_card": {
+            "title": "予約履歴",
+            "description": "レンタカーの予約状況を確認・管理"
+        },
+        "logout_card": {
+            "title": "ログアウト",
+            "description": "アカウントからログアウトします"
+        },
+        "profile_card": {
+            "title": "プロフィール",
+            "description": "個人情報および旅行書類の登録・確認"
+        },
+        "security_card": {
+            "title": "セキュリティと設定",
+            "description": "メールアドレスやパスワードの変更"
+        },
+        "on_the_road": {
+            "title": "ご利用中",
+            "subtitle": "現在レンタル中です — 返却案内をご確認ください"
+        },
+        "upcoming_bookings": {
+            "title": "今後の予約",
+            "subtitle": "次のご旅行の準備はこちらから"
+        },
+        "upcoming": "予約中",
+        "past_bookings": {
+            "title": "過去の利用履歴",
+            "subtitle": "これまでのRental Cars Sri Lankaでのご利用履歴",
+            "empty": "過去のご利用履歴はありません。"
+        },
+        "check_in": "オンラインチェックイン",
+        "pick_up_at": "{location} で受取",
+        "return_to": "{location} で返却",
+        "date_at_time": "{date} {time}",
+        "manage_booking": "予約を管理",
+        "vehicle_fallback": "レンタル車両",
+        "empty": "現在の予約はありません。車両を予約するとここに表示されます。",
+        "error": "予約情報を読み込めませんでした。後ほど再度お試しください。",
+        "status": {
+            "confirmed": "予約確定",
+            "completed": "利用完了",
+            "cancelled": "キャンセル済み",
+            "pending": "処理中",
+            "open": "未処理",
+            "rental": "利用中"
+        },
+        "profile_section": {
+            "profile_info": "登録情報",
+            "profile_disclaimer": "アカウントの安全管理のため、氏名や生年月日の変更が必要な場合はカスタマーサポートまでご連絡ください。"
+        }
+    },
+    "account_settings_page": {
+        "title": "設定",
+        "description": "サインインとセキュリティ設定の管理",
+        "password_card": {
+            "title": "パスワード変更",
+            "current_password": "現在のパスワード",
+            "new_password": "新しいパスワード",
+            "confirm_password": "新しいパスワード（確認）",
+            "submit": "パスワードを更新",
+            "success": "パスワードが正常に更新されました。",
+            "error": "パスワードの更新に失敗しました。もう一度お試しください。"
+        },
+        "login_methods": {
+            "title": "ログイン連携",
+            "email_password": "メールアドレス＆パスワード",
+            "google": "Google連携",
+            "connected": "連携中",
+            "not_connected": "未連携",
+            "link_note": "Googleアカウントのログイン連携状況を表示しています。現在、連携の解除・手動設定はサポートしていません。"
+        }
+    },
+    "induvidual_booking_page": {
+        "title": "予約詳細",
+        "description": "ご予約内容の確認と管理",
+        "your_trip": "旅行日程",
+        "rental_duration": {
+            "title": "利用日数",
+            "days": "{days}日間"
+        },
+        "pick_up": "受取場所",
+        "return": "返却場所",
+        "plan": "選択プラン",
+        "Booked_Through": "予約経路",
+        "summary": "料金サマリー",
+        "cancel_booking": "予約をキャンセルする",
+        "online_checkin": "オンラインチェックイン",
+        "modify_booking": "予約内容を変更する",
+        "modify_extras": "オプションを変更する",
+        "ota_management": "この車両は提携サイト（{platform}）経由で予約されています。予約内容の変更・キャンセルは該当サイトへログインして行ってください。",
+        "total_amount": "総支払額",
+        "paid": "支払済み金額",
+        "outstanding_balance": "未払い残高",
+        "cancellation_modal": {
+            "title": "予約のキャンセル",
+            "refund_notice": "この予約をキャンセルすると、{refund} が適用されます。返金の処理には2〜5営業日かかる場合があります。",
+            "refund_full": "全額返金",
+            "refund_none": "返金なし",
+            "refund_partial": "{percentage}% の返金",
+            "booking_number": "予約番号",
+            "confirm_prompt": "キャンセルを確定するには予約番号を入力してください",
+            "booking_number_placeholder": "予約番号",
+            "confirm": "キャンセルを確定",
+            "keep_booking": "予約を維持する",
+            "load_failed": "キャンセルポリシーを取得できませんでした。再度お試しください。",
+            "error": "キャンセル処理に失敗しました。再度お試しください。",
+            "success_title": "予約がキャンセルされました",
+            "success_description": "ご予約は正常にキャンセルされました。返金対象の場合は2〜5日以内に処理されます。",
+            "back_to_bookings": "予約一覧へ戻る"
+        }
+    },
+    "reservation_update": {
+        "title": "予約内容の変更",
+        "description": "予約日程や詳細情報の変更",
+        "heading": "予約番号 {bookingNumber} の内容を変更中",
+        "current_vehicle": "現在の予約車両",
+        "not_available_title": "選択された日程では空車がありません",
+        "not_available_dates": "{pickUpDate} から {returnDate} の期間はご利用いただけません",
+        "modify_booking": "変更内容を保存",
+        "modify_failed": "予約内容を変更できませんでした。再度お試しください。",
+        "modal_title": "予約が変更されました",
+        "modal_description": "予約内容の変更が完了しました。差額が生じた場合は受取時に精算いたします。",
+        "back_to_booking": "予約詳細へ戻る"
+    },
+    "online_check_in_page": {
+        "title": "オンラインチェックイン - Rental Cars Sri Lanka",
+        "description": "事前に書類を提出し、受取時の手続きをスムーズに短縮",
+        "seo_title": "オンラインチェックイン＆書類審査 | Rental Cars Sri Lanka",
+        "seo_description": "受取手続きをスピードアップ。運転免許証やパスポートを到着前に安全にアップロードして、現地での待ち時間を最小限に。",
+        "check_in": "チェックイン",
+        "upload_docs": "オンラインチェックインを完了するため書類をアップロードしてください",
+        "drivers_license_front": "運転免許証（表面）",
+        "drivers_license_back": "運転免許証（裏面）",
+        "international_driving_permit": "国際運転免許証",
+        "passport_copy": "パスポート（顔写真ページ）の写し",
+        "photograph": "証明写真（パスポートサイズ）",
+        "select_doc_type": "書類タイプを選択",
+        "approved": "承認済み",
+        "rejected": "却下（再提出が必要）",
+        "important": "重要なお知らせ",
+        "notice": "スリランカへご出発の際は、必ず以下の原本をお持ちください。レンタカーの運転に必要な「スリランカ臨時運転許可証」の発行に原本が必要です。",
+        "notice_doc_idp": "国際運転免許証（IDP）",
+        "notice_doc_passport": "パスポート原本",
+        "notice_doc_photograph": "顔写真（パスポートサイズ）",
+        "notice_doc_license": "本国の運転免許証原本",
+        "notice_secondary": "現地空港で車両をスムーズに受け取るため、これらの書類を必ず機内持ち込み手荷物にご用意ください。",
+        "complete_checkin": "チェックインを完了する",
+        "back_to_booking": "予約詳細へ戻る",
+        "secured": "アップロードされた書類は暗号化され、本人確認と予約審査のみに厳重に使用されます",
+        "sizes": "JPG, PNG, PDF対応。1ファイル最大10MB",
+        "choose_file": "ファイルを選択",
+        "need_help": "お困りですか？",
+        "contact_us": "お問い合わせ",
+        "remove_document": "削除",
+        "preview_document": "プレビュー",
+        "replace_document": "差し替える",
+        "min_document_required": "チェックインを完了するには最低1枚の書類をアップロードしてください。",
+        "checkin_submitted_title": "チェックイン書類を受け付けました",
+        "checkin_submitted_desc": "書類を受け付けました。現在確認審査を行っています。",
+        "documents_uploaded_count": "添付書類（{count}件）",
+        "drop_file_here": "ファイルをドラッグ＆ドロップ、またはクリックして選択",
+        "please_select_type": "先に書類の種類を選択してください",
+        "file_too_large": "ファイルサイズが10MBを超えています。",
+        "invalid_file_type": "無効なファイル形式です。JPG、PNG、またはPDFをアップロードしてください。",
+        "ready_to_upload": "アップロード準備完了",
+        "already_added": "追加済み",
+        "pending": "審査中",
+        "previously_uploaded": "以前アップロードされた書類",
+        "rejection_reason": "却下の理由",
+        "view_document": "書類を見る",
+        "checkin_status": "チェックイン状況"
+    },
+    "not_found_page": {
+        "badge": "404 エラー",
+        "title": "ページが見つかりません",
+        "description": "お探しのページは存在しないか、移動したか、リンクが無効になっています。",
+        "back_home": "トップページへ戻る",
+        "browse_fleet": "車種一覧を見る"
+    },
+    "email_templates": {
+        "otp_verification": {
+            "subject": "認証コードのご案内",
+            "preview": "お客様の認証コードは {otp} です",
+            "title": "認証コード",
+            "body": "操作を完了するため、以下の認証コードを入力してください：",
+            "expires_in": "このコードの有効期限は {minutes} 分間です。",
+            "did_not_request": "お心当たりがない場合は、このメールを破棄してください。",
+            "company_name": "Rental Cars Sri Lanka",
+            "all_rights_reserved": "All rights reserved."
+        },
+        "welcome": {
+            "subject": "Rental Cars Sri Lankaへようこそ",
+            "preview": "予約登録に伴いお客様のアカウントが開設されました。",
+            "title": "Rental Cars Sri Lankaへようこそ",
+            "body": "お客様のレンタカー予約が登録され、専用アカウントが開設されました。今すぐログインして詳細をご確認いただけます。",
+            "login_button": "マイアカウントにログイン",
+            "support_note": "ご不明な点がございましたら、いつでもサポートチームまでお気軽にお問い合わせください。",
+            "company_name": "Rental Cars Sri Lanka",
+            "all_rights_reserved": "All rights reserved."
+        },
+        "online_checkin": {
+            "subject": "予約番号 {booking_number} のオンラインチェックインのご案内",
+            "preview": "予約番号 {booking_number} のオンラインチェックインがご利用いただけます。",
+            "title": "オンラインチェックインが開始されました（予約番号: {booking_number}）",
+            "body": "予約番号 {booking_number} のオンラインチェックインを行っていただけます。事前に書類を登録することで、現地での待ち時間を大幅に短縮できます。",
+            "booking_reference_label": "予約番号",
+            "button": "オンラインチェックインに進む",
+            "support_note": "ご不明な点がございましたら、いつでもサポートチームまでお気軽にお問い合わせください。",
+            "company_name": "Rental Cars Sri Lanka",
+            "all_rights_reserved": "All rights reserved."
+        },
+        "document_rejected": {
+            "subject": "重要: 提出書類の再提出のお願い（予約番号: {booking_number}）",
+            "preview": "予約番号 {booking_number} で提出いただいた書類の一部が承認されませんでした。",
+            "title": "ご確認のお願い: 書類が承認されませんでした",
+            "body": "オンラインチェックインでご提出いただいた書類の審査において、一部の書類が確認できませんでした。詳細をご確認の上、ご出発前に鮮明な有効書類の再アップロードをお願いいたします。",
+            "booking_reference_label": "予約番号",
+            "rejected_documents_label": "再提出が必要な書類 / 理由",
+            "default_reason": "画像が不鮮明、有効期限切れ、または予約情報と一致しませんでした。",
+            "button": "書類を再アップロードする",
+            "support_note": "ご不明な点がございましたら、いつでもサポートチームまでお気軽にお問い合わせください。",
+            "company_name": "Rental Cars Sri Lanka",
+            "all_rights_reserved": "All rights reserved."
+        },
+        "checkin_approved": {
+            "subject": "オンラインチェックイン完了のお知らせ（予約番号: {booking_number}）",
+            "preview": "予約番号 {booking_number} のオンラインチェックインが承認されました。",
+            "title": "オンラインチェックインが承認されました",
+            "body": "ご提出いただいた書類の確認が完了し、オンラインチェックインが承認されました。現地カウンターで予約番号と原本の書類をご提示いただくだけで、スムーズに車両をお受け取りいただけます。",
+            "booking_reference_label": "予約番号",
+            "pickup_details_label": "受取情報",
+            "button": "予約詳細を確認する",
+            "support_note": "ご不明な点がございましたら、いつでもサポートチームまでお気軽にお問い合わせください。",
+            "company_name": "Rental Cars Sri Lanka",
+            "all_rights_reserved": "All rights reserved."
+        },
+        "booking_modified": {
+            "subject": "予約内容の変更完了: {booking_number}",
+            "preview": "予約番号 {booking_number} の内容が変更されました。",
+            "title": "ご予約内容が変更されました",
+            "body": "予約番号 {booking_number} の内容が更新されました。差額料金が発生している場合は、現地受取時に精算させていただきます。",
+            "booking_reference_label": "予約番号",
+            "button": "変更後の予約内容を見る",
+            "support_note": "この変更にお心当たりがない場合は、至急サポートチームまでご連絡ください。",
+            "company_name": "Rental Cars Sri Lanka",
+            "all_rights_reserved": "All rights reserved."
+        },
+        "booking_cancelled": {
+            "subject": "ご予約キャンセル完了: {booking_number}",
+            "preview": "予約番号 {booking_number} がキャンセルされました。",
+            "title": "ご予約がキャンセルされました",
+            "body": "予約番号 {booking_number} のキャンセル手続きが正常に完了しました。返金規定に基づき、対象となる返金がある場合は所定の手続きを進めさせていただきます。またのご利用を心よりお待ちしております。",
+            "booking_reference_label": "予約番号",
+            "button": "別の車を予約する",
+            "support_note": "キャンセルや返金状況についてご不明な点がございましたら、いつでもサポートチームまでお問い合わせください。",
+            "company_name": "Rental Cars Sri Lanka",
+            "all_rights_reserved": "All rights reserved."
+        }
+    }
+}

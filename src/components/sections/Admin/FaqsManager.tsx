@@ -17,6 +17,7 @@ import {
     updateFaq,
 } from "@/app/[locale]/admin/content-actions";
 import {
+    type AdminLocale,
     LocalizedDisplayPills,
     LocalizedTextarea,
     LocalizedTextInput,
@@ -29,7 +30,18 @@ export type FaqItem = {
     createdAt: Date;
 };
 
-const emptyLocalizedText: LocalizedText = { en: "", fr: "", ru: "" };
+const emptyLocalizedText: LocalizedText = {
+    en: "",
+    fr: "",
+    ru: "",
+    de: "",
+    tr: "",
+    zh: "",
+    hi: "",
+    ja: "",
+    it: "",
+    pl: "",
+};
 
 function formatDate(date: Date) {
     return new Date(date).toLocaleDateString("en-GB", {
@@ -42,7 +54,7 @@ function formatDate(date: Date) {
 export default function FaqsManager({ initialFaqs }: { initialFaqs: FaqItem[] }) {
     const [faqsList, setFaqsList] = useState<FaqItem[]>(initialFaqs);
     const [search, setSearch] = useState("");
-    const [previewLocale, setPreviewLocale] = useState<"en" | "fr" | "ru">("en");
+    const [previewLocale, setPreviewLocale] = useState<AdminLocale>("en");
 
     // Modal states
     const [isCreateOpen, setIsCreateOpen] = useState(false);
@@ -58,16 +70,16 @@ export default function FaqsManager({ initialFaqs }: { initialFaqs: FaqItem[] })
     const [deleteError, setDeleteError] = useState<string | null>(null);
 
     function openCreate() {
-        setTitle({ en: "", fr: "", ru: "" });
-        setDescription({ en: "", fr: "", ru: "" });
+        setTitle(emptyLocalizedText);
+        setDescription(emptyLocalizedText);
         setFormError(null);
         setEditingFaq(null);
         setIsCreateOpen(true);
     }
 
     function openEdit(faq: FaqItem) {
-        setTitle(faq.faqTitle);
-        setDescription(faq.faqDescription);
+        setTitle({ ...emptyLocalizedText, ...faq.faqTitle });
+        setDescription({ ...emptyLocalizedText, ...faq.faqDescription });
         setFormError(null);
         setEditingFaq(faq);
         setIsCreateOpen(true);

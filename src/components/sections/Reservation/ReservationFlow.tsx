@@ -1400,7 +1400,7 @@ export default function ReservationFlow() {
                     <div className="flex items-center gap-2">
                       <SlidersHorizontal size={18} className="text-[#601B59]" />
                       <h4 className="text-base font-semibold text-black">
-                        {locale === 'fr' ? 'Filtres' : locale === 'ru' ? 'Фильтры' : 'Filters'}
+                        {locale === 'fr' ? 'Filtres' : locale === 'ru' ? 'Фильтры' : locale === 'de' ? 'Filter' : locale === 'tr' ? 'Filtreler' : locale === 'zh' ? '筛选' : locale === 'hi' ? 'फ़िल्टर' : locale === 'ja' ? 'フィルター' : locale === 'it' ? 'Filtri' : locale === 'pl' ? 'Filtry' : 'Filters'}
                       </h4>
                       {activeFiltersCount > 0 && (
                         <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#601B59] text-[0.6875rem] font-bold text-white">
@@ -1437,7 +1437,21 @@ export default function ReservationFlow() {
                         ? `Afficher ${filteredVehicles.length} véhicules`
                         : locale === 'ru'
                           ? `Показать ${filteredVehicles.length} автомобилей`
-                          : `Show ${filteredVehicles.length} vehicles`}
+                          : locale === 'de'
+                            ? `Zeige ${filteredVehicles.length} Fahrzeuge`
+                            : locale === 'tr'
+                              ? `${filteredVehicles.length} araç göster`
+                              : locale === 'zh'
+                                ? `显示 ${filteredVehicles.length} 辆车`
+                                : locale === 'hi'
+                                  ? `${filteredVehicles.length} वाहन दिखाएं`
+                                  : locale === 'ja'
+                                    ? `${filteredVehicles.length} 台の車両を表示`
+                                    : locale === 'it'
+                                      ? `Mostra ${filteredVehicles.length} veicoli`
+                                      : locale === 'pl'
+                                        ? `Pokaż ${filteredVehicles.length} pojazdów`
+                                        : `Show ${filteredVehicles.length} vehicles`}
                     </button>
                   </div>
                 </div>
@@ -1461,18 +1475,60 @@ export default function ReservationFlow() {
                       ? 'Recherche de véhicules...'
                       : locale === 'ru'
                         ? 'Поиск автомобилей...'
-                        : 'Searching vehicles...')
+                        : locale === 'de'
+                          ? 'Fahrzeuge werden gesucht...'
+                          : locale === 'tr'
+                            ? 'Araçlar aranıyor...'
+                            : locale === 'zh'
+                              ? '正在搜索车辆...'
+                              : locale === 'hi'
+                                ? 'वाहन खोजे जा रहे हैं...'
+                                : locale === 'ja'
+                                  ? '車両を検索中...'
+                                  : locale === 'it'
+                                    ? 'Ricerca veicoli in corso...'
+                                    : locale === 'pl'
+                                      ? 'Wyszukiwanie pojazdów...'
+                                      : 'Searching vehicles...')
                     : hasSelectedFilters
                       ? (locale === 'fr'
                         ? `Affichage de ${filteredVehicles.length} sur ${availableVehicles.length} offres`
                         : locale === 'ru'
                           ? `Показано ${filteredVehicles.length} из ${availableVehicles.length} предложений`
-                          : `Showing ${filteredVehicles.length} out of ${availableVehicles.length} offers`)
+                          : locale === 'de'
+                            ? `${filteredVehicles.length} von ${availableVehicles.length} Angeboten angezeigt`
+                            : locale === 'tr'
+                              ? `${availableVehicles.length} tekliften ${filteredVehicles.length} tanesi gösteriliyor`
+                              : locale === 'zh'
+                                ? `显示 ${availableVehicles.length} 个优惠中的 ${filteredVehicles.length} 个`
+                                : locale === 'hi'
+                                  ? `${availableVehicles.length} में से ${filteredVehicles.length} ऑफ़र दिखाए जा रहे हैं`
+                                  : locale === 'ja'
+                                    ? `${availableVehicles.length} 件中 ${filteredVehicles.length} 件のプランを表示`
+                                    : locale === 'it'
+                                      ? `Mostrati ${filteredVehicles.length} su ${availableVehicles.length} offerte`
+                                      : locale === 'pl'
+                                        ? `Wyświetlanie ${filteredVehicles.length} z ${availableVehicles.length} ofert`
+                                        : `Showing ${filteredVehicles.length} out of ${availableVehicles.length} offers`)
                       : (locale === 'fr'
                         ? `${filteredVehicles.length} véhicules trouvés`
                         : locale === 'ru'
                           ? `${filteredVehicles.length} автомобилей найдено`
-                          : `${filteredVehicles.length} of vehicles found`)}
+                          : locale === 'de'
+                            ? `${filteredVehicles.length} Fahrzeuge gefunden`
+                            : locale === 'tr'
+                              ? `${filteredVehicles.length} araç bulundu`
+                              : locale === 'zh'
+                                ? `找到 ${filteredVehicles.length} 辆车`
+                                : locale === 'hi'
+                                  ? `${filteredVehicles.length} वाहन मिले`
+                                  : locale === 'ja'
+                                    ? `${filteredVehicles.length} 台の車両が見つかりました`
+                                    : locale === 'it'
+                                      ? `${filteredVehicles.length} veicoli trovati`
+                                      : locale === 'pl'
+                                        ? `Znaleziono ${filteredVehicles.length} pojazdów`
+                                        : `${filteredVehicles.length} of vehicles found`)}
                 </p>
 
                 <div className="flex items-center gap-[0.5rem] shrink-0">
@@ -1483,7 +1539,7 @@ export default function ReservationFlow() {
                     className="lg:hidden inline-flex items-center gap-1.5 rounded-[0.5rem] border border-[#D9D9D9] bg-white hover:border-[#601B59] px-2.5 sm:px-3 py-[0.4375rem] text-[0.8125rem] sm:text-[0.875rem] font-medium text-black transition-colors cursor-pointer"
                   >
                     <SlidersHorizontal size={14} className="text-[#601B59]" />
-                    <span>{locale === 'fr' ? 'Filtres' : locale === 'ru' ? 'Фильтры' : 'Filters'}</span>
+                    <span>{locale === 'fr' ? 'Filtres' : locale === 'ru' ? 'Фильтры' : locale === 'de' ? 'Filter' : locale === 'tr' ? 'Filtreler' : locale === 'zh' ? '筛选' : locale === 'hi' ? 'फ़िल्टर' : locale === 'ja' ? 'フィルター' : locale === 'it' ? 'Filtri' : locale === 'pl' ? 'Filtry' : 'Filters'}</span>
                     {activeFiltersCount > 0 && (
                       <span className="flex h-4 w-4 sm:h-5 sm:w-5 items-center justify-center rounded-full bg-[#601B59] text-[0.625rem] sm:text-[0.6875rem] font-bold text-white">
                         {activeFiltersCount}
@@ -1499,7 +1555,21 @@ export default function ReservationFlow() {
                       ? 'Trier par :'
                       : locale === 'ru'
                         ? 'Сортировка:'
-                        : 'Sort by:'}
+                        : locale === 'de'
+                          ? 'Sortieren nach:'
+                          : locale === 'tr'
+                            ? 'Sıralama:'
+                            : locale === 'zh'
+                              ? '排序方式：'
+                              : locale === 'hi'
+                                ? 'क्रमबद्ध करें:'
+                                : locale === 'ja'
+                                  ? '並び替え：'
+                                  : locale === 'it'
+                                    ? 'Ordina per:'
+                                    : locale === 'pl'
+                                      ? 'Sortuj według:'
+                                      : 'Sort by:'}
                   </label>
                   <div className="relative">
                     <select
@@ -1517,21 +1587,63 @@ export default function ReservationFlow() {
                           ? 'Recommandé'
                           : locale === 'ru'
                             ? 'Рекомендуемые'
-                            : 'Recommended'}
+                            : locale === 'de'
+                              ? 'Empfohlen'
+                              : locale === 'tr'
+                                ? 'Önerilen'
+                                : locale === 'zh'
+                                  ? '推荐'
+                                  : locale === 'hi'
+                                    ? 'अनुशंसित'
+                                    : locale === 'ja'
+                                      ? 'おすすめ'
+                                      : locale === 'it'
+                                        ? 'Consigliati'
+                                        : locale === 'pl'
+                                          ? 'Polecane'
+                                          : 'Recommended'}
                       </option>
                       <option value="price-asc">
                         {locale === 'fr'
                           ? 'Prix : croissant'
                           : locale === 'ru'
                             ? 'Цена: по возрастанию'
-                            : 'Price low to high'}
+                            : locale === 'de'
+                              ? 'Preis aufsteigend'
+                              : locale === 'tr'
+                                ? 'Fiyat: düşükten yükseğe'
+                                : locale === 'zh'
+                                  ? '价格从低到高'
+                                  : locale === 'hi'
+                                    ? 'मूल्य: कम से अधिक'
+                                    : locale === 'ja'
+                                      ? '料金の安い順'
+                                      : locale === 'it'
+                                        ? 'Prezzo: dal più basso'
+                                        : locale === 'pl'
+                                          ? 'Cena: od najniższej'
+                                          : 'Price low to high'}
                       </option>
                       <option value="price-desc">
                         {locale === 'fr'
                           ? 'Prix : décroissant'
                           : locale === 'ru'
                             ? 'Цена: по убыванию'
-                            : 'Price high to low'}
+                            : locale === 'de'
+                              ? 'Preis absteigend'
+                              : locale === 'tr'
+                                ? 'Fiyat: yüksekten düşüğe'
+                                : locale === 'zh'
+                                  ? '价格从高到低'
+                                  : locale === 'hi'
+                                    ? 'मूल्य: अधिक से कम'
+                                    : locale === 'ja'
+                                      ? '料金の高い順'
+                                      : locale === 'it'
+                                        ? 'Prezzo: dal più alto'
+                                        : locale === 'pl'
+                                          ? 'Cena: od najwyższej'
+                                          : 'Price high to low'}
                       </option>
                     </select>
                     <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-[0.5rem] sm:pr-[0.75rem] text-[#6B6B6B]">

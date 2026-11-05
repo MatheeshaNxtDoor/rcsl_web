@@ -117,7 +117,21 @@ export default async function SingleOfferPage({ params }: SingleOfferPageProps) 
             ? "Завершено"
             : locale === "fr"
                 ? "Terminée"
-                : "Ended"
+                : locale === "de"
+                    ? "Beendet"
+                    : locale === "tr"
+                        ? "Sona Erdi"
+                        : locale === "zh"
+                            ? "已结束"
+                            : locale === "hi"
+                                ? "समाप्त"
+                                : locale === "ja"
+                                    ? "終了"
+                                    : locale === "it"
+                                        ? "Terminata"
+                                        : locale === "pl"
+                                            ? "Zakończona"
+                                            : "Ended"
         : offer.offerEyebrowTag?.[loc] ||
         offer.offerEyebrowTag?.en ||
         "Special Offer";
@@ -130,7 +144,21 @@ export default async function SingleOfferPage({ params }: SingleOfferPageProps) 
             ? "Воспользоваться предложением"
             : locale === "fr"
                 ? "Réserver cette offre"
-                : "Claim This Offer";
+                : locale === "de"
+                    ? "Dieses Angebot sichern"
+                    : locale === "tr"
+                        ? "Bu Teklifi Al"
+                        : locale === "zh"
+                            ? "领取此优惠"
+                            : locale === "hi"
+                                ? "इस ऑफर का लाभ उठाएं"
+                                : locale === "ja"
+                                    ? "このオファーを利用する"
+                                    : locale === "it"
+                                        ? "Approfitta dell'Offerta"
+                                        : locale === "pl"
+                                            ? "Skorzystaj z tej oferty"
+                                            : "Claim This Offer";
 
     return (
         <>
@@ -152,7 +180,21 @@ export default async function SingleOfferPage({ params }: SingleOfferPageProps) 
                                 ? "Назад ко всем предложениям"
                                 : locale === "fr"
                                     ? "Retour aux offres"
-                                    : "Back to All Offers"}
+                                    : locale === "de"
+                                        ? "Zurück zu allen Angeboten"
+                                        : locale === "tr"
+                                            ? "Tüm Tekliflere Dön"
+                                            : locale === "zh"
+                                                ? "返回所有优惠"
+                                                : locale === "hi"
+                                                    ? "सभी ऑफ़र पर वापस जाएं"
+                                                    : locale === "ja"
+                                                        ? "すべての特別プランに戻る"
+                                                        : locale === "it"
+                                                            ? "Torna a tutte le offerte"
+                                                            : locale === "pl"
+                                                                ? "Wróć do wszystkich ofert"
+                                                                : "Back to All Offers"}
                         </span>
                     </Link>
 
@@ -184,13 +226,41 @@ export default async function SingleOfferPage({ params }: SingleOfferPageProps) 
                                             ? "Действует до"
                                             : locale === "fr"
                                                 ? "Valable jusqu'au"
-                                                : "Valid until"
+                                                : locale === "de"
+                                                    ? "Gültig bis"
+                                                    : locale === "tr"
+                                                        ? "Geçerlilik tarihi"
+                                                        : locale === "zh"
+                                                            ? "有效期至"
+                                                            : locale === "hi"
+                                                                ? "तक वैध"
+                                                                : locale === "ja"
+                                                                    ? "有効期限："
+                                                                    : locale === "it"
+                                                                        ? "Valida fino al"
+                                                                        : locale === "pl"
+                                                                            ? "Ważna do"
+                                                                            : "Valid until"
                                         }: ${formattedEndDate}`
                                         : `${locale === "ru"
                                             ? "С"
                                             : locale === "fr"
                                                 ? "À partir du"
-                                                : "From"
+                                                : locale === "de"
+                                                    ? "Ab"
+                                                    : locale === "tr"
+                                                        ? "Başlangıç"
+                                                        : locale === "zh"
+                                                            ? "起止日期"
+                                                            : locale === "hi"
+                                                                ? "से शुरू"
+                                                                : locale === "ja"
+                                                                    ? "開始日："
+                                                                    : locale === "it"
+                                                                        ? "A partire da"
+                                                                        : locale === "pl"
+                                                                            ? "Od"
+                                                                            : "From"
                                         }: ${formattedStartDate}`}
                             </span>
                         </div>
@@ -229,14 +299,42 @@ export default async function SingleOfferPage({ params }: SingleOfferPageProps) 
                                     ? "Готовы отправиться в путь?"
                                     : locale === "fr"
                                         ? "Prêt à prendre la route ?"
-                                        : "Ready to Lock In This Special Rate?"}
+                                        : locale === "de"
+                                            ? "Bereit für dieses Sonderangebot?"
+                                            : locale === "tr"
+                                                ? "Bu Özel Fiyatı Kaçırmayın!"
+                                                : locale === "zh"
+                                                    ? "准备好享受此专属特惠了吗？"
+                                                    : locale === "hi"
+                                                        ? "क्या आप इस विशेष दर को लॉक करने के लिए तैयार हैं?"
+                                                        : locale === "ja"
+                                                            ? "この特別プランで予約しませんか？"
+                                                            : locale === "it"
+                                                                ? "Pronto a bloccare questa tariffa speciale?"
+                                                                : locale === "pl"
+                                                                    ? "Gotowy, aby skorzystać z tej wyjątkowej stawki?"
+                                                                    : "Ready to Lock In This Special Rate?"}
                             </h3>
                             <p className="text-[#6B6B6B] text-[0.9375rem]">
                                 {locale === "ru"
                                     ? "Забронируйте сейчас, чтобы гарантировать лучшую цену и наличие автомобиля."
                                     : locale === "fr"
                                         ? "Réservez dès maintenant pour profiter de cette offre et garantir la disponibilité."
-                                        : "Book your vehicle today and enjoy verified, dependable car rentals in Sri Lanka."}
+                                        : locale === "de"
+                                            ? "Buchen Sie Ihr Fahrzeug noch heute und genießen Sie zuverlässige Autovermietung in Sri Lanka."
+                                            : locale === "tr"
+                                                ? "Aracınızı bugün ayırtın ve Sri Lanka'da güvenilir araç kiralama deneyiminin tadını çıkarın."
+                                                : locale === "zh"
+                                                    ? "立即预订车辆，在斯里兰卡享受安全可靠的自驾租车服务。"
+                                                    : locale === "hi"
+                                                        ? "आज ही अपना वाहन बुक करें और श्रीलंका में सत्यापित और भरोसेमंद कार किराये का आनंद लें।"
+                                                        : locale === "ja"
+                                                            ? "今すぐレンタカーを予約して、スリランカで安心・快適なドライブをお楽しみください。"
+                                                            : locale === "it"
+                                                                ? "Prenota oggi il tuo veicolo e goditi un noleggio auto sicuro e affidabile in Sri Lanka."
+                                                                : locale === "pl"
+                                                                    ? "Zarezerwuj swój pojazd już dziś i ciesz się sprawdzonym, bezpiecznym wynajmem aut na Sri Lance."
+                                                                    : "Book your vehicle today and enjoy verified, dependable car rentals in Sri Lanka."}
                             </p>
                         </div>
                         <Link href={targetLink}>
@@ -255,7 +353,21 @@ export default async function SingleOfferPage({ params }: SingleOfferPageProps) 
                                         ? "Другие специальные предложения"
                                         : locale === "fr"
                                             ? "Autres offres promotionnelles"
-                                            : "Other Special Offers"}
+                                            : locale === "de"
+                                                ? "Weitere Sonderangebote"
+                                                : locale === "tr"
+                                                    ? "Diğer Özel Teklifler"
+                                                    : locale === "zh"
+                                                        ? "其他精选特惠"
+                                                        : locale === "hi"
+                                                            ? "अन्य विशेष ऑफ़र"
+                                                            : locale === "ja"
+                                                                ? "その他の特別プラン"
+                                                                : locale === "it"
+                                                                    ? "Altre offerte speciali"
+                                                                    : locale === "pl"
+                                                                        ? "Inne oferty specjalne"
+                                                                        : "Other Special Offers"}
                                 </h2>
                                 <Link
                                     href={`/${locale}/offers`}
@@ -265,7 +377,21 @@ export default async function SingleOfferPage({ params }: SingleOfferPageProps) 
                                         ? "Все предложения →"
                                         : locale === "fr"
                                             ? "Toutes les offres →"
-                                            : "View all offers →"}
+                                            : locale === "de"
+                                                ? "Alle Angebote anzeigen →"
+                                                : locale === "tr"
+                                                    ? "Tüm teklifleri gör →"
+                                                    : locale === "zh"
+                                                        ? "查看全部优惠 →"
+                                                        : locale === "hi"
+                                                            ? "सभी ऑफ़र देखें →"
+                                                            : locale === "ja"
+                                                                ? "すべてのオファーを見る →"
+                                                                : locale === "it"
+                                                                    ? "Tutte le offerte →"
+                                                                    : locale === "pl"
+                                                                        ? "Zobacz wszystkie oferty →"
+                                                                        : "View all offers →"}
                                 </Link>
                             </div>
 

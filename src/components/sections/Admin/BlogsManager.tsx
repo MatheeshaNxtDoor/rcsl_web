@@ -21,6 +21,7 @@ import {
     updateBlog,
 } from "@/app/[locale]/admin/content-actions";
 import {
+    type AdminLocale,
     LocalizedDisplayPills,
     LocalizedTextarea,
     LocalizedTextInput,
@@ -42,8 +43,30 @@ export type BlogItem = {
     createdAt: Date;
 };
 
-const emptyLocalizedText: LocalizedText = { en: "", fr: "", ru: "" };
-const defaultCtaButton: LocalizedText = { en: "Book a Car", fr: "Réserver", ru: "Забронировать" };
+const emptyLocalizedText: LocalizedText = {
+    en: "",
+    fr: "",
+    ru: "",
+    de: "",
+    tr: "",
+    zh: "",
+    hi: "",
+    ja: "",
+    it: "",
+    pl: "",
+};
+const defaultCtaButton: LocalizedText = {
+    en: "Book a Car",
+    fr: "Réserver",
+    ru: "Забронировать",
+    de: "Auto buchen",
+    tr: "Araç Kirala",
+    zh: "立即租车",
+    hi: "कार बुक करें",
+    ja: "車を予約する",
+    it: "Prenota un'auto",
+    pl: "Zarezerwuj auto",
+};
 
 function formatDate(date: Date) {
     return new Date(date).toLocaleDateString("en-GB", {
@@ -70,7 +93,7 @@ function slugify(text: string): string {
 export default function BlogsManager({ initialBlogs }: { initialBlogs: BlogItem[] }) {
     const [blogsList, setBlogsList] = useState<BlogItem[]>(initialBlogs);
     const [search, setSearch] = useState("");
-    const [previewLocale, setPreviewLocale] = useState<"en" | "fr" | "ru">("en");
+    const [previewLocale, setPreviewLocale] = useState<AdminLocale>("en");
 
     // Modal state
     const [isCreateOpen, setIsCreateOpen] = useState(false);
@@ -94,11 +117,11 @@ export default function BlogsManager({ initialBlogs }: { initialBlogs: BlogItem[
     const [deleteError, setDeleteError] = useState<string | null>(null);
 
     function openCreate() {
-        setTitle({ en: "", fr: "", ru: "" });
+        setTitle(emptyLocalizedText);
         setSlug("");
         setCategory("");
-        setShortDescription({ en: "", fr: "", ru: "" });
-        setDescription({ en: "", fr: "", ru: "" });
+        setShortDescription(emptyLocalizedText);
+        setDescription(emptyLocalizedText);
         setBannerImage("");
         setCtaLink("");
         setCtaButtonText(defaultCtaButton);
@@ -110,14 +133,14 @@ export default function BlogsManager({ initialBlogs }: { initialBlogs: BlogItem[
     }
 
     function openEdit(blog: BlogItem) {
-        setTitle(blog.blogTitle);
+        setTitle({ ...emptyLocalizedText, ...blog.blogTitle });
         setSlug(blog.blogSlug);
         setCategory(blog.category ?? "");
-        setShortDescription(blog.blogShortDescription);
-        setDescription(blog.blogDescription);
+        setShortDescription({ ...emptyLocalizedText, ...blog.blogShortDescription });
+        setDescription({ ...emptyLocalizedText, ...blog.blogDescription });
         setBannerImage(blog.bannerImage ?? "");
         setCtaLink(blog.ctaLink ?? "");
-        setCtaButtonText(blog.ctaButtonText || defaultCtaButton);
+        setCtaButtonText(blog.ctaButtonText ? { ...defaultCtaButton, ...blog.ctaButtonText } : defaultCtaButton);
         setHidden(blog.hidden ?? false);
         setScheduledFor(toInputDate(blog.scheduledFor));
         setFormError(null);

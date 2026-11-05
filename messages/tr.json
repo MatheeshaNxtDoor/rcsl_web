@@ -1,0 +1,957 @@
+{
+    "home_page": {
+        "title": "Ana Sayfa",
+        "description": "Doğrudan rezervasyon yapın ve araç kiralamada %40'a varan tasarruf edin",
+        "seo_title": "Sri Lanka Araç Kiralama | Havalimanı Teslimatı & Şoförsüz | RCSL",
+        "seo_description": "Rental Cars Sri Lanka ile araç kiralayın. Şoförsüz kiralama, Kolombo havalimanı teslimatı, 0 $ muafiyet güvencesi, 7/24 destek ve gizli ücret olmadan.",
+        "hero_section": {
+            "title": "Doğrudan rezervasyon yapın ve araç kiralamada %40'a varan tasarruf edin",
+            "description": "Stressiz, güvenilir ve gizli maliyetsiz"
+        },
+        "info_section": {
+            "support": {
+                "title": "7/24 Destek",
+                "description": "Her zaman, her yerde yanınızda"
+            },
+            "insurance": {
+                "title": "0 $ Muafiyet Fırsatları",
+                "description": "Tam güvence ve iç huzuru"
+            },
+            "cancellation": {
+                "title": "Esnek İptal",
+                "description": "Ekstra ücret ödemeden rezervasyonu iptal edin veya değiştirin"
+            }
+        },
+        "offers_section": {
+            "title": "Daha Çok Gezin, Daha Az Ödeyin",
+            "description": "Rekabetçi fiyatlar ve esnek rezervasyon seçenekleriyle geniş bir kiralık araç filosu sunuyoruz.",
+            "cta_line": "Sizi bekleyen diğer fırsatları keşfedin",
+            "cta_button_text": "Daha Fazla Fırsat Gör"
+        },
+        "fleet_section": {
+            "title": "Her Yolculuk İçin Doğru Araç",
+            "description": "Sri Lanka genelinde konforlu bir seyahat için güvenilir ve bakımlı araçlarımız arasından seçim yapın.",
+            "city_car": {
+                "title": "Şehir Araçları",
+                "description": "Adayı keşfeden iki gezgin için ideal seçim."
+            },
+            "station_wagon": {
+                "title": "Station Wagon",
+                "description": "Ekstra bagaj hacmi sunan, uzun yolculuklar için yakıt tasarruflu hibrit araçlar."
+            },
+            "suv": {
+                "title": "SUV",
+                "description": "Orta boydan tam boya SUV modellerimizle adayı konforla keşfedin."
+            },
+            "premium": {
+                "title": "Premium",
+                "description": "Seçkin otomobil markalarıyla şık ve prestijli seyahat edin."
+            },
+            "vans": {
+                "title": "Minibüsler",
+                "description": "Geniş iç hacmiyle kalabalık gruplar, bagajlar ve konforlu havalimanı transferleri için pratik araçlar."
+            },
+            "mini_vans": {
+                "title": "Minivanlar",
+                "description": "Aileler ve küçük gruplar için esnek oturma düzeni ve geniş alan sunan konforlu minivanlar."
+            }
+        },
+        "blogs_section": {
+            "title": "Güvenle Sürün",
+            "description": "Sri Lanka trafik kuralları, araç bakımı, yol güvenliği ve sorunsuz bir yolculuk için ihtiyaç duyacağınız tüm faydalı rehberler.",
+            "cta_line": "Sizi bekleyen diğer seyahat rehberlerini keşfedin",
+            "cta_button_text": "Daha Fazla Blog Oku"
+        },
+        "faq_section": {
+            "title": "Sıkça Sorulan Sorular",
+            "description": "Araç kiralama politikalarımız, rezervasyon süreci ve ehliyet gereksinimleri hakkındaki sorularınıza hızlı cevaplar bulun."
+        },
+        "metrics_section": {
+            "title": "Binlerce Gezginin Güvencesi",
+            "description": "Bakımlı araçlardan güvenilir hizmete kadar, rakamlarımız müşterilerimizin yola her çıkışlarında bize duyduğu güveni yansıtır.",
+            "metric_values": {
+                "int_travellers": {
+                    "title": "Uluslararası gezgin",
+                    "value": "50K+"
+                },
+                "coporate_clients": {
+                    "title": "Kurumsal müşteri",
+                    "value": "20K+"
+                },
+                "hotel_partners": {
+                    "title": "Otel ortağı",
+                    "value": "15+"
+                },
+                "ngos": {
+                    "title": "Uluslararası kuruluş",
+                    "value": "7+"
+                }
+            }
+        }
+    },
+    "common": {
+        "email": "E-posta",
+        "password": "Şifre",
+        "cta_continue": "Devam Et",
+        "cta_learn_more": "Daha Fazla Bilgi",
+        "cta_send_message": "Mesaj Gönder",
+        "message": "Mesaj",
+        "please_wait": "Lütfen Bekleyin...",
+        "first_name": "Ad",
+        "last_name": "Soyad",
+        "full_name": "Ad Soyad",
+        "date_of_birth": "Doğum Tarihi",
+        "phone_number": "Telefon Numarası",
+        "search_country": "Ülke ara",
+        "no_countries_found": "Ülke bulunamadı",
+        "country_of_residence": "İkamet Edilen Ülke",
+        "select_country": "Ülke Seçin"
+    },
+    "navigation": {
+        "login": "Giriş Yap",
+        "help": "Yardım",
+        "hi_user": "Merhaba, {name}",
+        "my_bookings": "Rezervasyonlarım",
+        "profile": "Profil",
+        "settings": "Ayarlar",
+        "logout": "Çıkış Yap",
+        "account": "Hesap",
+        "menu": {
+            "button_text": "Menü",
+            "home": "Ana Sayfa",
+            "about": "Hakkımızda",
+            "contact": "İletişim",
+            "work_with_us": "Bizimle Çalışın",
+            "my_bookings": "Rezervasyonlarım",
+            "fleet": "Araçlar",
+            "business_rentals": "Kurumsal Kiralama",
+            "blogs": "Blog",
+            "online_checkin": "Online Check-In"
+        }
+    },
+    "footer": {
+        "title": "Rental Cars Sri Lanka",
+        "description": "Güvenilir araçlar, esnek kiralama seçenekleri ve güler yüzlü hizmetle adayı keşfetmenizi kolaylaştırıyoruz.",
+        "address": "Bandaranaike International Airport, Canada Friendship Rd, Katunayake 11450, Sri Lanka",
+        "main_page": {
+            "title": "Ana Menü",
+            "home": "Ana Sayfa",
+            "reservation": "Rezervasyon",
+            "about": "Hakkımızda",
+            "blogs": "Blog",
+            "work_with_us": "Ortaklık",
+            "contact": "İletişim"
+        },
+        "legal_documents": {
+            "title": "Yasal Belgeler",
+            "legal_info": "Yasal Bilgiler",
+            "car_rental_agreement": "Araç Kiralama Sözleşmesi",
+            "privacy_policy": "Gizlilik Politikası",
+            "deposit_policy": "Depozito Politikası"
+        },
+        "cookies_policy": "Çerez Politikası",
+        "contact_us": "Bize Ulaşın"
+    },
+    "login_page": {
+        "title": "Giriş Yap",
+        "description": "Doğrudan rezervasyon yapın ve araç kiralamada %40'a varan tasarruf edin",
+        "seo_title": "Müşteri Girişi & Portalı | Rental Cars Sri Lanka",
+        "seo_description": "Rezervasyonlarınızı yönetmek, değişiklik yapmak ve hızlı online check-in tamamlamak için Rental Cars Sri Lanka hesabınıza giriş yapın.",
+        "email_page": {
+            "title": "Giriş Yap veya Kaydol",
+            "google_button": "Google ile Devam Et"
+        },
+        "password_page": {
+            "title": "Kimliğinizi Doğrulayın",
+            "description": "Lütfen şifrenizi girin. Şifrenizi unuttuysanız buradan sıfırlayın",
+            "forgot_password": "Şifrenizi mi unuttunuz?"
+        },
+        "reset_password": {
+            "title": "Şifre Sıfırla",
+            "description": "Lütfen e-posta adresinizi girin, yeni şifrenizi belirlemeniz için size bir bağlantı göndereceğiz",
+            "otp_title": "Şifrenizi Sıfırlayın",
+            "otp_description": "{email} adresine 6 haneli bir doğrulama kodu gönderdik. Yeni şifre belirlemek için lütfen aşağıya girin.",
+            "new_password_title": "Yeni Şifre Oluştur",
+            "new_password_description": "Hesabınız için yeni bir şifre seçin."
+        },
+        "create_password": {
+            "title": "Şifrenizi Oluşturun",
+            "description": "Hesap oluşturma işlemine devam etmek için lütfen güvenli bir şifre belirleyin",
+            "password": "Şifre",
+            "confirm_password": "Şifreyi Onayla",
+            "cta_button": "Devam Et"
+        },
+        "claim_account": {
+            "title": "Hesabınızı Etkinleştirin",
+            "description": "{email} adresine 6 haneli bir doğrulama kodu gönderdik. Şifrenizi belirleyip hesabınızı etkinleştirmek için lütfen kodu girin.",
+            "password_title": "Şifrenizi Oluşturun",
+            "password_description": "Hesap etkinleştirmesini tamamlamak için güvenli bir şifre seçin."
+        },
+        "account_verification": {
+            "title": "Hesabınızı doğrulayalım",
+            "description": "{email} adresine 6 haneli doğrulama kodu gönderdik. Lütfen aşağıya girin. Göremiyorsanız spam klasörünü kontrol edin.",
+            "otp_code": "6 Haneli Doğrulama Kodu",
+            "resend_otp": "Kodu almadınız mı? <resend_trigger> Tekrar Gönder </resend_trigger>",
+            "resend_cooldown": "{seconds} sn içinde tekrar gönderebilirsiniz",
+            "resend_failed": "Doğrulama kodu tekrar gönderilemedi."
+        },
+        "create_account": {
+            "title": "Hesabınızı oluşturalım",
+            "description": "Bu bilgiler rezervasyon için gereklidir.",
+            "legal_name": {
+                "title": "Resmi Ad Soyad",
+                "description": "Sürücü belgenizdeki isimle birebir aynı olduğundan emin olun"
+            },
+            "select_date": "Tarih Seçin",
+            "agreement": "<bold>Kabul Et ve Devam Et</bold> butonuna tıklayarak Rental Cars Sri Lanka <terms>Kullanım Şartları</terms>'nı kabul etmiş ve <privacy>Gizlilik Politikası</privacy>'nı okumuş sayılırsınız.",
+            "cta_button_text": "Kabul Et ve Devam Et"
+        },
+        "online_checkin": {
+            "title": "Online Check-In",
+            "description": "Lütfen rezervasyon numaranızı girin",
+            "booking_number": "Rezervasyon Numarası"
+        }
+    },
+    "business_page": {
+        "title": "Kurumsal Araç Kiralama",
+        "description": "Doğrudan rezervasyon yapın ve araç kiralamada %40'a varan tasarruf edin",
+        "seo_title": "Kurumsal & Ticari Araç Kiralama Sri Lanka | RCSL Filo",
+        "seo_description": "Sri Lanka'daki işletmeler, STK'lar ve yabancı çalışanlar için esnek kurumsal araç kiralama ve uzun vadeli filo çözümleri. Özel faturalandırma ve müşteri temsilcisi.",
+        "hero_section": {
+            "title": "Kurumsal mobilite, artık çok kolay.",
+            "description": "Sri Lanka'daki ekipler, müşteri ziyaretleri ve günlük iş seyahatleri için güvenilir otomobiller ve minibüsler.",
+            "cta_button_text_for_quote": "Kurumsal teklif alın",
+            "cta_button_for_booking": "Araç Rezervasyonu Yap"
+        },
+        "features_section": {
+            "title": "İşinizin Hareket Tarzına Göre Tasarlandı",
+            "description": "Esnek kiralama koşulları, şeffaf fiyatlandırma ve güvenilir yerel destekle iş seyahatlerini kolaylaştırıyoruz.",
+            "content": {
+                "flexible_rental_terms": {
+                    "title": "Esnek Kiralama Koşulları",
+                    "description": "Şirketinizi satın alma maliyetlerine bağlamadan günlük, haftalık veya daha uzun süreli kiralayın."
+                },
+                "business_ready_rates": {
+                    "title": "Kurumsal Özel Fiyatlar",
+                    "description": "Düzenli seyahat ihtiyaçlarınız için net fiyatlandırma ve size özel teklifler."
+                },
+                "dedicated_support": {
+                    "title": "Özel Müşteri Temsilcisi",
+                    "description": "Rezervasyon, değişiklik ve tüm kiralama sorularınız için destek sunan yerel ekip."
+                },
+                "online_checkin": {
+                    "title": "Online Check-In",
+                    "description": "Aracı daha hızlı teslim almak için gelmeden önce sürücü belgenizi sisteme yükleyin."
+                },
+                "e_invoicing": {
+                    "title": "E-Fatura",
+                    "description": "Şirket masraflarını kolayca takip edebilmeniz için dijital e-faturalarınızı anında alın."
+                }
+            }
+        }
+    },
+    "about_us_page": {
+        "title": "Hakkımızda",
+        "seo_title": "Hakkımızda | Rental Cars Sri Lanka – Güvenilir Seyahat Ortağınız",
+        "seo_description": "Rental Cars Sri Lanka, güvenilir filomuz, 7/24 müşteri hizmetlerimiz ve şeffaf araç kiralama vizyonumuz hakkında bilgi edinin.",
+        "hero": {
+            "title": "Kolayca kiralayın, özgürce keşfedin",
+            "subtitle": "Her yolculuğu konforlu, pratik ve stressiz hale getirmek için tasarlanmış araç kiralama çözümleri."
+        },
+        "heading": "Şirketimiz sade bir amaçla kuruldu: Turizm yoluyla yerel toplulukları desteklemek ve Sri Lanka'daki insanlar için anlamlı fırsatlar yaratmak.",
+        "values": {
+            "title": "Bir yolculuktan fazlası",
+            "description": "Rentalcars – Sri Lanka olarak, turizmin güzel yerleri keşfetmenin yanı sıra yerel halkın yaşamına olumlu bir katkı sağlaması gerektiğine inanıyoruz.",
+            "families": "Yerel Aileleri Desteklemek",
+            "children": "Çocukların Eğitimine Katkı Sağlamak",
+            "giving_back": "Her Gün Topluma Geri Vermek"
+        },
+        "vision": {
+            "mission_title": "Misyonumuz",
+            "mission_description": "Misyonumuz, gezginlerin Sri Lanka'nın kalbini şoförsüz sürüş deneyimiyle keşfetmelerini sağlarken yerel topluluklara da değer katmaktır.",
+            "vision_title": "Vizyonumuz",
+            "vision_description": "Uluslararası gezginler için Sri Lanka'nın en iyi ve en güvenilir mobilite şirketi olmak."
+        }
+    },
+    "contact_us_page": {
+        "title": "İletişim",
+        "description": "Doğrudan rezervasyon yapın ve araç kiralamada %40'a varan tasarruf edin",
+        "seo_title": "İletişim & 7/24 Yol Yardımı | Rental Cars Sri Lanka",
+        "seo_description": "Sorularınız veya rezervasyon desteği için telefon, WhatsApp veya e-posta yoluyla bize ulaşın. 7/24 müşteri desteği ve arıza yardımı.",
+        "contact_form": {
+            "title": "Bize Ulaşın",
+            "description": "Rezervasyonunuz, aracınız veya seyahat planlarınızla ilgili her konuda yardımcı olmaya hazırız",
+            "send_message": "Bize mesaj gönderin",
+            "booking_number": "Rezervasyon Numarası (İsteğe bağlı)",
+            "subject": "Size nasıl yardımcı olabiliriz? (Konu)",
+            "success_message": "Mesajınız iletildi. 24 saat içinde size dönüş yapacağız.",
+            "error_message": "Bir şeyler ters gitti. Lütfen tekrar deneyin.",
+            "received_title": "Mesajınızı aldık",
+            "send_another": "Başka bir mesaj gönder"
+        },
+        "contact_options": {
+            "call_us": "Bizi Arayın",
+            "email_us": "E-posta Gönderin (24 saatte yanıt)",
+            "visit_us": "Bizi Ziyaret Edin",
+            "address": "Bandaranaike International Airport, Canada Friendship Rd, Katunayake 11450, Sri Lanka",
+            "already_booked": {
+                "title": "Zaten Rezervasyonunuz Var mı?",
+                "description": "Müşteri panelinizden sorularınıza yanıt bulabilir ve rezervasyonunuzu yönetebilirsiniz",
+                "cta_button_text": "Panele Git"
+            }
+        }
+    },
+    "work_with_us_page": {
+        "title": "Bizimle Çalışın",
+        "description": "Ekibimize katılın; esnek kiralama, şeffaf fiyatlandırma ve yerel destekle seyahati kolaylaştırmamıza yardımcı olun.",
+        "seo_title": "İş Ortaklığı & Kariyer | Rental Cars Sri Lanka",
+        "seo_description": "Rental Cars Sri Lanka ile ortaklık ve kariyer fırsatlarını keşfedin. Büyüyen araç tedarikçisi ve sürücü ağımıza katılın.",
+        "contact_form": {
+            "title": "Bizimle Çalışın",
+            "description": "Rental Cars Sri Lanka ile çalışmaya başlamak için hemen iletişime geçin.",
+            "send_message": "Bize mesaj gönderin",
+            "company_name": "Şirket Adı",
+            "company_type": "Şirket Türü",
+            "individual": "Bireysel",
+            "business": "Şirket",
+            "website": "Web Sitesi (URL)"
+        },
+        "contact_options": {
+            "call_us": "Bizi Arayın",
+            "email_us": "E-posta Gönderin (24 saatte yanıt)",
+            "visit_us": "Bizi Ziyaret Edin",
+            "address": "Bandaranaike International Airport, Canada Friendship Rd, Katunayake 11450, Sri Lanka"
+        }
+    },
+    "request_a_quotation_page": {
+        "title": "Teklif İsteyin",
+        "description": "Kurumsal araç kiralama ihtiyaçlarınız için hızlı fiyat teklifi alın.",
+        "seo_title": "Ücretsiz Araç Kiralama Teklifi Alın | Rental Cars Sri Lanka",
+        "seo_description": "Sri Lanka'da kısa ve uzun dönem araç kiralama için özel teklif isteyin. Turlar, kurumsal geziler ve bireysel seyahatler için uygun fiyatlar.",
+        "contact_form": {
+            "title": "Fiyat teklifi isteyin",
+            "description": "Şirketinizin kiralama ihtiyaçlarını bize anlatın, size özel bir teklif hazırlayalım",
+            "success_message": "Talebiniz iletildi. Size özel fiyat teklifinizi en kısa sürede hazırlayacağız.",
+            "error_message": "Bir şeyler ters gitti. Lütfen tekrar deneyin.",
+            "received_title": "Talebinizi aldık",
+            "send_another": "Başka bir talep gönder",
+            "answer_all": "Devam etmek için lütfen tüm soruları yanıtlayın",
+            "select_many": "Birden fazla seçebilirsiniz",
+            "first_step": {
+                "title": "Kiralama İhtiyaçları",
+                "average_number_of_rentals": {
+                    "title": "Ortalama aylık kiralama sayısı?",
+                    "answer_one": "Ayda 1 ila 4 kiralama",
+                    "answer_two": "Ayda 5 ila 10 kiralama",
+                    "answer_three": "Ayda 10'dan fazla kiralama"
+                },
+                "average_rental_duration": {
+                    "title": "Ortalama kiralama süresi?",
+                    "answer_one": "1 ila 4 gün",
+                    "answer_two": "5 ila 27 gün",
+                    "answer_three": "28 günden fazla"
+                },
+                "what_type_of_vehicles": {
+                    "title": "Hangi araç türlerini kiralıyorsunuz?",
+                    "city_cars": "Şehir Araçları",
+                    "suv": "SUV",
+                    "premium": "Premium",
+                    "vans": "Minibüsler",
+                    "other": "Diğer"
+                },
+                "how_many_employees": {
+                    "title": "Şirketinizde kaç çalışan var?",
+                    "answer_one": "1 ila 20 kişi",
+                    "answer_two": "20 ila 50 kişi",
+                    "answer_three": "50+ kişi"
+                },
+                "cta_button": "Devam Et"
+            },
+            "second_step": {
+                "title": "Şirket Bilgileri",
+                "company_name": "Şirket Adı",
+                "position": "Göreviniz",
+                "business_phone_number": "İş Telefonu Numarası"
+            }
+        }
+    },
+    "reservation_page": {
+        "title": "Rezervasyon",
+        "description": "Doğrudan rezervasyon yapın ve araç kiralamada %40'a varan tasarruf edin",
+        "seo_title": "Sri Lanka'da Araç Kiralayın | Anında Online Onay",
+        "seo_description": "Sri Lanka'da küçük araçlar, sedanlar, SUV'lar ve minibüsler arasından seçiminizi yapın. Şeffaf fiyatlandırma, anında onay ve havalimanı teslimatı.",
+        "filters": {
+            "clear_all": "Tümünü Temizle",
+            "location": {
+                "title": "Konum",
+                "airport_meet_and_greet": "Havalimanı (Karşılama)",
+                "airport_outside_terminal": "Havalimanı (Terminal Dışı)"
+            },
+            "transmission": {
+                "title": "Vites",
+                "automatic": "Otomatik",
+                "manual": "Manuel"
+            },
+            "mileage": {
+                "title": "Kilometre",
+                "unlimited": "Sınırsız",
+                "limited": "Sınırlı"
+            },
+            "distance_limit": {
+                "title": "Kilometre Sınırı",
+                "per_day": "Günlük",
+                "per_week": "Haftalık",
+                "per_month": "Aylık"
+            },
+            "fuel_type": {
+                "title": "Yakıt Türü",
+                "petrol": "Benzin",
+                "hybrid": "Hibrit",
+                "diesel": "Dizel",
+                "electric": "Elektrik"
+            },
+            "luggage_capacity": {
+                "title": "Bagaj Kapasitesi",
+                "example": "bavul başına: 62 x 42 x 25 cm",
+                "one_bag": "1 Bavul",
+                "two_bag": "2 Bavul",
+                "three_bag": "3+ Bavul"
+            },
+            "car_category": {
+                "title": "Araç Kategorisi",
+                "small_cars": "Küçük Araçlar",
+                "medium_cars": "Orta Boy Araçlar",
+                "suvs": "SUV",
+                "premium": "Premium",
+                "people_carrier": "Yolcu Taşıyıcı",
+                "minivan": "Minivanlar",
+                "city_cars": "Küçük Araçlar",
+                "station_wagon": "Orta Boy Araçlar",
+                "vans": "Yolcu Taşıyıcı",
+                "minivans": "Minivanlar"
+            },
+            "price_per_day": {
+                "title": "Günlük Fiyat"
+            },
+            "seats": {
+                "title": "Koltuk Sayısı"
+            },
+            "car_specs": {
+                "title": "Araç Özellikleri",
+                "ac": "Klima",
+                "bluetooth": "Bluetooth",
+                "auto_windows": "Otomatik Camlar"
+            }
+        },
+        "vehicles_card": {
+            "hide_details": "Detayları Gizle",
+            "view_details": "Detayları Gör",
+            "security_deposit": "Güvence Depozitosu",
+            "limited_mileage": "Sınırlı Kilometre",
+            "included_mileage": "{distance} KM Kilometre Dahil",
+            "extra_distance_price": "{amount} / ekstra km",
+            "daily": "Günlük",
+            "weekly": "Haftalık",
+            "monthly": "Aylık",
+            "total": "Toplam {amount}",
+            "day": "{amount} / Gün",
+            "similar": "Veya Benzer Model",
+            "similar_tooltip": {
+                "title": "„Veya benzeri“ ne anlama gelir?",
+                "description": "Seçilen modelin tam olarak bulunamaması halinde, aynı kategoride, aynı boyutta, aynı kapı ve vites sayısına sahip eşdeğer bir araç verilir. Bu durum tüm uluslararası araç kiralama şirketlerinde standart bir uygulamadır."
+            },
+            "mileage": "Kilometre",
+            "unlimited_mileage": "Sınırsız Kilometre",
+            "minimum_age": "Minimum Sürücü Yaşı",
+            "total_for_n_days": "{days, plural, one {# gün için toplam} other {# gün için toplam}}",
+            "instant_confirmation": "Anında Onay",
+            "low_deposit": "Düşük Depozito",
+            "free_cancellation": "Ücretsiz İptal",
+            "meet_and_greet": "Karşılama ile teslimat",
+            "desk_in_terminal": "Terminalde Ofis",
+            "not_available": "Müsait Değil",
+            "security_deposit_note": {
+                "title": "Güvence Depozitosu",
+                "description": "Araç tesliminde ana sürücünün kredi kartına bir depozito bloke konur. Araç hasarsız ve eksiksiz iade edildiğinde bu blokaj hemen kaldırılır."
+            }
+        },
+        "page_loading": {
+            "title": "Mükemmel aracınızı arıyoruz!",
+            "description": "Lütfen bekleyin! Sizin için en iyi teklifleri listeliyoruz!"
+        },
+        "page_error": {
+            "title": "Bir Sorun Oluştu!",
+            "description": "Araçlar aranırken bir hata meydana geldi. Lütfen tarihlerinizi veya filtrelerinizi değiştirerek tekrar deneyin."
+        },
+        "page_not_found": {
+            "title": "Müsait araç bulunamadı",
+            "description": "Arama kriterlerinize uygun araç bulunamadı. Lütfen tarihlerinizi veya teslim alma noktanızı değiştirerek tekrar deneyin."
+        },
+        "plans_loading": {
+            "title": "Güvenliğiniz bizim önceliğimiz!",
+            "description": "Lütfen bekleyin! Sizin için en iyi paketleri ve ekstraları yüklüyoruz!"
+        },
+        "plans_error": {
+            "title": "Bir Sorun Oluştu!",
+            "description": "Paketler ve ekstralar yüklenirken bir hata oluştu. Lütfen geri dönüp tekrar deneyin."
+        },
+        "day": "Gün",
+        "total": "Toplam",
+        "all_taxes_included": "Tüm vergiler dahil",
+        "car_hire_charge": "Araç kiralama ücreti",
+        "rental_days": "{count, plural, one {# Gün} other {# Gün}}",
+        "extras_count": "{count, plural, one {# Ek Hizmet} other {# Ek Hizmet}}",
+        "total_price": "Toplam Fiyat",
+        "discount_code": "İndirim Kodu",
+        "discount_code_placeholder": "Kodu girin",
+        "apply": "Uygula",
+        "validating_coupon": "Kupon Kodu Doğrulanıyor...",
+        "coupon_applied": "Kupon Kodu Uygulandı",
+        "remove_coupon": "Kaldır",
+        "you_save": "Kazancınız",
+        "select_vehicle": "Aracı Seç",
+        "summary": "Özet",
+        "pickup_and_dropoff": "Teslim Alma ve İade",
+        "view_pickup_instructions": "Teslim alma talimatlarını gör",
+        "view_dropoff_instructions": "İade talimatlarını gör",
+        "to_pay_at_pickup": "Teslimatta ödenecek",
+        "security_deposit_label": "Güvence Depozitosu",
+        "security_deposit_short_desc": "Teslimatta ana sürücünün kredi kartına bloke edilen iade edilebilir depozito. Araç hasarsız ve eksiksiz iade edildiğinde tamamen serbest bırakılır.",
+        "instructions_modal": {
+            "pickup_title": "Teslim Alma Talimatları",
+            "dropoff_title": "İade Talimatları",
+            "pickup_location_time": "Teslim Alma Yeri ve Saati",
+            "dropoff_location_time": "İade Yeri ve Saati",
+            "meeting_point_title": "Buluşma Noktası",
+            "meeting_point_airport": "Bagajınızı aldıktan sonra geliş salonunda çıkışa yakın Taksi Bankosu 3'e gidin. Temsilcimiz aracınızı teslim almanızda size yardımcı olacaktır.",
+            "meeting_point_branch": "Lütfen belirlenen teslim alma saatinde servis bankomuza gelin. Temsilcimiz aracınızı ve evraklarınızı hazır bulunduracaktır.",
+            "documents_title": "Gerekli Belgeler",
+            "documents_desc": "Depozito için ana sürücünün adına bir kredi kartı getirin. Geçici Sürüş İzninizi bizim aracılığımızla almadıysanız pasaport, ehliyet ve izninizi yanınızda bulundurun.",
+            "online_checkin_title": "Online Check-In",
+            "online_checkin_airport": "Araç teslimini hızlandırmak ve havalimanında bekleme süresini azaltmak için gelmeden önce online check-in yapın.",
+            "online_checkin_branch": "Araç teslimini hızlandırmak ve bekleme süresini en aza indirmek için gelmeden önce online check-in işlemini tamamlayın.",
+            "flight_delays_title": "Uçuş Rötarları",
+            "flight_delays_desc": "Rezervasyon yaparken uçuş bilgilerinizi ekleyin. Uçuşunuzu gerçek zamanlı takip ediyor ve rötar durumunda teslim alma saatinizi ücretsiz olarak otomatik ayarlıyoruz.",
+            "schedule_changes_title": "Program Değişiklikleri",
+            "schedule_changes_desc": "Seyahat planlarınız değişirse veya beklenmedik bir gecikme yaşarsanız lütfen önceden ekibimize bildirin; teslim alma saatinizi ücretsiz güncelleyelim.",
+            "handover_title": "İade Prosedürü",
+            "handover_desc": "Aracı kararlaştırılan iade noktasına teslim edin. Değiştirmek isterseniz lütfen önceden bize bildirin. Havalimanı iadeleri için gelmeden 20–30 dakika önce bize haber verin.",
+            "deposit_title": "Depozito İadesi",
+            "deposit_desc": "Araç kontrolü hasarsız ve yakıt eksiği olmadan tamamlandığında, kredi kartınızdaki depozito blokajı derhal kaldırılır ve makbuzu size gönderilir.",
+            "running_late_title": "Gecikiyor musunuz?",
+            "running_late_desc": "Beklenmedik bir trafik veya uçuş değişikliği yaşarsanız lütfen ekibimize en kısa sürede bildirin:",
+            "got_it": "Anladım"
+        },
+        "applicable_taxes": "Geçerli Vergiler",
+        "recommended": "Önerilen",
+        "continue_to_review": "Özete Devam Et",
+        "reservation_widget": {
+            "rental_location_and_dates": {
+                "title": "Kiralama Yeri ve Tarihleri",
+                "description": "Lütfen kiralama yeri ve tarihlerini seçin",
+                "pick_up": "Teslim Alma",
+                "drop_off": "İade"
+            },
+            "vehicle": {
+                "title": "Araç",
+                "description": "Tercih ettiğiniz aracı seçin"
+            },
+            "insuarance_and_extras": {
+                "title": "Paket ve Ekstralar",
+                "description": "Aracı seçtikten sonra paket ve ekstraları belirleyebilirsiniz"
+            },
+            "review": "Özet",
+            "reservation_form": {
+                "type_of_vehicle": {
+                    "title": "Hangi Araç Türü?",
+                    "cars": "Otomobiller",
+                    "vans": "Minibüs & Kamyonet"
+                },
+                "pickup_and_dropoff_location": {
+                    "title": "Teslim Alma ve İade Yeri",
+                    "select_location": "Konum Seçin",
+                    "same_return_location": "Aynı İade Noktası"
+                },
+                "pick_up_and_drop_off_time": {
+                    "pick_up": "Teslim Alma Tarihi ve Saati",
+                    "drop_off": "İade Tarihi ve Saati",
+                    "date": "Tarih Seçin",
+                    "time": "Saat"
+                },
+                "age_and_country": {
+                    "age": "Yaşım",
+                    "country": "İkamet ettiğim ülke"
+                },
+                "search_button": "Ara"
+            }
+        },
+        "plans_and_extras": {
+            "title": "Paketler ve Ekstralar",
+            "description": "Seyahatiniz için gereken koruma paketini ve ek hizmetleri seçin",
+            "plans": "Paketler",
+            "included": "Dahil",
+            "extras": "Ekstralar",
+            "selected": "Seçildi",
+            "driving_permit_description": "Sri Lanka'da araç kullanmak isteyen yabancı ziyaretçiler için Geçici Sri Lanka Sürüş İzni yasal olarak zorunludur.",
+            "plan_names": {
+                "standard": "Standard",
+                "plus": "Plus",
+                "premium": "Premium"
+            }
+        },
+        "driver_details": {
+            "title": "Rezervasyonu Tamamlayın",
+            "section_title": "Sürücü Bilgileri",
+            "travelling_by_plane": "Uçakla mı geliyorsunuz?",
+            "travelling_by_plane_desc": "Sizi ne zaman bekleyeceğimizi bize bildirin",
+            "flight_number": "Uçuş Numarası",
+            "flight_number_placeholder": "ör. TK730",
+            "account_creation_prompt": "Hesap oluşturun veya giriş yapın",
+            "missing_fields": "Lütfen zorunlu alanları doldurun",
+            "submit_failed": "Bir şeyler ters gitti. Lütfen tekrar deneyin.",
+            "billing_address": {
+                "title": "Fatura Adresi",
+                "country": "Ülke",
+                "Address": "Adres",
+                "Address_optional": "Adres 2 (İsteğe bağlı)",
+                "city": "Şehir",
+                "state": "İlçe / Bölge",
+                "zip": "Posta Kodu",
+                "business_booking_prompt": {
+                    "title": "Bu kurumsal bir rezervasyon mu?",
+                    "yes": "Evet",
+                    "no": "Hayır"
+                },
+                "company_name": "Şirket Adı"
+            }
+        },
+        "how_you_pay": {
+            "title": "Nasıl ödemek istersiniz?",
+            "description": "Ödemeyi tamamlamak için güvenli ödeme sağlayıcımıza yönlendirileceksiniz",
+            "pay_in_full": {
+                "title": "Tamamını Öde",
+                "description": "Toplam kiralama tutarını şimdi ödeyin"
+            },
+            "pay_partial": {
+                "title": "Reserve Now, Pay at Pick-up",
+                "description": "Şimdi ön ödeme yapın, kalanı araç tesliminde ödeyin",
+                "pay_now": "Şimdi ödeyin: {amount}",
+                "pay_at_pickup": "Teslimatta ödeyin: {amount}"
+            }
+        },
+        "cta_continue_to_payment": "Ödemeye Devam Et",
+        "important_info": {
+            "arrive_on_time": {
+                "title": "Zamanında Gelin",
+                "description": "Aracınızı teslim alma saatinizden itibaren 3 saate kadar sizin için hazır tutuyoruz. Uçuşunuz kontrolünüz dışındaki nedenlerle ertelenir veya değişirse, aracınızı hazır tutabilmemiz için lütfen en kısa sürede bizimle iletişime geçin.",
+                "pickup_time": "Teslim alma saatiniz: <bold>{time}</bold>"
+            },
+            "bring_items": {
+                "title": "Yanınızda getirmeniz gerekenler",
+                "description": "Aracı teslim alırken ihtiyacınız olacak belgeler:",
+                "id_or_passport": "Pasaport veya ulusal kimlik kartı",
+                "idp": "Uluslararası Sürücü Belgesi",
+                "all_drivers_licenses": "Tüm sürücülerin ulusal ehliyetleri",
+                "security_card": "Depozito için ana sürücünün adına bir kredi kartı"
+            },
+            "security_deposit": {
+                "title": "İade Edilebilir Depozito",
+                "description": "Teslimatta ana sürücünün kredi kartında iade edilebilir depozito için en az <bold>{amount}</bold> bakiye bulunmalıdır. Nakit ve banka kartı kabul edilmez."
+            }
+        }
+    },
+    "booking_status_page": {
+        "title": "Rezervasyon Durumu",
+        "description": "Rezervasyon detaylarınız | Doğrudan rezervasyon yapın ve araç kiralamada %40'a varan tasarruf edin",
+        "seo_title": "Rezervasyonunuzu Görüntüleyin & Yönetin | Rental Cars Sri Lanka",
+        "seo_description": "Rental Cars Sri Lanka ile araç kiralama rezervasyon detaylarınızı, teslim saatini, ekstraları ve ödeme özetini inceleyin.",
+        "booking_confirmed": {
+            "title": "Rezervasyon Onaylandı",
+            "description": "Teşekkür ederiz, rezervasyonunuz başarıyla onaylandı.",
+            "confirmation_email_sent": "Onay e-postası {email} adresine gönderildi",
+            "booking_reference": {
+                "title": "Rezervasyon Numarası"
+            },
+            "booking_details": "Rezervasyon Detayları",
+            "paid_full": "Tamamı Ödendi",
+            "paid_half": "Yarısı Ödendi",
+            "cta_view_booking_details": "Rezervasyon Detaylarını Gör",
+            "cta_back_to_home": "Ana Sayfaya Dön"
+        },
+        "booking_failed": {
+            "title": "Rezervasyon Başarısız Oldu",
+            "description": "Üzgünüz, rezervasyonunuz tamamlanamadı. Lütfen tekrar deneyin.",
+            "cta_back_to_home": "Ana Sayfaya Dön"
+        }
+    },
+    "cta": {
+        "title": "Sri Lanka'yı Keşfetmeye Hazır mısınız?",
+        "description": "Mükemmel kiralık aracınızı bugün rezerve edin ve ada maceranıza güvenle başlayın.",
+        "cta_button_text": "Aracınızı kiralayın"
+    },
+    "account_page": {
+        "title": "Hesabım",
+        "description": "Rezervasyonlarınızı ve hesap ayarlarınızı yönetin",
+        "welcome_back": "Tekrar hoş geldiniz,",
+        "driver_id": "Sürücü ID: {id}",
+        "book_a_new_car": "Yeni Araç Kirala",
+        "bookings_card": {
+            "title": "Rezervasyonlarım",
+            "description": "Araç rezervasyonlarınızı görüntüleyin ve yönetin"
+        },
+        "logout_card": {
+            "title": "Çıkış Yap",
+            "description": "Hesabınızdan çıkış yapın"
+        },
+        "profile_card": {
+            "title": "Profil",
+            "description": "Kişisel bilgilerinizi ve seyahat belgelerinizi güncelleyin"
+        },
+        "security_card": {
+            "title": "Güvenlik ve Ayarlar",
+            "description": "E-posta veya şifrenizi güncelleyin"
+        },
+        "on_the_road": {
+            "title": "Yoldasınız",
+            "subtitle": "Kiralamanız devam ediyor — iade detayları aşağıdadır"
+        },
+        "upcoming_bookings": {
+            "title": "Gelecek Rezervasyonlar",
+            "subtitle": "Bir sonraki seyahatinize hazırlanın"
+        },
+        "upcoming": "Gelecek",
+        "past_bookings": {
+            "title": "Geçmiş Rezervasyonlar",
+            "subtitle": "Rental Cars Sri Lanka ile gerçekleştirdiğiniz önceki yolculuklar",
+            "empty": "Henüz geçmiş bir rezervasyonunuz yok."
+        },
+        "check_in": "Check-In",
+        "pick_up_at": "{location} noktasından teslim alma",
+        "return_to": "{location} noktasına iade",
+        "date_at_time": "{date} saat {time}",
+        "manage_booking": "Rezervasyonu Yönet",
+        "vehicle_fallback": "Kiralık Araç",
+        "empty": "Henüz rezervasyonunuz yok. Bir araç kiraladığınızda rezervasyonunuz burada görünecektir.",
+        "error": "Rezervasyonlar yüklenemedi. Lütfen daha sonra tekrar deneyin.",
+        "status": {
+            "confirmed": "Onaylandı",
+            "completed": "Tamamlandı",
+            "cancelled": "İptal Edildi",
+            "pending": "Beklemede",
+            "open": "Açık",
+            "rental": "Kiralandı"
+        },
+        "profile_section": {
+            "profile_info": "Profil Bilgileri",
+            "profile_disclaimer": "Hesap güvenliğinizi korumak için ad, soyad veya doğum tarihi değişikliklerinde lütfen müşteri hizmetlerimizle iletişime geçin."
+        }
+    },
+    "account_settings_page": {
+        "title": "Ayarlar",
+        "description": "Giriş ve güvenlik ayarlarınızı yönetin",
+        "password_card": {
+            "title": "Şifre Değiştir",
+            "current_password": "Mevcut Şifre",
+            "new_password": "Yeni Şifre",
+            "confirm_password": "Yeni Şifreyi Onayla",
+            "submit": "Şifreyi Güncelle",
+            "success": "Şifreniz başarıyla güncellendi.",
+            "error": "Şifre güncellenemedi. Lütfen tekrar deneyin."
+        },
+        "login_methods": {
+            "title": "Giriş Yöntemleri",
+            "email_password": "E-posta & Şifre",
+            "google": "Google",
+            "connected": "Bağlandı",
+            "not_connected": "Bağlı değil",
+            "link_note": "Google giriş durumu hesabınız için gösterilmektedir. Google bağlantısını ekleme veya kaldırma henüz aktif değildir."
+        }
+    },
+    "induvidual_booking_page": {
+        "title": "Rezervasyon Detayları",
+        "description": "Rezervasyon detaylarınızı görüntüleyin ve yönetin",
+        "your_trip": "Yolculuğunuz",
+        "rental_duration": {
+            "title": "Kiralama Süresi",
+            "days": "{days} Gün"
+        },
+        "pick_up": "Teslim Alma",
+        "return": "İade Noktası",
+        "plan": "Paket",
+        "Booked_Through": "Rezervasyon Kanalı",
+        "summary": "Özet",
+        "cancel_booking": "Rezervasyonu İptal Et",
+        "online_checkin": "Online Check-In",
+        "modify_booking": "Rezervasyonu Değiştir",
+        "modify_extras": "Ekstraları Değiştir",
+        "ota_management": "Bu aracı {platform} üzerinden rezerve ettiniz. Rezervasyonunuzu değiştirmek için lütfen ilgili platforma giriş yapın.",
+        "total_amount": "Toplam Tutar",
+        "paid": "Ödenen",
+        "outstanding_balance": "Kalan Bakiye",
+        "cancellation_modal": {
+            "title": "Rezervasyonunuzu İptal Edin",
+            "refund_notice": "Bu rezervasyonu iptal ederseniz {refund} alacaksınız. İadelerin hesaba geçmesi 2 ila 5 iş günü sürebilir.",
+            "refund_full": "Tam İade",
+            "refund_none": "İade Yok",
+            "refund_partial": "%{percentage} oranında iade",
+            "booking_number": "Rezervasyon Numarası",
+            "confirm_prompt": "İptali onaylamak için rezervasyon numaranızı girin",
+            "booking_number_placeholder": "Rezervasyon Numarası",
+            "confirm": "İptali Onayla",
+            "keep_booking": "Rezervasyonumu Koru",
+            "load_failed": "İptal politikası yüklenemedi. Lütfen tekrar deneyin.",
+            "error": "Rezervasyonunuz iptal edilemedi. Lütfen tekrar deneyin.",
+            "success_title": "Rezervasyon İptal Edildi",
+            "success_description": "Rezervasyonunuz başarıyla iptal edildi. Varsa para iadesi 2 ila 5 iş günü içinde gerçekleştirilecektir.",
+            "back_to_bookings": "Rezervasyonlarıma Dön"
+        }
+    },
+    "reservation_update": {
+        "title": "Rezervasyonu Güncelle",
+        "description": "Rezervasyon tarihlerinizi ve ayrıntılarınızı değiştirin",
+        "heading": "{bookingNumber} numaralı rezervasyonu güncelliyorsunuz",
+        "current_vehicle": "Mevcut Araç",
+        "not_available_title": "Bu tarihler için müsait değil",
+        "not_available_dates": "{pickUpDate} - {returnDate} tarihleri arasında müsait değil",
+        "modify_booking": "Rezervasyonu Güncelle",
+        "modify_failed": "Rezervasyon güncellenemedi. Lütfen tekrar deneyin.",
+        "modal_title": "Rezervasyon Güncellendi",
+        "modal_description": "Rezervasyonunuz başarıyla güncellendi. Varsa kalan bakiye teslimat sırasında ödenecek veya ayarlanacaktır.",
+        "back_to_booking": "Rezervasyona Geri Dön"
+    },
+    "online_check_in_page": {
+        "title": "Online Check-In - Rental Cars Sri Lanka",
+        "description": "Teslimat sırasında bekleme süresini azaltmak için belgelerinizi yükleyin",
+        "seo_title": "Online Check-In & Belge Doğrulama | Rental Cars Sri Lanka",
+        "seo_description": "Araç tesliminizi hızlandırın. Sorunsuz bir kiralama için ehliyetinizi ve seyahat belgelerinizi gelmeden önce güvenle yükleyin.",
+        "check_in": "Check-In",
+        "upload_docs": "Online check-in işlemini tamamlamak için ilgili belgelerinizi yükleyin",
+        "drivers_license_front": "Sürücü Belgesi - Ön Yüz",
+        "drivers_license_back": "Sürücü Belgesi - Arka Yüz",
+        "international_driving_permit": "Uluslararası Sürücü Belgesi",
+        "passport_copy": "Pasaport Kopyası",
+        "photograph": "Vesikalık Fotoğraf",
+        "select_doc_type": "Belge Türünü Seçin",
+        "approved": "Onaylandı",
+        "rejected": "Reddedildi",
+        "important": "Önemli!",
+        "notice": "Lütfen Sri Lanka'ya seyahat ederken aşağıdaki belgeleri yanınızda bulundurduğunuzdan emin olun. Bu belgeler, kiralık aracınızı kullanabilmeniz için gerekli olan Sri Lanka Geçici Sürüş İznini almak için zorunludur.",
+        "notice_doc_idp": "Uluslararası Sürücü Belgesi (IDP)",
+        "notice_doc_passport": "Pasaport Kopyası",
+        "notice_doc_photograph": "Güncel Vesikalık Fotoğraf",
+        "notice_doc_license": "Ulusal Sürücü Belgesi Kopyası",
+        "notice_secondary": "Aracınızı teslim alırken gecikme yaşamamak için Sri Lanka'ya vardığınızda bu belgelerin yanınızda hazır olduğundan emin olun.",
+        "complete_checkin": "Check-In İşlemini Tamamla",
+        "back_to_booking": "Rezervasyona Dön",
+        "secured": "Belgeleriniz güvenli bir şekilde saklanır ve yalnızca rezervasyonunuzu doğrulamak amacıyla kullanılır",
+        "sizes": "JPG, PNG veya PDF. Dosya başına maksimum 10MB",
+        "choose_file": "Dosya Seç",
+        "need_help": "Yardıma mı ihtiyacınız var?",
+        "contact_us": "Bize Ulaşın",
+        "remove_document": "Kaldır",
+        "preview_document": "Önizleme",
+        "replace_document": "Değiştir",
+        "min_document_required": "Check-in işlemini tamamlamak için lütfen en az 1 belge yükleyin.",
+        "checkin_submitted_title": "Check-In Başarıyla Gönderildi!",
+        "checkin_submitted_desc": "Belgeleriniz alındı ve doğrulama için inceleme aşamasındadır.",
+        "documents_uploaded_count": "Eklenen Belgeler ({count})",
+        "drop_file_here": "Dosyanızı buraya sürükleyip bırakın veya seçmek için tıklayın",
+        "please_select_type": "Lütfen önce bir belge türü seçin",
+        "file_too_large": "Dosya boyutu 10MB sınırını aşıyor.",
+        "invalid_file_type": "Geçersiz dosya biçimi. Lütfen JPG, PNG veya PDF yükleyin.",
+        "ready_to_upload": "Yüklemeye hazır",
+        "already_added": "Zaten eklendi",
+        "pending": "İnceleme Bekliyor",
+        "previously_uploaded": "Daha Önce Yüklenen Belgeler",
+        "rejection_reason": "Reddetme Nedeni",
+        "view_document": "Belgeyi Görüntüle",
+        "checkin_status": "Check-In Durumu"
+    },
+    "not_found_page": {
+        "badge": "404 Hatası",
+        "title": "Sayfa Bulunamadı",
+        "description": "Aradığınız sayfa mevcut değil, kaldırılmış veya bağlantı bozulmuş olabilir.",
+        "back_home": "Ana Sayfaya Dön",
+        "browse_fleet": "Araçlara Göz At"
+    },
+    "email_templates": {
+        "otp_verification": {
+            "subject": "Doğrulama Kodunuz",
+            "preview": "Doğrulama kodunuz: {otp}",
+            "title": "Doğrulama Kodu",
+            "body": "İşleminizi tamamlamak için lütfen aşağıdaki doğrulama kodunu kullanın",
+            "expires_in": "Bu kodun süresi {minutes} dakika içinde dolacaktır.",
+            "did_not_request": "Bu kodu siz talep etmediyseniz, bu e-postayı güvenle yok sayabilirsiniz.",
+            "company_name": "Rental Cars Sri Lanka",
+            "all_rights_reserved": "Tüm hakları saklıdır."
+        },
+        "welcome": {
+            "subject": "Rental Cars Sri Lanka'ya Hoş Geldiniz",
+            "preview": "Sizin için bir rezervasyon açıldı ve kullanıcı hesabınız oluşturuldu.",
+            "title": "Rental Cars Sri Lanka'ya Hoş Geldiniz",
+            "body": "Yöneticimiz sizin adınıza bir rezervasyon açtı ve hesabınızı oluşturdu. Artık hesabınıza giriş yapabilirsiniz.",
+            "login_button": "Hesabınıza Giriş Yapın",
+            "support_note": "Sorularınız veya desteğe ihtiyacınız olursa dilediğiniz zaman ekibimizle iletişime geçebilirsiniz.",
+            "company_name": "Rental Cars Sri Lanka",
+            "all_rights_reserved": "Tüm hakları saklıdır."
+        },
+        "online_checkin": {
+            "subject": "{booking_number} Numaralı Rezervasyon İçin Online Check-In Başladı",
+            "preview": "{booking_number} numaralı rezervasyonunuz için online check-in yapabilirsiniz.",
+            "title": "{booking_number} Numaralı Rezervasyon İçin Online Check-In Açıldı",
+            "body": "{booking_number} numaralı rezervasyonunuz için online check-in yapabilirsiniz. Bankoda beklememek ve yola daha hızlı çıkmak için seyahat belgelerinizi önceden onaylatın.",
+            "booking_reference_label": "Rezervasyon Numarası",
+            "button": "Online Check-In Yap",
+            "support_note": "Sorularınız veya desteğe ihtiyacınız olursa dilediğiniz zaman ekibimizle iletişime geçebilirsiniz.",
+            "company_name": "Rental Cars Sri Lanka",
+            "all_rights_reserved": "Tüm hakları saklıdır."
+        },
+        "document_rejected": {
+            "subject": "Dikkat: Bazı belgeleriniz onaylanamadı",
+            "preview": "Dikkat: {booking_number} numaralı rezervasyonunuz için yüklenen belgelerden bazıları onaylanamadı.",
+            "title": "Dikkat! Bazı belgeleriniz onaylanamadı",
+            "body": "Online check-in başvurunuz incelenirken bir veya daha fazla belgeniz doğrulanamadı. Lütfen aşağıdaki ayrıntıları inceleyin ve teslimat sırasında sorun yaşamamak için net belgeler yükleyin.",
+            "booking_reference_label": "Rezervasyon Numarası",
+            "rejected_documents_label": "Reddedilen Belgeler / Neden",
+            "default_reason": "Yüklenen belge net değildi, süresi dolmuştu veya rezervasyon bilgileriyle uyuşmuyordu.",
+            "button": "Belgeleri Tekrar Yükle",
+            "support_note": "Sorularınız veya desteğe ihtiyacınız olursa dilediğiniz zaman ekibimizle iletişime geçebilirsiniz.",
+            "company_name": "Rental Cars Sri Lanka",
+            "all_rights_reserved": "Tüm hakları saklıdır."
+        },
+        "checkin_approved": {
+            "subject": "Online Check-In İşleminiz Onaylandı",
+            "preview": "{booking_number} numaralı rezervasyonunuz için online check-in onaylandı.",
+            "title": "Online check-in işleminiz onaylandı",
+            "body": "Harika haber! Gönderdiğiniz tüm belgeler doğrulandı ve online check-in işleminiz tamamlandı. Ofisimize geldiğinizde sıra beklemeden aracınızı teslim almak için rezervasyon numaranızı ve orijinal belgelerinizi göstermeniz yeterlidir.",
+            "booking_reference_label": "Rezervasyon Numarası",
+            "pickup_details_label": "Teslim Alma Bilgileri",
+            "button": "Rezervasyon Detaylarını Gör",
+            "support_note": "Sorularınız veya desteğe ihtiyacınız olursa dilediğiniz zaman ekibimizle iletişime geçebilirsiniz.",
+            "company_name": "Rental Cars Sri Lanka",
+            "all_rights_reserved": "Tüm hakları saklıdır."
+        },
+        "booking_modified": {
+            "subject": "Rezervasyon Güncellendi: {booking_number}",
+            "preview": "{booking_number} numaralı rezervasyonunuz güncellendi.",
+            "title": "Rezervasyonunuz güncellendi",
+            "body": "{booking_number} numaralı rezervasyonunuz güncellendi. Varsa kalan bakiye veya ücret farkları teslimat sırasında tahsil edilecek ya da iade edilecektir.",
+            "booking_reference_label": "Rezervasyon Numarası",
+            "button": "Güncel Rezervasyonu Gör",
+            "support_note": "Bu değişikliği siz yapmadıysanız lütfen hemen destek ekibimizle iletişime geçin.",
+            "company_name": "Rental Cars Sri Lanka",
+            "all_rights_reserved": "Tüm hakları saklıdır."
+        },
+        "booking_cancelled": {
+            "subject": "Rezervasyon İptal Edildi: {booking_number}",
+            "preview": "{booking_number} numaralı rezervasyonunuz iptal edildi.",
+            "title": "Rezervasyonunuz iptal edildi",
+            "body": "{booking_number} numaralı rezervasyonunuz başarıyla iptal edildi. Varsa hak ettiğiniz iade tutarı iptal politikamıza uygun olarak işleme alınacaktır.",
+            "booking_reference_label": "Rezervasyon Numarası",
+            "button": "Başka Bir Araç Kirala",
+            "support_note": "İptal veya iade durumunuzla ilgili sorularınız için destek ekibimizle dilediğiniz zaman iletişime geçebilirsiniz.",
+            "company_name": "Rental Cars Sri Lanka",
+            "all_rights_reserved": "Tüm hakları saklıdır."
+        }
+    }
+}

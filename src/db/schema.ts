@@ -15,8 +15,16 @@ import {
 
 export type LocalizedText = {
   en: string;
-  fr: string;
-  ru: string;
+  fr?: string;
+  ru?: string;
+  de?: string;
+  tr?: string;
+  zh?: string;
+  hi?: string;
+  ja?: string;
+  it?: string;
+  pl?: string;
+  [key: string]: string | undefined;
 };
 
 

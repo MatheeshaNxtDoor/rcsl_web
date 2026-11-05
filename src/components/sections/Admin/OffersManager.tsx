@@ -21,6 +21,7 @@ import {
     updateOffer,
 } from "@/app/[locale]/admin/content-actions";
 import {
+    type AdminLocale,
     LocalizedDisplayPills,
     LocalizedTextarea,
     LocalizedTextInput,
@@ -41,7 +42,18 @@ export type OfferItem = {
     createdAt: Date;
 };
 
-const emptyLocalizedText: LocalizedText = { en: "", fr: "", ru: "" };
+const emptyLocalizedText: LocalizedText = {
+    en: "",
+    fr: "",
+    ru: "",
+    de: "",
+    tr: "",
+    zh: "",
+    hi: "",
+    ja: "",
+    it: "",
+    pl: "",
+};
 
 function toInputDate(date: Date | null | undefined): string {
     if (!date) return "";
@@ -51,7 +63,7 @@ function toInputDate(date: Date | null | undefined): string {
 export default function OffersManager({ initialOffers }: { initialOffers: OfferItem[] }) {
     const [offersList, setOffersList] = useState<OfferItem[]>(initialOffers);
     const [search, setSearch] = useState("");
-    const [previewLocale, setPreviewLocale] = useState<"en" | "fr" | "ru">("en");
+    const [previewLocale, setPreviewLocale] = useState<AdminLocale>("en");
 
     // Modal state
     const [isCreateOpen, setIsCreateOpen] = useState(false);
@@ -75,9 +87,9 @@ export default function OffersManager({ initialOffers }: { initialOffers: OfferI
     const [deleteError, setDeleteError] = useState<string | null>(null);
 
     function openCreate() {
-        setTitle({ en: "", fr: "", ru: "" });
-        setDescription({ en: "", fr: "", ru: "" });
-        setEyebrow({ en: "", fr: "", ru: "" });
+        setTitle(emptyLocalizedText);
+        setDescription(emptyLocalizedText);
+        setEyebrow(emptyLocalizedText);
         setOfferValue("");
         setBannerImage("");
         setExternalLink("");
@@ -92,9 +104,9 @@ export default function OffersManager({ initialOffers }: { initialOffers: OfferI
     }
 
     function openEdit(offer: OfferItem) {
-        setTitle(offer.offerTitle);
-        setDescription(offer.offerDescription);
-        setEyebrow(offer.offerEyebrowTag);
+        setTitle({ ...emptyLocalizedText, ...offer.offerTitle });
+        setDescription({ ...emptyLocalizedText, ...offer.offerDescription });
+        setEyebrow({ ...emptyLocalizedText, ...offer.offerEyebrowTag });
         setOfferValue(offer.offerValue ?? "");
         setBannerImage(offer.bannerImage ?? "");
         setExternalLink(offer.externalLink ?? "");

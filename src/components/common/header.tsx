@@ -27,6 +27,41 @@ const LANGUAGES = [
         label: 'Русский',
         flag: 'https://flagcdn.com/w40/ru.png',
     },
+    {
+        code: 'de',
+        label: 'Deutsch',
+        flag: 'https://flagcdn.com/w40/de.png',
+    },
+    {
+        code: 'tr',
+        label: 'Türkçe',
+        flag: 'https://flagcdn.com/w40/tr.png',
+    },
+    {
+        code: 'zh',
+        label: '中文',
+        flag: 'https://flagcdn.com/w40/cn.png',
+    },
+    {
+        code: 'hi',
+        label: 'हिन्दी',
+        flag: 'https://flagcdn.com/w40/in.png',
+    },
+    {
+        code: 'ja',
+        label: '日本語',
+        flag: 'https://flagcdn.com/w40/jp.png',
+    },
+    {
+        code: 'it',
+        label: 'Italiano',
+        flag: 'https://flagcdn.com/w40/it.png',
+    },
+    {
+        code: 'pl',
+        label: 'Polski',
+        flag: 'https://flagcdn.com/w40/pl.png',
+    },
 ] as const;
 
 type HeaderProps = {
@@ -221,7 +256,7 @@ export default function Header({ variant = 'white' }: HeaderProps) {
 
         const path = pathname || (typeof window !== 'undefined' ? window.location.pathname : '/');
         const segments = path.split('/').filter(Boolean);
-        const supportedLocales = ['en', 'fr', 'ru'];
+        const supportedLocales = LANGUAGES.map((lang) => lang.code as string);
 
         if (segments.length > 0 && supportedLocales.includes(segments[0])) {
             segments[0] = newLocale;

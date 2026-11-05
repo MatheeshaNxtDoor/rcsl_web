@@ -28,7 +28,7 @@ export default async function AdminFaqsPage() {
                     FAQs Management
                 </h1>
                 <p className="text-[0.9375rem] text-[#7A7A7A]">
-                    Manage frequently asked questions, guidelines, and policies across English, French, and Russian.
+                    Manage frequently asked questions, guidelines, and policies across all supported languages.
                 </p>
             </div>
 

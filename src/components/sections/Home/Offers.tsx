@@ -47,7 +47,21 @@ export default async function Offers() {
                 ? "Завершено"
                 : locale === "fr"
                   ? "Terminée"
-                  : "Ended"
+                  : locale === "de"
+                    ? "Beendet"
+                    : locale === "tr"
+                      ? "Sona Erdi"
+                      : locale === "zh"
+                        ? "已结束"
+                        : locale === "hi"
+                          ? "समाप्त"
+                          : locale === "ja"
+                            ? "終了"
+                            : locale === "it"
+                              ? "Terminata"
+                              : locale === "pl"
+                                ? "Zakończona"
+                                : "Ended"
               : offer.offerEyebrowTag?.[locale] ||
               offer.offerEyebrowTag?.en ||
               "Special Offer";
