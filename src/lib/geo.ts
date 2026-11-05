@@ -83,11 +83,21 @@ const PL_COUNTRIES = new Set([
   'PL', // Poland
 ]);
 
-// Countries using the Euro
+// European countries defaulting to EUR (Eurozone, Switzerland, Nordics, and non-Euro European countries)
 const EUR_COUNTRIES = new Set([
-  'FR', 'DE', 'IT', 'ES', 'NL', 'BE', 'AT', 'IE', 'FI', 'PT',
-  'GR', 'LU', 'CY', 'MT', 'SK', 'SI', 'EE', 'LV', 'LT', 'MC',
-  'ME', 'XK', 'AD', 'SM', 'VA'
+  // Eurozone
+  'AT', 'BE', 'CY', 'EE', 'FI', 'FR', 'DE', 'GR', 'HR', 'IE',
+  'IT', 'LV', 'LT', 'LU', 'MT', 'NL', 'PT', 'SK', 'SI', 'ES',
+  // Microstates & unilateral Euro users
+  'AD', 'MC', 'ME', 'SM', 'VA', 'XK',
+  // Switzerland & EFTA
+  'CH', 'LI', 'NO', 'IS',
+  // Non-Euro EU members
+  'BG', 'CZ', 'DK', 'HU', 'PL', 'RO', 'SE',
+  // Balkans & Eastern Europe
+  'AL', 'BA', 'MD', 'MK', 'RS', 'UA',
+  // European territories
+  'AX', 'FO', 'GI', 'GL', 'SJ',
 ]);
 
 /**
