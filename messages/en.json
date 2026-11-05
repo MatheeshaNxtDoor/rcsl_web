@@ -23,7 +23,7 @@
             }
         },
         "offers_section": {
-            "title": "Travel More, Spend Less",
+            "title": "Drive More, Spend Less",
             "description": "We offer a wide range of cars for rent, with competitive prices and flexible booking options.",
             "cta_line": "Explore more offers waiting for you",
             "cta_button_text": "View More Offers"
@@ -463,7 +463,7 @@
             "mileage": "Mileage",
             "unlimited_mileage": "Unlimited Mileage",
             "minimum_age": "Minimum Age",
-            "total_for_n_days": "Total for {days} days",
+            "total_for_n_days": "{days, plural, one {Total for # day} other {Total for # days}}",
             "instant_confirmation": "Instant Confirmation",
             "low_deposit": "Low Deposit",
             "free_cancellation": "Free Cancellation",
@@ -497,6 +497,7 @@
         },
         "day": "Day",
         "total": "Total",
+        "all_taxes_included": "All taxes included",
         "car_hire_charge": "Car hire charge",
         "rental_days": "{count, plural, one {# Day} other {# Days}}",
         "extras_count": "{count, plural, one {# Extra} other {# Extras}}",
@@ -522,18 +523,21 @@
             "pickup_location_time": "Pick-up Location & Time",
             "dropoff_location_time": "Drop-off Location & Time",
             "meeting_point_title": "Meeting Point",
-            "meeting_point_airport": "Our airport representative will meet you in the arrivals lobby right after customs clearance, holding a signboard with your primary driver name.",
-            "meeting_point_branch": "Please visit our designated service counter at the scheduled pickup time. Our branch agent will have your car keys and paperwork prepared.",
+            "meeting_point_airport": "After collecting your bags, go to Taxi Counter 3 in the arrivals lobby, near the exit. Our representative will help you collect your vehicle.",
+            "meeting_point_branch": "Please visit our designated service counter at the scheduled pickup time. Our representative will have your vehicle and paperwork ready.",
             "documents_title": "Required Documents",
-            "documents_desc": "Please present a valid driving license (with International Driving Permit or local Sri Lanka driving endorsement for overseas visitors), passport or photo ID, and a credit card in the primary driver's name.",
+            "documents_desc": "Bring a credit card in the main driver’s name for the deposit. If you didn’t get your Temporary Driving Permit through us, also bring your passport, driving licence and permit (if obtained).",
+            "online_checkin_title": "Online Check-in",
+            "online_checkin_airport": "Complete online check-in before you arrive to speed up vehicle collection and cut your waiting time at the airport.",
+            "online_checkin_branch": "Complete online check-in before you arrive to speed up vehicle collection and cut your waiting time.",
             "flight_delays_title": "Flight Delays",
-            "flight_delays_desc": "We monitor your flight schedule in real-time. If your arrival flight is delayed, our team adjusts the pickup time automatically without extra charges.",
-            "helpline_title": "24/7 Helpline",
-            "helpline_desc": "Need assistance or directions upon landing? Call or WhatsApp our dispatch team at",
+            "flight_delays_desc": "Add your flight details when booking. We track your flight in real time and adjust your pickup time automatically if it’s delayed, at no extra charge.",
+            "schedule_changes_title": "Schedule Changes",
+            "schedule_changes_desc": "If your travel plans change or you experience unexpected delays, please notify our team in advance and we will adjust your pickup time at no extra charge.",
             "handover_title": "Handover Procedure",
-            "handover_desc": "Return the vehicle to the agreed drop-off point at {location}. Our team representative will perform a quick vehicle inspection with you.",
+            "handover_desc": "Return the vehicle to the agreed drop-off point. Need to change it? Let us know in advance. For airport drop-offs, please notify us 20–30 minutes before you arrive.",
             "deposit_title": "Security Deposit Release",
-            "deposit_desc": "Once the vehicle inspection is signed off, the security deposit hold on your credit card will be immediately released.",
+            "deposit_desc": "Once the inspection is signed off with no damage or fuel shortage, we release the deposit hold on your credit card straight away and send you the receipt.",
             "running_late_title": "Running Late?",
             "running_late_desc": "If you experience unexpected traffic or flight changes, please notify our team as soon as possible at",
             "got_it": "Got it"
@@ -629,8 +633,10 @@
                 "description": "Pay the full rental amount now"
             },
             "pay_partial": {
-                "title": "Pay Partial",
-                "description": "Pay a deposit now, the balance at pick-up"
+                "title": "Reserve Now, Pay at Pick-up",
+                "description": "Pay a deposit now, the balance at pick-up",
+                "pay_now": "Pay now: {amount}",
+                "pay_at_pickup": "Pay at pick-up: {amount}"
             }
         },
         "cta_continue_to_payment": "Continue To Payment",

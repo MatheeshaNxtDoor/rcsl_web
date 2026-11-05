@@ -119,7 +119,7 @@ export default function ReservationFlow() {
   // When "same return location" is checked, the form omits drop_off_location
   // from the URL — fall back to the pickup location so the API always gets one.
   const sameReturnLocation =
-    searchParams.get('same_return_location') === 'true' || true;
+    searchParams.get('same_return_location') === 'true';
   const effectiveDropOffLocation = sameReturnLocation
     ? pickUpLocation
     : dropOffLocation;
@@ -1280,8 +1280,8 @@ export default function ReservationFlow() {
           id: charge.id,
           label: charge.label,
           quantity,
-          currency: charge.totalPrice.withoutTaxes.currency,
-          amount: quantity * parseFloat(charge.totalPrice.withoutTaxes.amount),
+          currency: charge.totalPrice.withTaxes.currency,
+          amount: quantity * parseFloat(charge.totalPrice.withTaxes.amount),
         },
       ];
     }

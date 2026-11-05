@@ -97,7 +97,7 @@ export default function PlansSection({
             {charge && (
               <div className="flex flex-col gap-[0.1875rem]">
                 <p className="!text-[1.5rem] !font-bold leading-tight">
-                  {formatCurrency(charge.totalPrice.withoutTaxes.amount)}
+                  {formatCurrency(charge.totalPrice.withTaxes.amount)}
                 </p>
               </div>
             )}

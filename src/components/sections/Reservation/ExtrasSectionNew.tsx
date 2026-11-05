@@ -58,8 +58,8 @@ export default function ExtrasSection({
                         key={charge.id}
                         onClick={() => onToggleExtra(charge.id)}
                         className={`w-full rounded-[0.5rem] border p-[1rem] sm:p-[1.125rem] flex items-center justify-between gap-[1rem] cursor-pointer transition-all hover:border-[#761B6F]/60 ${isSelected
-                                ? 'border-[#761B6F] bg-[#FAF7FA]'
-                                : 'border-[#D9D9D9] bg-white'
+                            ? 'border-[#761B6F] bg-[#FAF7FA]'
+                            : 'border-[#D9D9D9] bg-white'
                             }`}
                     >
                         {/* Checkbox and Text */}
@@ -68,8 +68,8 @@ export default function ExtrasSection({
                             <span
                                 aria-hidden="true"
                                 className={`flex h-[1.375rem] w-[1.375rem] shrink-0 items-center justify-center rounded-[0.25rem] border-2 transition-colors ${isPermitCharge ? 'mt-[0.125rem]' : ''} ${isSelected
-                                        ? 'border-[#761B6F] bg-[#761B6F]'
-                                        : 'border-black bg-white'
+                                    ? 'border-[#761B6F] bg-[#761B6F]'
+                                    : 'border-black bg-white'
                                     }`}
                             >
                                 {isSelected && (
@@ -95,7 +95,7 @@ export default function ExtrasSection({
                                     </p>
                                 )}
                                 <p className="text-[0.8125rem] sm:text-[0.875rem] text-[#4A4A4A] mt-[0.25rem]">
-                                    {formatCurrency(charge.basePrice.withoutTaxes.amount)}
+                                    {formatCurrency(charge.basePrice.withTaxes.amount)}
                                     {isDaily && ` / ${t('reservation_page.day')}`}
                                 </p>
                             </div>
@@ -127,8 +127,8 @@ export default function ExtrasSection({
                                             }
                                         }}
                                         className={`flex h-[2.25rem] w-[2.25rem] items-center justify-center text-[#333] transition-colors ${canDecrease
-                                                ? 'hover:bg-[#F4E8F3]'
-                                                : 'cursor-not-allowed opacity-40'
+                                            ? 'hover:bg-[#F4E8F3]'
+                                            : 'cursor-not-allowed opacity-40'
                                             }`}
                                     >
                                         <Minus size={14} strokeWidth={2} />
@@ -149,8 +149,8 @@ export default function ExtrasSection({
                                             }
                                         }}
                                         className={`flex h-[2.25rem] w-[2.25rem] items-center justify-center text-[#333] transition-colors ${canIncrease
-                                                ? 'hover:bg-[#F4E8F3]'
-                                                : 'cursor-not-allowed opacity-40'
+                                            ? 'hover:bg-[#F4E8F3]'
+                                            : 'cursor-not-allowed opacity-40'
                                             }`}
                                     >
                                         <Plus size={14} strokeWidth={2} />

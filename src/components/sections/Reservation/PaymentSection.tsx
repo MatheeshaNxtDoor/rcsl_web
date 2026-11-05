@@ -100,9 +100,27 @@ export default function PaymentSection({
                       </span>
                     )}
                   </div>
-                  <p className="!text-[0.85rem] text-[#6B6B6B]">
-                    {option.description}
-                  </p>
+                  {option.type === 'partial' ? (
+                    <div className="flex flex-col gap-0.5">
+                      <p className="!text-[0.85rem] text-[#6B6B6B]">
+                        {t('reservation_page.how_you_pay.pay_partial.pay_now', {
+                          amount: formatCurrency(partialPrice),
+                        })}
+                      </p>
+                      <p className="!text-[0.85rem] text-[#6B6B6B]">
+                        {t(
+                          'reservation_page.how_you_pay.pay_partial.pay_at_pickup',
+                          {
+                            amount: formatCurrency(totalPrice - partialPrice),
+                          }
+                        )}
+                      </p>
+                    </div>
+                  ) : (
+                    <p className="!text-[0.85rem] text-[#6B6B6B]">
+                      {option.description}
+                    </p>
+                  )}
                 </div>
               </div>
 

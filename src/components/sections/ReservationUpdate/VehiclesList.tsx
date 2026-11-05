@@ -242,12 +242,12 @@ export default function VehiclesList({
                                 )}
                                 <div className="flex flex-row lg:flex-col justify-between items-baseline lg:items-start gap-1">
                                     <p className="!text-[0.875rem] text-[#6B6B6B]">{t('reservation_page.vehicles_card.total_for_n_days', { days })}</p>
-                                    <h5 className="!text-[1.25rem] lg:!text-[1.5rem]">{formatCurrency(vehicle.totalPriceWithoutTaxes)}</h5>
+                                    <h5 className="!text-[1.25rem] lg:!text-[1.5rem]">{formatCurrency(vehicle.totalPrice)}</h5>
                                 </div>
                                 <div className="flex flex-row lg:flex-col justify-between items-center lg:items-start">
                                     <p className="!text-[0.8125rem] text-[#6B6B6B]">
                                         {t('reservation_page.vehicles_card.day', {
-                                            amount: formatCurrency(vehicle.baseDailyPrice),
+                                            amount: formatCurrency(vehicle.baseDailyPriceWithTaxes),
                                         })}
                                     </p>
                                     <p className="!text-[#601B59] !font-medium !text-[0.875rem]">

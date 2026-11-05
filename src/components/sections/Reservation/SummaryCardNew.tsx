@@ -15,6 +15,8 @@ import {
     Plane,
     Phone,
     ChevronDown,
+    Globe,
+    Clock,
 } from 'lucide-react';
 
 import Button from '@/components/common/Button';
@@ -292,7 +294,7 @@ export default function SummaryCard({
                                     <Car size={20} strokeWidth={1.5} className="shrink-0 text-[#761B6F]" />
                                     <p>{t('reservation_page.car_hire_charge')}</p>
                                 </div>
-                                <p>{formatCurrency(vehicle.totalPriceWithoutTaxes)}</p>
+                                <p>{formatCurrency(vehicle.totalPrice)}</p>
                             </div>
 
                             {/* Selected plan row */}
@@ -302,7 +304,7 @@ export default function SummaryCard({
                                         <ShieldCheck size={20} strokeWidth={1.5} className="shrink-0 text-[#761B6F]" />
                                         <p>{t(`reservation_page.plans_and_extras.plan_names.${planPricing.packageKey}`)}</p>
                                     </div>
-                                    <p>{formatCurrency(planPricing.totalPrice.withoutTaxes.amount)}</p>
+                                    <p>{formatCurrency(planPricing.totalPrice.withTaxes.amount)}</p>
                                 </div>
                             )}
 
@@ -342,7 +344,7 @@ export default function SummaryCard({
                                 </div>
                             )}
 
-                            {/* Taxes */}
+                            {/* Taxes 
                             {taxes.length > 0 && (
                                 <div className="flex flex-col gap-[0.625rem]">
                                     <div className="flex items-center gap-[0.625rem]">
@@ -473,7 +475,14 @@ export default function SummaryCard({
 
                             {/* Total row */}
                             <div className="flex items-center justify-between gap-[0.625rem]">
-                                <p className="!font-semibold">{t('reservation_page.total')}</p>
+                                <div className="flex flex-col">
+                                    <p className="!font-semibold">
+                                        {t('reservation_page.vehicles_card.total_for_n_days', { days: rentalDays || 1 })}
+                                    </p>
+                                    <span className="text-[0.75rem] text-[#6B6B6B]">
+                                        {t('reservation_page.all_taxes_included')}
+                                    </span>
+                                </div>
                                 <div className="flex flex-col items-end">
                                     <p className="!font-semibold">{formatCurrency(totalPrice)}</p>
                                     {selectedCurrency !== 'USD' && (
@@ -544,16 +553,14 @@ export default function SummaryCard({
                             </div>
 
                             {instructionModal === 'pickup' ? (
-                                <div className="flex flex-col gap-[1rem]">
-                                    <div className="flex gap-[0.75rem] items-start">
-                                        <div className="p-2 rounded-[0.375rem] bg-[#f4e8f3] text-[var(--accent)] shrink-0 mt-0.5">
-                                            <MapPin size={16} />
-                                        </div>
+                                <div className="flex flex-col gap-[1.25rem]">
+                                    <div className="flex gap-[0.875rem] items-start">
+                                        <MapPin size={22} className="text-[var(--accent)] shrink-0 mt-0.5" />
                                         <div>
                                             <p className="font-semibold text-black mb-0.5">
                                                 {t('reservation_page.instructions_modal.meeting_point_title')}
                                             </p>
-                                            <p>
+                                            <p className="text-[0.875rem] text-[#4A4A4A] leading-relaxed">
                                                 {pickupLocation?.is_airport
                                                     ? t('reservation_page.instructions_modal.meeting_point_airport')
                                                     : t('reservation_page.instructions_modal.meeting_point_branch')}
@@ -561,91 +568,85 @@ export default function SummaryCard({
                                         </div>
                                     </div>
 
-                                    <div className="flex gap-[0.75rem] items-start">
-                                        <div className="p-2 rounded-[0.375rem] bg-[#f4e8f3] text-[var(--accent)] shrink-0 mt-0.5">
-                                            <FileText size={16} />
-                                        </div>
+                                    <div className="flex gap-[0.875rem] items-start">
+                                        <FileText size={22} className="text-[var(--accent)] shrink-0 mt-0.5" />
                                         <div>
                                             <p className="font-semibold text-black mb-0.5">
                                                 {t('reservation_page.instructions_modal.documents_title')}
                                             </p>
-                                            <p>
+                                            <p className="text-[0.875rem] text-[#4A4A4A] leading-relaxed">
                                                 {t('reservation_page.instructions_modal.documents_desc')}
                                             </p>
                                         </div>
                                     </div>
 
-                                    <div className="flex gap-[0.75rem] items-start">
-                                        <div className="p-2 rounded-[0.375rem] bg-[#f4e8f3] text-[var(--accent)] shrink-0 mt-0.5">
-                                            <Plane size={16} />
-                                        </div>
+                                    <div className="flex gap-[0.875rem] items-start">
+                                        <Globe size={22} className="text-[var(--accent)] shrink-0 mt-0.5" />
                                         <div>
                                             <p className="font-semibold text-black mb-0.5">
-                                                {t('reservation_page.instructions_modal.flight_delays_title')}
+                                                {t('reservation_page.instructions_modal.online_checkin_title')}
                                             </p>
-                                            <p>
-                                                {t('reservation_page.instructions_modal.flight_delays_desc')}
+                                            <p className="text-[0.875rem] text-[#4A4A4A] leading-relaxed">
+                                                {pickupLocation?.is_airport
+                                                    ? t('reservation_page.instructions_modal.online_checkin_airport')
+                                                    : t('reservation_page.instructions_modal.online_checkin_branch')}
                                             </p>
                                         </div>
                                     </div>
 
-                                    <div className="flex gap-[0.75rem] items-start">
-                                        <div className="p-2 rounded-[0.375rem] bg-[#f4e8f3] text-[var(--accent)] shrink-0 mt-0.5">
-                                            <Phone size={16} />
-                                        </div>
+                                    <div className="flex gap-[0.875rem] items-start">
+                                        {pickupLocation?.is_airport ? (
+                                            <Plane size={22} className="text-[var(--accent)] shrink-0 mt-0.5" />
+                                        ) : (
+                                            <Clock size={22} className="text-[var(--accent)] shrink-0 mt-0.5" />
+                                        )}
                                         <div>
                                             <p className="font-semibold text-black mb-0.5">
-                                                {t('reservation_page.instructions_modal.helpline_title')}
+                                                {pickupLocation?.is_airport
+                                                    ? t('reservation_page.instructions_modal.flight_delays_title')
+                                                    : t('reservation_page.instructions_modal.schedule_changes_title')}
                                             </p>
-                                            <p>
-                                                {t('reservation_page.instructions_modal.helpline_desc')}{' '}
-                                                <a href={`tel:${COMPANY_PHONE_NUMBER.replace(/\s+/g, '')}`} className="font-semibold text-black hover:text-[var(--accent)] underline transition-colors">
-                                                    {COMPANY_PHONE_NUMBER}
-                                                </a>
-                                                .
+                                            <p className="text-[0.875rem] text-[#4A4A4A] leading-relaxed">
+                                                {pickupLocation?.is_airport
+                                                    ? t('reservation_page.instructions_modal.flight_delays_desc')
+                                                    : t('reservation_page.instructions_modal.schedule_changes_desc')}
                                             </p>
                                         </div>
                                     </div>
                                 </div>
                             ) : (
-                                <div className="flex flex-col gap-[1rem]">
-                                    <div className="flex gap-[0.75rem] items-start">
-                                        <div className="p-2 rounded-[0.375rem] bg-[#f4e8f3] text-[var(--accent)] shrink-0 mt-0.5">
-                                            <MapPin size={16} />
-                                        </div>
+                                <div className="flex flex-col gap-[1.25rem]">
+                                    <div className="flex gap-[0.875rem] items-start">
+                                        <MapPin size={22} className="text-[var(--accent)] shrink-0 mt-0.5" />
                                         <div>
                                             <p className="font-semibold text-black mb-0.5">
                                                 {t('reservation_page.instructions_modal.handover_title')}
                                             </p>
-                                            <p>
-                                                {t('reservation_page.instructions_modal.handover_desc', { location: dropoffLocName })}
+                                            <p className="text-[0.875rem] text-[#4A4A4A] leading-relaxed">
+                                                {t('reservation_page.instructions_modal.handover_desc')}
                                             </p>
                                         </div>
                                     </div>
 
-                                    <div className="flex gap-[0.75rem] items-start">
-                                        <div className="p-2 rounded-[0.375rem] bg-[#f4e8f3] text-[var(--accent)] shrink-0 mt-0.5">
-                                            <ShieldCheck size={16} />
-                                        </div>
+                                    <div className="flex gap-[0.875rem] items-start">
+                                        <ShieldCheck size={22} className="text-[var(--accent)] shrink-0 mt-0.5" />
                                         <div>
                                             <p className="font-semibold text-black mb-0.5">
                                                 {t('reservation_page.instructions_modal.deposit_title')}
                                             </p>
-                                            <p>
+                                            <p className="text-[0.875rem] text-[#4A4A4A] leading-relaxed">
                                                 {t('reservation_page.instructions_modal.deposit_desc')}
                                             </p>
                                         </div>
                                     </div>
 
-                                    <div className="flex gap-[0.75rem] items-start">
-                                        <div className="p-2 rounded-[0.375rem] bg-[#f4e8f3] text-[var(--accent)] shrink-0 mt-0.5">
-                                            <Phone size={16} />
-                                        </div>
+                                    <div className="flex gap-[0.875rem] items-start">
+                                        <Phone size={22} className="text-[var(--accent)] shrink-0 mt-0.5" />
                                         <div>
                                             <p className="font-semibold text-black mb-0.5">
                                                 {t('reservation_page.instructions_modal.running_late_title')}
                                             </p>
-                                            <p>
+                                            <p className="text-[0.875rem] text-[#4A4A4A] leading-relaxed">
                                                 {t('reservation_page.instructions_modal.running_late_desc')}{' '}
                                                 <a href={`tel:${COMPANY_PHONE_NUMBER.replace(/\s+/g, '')}`} className="font-semibold text-black hover:text-[var(--accent)] underline transition-colors">
                                                     {COMPANY_PHONE_NUMBER}

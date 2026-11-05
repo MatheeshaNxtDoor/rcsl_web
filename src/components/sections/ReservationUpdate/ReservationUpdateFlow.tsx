@@ -933,7 +933,7 @@ export default function ReservationUpdateFlow({ bookingId }: ReservationUpdateFl
           label: charge.label,
           quantity,
           currency: charge.totalPrice.withoutTaxes.currency,
-          amount: quantity * parseFloat(charge.totalPrice.withoutTaxes.amount),
+          amount: quantity * parseFloat(charge.totalPrice.withTaxes.amount),
         },
       ];
     }

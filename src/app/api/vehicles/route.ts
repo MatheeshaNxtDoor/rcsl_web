@@ -283,6 +283,7 @@ function mapVehicles(
       imageUrl: classInfo?.image ?? "",
       // Base daily price of the FIRST day only
       baseDailyPrice: Number(v.price?.details?.[0]?.base_daily_price?.amount ?? 0),
+      baseDailyPriceWithTaxes: Number(v.price?.details?.[0]?.base_daily_price_with_taxes?.amount ?? 0),
       totalPrice: Number(v.totalValue?.amount ?? 0),
       // Total for the whole rental excluding taxes
       totalPriceWithoutTaxes: Number(v.price?.base_price?.amount ?? 0),

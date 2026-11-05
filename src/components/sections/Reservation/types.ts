@@ -40,6 +40,7 @@ export type Vehicle = {
   sippCode: string;
   imageUrl: string;
   baseDailyPrice: number;
+  baseDailyPriceWithTaxes: number;
   totalPrice: number;
   /** Total rental price excluding taxes (OTA price.base_price). */
   totalPriceWithoutTaxes: number;
