@@ -117,7 +117,7 @@ export async function POST(request: NextRequest) {
             pick_up_location: String(cart.pickUpLocation),
             return_location: String(cart.returnLocation),
             return_payment_link: exceedsLimit ? "0" : "1",
-            payment_method_id: "4",
+            payment_method_id: "1",
             payment_external_redirect: `${origin}/${locale}/booking/confirmed?cart=${cart.id}`,
             set_amount_to_pay_online_from_settings:
                 paymentType === "partial" ? "1" : "0",
