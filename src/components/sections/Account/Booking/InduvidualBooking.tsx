@@ -37,10 +37,16 @@ export function formatDate(date: string | null | undefined): string {
 }
 
 // "60.0000000" -> "60.00". Returns '' when the value is missing/unparseable.
-export function formatAmount(value: string | null | undefined): string {
-    const n = Number(value);
-    if (!Number.isFinite(n)) return value ?? '';
-    return n.toFixed(2);
+export function formatAmount(value: string | number | null | undefined): string {
+    if (value === null || value === undefined || value === '') return '';
+    const clean = typeof value === 'string' ? value.replace(/,/g, '').trim() : value;
+    const n = Number(clean);
+    if (!Number.isFinite(n)) return String(value);
+    return n.toLocaleString('en-US', {
+        useGrouping: true,
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2,
+    });
 }
 
 
@@ -49,6 +55,29 @@ export function formatPercent(value: string | null | undefined): string {
     const n = Number(value);
     if (!Number.isFinite(n)) return value ?? '';
     return `${n}%`; // 18 -> "18%", 18.5 -> "18.5%"
+}
+
+const CURRENCY_SYMBOLS: Record<string, string> = {
+    JPY: '¥',
+    USD: '$',
+    EUR: '€',
+    GBP: '£',
+    AUD: 'A$',
+    CAD: 'CA$',
+    SGD: 'S$',
+    NZD: 'NZ$',
+    INR: '₹',
+    LKR: 'Rs.',
+    CNY: '¥',
+    CHF: 'CHF',
+    THB: '฿',
+    AED: 'AED',
+};
+
+export function getCurrencySymbol(currency: string | null | undefined): string {
+    if (!currency) return '';
+    const upper = currency.toUpperCase().trim();
+    return CURRENCY_SYMBOLS[upper] ?? currency;
 }
 
 export default function InduvidualBooking({ bookingId }: BookingClientViewProps) {
@@ -261,6 +290,8 @@ export default function InduvidualBooking({ bookingId }: BookingClientViewProps)
         ? bookingData.vehicleName.replace(/\s*[\(\[-]?\s*or\s+similar\s*[\)\]]?/gi, '').trim()
         : '';
 
+    const currencySymbol = getCurrencySymbol(bookingData?.currency);
+
     return (
         <div className="section relative">
             <LoadingOverlay show={isLoading} />
@@ -465,7 +496,7 @@ export default function InduvidualBooking({ bookingId }: BookingClientViewProps)
 
                                         <p>{displayVehicleName}</p>
                                         <div className="flex flex-row gap-[0.3125rem]">
-                                            <p className="!text-[0.75rem]">{bookingData?.currency} {bookingData?.vehicleDailyPrice?.amount} / {t('reservation_page.day')}</p>
+                                            <p className="!text-[0.75rem]">{currencySymbol} {formatAmount(bookingData?.vehicleDailyPrice?.amount)} / {t('reservation_page.day')}</p>
                                             <p className="!text-[0.75rem]">x</p>
                                             <p className="!text-[0.75rem]">{t('induvidual_booking_page.rental_duration.days', { days: bookingData?.totalDays ?? 0 })}</p>
                                         </div>
@@ -473,7 +504,7 @@ export default function InduvidualBooking({ bookingId }: BookingClientViewProps)
                                     </div>
                                 </div>
                                 <div className="flex flex-col justify-right">
-                                    <p className="!font-medium !text-right">{bookingData?.currency} {bookingData?.vehiclePrice?.amount}</p>
+                                    <p className="!font-medium !text-right">{currencySymbol} {formatAmount(bookingData?.vehiclePrice?.amount)}</p>
                                 </div>
                             </div>
 
@@ -488,9 +519,9 @@ export default function InduvidualBooking({ bookingId }: BookingClientViewProps)
                                             <p>{rentalPackage.name} {t('induvidual_booking_page.plan')}</p>
                                             {rentalPackage.chargeType === "daily" ? (
                                                 <div className="flex flex-row gap-[0.3125rem]">
-                                                    <p className="!text-[0.75rem]">{bookingData?.currency} {formatAmount(rentalPackage.unitPrice)}</p>
+                                                    <p className="!text-[0.75rem]">{currencySymbol} {formatAmount(rentalPackage.unitPrice)}</p>
 
-                                                    <p className="!text-[0.75rem]">/ {t('reservation_page.day')}</p>
+                                                     <p className="!text-[0.75rem]">/ {t('reservation_page.day')}</p>
                                                     <p className="!text-[0.75rem]">x</p>
                                                     <p className="!text-[0.75rem]">{t('induvidual_booking_page.rental_duration.days', { days: bookingData?.totalDays ?? 0 })}</p>
                                                 </div>
@@ -500,12 +531,12 @@ export default function InduvidualBooking({ bookingId }: BookingClientViewProps)
                                                 </div>
                                             ) : (
                                                 <div className="flex flex-row gap-[0.3125rem]">
-                                                    <p className="!text-[0.75rem]">{bookingData?.currency} {formatAmount(rentalPackage.unitPrice)}</p>
+                                                    <p className="!text-[0.75rem]">{currencySymbol} {formatAmount(rentalPackage.unitPrice)}</p>
                                                 </div>
                                             )}
                                         </div>
                                     </div>
-                                    <p className="!font-medium">{bookingData?.currency} {rentalPackage.totalPrice?.amount}</p>
+                                    <p className="!font-medium">{currencySymbol} {formatAmount(rentalPackage.totalPrice?.amount)}</p>
                                 </div>
                             )}
 
@@ -528,7 +559,7 @@ export default function InduvidualBooking({ bookingId }: BookingClientViewProps)
                                                     <p className="">{charge.quantity} x {charge.name}</p>
                                                     {charge.chargeType === "daily" ? (
                                                         <div className="flex flex-row gap-[0.3125rem]">
-                                                            <p className="!text-[0.75rem]">{bookingData?.currency} {formatAmount(charge.unitPrice)}</p>
+                                                            <p className="!text-[0.75rem]">{currencySymbol} {formatAmount(charge.unitPrice)}</p>
                                                             <p className="!text-[0.75rem]">/ {t('reservation_page.day')}</p>
                                                             <p className="!text-[0.75rem]">x</p>
                                                             <p className="!text-[0.75rem]">{t('induvidual_booking_page.rental_duration.days', { days: bookingData?.totalDays ?? 0 })}</p>
@@ -539,14 +570,14 @@ export default function InduvidualBooking({ bookingId }: BookingClientViewProps)
                                                         </div>
                                                     ) : (
                                                         <div className="flex flex-row gap-[0.3125rem]">
-                                                            <p className="!text-[0.75rem]">{bookingData?.currency} {formatAmount(charge.unitPrice)}</p>
+                                                            <p className="!text-[0.75rem]">{currencySymbol} {formatAmount(charge.unitPrice)}</p>
                                                         </div>
                                                     )}
                                                 </div>
 
 
                                             </div>
-                                            <p className="!font-medium">{bookingData?.currency} {charge.totalPrice?.amount}</p>
+                                            <p className="!font-medium">{currencySymbol} {formatAmount(charge.totalPrice?.amount)}</p>
                                         </div>
 
                                     ))}
@@ -569,7 +600,7 @@ export default function InduvidualBooking({ bookingId }: BookingClientViewProps)
                                                 <div className="w-[30px]"></div>
                                                 <p className="!text-[0.875rem]">{tax.name}</p>
                                             </div>
-                                            <p className="!font-medium">{bookingData?.currency} {tax.totalAmount?.amount}</p>
+                                            <p className="!font-medium">{currencySymbol} {formatAmount(tax.totalAmount?.amount)}</p>
                                         </div>
 
                                     ))}
@@ -582,7 +613,7 @@ export default function InduvidualBooking({ bookingId }: BookingClientViewProps)
 
                             <div className="w-full flex flex-row justify-between items-center">
                                 <p className="!text-[1.125rem] !font-medium">{t('reservation_page.total')}</p>
-                                <p className="!text-[1.125rem] !font-medium">{bookingData?.currency} {bookingData?.totalAmount?.amount}</p>
+                                <p className="!text-[1.125rem] !font-medium">{currencySymbol} {formatAmount(bookingData?.totalAmount?.amount)}</p>
                             </div>
 
                         </div>
@@ -594,7 +625,7 @@ export default function InduvidualBooking({ bookingId }: BookingClientViewProps)
                                     {/* Total Amount */}
                                     <div className="flex flex-1 flex-col items-center gap-[0.375rem] sm:gap-[0.625rem]">
                                         <p className="!text-[0.6875rem] sm:!text-[0.8125rem]">{t('induvidual_booking_page.total_amount')}</p>
-                                        <p className="!font-medium !text-[0.8125rem] sm:!text-[1rem]">{bookingData?.currency} {bookingData?.totalAmount?.amount}</p>
+                                        <p className="!font-medium !text-[0.8125rem] sm:!text-[1rem]">{currencySymbol} {formatAmount(bookingData?.totalAmount?.amount)}</p>
                                     </div>
 
                                     <p className="!font-medium text-[#6B6B6B]">-</p>
@@ -602,7 +633,7 @@ export default function InduvidualBooking({ bookingId }: BookingClientViewProps)
                                     {/* Paid */}
                                     <div className="flex flex-1 flex-col items-center gap-[0.375rem] sm:gap-[0.625rem]">
                                         <p className="!text-[0.6875rem] sm:!text-[0.8125rem]">{t('induvidual_booking_page.paid')}</p>
-                                        <p className="!font-medium !text-[0.8125rem] sm:!text-[1rem]">{bookingData?.currency} {bookingData?.totalPaid?.amount}</p>
+                                        <p className="!font-medium !text-[0.8125rem] sm:!text-[1rem]">{currencySymbol} {formatAmount(bookingData?.totalPaid?.amount)}</p>
                                     </div>
 
                                     <p className="!font-medium text-[#6B6B6B]">=</p>
@@ -610,7 +641,7 @@ export default function InduvidualBooking({ bookingId }: BookingClientViewProps)
                                     {/* Outstanding */}
                                     <div className="flex flex-1 flex-col items-center gap-[0.375rem] sm:gap-[0.625rem]">
                                         <p className="!text-[0.6875rem] sm:!text-[0.8125rem]">{t('induvidual_booking_page.outstanding_balance')}</p>
-                                        <p className="!font-medium !text-[0.8125rem] sm:!text-[1rem] text-[#601B59]">{bookingData?.currency} {bookingData?.outstandingBalance?.amount}</p>
+                                        <p className="!font-medium !text-[0.8125rem] sm:!text-[1rem] text-[#601B59]">{currencySymbol} {formatAmount(bookingData?.outstandingBalance?.amount)}</p>
                                     </div>
                                 </div>
                             </div>
