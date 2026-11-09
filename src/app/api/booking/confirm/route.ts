@@ -29,7 +29,7 @@ const HQ_KEY = process.env.RESERVATION_API_KEY!;
 export async function POST(request: NextRequest) {
     try {
         const body = await request.json();
-        const { cartId, paymentType, totalAmount } = body;
+        const { cartId, paymentType, totalAmount, currency } = body;
 
         if (!cartId || (paymentType !== "full" && paymentType !== "partial")) {
             return NextResponse.json(
@@ -117,7 +117,6 @@ export async function POST(request: NextRequest) {
             pick_up_location: String(cart.pickUpLocation),
             return_location: String(cart.returnLocation),
             return_payment_link: exceedsLimit ? "0" : "1",
-            payment_method_id: "1",
             payment_external_redirect: `${origin}/${locale}/booking/confirmed?cart=${cart.id}`,
             set_amount_to_pay_online_from_settings:
                 paymentType === "partial" ? "1" : "0",
@@ -127,6 +126,10 @@ export async function POST(request: NextRequest) {
             params.set("rate_code", String(process.env.LIMITED_MILEAGE_CODE));
         } else {
             params.set("rate_code", String(process.env.UNLIMITED_MILEAGE_CODE))
+        }
+
+        if (!body.currency) {
+            params.set("currency", 'usd');
         }
 
         for (const charge of chargeRows) {

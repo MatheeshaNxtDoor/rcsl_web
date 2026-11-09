@@ -14,6 +14,17 @@ export type CarCategory =
   | "medium_cars"
   | "small_cars";
 
+
+export type PayableCurrencies =
+  | "usd"
+  | "sgd"
+  | "nzd"
+  | "jpy"
+  | "gbp"
+  | "eur"
+  | "cad"
+  | "aud";
+
 export type Filters = {
   transmission: Transmission[];
   fuelType: FuelType[];
@@ -80,6 +91,7 @@ export type Step =
   | 'extras'
   | 'finalize-kyc'
   | 'finalize-payment';
+
 
 /** A single feature line of a rental package, localized. */
 export type PackageFeatureItem = {
