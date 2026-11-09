@@ -20,7 +20,7 @@ export default async function Hero() {
           {t("hero_section.title")}
         </h1>
 
-        <p className=" text-white mb-[1.25rem] lg:mb-[3.125rem] !text-[1.85rem]">
+        <p className=" text-white mb-[1.25rem] lg:mb-[3.125rem] sm:!text-[1.39rem] md:!text-[1.69rem] lg:!text-[1.85rem] !text-[1.08rem]">
           {t("hero_section.description")}
         </p>
         <ReservationEngine locations={locations} />
