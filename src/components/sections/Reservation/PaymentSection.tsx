@@ -71,10 +71,10 @@ export default function PaymentSection({
               key={option.type}
               onClick={option.disabled ? undefined : () => onSelect(option.type)}
               className={`flex items-center justify-between gap-[1.25rem] rounded-[0.625rem] border p-[1.25rem] transition-all ${option.disabled
-                  ? 'border-[#D9D9D9] bg-gray-50/70 opacity-60 cursor-not-allowed'
-                  : isSelected
-                    ? 'border-[#761B6F] ring-1 ring-[#761B6F] cursor-pointer'
-                    : 'border-[#D9D9D9] hover:border-[#761B6F]/60 cursor-pointer'
+                ? 'border-[#D9D9D9] bg-gray-50/70 opacity-60 cursor-not-allowed'
+                : isSelected
+                  ? 'border-[#761B6F] ring-1 ring-[#761B6F] cursor-pointer'
+                  : 'border-[#D9D9D9] hover:border-[#761B6F]/60 cursor-pointer'
                 }`}
             >
               <div className="flex items-start gap-[0.625rem]">
@@ -82,8 +82,8 @@ export default function PaymentSection({
                 <span
                   aria-hidden="true"
                   className={`mt-[0.125rem] flex h-[1.125rem] w-[1.125rem] shrink-0 items-center justify-center rounded-full border ${isSelected
-                      ? 'border-[#761B6F] bg-[#761B6F]'
-                      : 'border-[#D9D9D9] bg-white'
+                    ? 'border-[#761B6F] bg-[#761B6F]'
+                    : 'border-[#D9D9D9] bg-white'
                     }`}
                 >
                   {isSelected && (
@@ -149,7 +149,7 @@ export default function PaymentSection({
           </div>
         )}
 
-        {selectedCurrency !== 'USD' && (
+        {['INR', 'RUB', 'CNY', 'AED'].includes(selectedCurrency) && (
           <p className="!text-[0.8125rem] text-[#761B6F] font-medium bg-[#F4E8F3] p-2.5 rounded-md">
             All transactions are processed in USD. The converted amounts in {selectedCurrency} are estimates based on live exchange rates.
           </p>

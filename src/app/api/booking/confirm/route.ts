@@ -18,6 +18,20 @@ import { getBaseUrl, sendAdminNotification } from "@/lib/email/admin-notificatio
 const HQ_URL = process.env.RESERVATION_API_URL!;
 const HQ_KEY = process.env.RESERVATION_API_KEY!;
 
+
+import type { PayableCurrencies } from '@/components/sections/Reservation/types';
+// Set of allowed payable currencies
+const PAYABLE_CURRENCIES: Set<PayableCurrencies> = new Set([
+    'usd',
+    'sgd',
+    'nzd',
+    'jpy',
+    'gbp',
+    'eur',
+    'cad',
+    'aud',
+]);
+
 /**
  * Confirms the booking on HQ and returns the payment link:
  *  1. Load the saved cart + customer profile (for the HQ customer id).
@@ -28,8 +42,10 @@ const HQ_KEY = process.env.RESERVATION_API_KEY!;
  */
 export async function POST(request: NextRequest) {
     try {
+
+        const rawCurrency = request.cookies.get('rcsl_selected_currency')?.value?.toLowerCase();
         const body = await request.json();
-        const { cartId, paymentType, totalAmount, currency } = body;
+        const { cartId, paymentType, totalAmount } = body;
 
         if (!cartId || (paymentType !== "full" && paymentType !== "partial")) {
             return NextResponse.json(
@@ -105,6 +121,10 @@ export async function POST(request: NextRequest) {
         // ---- Call HQ confirm --------------------------------------------
         const origin = request.nextUrl.origin;
         const locale = request.nextUrl.searchParams.get("locale") || "en";
+        const finalCurrency: PayableCurrencies =
+            rawCurrency && PAYABLE_CURRENCIES.has(rawCurrency as PayableCurrencies)
+                ? (rawCurrency as PayableCurrencies)
+                : 'usd'
 
         const params = new URLSearchParams({
             customer_id: String(hqCustomerId),
@@ -117,6 +137,7 @@ export async function POST(request: NextRequest) {
             pick_up_location: String(cart.pickUpLocation),
             return_location: String(cart.returnLocation),
             return_payment_link: exceedsLimit ? "0" : "1",
+            currency: finalCurrency,
             payment_external_redirect: `${origin}/${locale}/booking/confirmed?cart=${cart.id}`,
             set_amount_to_pay_online_from_settings:
                 paymentType === "partial" ? "1" : "0",
@@ -128,9 +149,7 @@ export async function POST(request: NextRequest) {
             params.set("rate_code", String(process.env.UNLIMITED_MILEAGE_CODE))
         }
 
-        if (!body.currency) {
-            params.set("currency", 'usd');
-        }
+
 
         for (const charge of chargeRows) {
             params.append(
