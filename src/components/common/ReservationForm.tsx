@@ -1,6 +1,7 @@
 'use client';
 
 import { FormEvent, useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import {
@@ -513,13 +514,22 @@ function AgeSelect({
   disabled?: boolean;
 }) {
   const [isOpen, setIsOpen] = useState(false);
+  const [isMobileOrTablet, setIsMobileOrTablet] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
 
   const selectedOption = options.find((opt) => opt.value === value);
 
   useEffect(() => {
+    const updateSize = () => setIsMobileOrTablet(window.innerWidth < 1024);
+    updateSize();
+    window.addEventListener('resize', updateSize);
+    return () => window.removeEventListener('resize', updateSize);
+  }, []);
+
+  useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
       if (
+        !isMobileOrTablet &&
         containerRef.current &&
         !containerRef.current.contains(event.target as Node)
       ) {
@@ -542,7 +552,7 @@ function AgeSelect({
       document.removeEventListener('mousedown', handleClickOutside);
       document.removeEventListener('keydown', handleKeyDown);
     };
-  }, [isOpen]);
+  }, [isOpen, isMobileOrTablet]);
 
   return (
     <div ref={containerRef} className="relative">
@@ -567,29 +577,74 @@ function AgeSelect({
         )}
       </button>
 
-      {isOpen && (
-        <div className="absolute left-0 top-[calc(100%+0.375rem)] z-50 max-h-56 w-32 overflow-y-auto rounded-md border border-[#D9D9D9] bg-white py-1 shadow-xl">
-          {options.map((option) => {
-            const isSelected = option.value === value;
-            return (
-              <button
-                type="button"
-                key={option.value}
-                onClick={() => {
-                  onChange(option.value);
-                  setIsOpen(false);
-                }}
-                className={`flex w-full cursor-pointer items-center px-4 py-2 text-sm transition-colors ${isSelected
-                  ? 'bg-[#761B6F]/10 font-bold text-[#761B6F]'
-                  : 'font-normal text-gray-800 hover:bg-[#761B6F]/5'
-                  }`}
-              >
-                {option.label}
-              </button>
-            );
-          })}
-        </div>
-      )}
+      {isOpen && (() => {
+        const ageContent = (
+          <div
+            className={
+              isMobileOrTablet
+                ? 'fixed inset-0 z-[999999] flex flex-col bg-white p-4 sm:p-6'
+                : 'absolute left-0 top-[calc(100%+0.375rem)] z-50 max-h-56 w-32 overflow-y-auto rounded-md border border-[#D9D9D9] bg-white py-1 shadow-xl'
+            }
+          >
+            {/* Mobile / Tablet Header */}
+            {isMobileOrTablet && (
+              <div className="mb-4 flex items-center justify-between border-b border-gray-100 pb-3">
+                <div>
+                  <p className="text-base font-semibold text-gray-900">Select Age</p>
+                  <p className="text-xs text-gray-500">Selected: {selectedOption?.label || value}</p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setIsOpen(false)}
+                  className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-gray-100 text-gray-600 transition-colors hover:bg-gray-200"
+                  aria-label="Close"
+                >
+                  <X size={20} />
+                </button>
+              </div>
+            )}
+
+            <div
+              className={
+                isMobileOrTablet
+                  ? 'grid flex-1 grid-cols-3 gap-2 overflow-y-auto sm:grid-cols-4'
+                  : 'space-y-0'
+              }
+            >
+              {options.map((option) => {
+                const isSelected = option.value === value;
+                return (
+                  <button
+                    type="button"
+                    key={option.value}
+                    onClick={() => {
+                      onChange(option.value);
+                      setIsOpen(false);
+                    }}
+                    className={
+                      isMobileOrTablet
+                        ? `flex cursor-pointer items-center justify-center rounded-md border py-3 text-sm transition-colors ${
+                            isSelected
+                              ? 'border-[#761B6F] bg-[#761B6F] font-bold text-white'
+                              : 'border-gray-200 text-gray-800 hover:border-[#761B6F] hover:bg-gray-50'
+                          }`
+                        : `flex w-full cursor-pointer items-center px-4 py-2 text-sm transition-colors ${
+                            isSelected
+                              ? 'bg-[#761B6F]/10 font-bold text-[#761B6F]'
+                              : 'font-normal text-gray-800 hover:bg-[#761B6F]/5'
+                          }`
+                    }
+                  >
+                    {option.label}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        );
+
+        return isMobileOrTablet ? createPortal(ageContent, document.body) : ageContent;
+      })()}
     </div>
   );
 }
@@ -607,14 +662,23 @@ function CountrySelect({
 }) {
   const [isOpen, setIsOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
+  const [isMobileOrTablet, setIsMobileOrTablet] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
   const selectedRef = useRef<HTMLButtonElement>(null);
 
   const selectedOption = options.find((opt) => opt.value === value);
 
   useEffect(() => {
+    const updateSize = () => setIsMobileOrTablet(window.innerWidth < 1024);
+    updateSize();
+    window.addEventListener('resize', updateSize);
+    return () => window.removeEventListener('resize', updateSize);
+  }, []);
+
+  useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
       if (
+        !isMobileOrTablet &&
         containerRef.current &&
         !containerRef.current.contains(event.target as Node)
       ) {
@@ -640,7 +704,7 @@ function CountrySelect({
       document.removeEventListener('mousedown', handleClickOutside);
       document.removeEventListener('keydown', handleKeyDown);
     };
-  }, [isOpen]);
+  }, [isOpen, isMobileOrTablet]);
 
   const filtered = searchQuery.trim()
     ? options.filter((c) =>
@@ -666,68 +730,96 @@ function CountrySelect({
         />
       </button>
 
-      {isOpen && (
-        <div className="absolute left-0 top-[calc(100%+0.375rem)] z-50 flex max-h-72 w-64 flex-col overflow-hidden rounded-md border border-[#D9D9D9] bg-white shadow-xl">
-          {/* Sticky Search bar */}
-          <div className="sticky top-0 z-10 border-b border-gray-100 bg-white p-2">
-            <div className="relative flex items-center">
-              <Search
-                size={15}
-                className="pointer-events-none absolute left-2.5 text-gray-400"
-              />
-              <input
-                type="text"
-                placeholder="Search country..."
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full rounded-md border border-gray-200 bg-gray-50 py-1.5 pl-8 pr-7 text-sm text-gray-900 placeholder:text-gray-400 outline-none transition-colors focus:border-[#761B6F] focus:bg-white"
-                autoFocus
-              />
-              {searchQuery && (
+      {isOpen && (() => {
+        const countryContent = (
+          <div
+            className={
+              isMobileOrTablet
+                ? 'fixed inset-0 z-[999999] flex flex-col bg-white p-4 sm:p-6'
+                : 'absolute left-0 top-[calc(100%+0.375rem)] z-50 flex max-h-72 w-64 flex-col overflow-hidden rounded-md border border-[#D9D9D9] bg-white shadow-xl'
+            }
+          >
+            {/* Mobile / Tablet Header */}
+            {isMobileOrTablet && (
+              <div className="mb-4 flex items-center justify-between border-b border-gray-100 pb-3">
+                <div>
+                  <p className="text-base font-semibold text-gray-900">Select Country of Residence</p>
+                  <p className="text-xs text-gray-500">Selected: {selectedOption?.label || value}</p>
+                </div>
                 <button
                   type="button"
-                  onClick={() => setSearchQuery('')}
-                  className="absolute right-2 text-gray-400 hover:text-gray-600 cursor-pointer"
-                  aria-label="Clear search"
+                  onClick={() => setIsOpen(false)}
+                  className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-gray-100 text-gray-600 transition-colors hover:bg-gray-200"
+                  aria-label="Close"
                 >
-                  <X size={14} />
+                  <X size={20} />
                 </button>
+              </div>
+            )}
+
+            {/* Search bar */}
+            <div className={isMobileOrTablet ? 'mb-3' : 'sticky top-0 z-10 border-b border-gray-100 bg-white p-2'}>
+              <div className="relative flex items-center">
+                <Search
+                  size={15}
+                  className="pointer-events-none absolute left-2.5 text-gray-400"
+                />
+                <input
+                  type="text"
+                  placeholder="Search country..."
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  className="w-full rounded-md border border-gray-200 bg-gray-50 py-2.5 pl-8 pr-7 text-sm text-gray-900 placeholder:text-gray-400 outline-none transition-colors focus:border-[#761B6F] focus:bg-white lg:py-1.5"
+                  autoFocus={isMobileOrTablet}
+                />
+                {searchQuery && (
+                  <button
+                    type="button"
+                    onClick={() => setSearchQuery('')}
+                    className="absolute right-2 text-gray-400 hover:text-gray-600 cursor-pointer"
+                    aria-label="Clear search"
+                  >
+                    <X size={14} />
+                  </button>
+                )}
+              </div>
+            </div>
+
+            {/* List of countries */}
+            <div className={`overflow-y-auto divide-y divide-gray-50 ${isMobileOrTablet ? 'flex-1' : 'max-h-56 py-1'}`}>
+              {filtered.length > 0 ? (
+                filtered.map((country) => {
+                  const isSelected = country.value === value;
+                  return (
+                    <button
+                      type="button"
+                      key={country.value}
+                      ref={isSelected ? selectedRef : null}
+                      onClick={() => {
+                        onChange(country.value);
+                        setIsOpen(false);
+                        setSearchQuery('');
+                      }}
+                      className={`flex w-full cursor-pointer items-center justify-between px-4 py-3 text-left text-sm transition-colors lg:py-2 ${isSelected
+                        ? 'bg-[#761B6F]/10 font-bold text-[#761B6F]'
+                        : 'font-normal text-gray-800 hover:bg-[#761B6F]/5'
+                        }`}
+                    >
+                      <span className="truncate">{country.label}</span>
+                    </button>
+                  );
+                })
+              ) : (
+                <div className="py-6 text-center text-sm text-gray-400">
+                  No countries found
+                </div>
               )}
             </div>
           </div>
+        );
 
-          {/* List of countries */}
-          <div className="max-h-56 overflow-y-auto divide-y divide-gray-50 py-1">
-            {filtered.length > 0 ? (
-              filtered.map((country) => {
-                const isSelected = country.value === value;
-                return (
-                  <button
-                    type="button"
-                    key={country.value}
-                    ref={isSelected ? selectedRef : null}
-                    onClick={() => {
-                      onChange(country.value);
-                      setIsOpen(false);
-                      setSearchQuery('');
-                    }}
-                    className={`flex w-full cursor-pointer items-center justify-between px-4 py-2 text-left text-sm transition-colors ${isSelected
-                      ? 'bg-[#761B6F]/10 font-bold text-[#761B6F]'
-                      : 'font-normal text-gray-800 hover:bg-[#761B6F]/5'
-                      }`}
-                  >
-                    <span className="truncate">{country.label}</span>
-                  </button>
-                );
-              })
-            ) : (
-              <div className="py-4 text-center text-xs text-gray-400">
-                No countries found
-              </div>
-            )}
-          </div>
-        </div>
-      )}
+        return isMobileOrTablet ? createPortal(countryContent, document.body) : countryContent;
+      })()}
     </div>
   );
 }
@@ -833,13 +925,22 @@ function LocationSelect({
 }) {
   const [isOpen, setIsOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
+  const [isMobileOrTablet, setIsMobileOrTablet] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
 
   const selectedLocation = locations.find((loc) => loc.id === value);
 
   useEffect(() => {
+    const updateSize = () => setIsMobileOrTablet(window.innerWidth < 1024);
+    updateSize();
+    window.addEventListener('resize', updateSize);
+    return () => window.removeEventListener('resize', updateSize);
+  }, []);
+
+  useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
       if (
+        !isMobileOrTablet &&
         containerRef.current &&
         !containerRef.current.contains(event.target as Node)
       ) {
@@ -862,7 +963,7 @@ function LocationSelect({
       document.removeEventListener('mousedown', handleClickOutside);
       document.removeEventListener('keydown', handleKeyDown);
     };
-  }, [isOpen]);
+  }, [isOpen, isMobileOrTablet]);
 
   const filteredLocations = searchQuery.trim()
     ? locations.filter((loc) => {
@@ -944,83 +1045,112 @@ function LocationSelect({
         onChange={() => { }}
       />
 
-      {isOpen && (
-        <div className="absolute left-0 top-[calc(100%+0.375rem)] z-50 w-full min-w-[18rem] rounded-[0.5rem] border border-[#D9D9D9] bg-white shadow-xl overflow-hidden py-1">
-          {/* Search Bar */}
-          <div className="sticky top-0 z-10 border-b border-gray-100 bg-white p-2">
-            <div className="relative flex items-center">
-              <Search
-                size={16}
-                className="pointer-events-none absolute left-2.5 text-gray-400"
-              />
-              <input
-                type="text"
-                placeholder="Search location, airport, city..."
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full rounded-md border border-gray-200 bg-gray-50 py-1.5 pl-8 pr-7 text-sm text-gray-900 placeholder:text-gray-400 outline-none transition-colors focus:border-[#761B6F] focus:bg-white"
-                autoFocus
-              />
-              {searchQuery && (
+      {isOpen && (() => {
+        const locationContent = (
+          <div
+            className={
+              isMobileOrTablet
+                ? 'fixed inset-0 z-[999999] flex flex-col bg-white p-4 sm:p-6'
+                : 'absolute left-0 top-[calc(100%+0.375rem)] z-50 w-full min-w-[18rem] rounded-[0.5rem] border border-[#D9D9D9] bg-white shadow-xl overflow-hidden py-1'
+            }
+          >
+            {/* Mobile / Tablet Header */}
+            {isMobileOrTablet && (
+              <div className="mb-4 flex items-center justify-between border-b border-gray-100 pb-3">
+                <div>
+                  <p className="text-base font-semibold text-gray-900">Select Location</p>
+                  <p className="text-xs text-gray-500">{selectedLocation ? selectedLocation.name : placeholder}</p>
+                </div>
                 <button
                   type="button"
-                  onClick={() => setSearchQuery('')}
-                  className="absolute right-2 text-gray-400 hover:text-gray-600 cursor-pointer"
-                  aria-label="Clear search"
+                  onClick={() => setIsOpen(false)}
+                  className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-gray-100 text-gray-600 transition-colors hover:bg-gray-200"
+                  aria-label="Close"
                 >
-                  <X size={14} />
+                  <X size={20} />
                 </button>
+              </div>
+            )}
+
+            {/* Search Bar */}
+            <div className={isMobileOrTablet ? 'mb-3' : 'sticky top-0 z-10 border-b border-gray-100 bg-white p-2'}>
+              <div className="relative flex items-center">
+                <Search
+                  size={16}
+                  className="pointer-events-none absolute left-3 text-gray-400"
+                />
+                <input
+                  type="text"
+                  placeholder="Search location, airport, city..."
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  className="w-full rounded-md border border-gray-200 bg-gray-50 py-2.5 pl-9 pr-8 text-sm text-gray-900 placeholder:text-gray-400 outline-none transition-colors focus:border-[#761B6F] focus:bg-white lg:py-1.5"
+                  autoFocus={isMobileOrTablet}
+                />
+                {searchQuery && (
+                  <button
+                    type="button"
+                    onClick={() => setSearchQuery('')}
+                    className="absolute right-2.5 text-gray-400 hover:text-gray-600 cursor-pointer"
+                    aria-label="Clear search"
+                  >
+                    <X size={14} />
+                  </button>
+                )}
+              </div>
+            </div>
+
+            <div className={`overflow-y-auto divide-y divide-gray-50 ${isMobileOrTablet ? 'flex-1' : 'max-h-64'}`}>
+              {filteredLocations.length > 0 ? (
+                filteredLocations.map((loc) => {
+                  const isSelected = loc.id === value;
+                  const subtitle = getLocationSubtitle(loc);
+
+                  return (
+                    <button
+                      type="button"
+                      key={loc.id}
+                      onClick={() => {
+                        onChange(loc.id);
+                        setIsOpen(false);
+                        setSearchQuery('');
+                      }}
+                      className={`flex w-full cursor-pointer items-center gap-3.5 px-4 py-3 text-left transition-colors hover:bg-[#761B6F]/5 lg:py-2.5 ${
+                        isSelected ? 'bg-[#761B6F]/10' : ''
+                      }`}
+                    >
+                      <div className="shrink-0 text-[#761B6F]">
+                        {loc.is_airport ? (
+                          <PlaneTakeoff size={22} strokeWidth={1.8} />
+                        ) : (
+                          <BuildingComplex size={22} strokeWidth={1.8} />
+                        )}
+                      </div>
+
+                      <div className="min-w-0 flex-1">
+                        <div className="truncate text-sm font-semibold text-gray-900 leading-tight">
+                          {loc.name}
+                        </div>
+                        {subtitle && (
+                          <div className="truncate text-xs text-gray-500 leading-tight mt-0.5">
+                            {subtitle}
+                          </div>
+                        )}
+                      </div>
+                    </button>
+                  );
+                })
+              ) : (
+                <div className="px-4 py-6 text-center text-sm text-gray-400">
+                  No locations found
+                </div>
               )}
             </div>
           </div>
+        );
 
-          <div className="max-h-64 overflow-y-auto divide-y divide-gray-50">
-            {filteredLocations.length > 0 ? (
-              filteredLocations.map((loc) => {
-                const isSelected = loc.id === value;
-                const subtitle = getLocationSubtitle(loc);
-
-                return (
-                  <button
-                    type="button"
-                    key={loc.id}
-                    onClick={() => {
-                      onChange(loc.id);
-                      setIsOpen(false);
-                      setSearchQuery('');
-                    }}
-                    className={`flex w-full cursor-pointer items-center gap-3.5 px-4 py-2.5 text-left transition-colors hover:bg-[#761B6F]/5 ${isSelected ? 'bg-[#761B6F]/10' : ''
-                      }`}
-                  >
-                    <div className="shrink-0 text-[#761B6F]">
-                      {loc.is_airport ? (
-                        <PlaneTakeoff size={22} strokeWidth={1.8} />
-                      ) : (
-                        <BuildingComplex size={22} strokeWidth={1.8} />
-                      )}
-                    </div>
-
-                    <div className="min-w-0 flex-1">
-                      <div className="truncate text-sm font-semibold text-gray-900 leading-tight">
-                        {loc.name}
-                      </div>
-                      {subtitle && (
-                        <div className="truncate text-xs text-gray-500 leading-tight mt-0.5">
-                          {subtitle}
-                        </div>
-                      )}
-                    </div>
-                  </button>
-                );
-              })
-            ) : (
-              <div className="px-4 py-3 text-center text-xs text-gray-400">
-                No locations found
-              </div>
-            )}
-          </div>
-        </div>
-      )}
+        return isMobileOrTablet ? createPortal(locationContent, document.body) : locationContent;
+      })()}
     </div>
   );
 }
@@ -1097,9 +1227,17 @@ function DateRangeSection({
   const [tempPickup, setTempPickup] = useState(pickupDate);
   const [tempDropoff, setTempDropoff] = useState(dropoffDate);
   const [hoverDate, setHoverDate] = useState<string | null>(null);
+  const [isMobileOrTablet, setIsMobileOrTablet] = useState(false);
 
   const containerRef = useRef<HTMLDivElement>(null);
   const todayStr = getTodayString();
+
+  useEffect(() => {
+    const updateSize = () => setIsMobileOrTablet(window.innerWidth < 1024);
+    updateSize();
+    window.addEventListener('resize', updateSize);
+    return () => window.removeEventListener('resize', updateSize);
+  }, []);
 
   const [viewDate, setViewDate] = useState(() => {
     if (pickupDate) {
@@ -1118,6 +1256,7 @@ function DateRangeSection({
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
       if (
+        !isMobileOrTablet &&
         containerRef.current &&
         !containerRef.current.contains(event.target as Node)
       ) {
@@ -1140,7 +1279,7 @@ function DateRangeSection({
       document.removeEventListener('mousedown', handleClickOutside);
       document.removeEventListener('keydown', handleKeyDown);
     };
-  }, [isOpen]);
+  }, [isOpen, isMobileOrTablet]);
 
   const month1Date = viewDate;
   const month2Date = new Date(viewDate.getFullYear(), viewDate.getMonth() + 1, 1);
@@ -1282,78 +1421,123 @@ function DateRangeSection({
       />
 
       {/* Date Range Picker Popover */}
-      {isOpen && (
-        <div className="absolute right-0 top-[calc(100%+0.5rem)] z-50 w-full max-w-[620px] rounded-xl border border-[#D9D9D9] bg-white p-5 shadow-2xl">
-          {/* Header navigation and month titles */}
-          <div className="flex items-center justify-between pb-4">
-            <button
-              type="button"
-              onClick={handlePrevMonth}
-              disabled={isPrevDisabled}
-              className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full text-gray-600 transition-colors hover:bg-gray-100 disabled:cursor-not-allowed disabled:opacity-20"
-              aria-label="Previous month"
-            >
-              <ChevronLeft size={20} />
-            </button>
+      {isOpen && (() => {
+        const datePickerContent = (
+          <div
+            className={
+              isMobileOrTablet
+                ? 'fixed inset-0 z-[999999] flex flex-col justify-between overflow-y-auto bg-white p-4 sm:p-6'
+                : 'absolute right-0 top-[calc(100%+0.5rem)] z-50 w-full max-w-[620px] rounded-xl border border-[#D9D9D9] bg-white p-5 shadow-2xl'
+            }
+          >
+            {/* Mobile / Tablet Header */}
+            {isMobileOrTablet && (
+              <div className="mb-2 flex items-center justify-between border-b border-gray-100 pb-3">
+                <div>
+                  <p className="text-base font-semibold text-gray-900">
+                    {selectingPhase === 'pickup' ? 'Select Pick-up Date' : 'Select Return Date'}
+                  </p>
+                  <p className="text-xs text-gray-500">
+                    {tempPickup ? `Pick-up: ${formatSummaryDate(tempPickup)}` : 'Tap to select'}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setIsOpen(false)}
+                  className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-gray-100 text-gray-600 transition-colors hover:bg-gray-200"
+                  aria-label="Close"
+                >
+                  <X size={20} />
+                </button>
+              </div>
+            )}
 
-            <div className="flex flex-1 justify-around text-base font-semibold text-gray-900">
-              <span className="text-center">
-                {month1Date.toLocaleString('en-US', {
-                  month: 'long',
-                  year: 'numeric',
-                })}
-              </span>
-              <span className="hidden text-center sm:inline-block">
-                {month2Date.toLocaleString('en-US', {
-                  month: 'long',
-                  year: 'numeric',
-                })}
-              </span>
+            <div>
+              {/* Header navigation and month titles */}
+              <div className="flex items-center justify-between pb-4">
+                <button
+                  type="button"
+                  onClick={handlePrevMonth}
+                  disabled={isPrevDisabled}
+                  className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full text-gray-600 transition-colors hover:bg-gray-100 disabled:cursor-not-allowed disabled:opacity-20"
+                  aria-label="Previous month"
+                >
+                  <ChevronLeft size={20} />
+                </button>
+
+                <div className="flex flex-1 justify-around text-base font-semibold text-gray-900">
+                  <span className="text-center">
+                    {month1Date.toLocaleString('en-US', {
+                      month: 'long',
+                      year: 'numeric',
+                    })}
+                  </span>
+                  <span className="hidden text-center sm:inline-block">
+                    {month2Date.toLocaleString('en-US', {
+                      month: 'long',
+                      year: 'numeric',
+                    })}
+                  </span>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={handleNextMonth}
+                  className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full text-gray-600 transition-colors hover:bg-gray-100"
+                  aria-label="Next month"
+                >
+                  <ChevronRight size={20} />
+                </button>
+              </div>
+
+              {/* Calendars: 1 month on mobile, 2 months side-by-side on sm+ */}
+              <div className="flex flex-col gap-6 sm:flex-row sm:gap-8">
+                <MonthGrid
+                  year={month1Date.getFullYear()}
+                  month={month1Date.getMonth()}
+                  pickupDate={tempPickup}
+                  dropoffDate={tempDropoff}
+                  hoverDate={hoverDate}
+                  todayStr={todayStr}
+                  onDateClick={handleDateClick}
+                  onDateHover={setHoverDate}
+                />
+
+                <div className="hidden sm:block sm:flex-1">
+                  <MonthGrid
+                    year={month2Date.getFullYear()}
+                    month={month2Date.getMonth()}
+                    pickupDate={tempPickup}
+                    dropoffDate={tempDropoff}
+                    hoverDate={hoverDate}
+                    todayStr={todayStr}
+                    onDateClick={handleDateClick}
+                    onDateHover={setHoverDate}
+                  />
+                </div>
+              </div>
             </div>
 
-            <button
-              type="button"
-              onClick={handleNextMonth}
-              className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full text-gray-600 transition-colors hover:bg-gray-100"
-              aria-label="Next month"
-            >
-              <ChevronRight size={20} />
-            </button>
-          </div>
-
-          {/* Calendars: 1 month on mobile, 2 months side-by-side on sm+ */}
-          <div className="flex flex-col gap-6 sm:flex-row sm:gap-8">
-            <MonthGrid
-              year={month1Date.getFullYear()}
-              month={month1Date.getMonth()}
-              pickupDate={tempPickup}
-              dropoffDate={tempDropoff}
-              hoverDate={hoverDate}
-              todayStr={todayStr}
-              onDateClick={handleDateClick}
-              onDateHover={setHoverDate}
-            />
-
-            <div className="hidden sm:block sm:flex-1">
-              <MonthGrid
-                year={month2Date.getFullYear()}
-                month={month2Date.getMonth()}
-                pickupDate={tempPickup}
-                dropoffDate={tempDropoff}
-                hoverDate={hoverDate}
-                todayStr={todayStr}
-                onDateClick={handleDateClick}
-                onDateHover={setHoverDate}
-              />
+            {/* Bottom Summary Line & Mobile/Tablet Done Button */}
+            <div className="mt-4 border-t border-gray-200 pt-3 text-center">
+              <p className="text-sm font-semibold text-gray-800">{getSummary()}</p>
+              {isMobileOrTablet && (
+                <div className="mt-3">
+                  <button
+                    type="button"
+                    onClick={() => setIsOpen(false)}
+                    className="w-full rounded-[0.3125rem] bg-[#761B6F] py-2.5 text-sm font-medium text-white transition-opacity hover:opacity-90"
+                  >
+                    Done
+                  </button>
+                </div>
+              )}
             </div>
           </div>
+        );
 
-          {/* Bottom Summary Line */}
-          <div className="mt-4 border-t border-gray-200 pt-3 text-center">
-            <p className="text-sm font-semibold text-gray-800">{getSummary()}</p>
-          </div>
-        </div>
-      )}
+        return isMobileOrTablet ? createPortal(datePickerContent, document.body) : datePickerContent;
+      })()}
     </div>
   );
 }
@@ -1501,14 +1685,23 @@ function TimeSelect({
   onChange: (time: string) => void;
 }) {
   const [isOpen, setIsOpen] = useState(false);
+  const [isMobileOrTablet, setIsMobileOrTablet] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
   const selectedItemRef = useRef<HTMLButtonElement>(null);
 
   const displayTime = value ? value.slice(0, 5) : '10:00';
 
   useEffect(() => {
+    const updateSize = () => setIsMobileOrTablet(window.innerWidth < 1024);
+    updateSize();
+    window.addEventListener('resize', updateSize);
+    return () => window.removeEventListener('resize', updateSize);
+  }, []);
+
+  useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
       if (
+        !isMobileOrTablet &&
         containerRef.current &&
         !containerRef.current.contains(event.target as Node)
       ) {
@@ -1534,7 +1727,7 @@ function TimeSelect({
       document.removeEventListener('mousedown', handleClickOutside);
       document.removeEventListener('keydown', handleKeyDown);
     };
-  }, [isOpen]);
+  }, [isOpen, isMobileOrTablet]);
 
   return (
     <div ref={containerRef} className="relative flex h-full items-center border-l border-[#D9D9D9]">
@@ -1551,30 +1744,75 @@ function TimeSelect({
         />
       </button>
 
-      {isOpen && (
-        <div className="absolute right-0 top-[calc(100%+0.375rem)] z-50 max-h-56 w-28 overflow-y-auto rounded-md border border-[#D9D9D9] bg-white py-1 shadow-xl">
-          {TIME_SLOTS.map((slot) => {
-            const isSelected = slot === displayTime;
-            return (
-              <button
-                type="button"
-                key={slot}
-                ref={isSelected ? selectedItemRef : null}
-                onClick={() => {
-                  onChange(slot);
-                  setIsOpen(false);
-                }}
-                className={`flex w-full cursor-pointer items-center px-4 py-2 text-sm transition-colors ${isSelected
-                  ? 'bg-[#761B6F]/10 font-bold text-[#761B6F]'
-                  : 'font-normal text-gray-800 hover:bg-[#761B6F]/5'
-                  }`}
-              >
-                {slot}
-              </button>
-            );
-          })}
-        </div>
-      )}
+      {isOpen && (() => {
+        const timeSelectContent = (
+          <div
+            className={
+              isMobileOrTablet
+                ? 'fixed inset-0 z-[999999] flex flex-col bg-white p-4 sm:p-6'
+                : 'absolute right-0 top-[calc(100%+0.375rem)] z-50 max-h-56 w-28 overflow-y-auto rounded-md border border-[#D9D9D9] bg-white py-1 shadow-xl'
+            }
+          >
+            {/* Mobile / Tablet Header */}
+            {isMobileOrTablet && (
+              <div className="mb-4 flex items-center justify-between border-b border-gray-100 pb-3">
+                <div>
+                  <p className="text-base font-semibold text-gray-900">Select Time</p>
+                  <p className="text-xs text-gray-500">Selected: {displayTime}</p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setIsOpen(false)}
+                  className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-gray-100 text-gray-600 transition-colors hover:bg-gray-200"
+                  aria-label="Close"
+                >
+                  <X size={20} />
+                </button>
+              </div>
+            )}
+
+            <div
+              className={
+                isMobileOrTablet
+                  ? 'grid flex-1 grid-cols-4 gap-2 overflow-y-auto sm:grid-cols-6'
+                  : 'space-y-0'
+              }
+            >
+              {TIME_SLOTS.map((slot) => {
+                const isSelected = slot === displayTime;
+                return (
+                  <button
+                    type="button"
+                    key={slot}
+                    ref={isSelected ? selectedItemRef : null}
+                    onClick={() => {
+                      onChange(slot);
+                      setIsOpen(false);
+                    }}
+                    className={
+                      isMobileOrTablet
+                        ? `flex cursor-pointer items-center justify-center rounded-md border py-3 text-sm transition-colors ${
+                            isSelected
+                              ? 'border-[#761B6F] bg-[#761B6F] font-bold text-white'
+                              : 'border-gray-200 text-gray-800 hover:border-[#761B6F] hover:bg-gray-50'
+                          }`
+                        : `flex w-full cursor-pointer items-center px-4 py-2 text-sm transition-colors ${
+                            isSelected
+                              ? 'bg-[#761B6F]/10 font-bold text-[#761B6F]'
+                              : 'font-normal text-gray-800 hover:bg-[#761B6F]/5'
+                          }`
+                    }
+                  >
+                    {slot}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        );
+
+        return isMobileOrTablet ? createPortal(timeSelectContent, document.body) : timeSelectContent;
+      })()}
     </div>
   );
 }
