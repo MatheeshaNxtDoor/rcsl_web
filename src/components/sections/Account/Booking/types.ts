@@ -49,6 +49,7 @@ export type ApiBookingResponse = {
     pickUpTime: string;
     returnDate: string;
     returnTime: string;
+    currency: string;
     publicLink: string | null;
     totalDays: number | null;
     vehiclePrice: ApiMoney | null;

@@ -55,6 +55,7 @@ type HqReservationResponse = {
             return_date?: string;
             pick_up_time?: string; // "13:30"
             return_time?: string;
+            currency?: string;
             pick_up_location_label?: string;
             return_location_label?: string;
             public_link?: string;
@@ -203,33 +204,33 @@ export async function GET(
 
         const hqFetch = booking.hq_id
             ? fetch(`${HQ_URL}/car-rental/reservations/${booking.hq_id}`, {
-                  headers: {
-                      Authorization: `Basic ${HQ_KEY}`,
-                  },
-                  cache: "no-store",
-              })
-                  .then(async (res) =>
-                      res.ok
-                          ? ((await res.json()) as HqReservationResponse)
-                          : null
-                  )
-                  .catch(() => null)
+                headers: {
+                    Authorization: `Basic ${HQ_KEY}`,
+                },
+                cache: "no-store",
+            })
+                .then(async (res) =>
+                    res.ok
+                        ? ((await res.json()) as HqReservationResponse)
+                        : null
+                )
+                .catch(() => null)
             : Promise.resolve(null);
 
         const fleetFetch = vehicleClassId
             ? fetch(`${HQ_URL}/fleets/vehicle-classes/${vehicleClassId}`, {
-                  headers: {
-                      Authorization: `Basic ${HQ_KEY}`,
-                      Accept: "application/json",
-                  },
-                  cache: "no-store",
-              })
-                  .then(async (res) =>
-                      res.ok
-                          ? ((await res.json()) as FleetVehicleClassResponse)
-                          : null
-                  )
-                  .catch(() => null)
+                headers: {
+                    Authorization: `Basic ${HQ_KEY}`,
+                    Accept: "application/json",
+                },
+                cache: "no-store",
+            })
+                .then(async (res) =>
+                    res.ok
+                        ? ((await res.json()) as FleetVehicleClassResponse)
+                        : null
+                )
+                .catch(() => null)
             : Promise.resolve(null);
 
         const [hqResult, fleetResult] = await Promise.all([
@@ -356,6 +357,8 @@ export async function GET(
                         vehiclePrice?.details?.[0]?.base_daily_price ?? null,
                     taxesAmount: reservation?.taxes_amount ?? null,
                     totalAmount: reservation?.total_price ?? null,
+                    // Always Uppercase the Currency
+                    currency: (reservation?.currency ?? 'USD').toUpperCase(),
                     outstandingBalance:
                         hqData?.data?.total?.outstanding_balance ?? null,
                     totalPaid: hqData?.data?.total?.total_paid ?? null,
