@@ -1426,13 +1426,13 @@ function DateRangeSection({
           <div
             className={
               isMobileOrTablet
-                ? 'fixed inset-0 z-[999999] flex flex-col justify-between overflow-y-auto bg-white p-4 sm:p-6'
+                ? 'fixed inset-0 z-[999999] flex flex-col overflow-y-auto bg-white p-4 sm:p-6'
                 : 'absolute right-0 top-[calc(100%+0.5rem)] z-50 w-full max-w-[620px] rounded-xl border border-[#D9D9D9] bg-white p-5 shadow-2xl'
             }
           >
             {/* Mobile / Tablet Header */}
             {isMobileOrTablet && (
-              <div className="mb-2 flex items-center justify-between border-b border-gray-100 pb-3">
+              <div className="mb-3 flex shrink-0 items-center justify-between border-b border-gray-100 pb-3">
                 <div>
                   <p className="text-base font-semibold text-gray-900">
                     {selectingPhase === 'pickup' ? 'Select Pick-up Date' : 'Select Return Date'}
@@ -1466,7 +1466,10 @@ function DateRangeSection({
                 </button>
 
                 <div className="flex flex-1 justify-around text-base font-semibold text-gray-900">
-                  <span className="text-center">
+                  <span className="text-center text-sm font-semibold text-gray-700 sm:hidden">
+                    {month1Date.toLocaleString('en-US', { month: 'short' })} – {month2Date.toLocaleString('en-US', { month: 'short', year: 'numeric' })}
+                  </span>
+                  <span className="hidden text-center sm:inline-block">
                     {month1Date.toLocaleString('en-US', {
                       month: 'long',
                       year: 'numeric',
@@ -1490,20 +1493,34 @@ function DateRangeSection({
                 </button>
               </div>
 
-              {/* Calendars: 1 month on mobile, 2 months side-by-side on sm+ */}
+              {/* Calendars: 2 months vertically on mobile, 2 months horizontally on sm+ */}
               <div className="flex flex-col gap-6 sm:flex-row sm:gap-8">
-                <MonthGrid
-                  year={month1Date.getFullYear()}
-                  month={month1Date.getMonth()}
-                  pickupDate={tempPickup}
-                  dropoffDate={tempDropoff}
-                  hoverDate={hoverDate}
-                  todayStr={todayStr}
-                  onDateClick={handleDateClick}
-                  onDateHover={setHoverDate}
-                />
+                <div className="flex-1">
+                  <div className="mb-2 text-center text-sm font-semibold text-gray-900 sm:hidden">
+                    {month1Date.toLocaleString('en-US', {
+                      month: 'long',
+                      year: 'numeric',
+                    })}
+                  </div>
+                  <MonthGrid
+                    year={month1Date.getFullYear()}
+                    month={month1Date.getMonth()}
+                    pickupDate={tempPickup}
+                    dropoffDate={tempDropoff}
+                    hoverDate={hoverDate}
+                    todayStr={todayStr}
+                    onDateClick={handleDateClick}
+                    onDateHover={setHoverDate}
+                  />
+                </div>
 
-                <div className="hidden sm:block sm:flex-1">
+                <div className="flex-1">
+                  <div className="mb-2 text-center text-sm font-semibold text-gray-900 sm:hidden">
+                    {month2Date.toLocaleString('en-US', {
+                      month: 'long',
+                      year: 'numeric',
+                    })}
+                  </div>
                   <MonthGrid
                     year={month2Date.getFullYear()}
                     month={month2Date.getMonth()}
@@ -1519,7 +1536,7 @@ function DateRangeSection({
             </div>
 
             {/* Bottom Summary Line & Mobile/Tablet Done Button */}
-            <div className="mt-4 border-t border-gray-200 pt-3 text-center">
+            <div className="mt-4 shrink-0 border-t border-gray-200 pt-3 text-center">
               <p className="text-sm font-semibold text-gray-800">{getSummary()}</p>
               {isMobileOrTablet && (
                 <div className="mt-3">
