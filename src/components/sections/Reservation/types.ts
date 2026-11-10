@@ -25,13 +25,18 @@ export type PayableCurrencies =
   | "cad"
   | "aud";
 
+export type PriceFilterType = "per_day" | "per_trip";
+
 export type Filters = {
   transmission: Transmission[];
   fuelType: FuelType[];
   luggage: number | null;
   carCategory: CarCategory[];
+  priceFilterType?: PriceFilterType;
   minPricePerDay: number | null;
   maxPricePerDay: number | null;
+  minPricePerTrip?: number | null;
+  maxPricePerTrip?: number | null;
   minSeats: number | null;
   maxSeats: number | null;
   distanceLimit:

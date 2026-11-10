@@ -433,6 +433,13 @@
             "price_per_day": {
                 "title": "Цена за день"
             },
+            "price_range": {
+                "title": "Диапазон цен",
+                "per_day": "В день",
+                "per_trip": "За поездку",
+                "minimum": "Минимум",
+                "maximum": "Максимум"
+            },
             "seats": {
                 "title": "Количество мест"
             },
@@ -865,7 +872,33 @@
         "previously_uploaded": "Ранее загруженные документы",
         "rejection_reason": "Причина отклонения",
         "view_document": "Посмотреть документ",
-        "checkin_status": "Статус регистрации"
+        "checkin_status": "Статус регистрации",
+        "home_address_title": "Домашний адрес",
+        "home_address_required_title": "Домашний адрес обязателен",
+        "home_address_required_desc": "Пожалуйста, укажите адрес ниже. Адрес обязателен для завершения онлайн-регистрации.",
+        "home_address_ready": "Домашний адрес указан и готов к регистрации.",
+        "street_address": "Улица, дом",
+        "street_address_placeholder": "напр. ул. Главная, 123",
+        "apt_suite": "Кв. / Офис",
+        "optional": "Необязательно",
+        "apt_suite_placeholder": "напр. кв. 4B",
+        "city": "Город",
+        "city_placeholder": "напр. Коломбо",
+        "state_province": "Область / Регион",
+        "state_province_placeholder": "напр. Западная провинция",
+        "zip_postal_code": "Почтовый индекс",
+        "zip_postal_code_placeholder": "напр. 00100",
+        "country": "Страна",
+        "country_placeholder": "напр. Шри-Ланка",
+        "complete_address_notice": "* Пожалуйста, заполните поля адреса выше, чтобы завершить регистрацию.",
+        "address_required_error": "Пожалуйста, заполните все обязательные поля в разделе Домашний адрес ниже.",
+        "address_save_error": "Не удалось сохранить домашний адрес. Проверьте правильность заполнения полей.",
+        "submit_error": "Не удалось отправить данные регистрации. Пожалуйста, попробуйте еще раз.",
+        "submitting": "Отправка...",
+        "attached_count": "Прикреплено {count} из {total}",
+        "open_pdf_new_tab": "Открыть PDF в новой вкладке",
+        "close": "Закрыть",
+        "reupload_required": "Отклонено — требуется повторная загрузка"
     },
     "not_found_page": {
         "badge": "Ошибка 404",

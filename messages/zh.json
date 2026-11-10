@@ -433,6 +433,13 @@
             "price_per_day": {
                 "title": "每日租金"
             },
+            "price_range": {
+                "title": "价格范围",
+                "per_day": "每日",
+                "per_trip": "全程",
+                "minimum": "最低",
+                "maximum": "最高"
+            },
             "seats": {
                 "title": "座位数"
             },
@@ -865,7 +872,33 @@
         "previously_uploaded": "历史已上传证件",
         "rejection_reason": "审核不通过原因",
         "view_document": "查看证件",
-        "checkin_status": "值机审核状态"
+        "checkin_status": "值机审核状态",
+        "home_address_title": "居住地址",
+        "home_address_required_title": "需提供居住地址",
+        "home_address_required_desc": "请在下方填写您的地址信息。必须提供地址才能办理值机。",
+        "home_address_ready": "已提供居住地址，可以办理值机。",
+        "street_address": "街道地址",
+        "street_address_placeholder": "例如：主街123号",
+        "apt_suite": "公寓/单元/门牌号",
+        "optional": "选填",
+        "apt_suite_placeholder": "例如：4B室",
+        "city": "城市",
+        "city_placeholder": "例如：科伦坡",
+        "state_province": "州 / 省",
+        "state_province_placeholder": "例如：西部省",
+        "zip_postal_code": "邮政编码",
+        "zip_postal_code_placeholder": "例如：00100",
+        "country": "国家/地区",
+        "country_placeholder": "例如：斯里兰卡",
+        "complete_address_notice": "* 请填写上方的居住地址信息以完成值机。",
+        "address_required_error": "请填写下方居住地址部分的所有必填项。",
+        "address_save_error": "保存居住地址失败，请检查地址内容。",
+        "submit_error": "提交值机失败，请重试。",
+        "submitting": "正在提交...",
+        "attached_count": "已添加 {count} / {total}",
+        "open_pdf_new_tab": "在新标签页中打开PDF",
+        "close": "关闭",
+        "reupload_required": "已拒绝 - 需重新上传"
     },
     "not_found_page": {
         "badge": "404 错误",

@@ -433,6 +433,13 @@
             "price_per_day": {
                 "title": "Tagespreis"
             },
+            "price_range": {
+                "title": "Preisspanne",
+                "per_day": "Pro Tag",
+                "per_trip": "Pro Reise",
+                "minimum": "Minimum",
+                "maximum": "Maximum"
+            },
             "seats": {
                 "title": "Sitze"
             },
@@ -865,7 +872,33 @@
         "previously_uploaded": "Bereits hochgeladene Dokumente",
         "rejection_reason": "Grund der Ablehnung",
         "view_document": "Dokument ansehen",
-        "checkin_status": "Check-in-Status"
+        "checkin_status": "Check-in-Status",
+        "home_address_title": "Wohnadresse",
+        "home_address_required_title": "Wohnadresse ist erforderlich",
+        "home_address_required_desc": "Bitte geben Sie unten Ihre Adressdaten ein. Eine Adresse ist erforderlich, um mit dem Check-in fortzufahren.",
+        "home_address_ready": "Wohnadresse ist angegeben und bereit für den Check-in.",
+        "street_address": "Straßenadresse",
+        "street_address_placeholder": "z. B. Hauptstraße 123",
+        "apt_suite": "Wohnung, Suite, Einheit",
+        "optional": "Optional",
+        "apt_suite_placeholder": "z. B. Whg. 4B",
+        "city": "Stadt",
+        "city_placeholder": "z. B. Colombo",
+        "state_province": "Bundesland / Provinz",
+        "state_province_placeholder": "z. B. Westprovinz",
+        "zip_postal_code": "Postleitzahl",
+        "zip_postal_code_placeholder": "z. B. 00100",
+        "country": "Land",
+        "country_placeholder": "z. B. Sri Lanka",
+        "complete_address_notice": "* Bitte füllen Sie die obigen Wohnadressfelder aus, um den Check-in abzuschließen.",
+        "address_required_error": "Bitte füllen Sie alle erforderlichen Felder im Abschnitt Wohnadresse unten aus.",
+        "address_save_error": "Wohnadresse konnte nicht gespeichert werden. Bitte überprüfen Sie Ihre Adressangaben.",
+        "submit_error": "Check-in konnte nicht übermittelt werden. Bitte versuchen Sie es erneut.",
+        "submitting": "Wird übermittelt...",
+        "attached_count": "{count} von {total} angehängt",
+        "open_pdf_new_tab": "PDF in neuem Tab öffnen",
+        "close": "Schließen",
+        "reupload_required": "Abgelehnt - Erneuter Upload erforderlich"
     },
     "not_found_page": {
         "badge": "404 Fehler",

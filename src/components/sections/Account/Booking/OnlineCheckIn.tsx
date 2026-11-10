@@ -4,6 +4,7 @@ import { useTranslations } from "next-intl";
 import { useEffect, useState, useRef } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { createPortal } from "react-dom";
 import {
     UploadCloud,
     FileText,
@@ -20,7 +21,12 @@ import {
     Clock,
     FileCheck2,
     Info,
+    Home,
+    MapPin,
+    ChevronDown,
+    Search,
 } from "lucide-react";
+import { COUNTRIES, flagUrl } from "@/lib/countries";
 import type { Profile } from '@/components/sections/Account/types';
 import type { ApiBookingResponse, ApiUnauthBookingResponse } from "./types";
 import LoadingOverlay from '@/components/common/LoadingOverlay';
@@ -30,6 +36,24 @@ import ProfileNavCard from "../ProfileNavCard";
 import SecurityNavCard from "../SecurityNavCard";
 import BookingsNavCard from "../BookingsNavCard";
 import LogOutNavCard from "../LogOutNavCard";
+
+export interface AddressFormState {
+    address: string;
+    addressSecondary: string;
+    city: string;
+    state: string;
+    zip: string;
+    country: string;
+}
+
+const emptyAddressState: AddressFormState = {
+    address: '',
+    addressSecondary: '',
+    city: '',
+    state: '',
+    zip: '',
+    country: '',
+};
 
 export type AllowedDocumentType =
     | 'drivers_license_front'
@@ -104,6 +128,229 @@ function isPdfUrl(url: string | null | undefined): boolean {
     return cleanUrl.endsWith('.pdf');
 }
 
+function normalizeCountryCode(val: string | null | undefined): string {
+    if (!val) return '';
+    const clean = val.trim().toLowerCase();
+    const byCode = COUNTRIES.find((c) => c.code.toLowerCase() === clean);
+    if (byCode) return byCode.code.toLowerCase();
+    const byName = COUNTRIES.find((c) => c.name.toLowerCase() === clean);
+    if (byName) return byName.code.toLowerCase();
+    const deSlugged = clean.replace(/-/g, ' ');
+    const bySlug = COUNTRIES.find((c) => c.name.toLowerCase() === deSlugged);
+    if (bySlug) return bySlug.code.toLowerCase();
+    if (clean.length === 2) return clean;
+    return clean;
+}
+
+interface CountrySelectProps {
+    value: string;
+    onChange: (code: string) => void;
+}
+
+function CountrySelect({ value, onChange }: CountrySelectProps) {
+    const t = useTranslations('');
+    const [isOpen, setIsOpen] = useState(false);
+    const [searchQuery, setSearchQuery] = useState('');
+    const [isMobileOrTablet, setIsMobileOrTablet] = useState(false);
+    const containerRef = useRef<HTMLDivElement>(null);
+    const selectedRef = useRef<HTMLButtonElement>(null);
+
+    const selectedCountry = COUNTRIES.find(
+        (c) => c.code.toLowerCase() === value.toLowerCase()
+    ) || (value ? { code: value.toLowerCase(), dial: '', name: value } : null);
+
+    useEffect(() => {
+        const updateSize = () => setIsMobileOrTablet(window.innerWidth < 1024);
+        updateSize();
+        window.addEventListener('resize', updateSize);
+        return () => window.removeEventListener('resize', updateSize);
+    }, []);
+
+    useEffect(() => {
+        function handleClickOutside(event: MouseEvent) {
+            if (
+                !isMobileOrTablet &&
+                containerRef.current &&
+                !containerRef.current.contains(event.target as Node)
+            ) {
+                setIsOpen(false);
+            }
+        }
+
+        function handleKeyDown(event: KeyboardEvent) {
+            if (event.key === 'Escape') {
+                setIsOpen(false);
+            }
+        }
+
+        if (isOpen) {
+            document.addEventListener('mousedown', handleClickOutside);
+            document.addEventListener('keydown', handleKeyDown);
+            setTimeout(() => {
+                selectedRef.current?.scrollIntoView({ block: 'nearest' });
+            }, 0);
+        }
+
+        return () => {
+            document.removeEventListener('mousedown', handleClickOutside);
+            document.removeEventListener('keydown', handleKeyDown);
+        };
+    }, [isOpen, isMobileOrTablet]);
+
+    const query = searchQuery.trim().toLowerCase();
+    const filtered = query
+        ? COUNTRIES.filter(
+            (c) =>
+                c.name.toLowerCase().includes(query) ||
+                c.code.toLowerCase().includes(query) ||
+                c.dial.includes(query)
+        )
+        : COUNTRIES;
+
+    return (
+        <div ref={containerRef} className="relative w-full">
+            <button
+                type="button"
+                id="home-address-country-selector"
+                onClick={() => setIsOpen((prev) => !prev)}
+                className="w-full min-h-[2.625rem] rounded-[0.3125rem] border border-[#D9D9D9] bg-white px-3.5 py-2.5 text-sm text-gray-900 flex items-center justify-between cursor-pointer transition-colors hover:border-[#761B6F] focus:border-[#761B6F] focus:outline-none"
+            >
+                {selectedCountry ? (
+                    <div className="flex items-center gap-2.5 truncate">
+                        <img
+                            src={flagUrl(selectedCountry.code, 40)}
+                            alt=""
+                            className="h-3.5 w-5 shrink-0 object-cover rounded-[2px] border border-gray-200"
+                            loading="lazy"
+                        />
+                        <span className="font-medium text-gray-900 truncate">
+                            {selectedCountry.name}
+                        </span>
+                        <span className="text-xs uppercase text-gray-400 font-semibold shrink-0">
+                            ({selectedCountry.code})
+                        </span>
+                    </div>
+                ) : (
+                    <span className="text-gray-400">
+                        {t('common.select_country')}
+                    </span>
+                )}
+                <ChevronDown
+                    size={16}
+                    className={`text-gray-400 shrink-0 ml-2 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`}
+                />
+            </button>
+
+            {isOpen && (() => {
+                const countryContent = (
+                    <div
+                        className={
+                            isMobileOrTablet
+                                ? 'fixed inset-0 z-[999999] flex flex-col bg-white p-4 sm:p-6'
+                                : 'absolute left-0 right-0 top-[calc(100%+0.375rem)] z-50 flex max-h-72 w-full flex-col overflow-hidden rounded-md border border-[#D9D9D9] bg-white shadow-xl'
+                        }
+                    >
+                        {/* Mobile / Tablet Header */}
+                        {isMobileOrTablet && (
+                            <div className="mb-4 flex items-center justify-between border-b border-gray-100 pb-3">
+                                <div>
+                                    <p className="text-base font-semibold text-gray-900">{t('common.select_country')}</p>
+                                    <p className="text-xs text-gray-500 mt-0.5">
+                                        Selected: <span className="font-medium text-gray-800">{selectedCountry?.name || value || '-'}</span> {selectedCountry?.code && `(${selectedCountry.code.toUpperCase()})`}
+                                    </p>
+                                </div>
+                                <button
+                                    type="button"
+                                    onClick={() => setIsOpen(false)}
+                                    className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-gray-100 text-gray-600 transition-colors hover:bg-gray-200"
+                                    aria-label="Close"
+                                >
+                                    <X size={20} />
+                                </button>
+                            </div>
+                        )}
+
+                        {/* Search bar */}
+                        <div className={isMobileOrTablet ? 'mb-3' : 'sticky top-0 z-10 border-b border-gray-100 bg-white p-2'}>
+                            <div className="relative flex items-center">
+                                <Search
+                                    size={15}
+                                    className="pointer-events-none absolute left-2.5 text-gray-400"
+                                />
+                                <input
+                                    type="text"
+                                    placeholder={t('common.search_country')}
+                                    value={searchQuery}
+                                    onChange={(e) => setSearchQuery(e.target.value)}
+                                    className="w-full rounded-md border border-gray-200 bg-gray-50 py-2.5 pl-8 pr-7 text-sm text-gray-900 placeholder:text-gray-400 outline-none transition-colors focus:border-[#761B6F] focus:bg-white lg:py-1.5"
+                                    autoFocus
+                                />
+                                {searchQuery && (
+                                    <button
+                                        type="button"
+                                        onClick={() => setSearchQuery('')}
+                                        className="absolute right-2 text-gray-400 hover:text-gray-600 cursor-pointer"
+                                        aria-label="Clear search"
+                                    >
+                                        <X size={14} />
+                                    </button>
+                                )}
+                            </div>
+                        </div>
+
+                        {/* List of countries */}
+                        <div className={`overflow-y-auto divide-y divide-gray-50 ${isMobileOrTablet ? 'flex-1' : 'max-h-56 py-1'}`}>
+                            {filtered.length > 0 ? (
+                                filtered.map((c) => {
+                                    const isSelected = c.code.toLowerCase() === value.toLowerCase();
+                                    return (
+                                        <button
+                                            type="button"
+                                            key={c.code}
+                                            ref={isSelected ? selectedRef : null}
+                                            onClick={() => {
+                                                onChange(c.code.toLowerCase());
+                                                setIsOpen(false);
+                                                setSearchQuery('');
+                                            }}
+                                            className={`flex w-full cursor-pointer items-center justify-between px-3.5 py-3 text-left text-sm transition-colors lg:py-2 ${
+                                                isSelected
+                                                    ? 'bg-[#761B6F]/10 font-bold text-[#761B6F]'
+                                                    : 'font-normal text-gray-800 hover:bg-[#761B6F]/5'
+                                            }`}
+                                        >
+                                            <div className="flex items-center gap-2.5 min-w-0">
+                                                <img
+                                                    src={flagUrl(c.code, 40)}
+                                                    alt=""
+                                                    className="h-3.5 w-5 shrink-0 object-cover rounded-[2px] border border-gray-200"
+                                                    loading="lazy"
+                                                />
+                                                <span className="truncate">{c.name}</span>
+                                            </div>
+                                            <span className="text-xs uppercase font-semibold text-gray-400 shrink-0 ml-2">
+                                                {c.code}
+                                            </span>
+                                        </button>
+                                    );
+                                })
+                            ) : (
+                                <div className="py-6 text-center text-sm text-gray-400">
+                                    {t('common.no_countries_found')}
+                                </div>
+                            )}
+                        </div>
+                    </div>
+                );
+
+                return isMobileOrTablet && typeof document !== 'undefined'
+                    ? createPortal(countryContent, document.body)
+                    : countryContent;
+            })()}
+        </div>
+    );
+}
+
 export default function OnlineCheckIn({ bookingId }: OnlineCheckInClientProps) {
     const t = useTranslations('');
     const router = useRouter();
@@ -120,6 +367,24 @@ export default function OnlineCheckIn({ bookingId }: OnlineCheckInClientProps) {
     // Existing check-in data from database
     const [existingCheckIn, setExistingCheckIn] = useState<ExistingCheckIn | null>(null);
     const [previousDocuments, setPreviousDocuments] = useState<PreviousDocument[]>([]);
+
+    // Home address state
+    const [addressForm, setAddressForm] = useState<AddressFormState>(emptyAddressState);
+
+    const updateAddressField = (field: keyof AddressFormState, value: string) => {
+        setAddressForm((prev) => ({
+            ...prev,
+            [field]: value,
+        }));
+    };
+
+    const isAddressComplete = Boolean(
+        addressForm.address.trim() &&
+        addressForm.city.trim() &&
+        addressForm.state.trim() &&
+        addressForm.zip.trim() &&
+        addressForm.country.trim()
+    );
 
     // Document upload state
     const [selectedDocType, setSelectedDocType] = useState<AllowedDocumentType | ''>('');
@@ -161,9 +426,10 @@ export default function OnlineCheckIn({ bookingId }: OnlineCheckInClientProps) {
 
         async function load() {
             try {
-                const [meResponse, checkInResponse] = await Promise.all([
+                const [meResponse, checkInResponse, addressResponse] = await Promise.all([
                     fetch('/api/auth/me'),
                     fetch(`/api/bookings/${bookingId}/check-in`),
+                    fetch(`/api/bookings/${bookingId}/address`),
                 ]);
 
                 const meData = await meResponse.json();
@@ -181,6 +447,43 @@ export default function OnlineCheckIn({ bookingId }: OnlineCheckInClientProps) {
                     } catch (checkInErr) {
                         console.error("Error parsing check-in response:", checkInErr);
                     }
+                }
+
+                // Prefill customer's Home Address
+                if (addressResponse.ok) {
+                    try {
+                        const addressData = await addressResponse.json();
+                        if (addressData.success && addressData.address) {
+                            setAddressForm({
+                                address: addressData.address.address ?? '',
+                                addressSecondary: addressData.address.addressSecondary ?? '',
+                                city: addressData.address.city ?? '',
+                                state: addressData.address.state ?? '',
+                                zip: addressData.address.zip ?? '',
+                                country: normalizeCountryCode(addressData.address.country),
+                            });
+                        } else if (meData?.billingAddress) {
+                            setAddressForm({
+                                address: meData.billingAddress.address ?? '',
+                                addressSecondary: meData.billingAddress.addressSecondary ?? '',
+                                city: meData.billingAddress.city ?? '',
+                                state: meData.billingAddress.state ?? '',
+                                zip: meData.billingAddress.zip ?? '',
+                                country: normalizeCountryCode(meData.billingAddress.country),
+                            });
+                        }
+                    } catch (addrErr) {
+                        console.error("Error parsing address response:", addrErr);
+                    }
+                } else if (meData?.billingAddress) {
+                    setAddressForm({
+                        address: meData.billingAddress.address ?? '',
+                        addressSecondary: meData.billingAddress.addressSecondary ?? '',
+                        city: meData.billingAddress.city ?? '',
+                        state: meData.billingAddress.state ?? '',
+                        zip: meData.billingAddress.zip ?? '',
+                        country: normalizeCountryCode(meData.billingAddress.country),
+                    });
                 }
 
                 if (!meResponse.ok) {
@@ -353,8 +656,13 @@ export default function OnlineCheckIn({ bookingId }: OnlineCheckInClientProps) {
         fileInputRef.current?.click();
     };
 
-    // Submit handler - uploads all files to /api/bookings/[booking_id]/check-in
+    // Submit handler - saves Home Address and uploads all files
     async function handleFileUpload() {
+        if (!isAddressComplete) {
+            setValidationError(t('online_check_in_page.address_required_error'));
+            return;
+        }
+
         if (uploadedFiles.length === 0) {
             setValidationError(t('online_check_in_page.min_document_required'));
             return;
@@ -365,11 +673,37 @@ export default function OnlineCheckIn({ bookingId }: OnlineCheckInClientProps) {
         setValidationError(null);
 
         try {
+            // 1. Save Home Address via dedicated booking address route
+            const addressResponse = await fetch(`/api/bookings/${bookingId}/address`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    ...addressForm,
+                    country: addressForm.country.trim().toLowerCase(),
+                }),
+            });
+
+            const addressData = await addressResponse.json();
+
+            if (!addressResponse.ok || !addressData.success) {
+                throw new Error(addressData.error || t('online_check_in_page.address_save_error'));
+            }
+
+            // 2. Submit documents and address to check-in endpoint
             const formData = new FormData();
             uploadedFiles.forEach((doc) => {
                 formData.append('files', doc.file);
                 formData.append('documentTypes', doc.type);
             });
+
+            formData.append('address', addressForm.address.trim());
+            formData.append('addressSecondary', addressForm.addressSecondary.trim());
+            formData.append('city', addressForm.city.trim());
+            formData.append('state', addressForm.state.trim());
+            formData.append('zip', addressForm.zip.trim());
+            formData.append('country', addressForm.country.trim().toLowerCase());
 
             const response = await fetch(`/api/bookings/${bookingId}/check-in`, {
                 method: 'POST',
@@ -379,7 +713,7 @@ export default function OnlineCheckIn({ bookingId }: OnlineCheckInClientProps) {
             const data = await response.json();
 
             if (!response.ok || !data.success) {
-                throw new Error(data.error || "Failed to submit documents. Please try again.");
+                throw new Error(data.error || t('online_check_in_page.submit_error'));
             }
 
             setIsLoading(false);
@@ -394,7 +728,7 @@ export default function OnlineCheckIn({ bookingId }: OnlineCheckInClientProps) {
             console.error("Online check-in upload failed:", err);
             setIsLoading(false);
             setIsSubmitting(false);
-            setValidationError(err?.message || "Failed to submit documents. Please try again.");
+            setValidationError(err?.message || t('online_check_in_page.submit_error'));
         }
     }
 
@@ -499,6 +833,31 @@ export default function OnlineCheckIn({ bookingId }: OnlineCheckInClientProps) {
                             </p>
                         </div>
 
+                        <div className="w-full flex flex-col gap-[0.625rem] p-[1.25rem] bg-amber-50/70 border border-amber-200 rounded-[0.625rem] mt-2">
+                            <div className="flex items-center gap-2 text-amber-900 font-semibold text-[0.9375rem]">
+                                <AlertCircle size={18} className="text-amber-700 shrink-0" />
+                                <span>{t('online_check_in_page.important')}</span>
+                            </div>
+                            <p className="text-[0.8125rem] text-amber-900/90 leading-relaxed">
+                                {t('online_check_in_page.notice')}
+                            </p>
+                            <ul className="flex flex-col gap-1.5 my-1 pl-1">
+                                {[
+                                    t('online_check_in_page.notice_doc_idp'),
+                                    t('online_check_in_page.notice_doc_passport'),
+                                    t('online_check_in_page.notice_doc_photograph'),
+                                    t('online_check_in_page.notice_doc_license'),
+                                ].map((item, index) => (
+                                    <li key={index} className="flex items-center gap-2 text-[0.8125rem] text-amber-950 font-medium">
+                                        <Check size={14} className="text-amber-800 shrink-0" strokeWidth={2.5} />
+                                        <span>{item}</span>
+                                    </li>
+                                ))}
+                            </ul>
+                            <p className="text-[0.8125rem] text-amber-900/90 leading-relaxed font-medium">
+                                {t('online_check_in_page.notice_secondary')}
+                            </p>
+                        </div>
                         {/* Previously Uploaded Documents Section (if check-in already created) */}
                         {existingCheckIn && previousDocuments.length > 0 && (
                             <div className="w-full flex flex-col gap-[1rem] p-[1.25rem] border border-[#E5E5E5] rounded-[0.625rem]">
@@ -785,9 +1144,9 @@ export default function OnlineCheckIn({ bookingId }: OnlineCheckInClientProps) {
                                                     if (isLocallyStaged) {
                                                         badge = `✓ (${t('online_check_in_page.already_added')})`;
                                                     } else if (previousDoc) {
-                                                        if (previousDoc.status === 'approved') badge = `✓ (Approved)`;
-                                                        else if (previousDoc.status === 'rejected') badge = `⚠ (Rejected - Re-upload required)`;
-                                                        else badge = `⏳ (Pending)`;
+                                                        if (previousDoc.status === 'approved') badge = `✓ (${t('online_check_in_page.approved')})`;
+                                                        else if (previousDoc.status === 'rejected') badge = `⚠ (${t('online_check_in_page.reupload_required')})`;
+                                                        else badge = `⏳ (${t('online_check_in_page.pending')})`;
                                                     }
 
                                                     return (
@@ -862,7 +1221,7 @@ export default function OnlineCheckIn({ bookingId }: OnlineCheckInClientProps) {
                                                 {t('online_check_in_page.documents_uploaded_count', { count: uploadedFiles.length })}
                                             </p>
                                             <span className="text-[0.8125rem] text-[#6B6B6B]">
-                                                {uploadedFiles.length} of 5 attached
+                                                {t('online_check_in_page.attached_count', { count: uploadedFiles.length, total: 5 })}
                                             </span>
                                         </div>
 
@@ -979,6 +1338,118 @@ export default function OnlineCheckIn({ bookingId }: OnlineCheckInClientProps) {
                                         )}
                                     </div>
 
+                                    {/* Home Address Section */}
+                                    <div className="flex flex-col gap-4 rounded-[0.625rem] border border-[#D9D9D9] p-4 sm:p-5 bg-white">
+                                        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 border-b border-[#F0F0F0] pb-3">
+                                            <div className="flex items-center gap-2">
+                                                <Home size={18} className="text-[#601B59] shrink-0" />
+                                                <h5 className="font-semibold text-gray-900">{t('online_check_in_page.home_address_title')}</h5>
+                                            </div>
+                                        </div>
+
+                                        {/* Status / Requirement banner */}
+                                        {!isAddressComplete ? (
+                                            <div className="flex items-start gap-2.5 rounded-[0.375rem] border border-amber-200 bg-amber-50 p-3 text-[0.8125rem] text-amber-800">
+                                                <AlertCircle size={18} className="mt-0.5 shrink-0 text-amber-600" />
+                                                <div>
+                                                    <p className="font-semibold">{t('online_check_in_page.home_address_required_title')}</p>
+                                                    <p className="text-amber-700 mt-0.5">
+                                                        {t('online_check_in_page.home_address_required_desc')}
+                                                    </p>
+                                                </div>
+                                            </div>
+                                        ) : (
+                                            <div className="flex items-center gap-2 rounded-[0.375rem] border border-emerald-200 bg-emerald-50 px-3 py-2 text-[0.8125rem] text-emerald-800">
+                                                <CheckCircle2 size={16} className="text-emerald-600 shrink-0" />
+                                                <span>{t('online_check_in_page.home_address_ready')}</span>
+                                            </div>
+                                        )}
+
+                                        {/* Address Fields Grid */}
+                                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                                            {/* Street Address */}
+                                            <div className="flex flex-col gap-1.5 sm:col-span-2">
+                                                <label className="text-xs font-medium text-gray-700">
+                                                    {t('online_check_in_page.street_address')} <span className="text-red-500">*</span>
+                                                </label>
+                                                <input
+                                                    type="text"
+                                                    placeholder={t('online_check_in_page.street_address_placeholder')}
+                                                    value={addressForm.address}
+                                                    onChange={(e) => updateAddressField('address', e.target.value)}
+                                                    className="w-full rounded-[0.3125rem] border border-[#D9D9D9] bg-white px-3.5 py-2.5 text-sm text-gray-900 placeholder:text-gray-400 outline-none transition-colors focus:border-[#761B6F]"
+                                                />
+                                            </div>
+
+                                            {/* Apt / Suite / Unit (Optional) */}
+                                            <div className="flex flex-col gap-1.5 sm:col-span-2">
+                                                <label className="text-xs font-medium text-gray-700">
+                                                    {t('online_check_in_page.apt_suite')} <span className="text-gray-400 font-normal">({t('online_check_in_page.optional')})</span>
+                                                </label>
+                                                <input
+                                                    type="text"
+                                                    placeholder={t('online_check_in_page.apt_suite_placeholder')}
+                                                    value={addressForm.addressSecondary}
+                                                    onChange={(e) => updateAddressField('addressSecondary', e.target.value)}
+                                                    className="w-full rounded-[0.3125rem] border border-[#D9D9D9] bg-white px-3.5 py-2.5 text-sm text-gray-900 placeholder:text-gray-400 outline-none transition-colors focus:border-[#761B6F]"
+                                                />
+                                            </div>
+
+                                            {/* City */}
+                                            <div className="flex flex-col gap-1.5">
+                                                <label className="text-xs font-medium text-gray-700">
+                                                    {t('online_check_in_page.city')} <span className="text-red-500">*</span>
+                                                </label>
+                                                <input
+                                                    type="text"
+                                                    placeholder={t('online_check_in_page.city_placeholder')}
+                                                    value={addressForm.city}
+                                                    onChange={(e) => updateAddressField('city', e.target.value)}
+                                                    className="w-full rounded-[0.3125rem] border border-[#D9D9D9] bg-white px-3.5 py-2.5 text-sm text-gray-900 placeholder:text-gray-400 outline-none transition-colors focus:border-[#761B6F]"
+                                                />
+                                            </div>
+
+                                            {/* State / Province */}
+                                            <div className="flex flex-col gap-1.5">
+                                                <label className="text-xs font-medium text-gray-700">
+                                                    {t('online_check_in_page.state_province')} <span className="text-red-500">*</span>
+                                                </label>
+                                                <input
+                                                    type="text"
+                                                    placeholder={t('online_check_in_page.state_province_placeholder')}
+                                                    value={addressForm.state}
+                                                    onChange={(e) => updateAddressField('state', e.target.value)}
+                                                    className="w-full rounded-[0.3125rem] border border-[#D9D9D9] bg-white px-3.5 py-2.5 text-sm text-gray-900 placeholder:text-gray-400 outline-none transition-colors focus:border-[#761B6F]"
+                                                />
+                                            </div>
+
+                                            {/* Zip / Postal Code */}
+                                            <div className="flex flex-col gap-1.5">
+                                                <label className="text-xs font-medium text-gray-700">
+                                                    {t('online_check_in_page.zip_postal_code')} <span className="text-red-500">*</span>
+                                                </label>
+                                                <input
+                                                    type="text"
+                                                    placeholder={t('online_check_in_page.zip_postal_code_placeholder')}
+                                                    value={addressForm.zip}
+                                                    onChange={(e) => updateAddressField('zip', e.target.value)}
+                                                    className="w-full rounded-[0.3125rem] border border-[#D9D9D9] bg-white px-3.5 py-2.5 text-sm text-gray-900 placeholder:text-gray-400 outline-none transition-colors focus:border-[#761B6F]"
+                                                />
+                                            </div>
+
+                                            {/* Country */}
+                                            <div className="flex flex-col gap-1.5">
+                                                <label className="text-xs font-medium text-gray-700">
+                                                    {t('online_check_in_page.country')} <span className="text-red-500">*</span>
+                                                </label>
+                                                <CountrySelect
+                                                    value={addressForm.country}
+                                                    onChange={(code) => updateAddressField('country', code)}
+                                                />
+                                            </div>
+                                        </div>
+                                    </div>
+
                                     {/* Security & Confidentiality Hint */}
                                     <div className="flex items-center gap-2 text-[0.8125rem] text-[#6B6B6B] mt-1">
                                         <ShieldCheck size={16} className="text-[#601B59] shrink-0" />
@@ -990,6 +1461,13 @@ export default function OnlineCheckIn({ bookingId }: OnlineCheckInClientProps) {
                                         <div className="flex items-center gap-2 p-3 bg-red-50 border border-red-200 rounded-[0.375rem] text-red-700 text-[0.875rem]">
                                             <AlertCircle size={18} className="shrink-0" />
                                             <span>{validationError}</span>
+                                        </div>
+                                    )}
+
+                                    {/* Notice when button is blocked due to incomplete address */}
+                                    {uploadedFiles.length > 0 && !isAddressComplete && (
+                                        <div className="flex items-center gap-2 text-xs text-amber-700 font-medium">
+                                            <span>{t('online_check_in_page.complete_address_notice')}</span>
                                         </div>
                                     )}
 
@@ -1009,9 +1487,9 @@ export default function OnlineCheckIn({ bookingId }: OnlineCheckInClientProps) {
                                         <Button
                                             variant="primary"
                                             type="button"
-                                            disabled={uploadedFiles.length === 0 || isSubmitting}
+                                            disabled={uploadedFiles.length === 0 || !isAddressComplete || isSubmitting}
                                             onClick={handleFileUpload}
-                                            className={`w-full sm:w-auto ${uploadedFiles.length === 0 || isSubmitting
+                                            className={`w-full sm:w-auto ${uploadedFiles.length === 0 || !isAddressComplete || isSubmitting
                                                 ? "!opacity-50 !cursor-not-allowed"
                                                 : ""
                                                 }`}
@@ -1019,7 +1497,7 @@ export default function OnlineCheckIn({ bookingId }: OnlineCheckInClientProps) {
                                             {isSubmitting ? (
                                                 <span className="flex items-center justify-center gap-2">
                                                     <span className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
-                                                    Submitting...
+                                                    {t('online_check_in_page.submitting')}
                                                 </span>
                                             ) : (
                                                 t('online_check_in_page.complete_checkin')
@@ -1029,31 +1507,7 @@ export default function OnlineCheckIn({ bookingId }: OnlineCheckInClientProps) {
                                 </div>
 
                                 {/* Important Notice Box */}
-                                <div className="w-full flex flex-col gap-[0.625rem] p-[1.25rem] bg-amber-50/70 border border-amber-200 rounded-[0.625rem] mt-2">
-                                    <div className="flex items-center gap-2 text-amber-900 font-semibold text-[0.9375rem]">
-                                        <AlertCircle size={18} className="text-amber-700 shrink-0" />
-                                        <span>{t('online_check_in_page.important')}</span>
-                                    </div>
-                                    <p className="text-[0.8125rem] text-amber-900/90 leading-relaxed">
-                                        {t('online_check_in_page.notice')}
-                                    </p>
-                                    <ul className="flex flex-col gap-1.5 my-1 pl-1">
-                                        {[
-                                            t('online_check_in_page.notice_doc_idp'),
-                                            t('online_check_in_page.notice_doc_passport'),
-                                            t('online_check_in_page.notice_doc_photograph'),
-                                            t('online_check_in_page.notice_doc_license'),
-                                        ].map((item, index) => (
-                                            <li key={index} className="flex items-center gap-2 text-[0.8125rem] text-amber-950 font-medium">
-                                                <Check size={14} className="text-amber-800 shrink-0" strokeWidth={2.5} />
-                                                <span>{item}</span>
-                                            </li>
-                                        ))}
-                                    </ul>
-                                    <p className="text-[0.8125rem] text-amber-900/90 leading-relaxed font-medium">
-                                        {t('online_check_in_page.notice_secondary')}
-                                    </p>
-                                </div>
+
                             </>
                         )}
                     </div>
@@ -1110,7 +1564,7 @@ export default function OnlineCheckIn({ bookingId }: OnlineCheckInClientProps) {
                                             className="inline-flex items-center gap-1 text-[0.8125rem] text-[#601B59] hover:underline font-medium"
                                         >
                                             <ExternalLink size={14} />
-                                            Open PDF in new tab
+                                            {t('online_check_in_page.open_pdf_new_tab')}
                                         </a>
                                     </div>
                                 </div>
@@ -1139,7 +1593,7 @@ export default function OnlineCheckIn({ bookingId }: OnlineCheckInClientProps) {
                                 type="button"
                                 onClick={() => setModalPreview(null)}
                             >
-                                Close
+                                {t('online_check_in_page.close')}
                             </Button>
                         </div>
                     </div>

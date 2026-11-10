@@ -433,6 +433,13 @@
             "price_per_day": {
                 "title": "Prezzo al Giorno"
             },
+            "price_range": {
+                "title": "Fascia di prezzo",
+                "per_day": "Al giorno",
+                "per_trip": "Per viaggio",
+                "minimum": "Minimo",
+                "maximum": "Massimo"
+            },
             "seats": {
                 "title": "Posti a Sedere"
             },
@@ -865,7 +872,33 @@
         "previously_uploaded": "Documenti caricati in precedenza",
         "rejection_reason": "Motivo del rifiuto",
         "view_document": "Visualizza Documento",
-        "checkin_status": "Stato del Check-In"
+        "checkin_status": "Stato del Check-In",
+        "home_address_title": "Indirizzo di residenza",
+        "home_address_required_title": "L'indirizzo di residenza è obbligatorio",
+        "home_address_required_desc": "Inserisci i dettagli del tuo indirizzo di seguito. L'indirizzo è obbligatorio per procedere con il check-in.",
+        "home_address_ready": "L'indirizzo di residenza è stato inserito ed è pronto per il check-in.",
+        "street_address": "Indirizzo",
+        "street_address_placeholder": "es. Via Roma 123",
+        "apt_suite": "Interno, Scala, Unità",
+        "optional": "Opzionale",
+        "apt_suite_placeholder": "es. Int. 4B",
+        "city": "Città",
+        "city_placeholder": "es. Colombo",
+        "state_province": "Stato / Provincia",
+        "state_province_placeholder": "es. Provincia Occidentale",
+        "zip_postal_code": "Codice Postale (CAP)",
+        "zip_postal_code_placeholder": "es. 00100",
+        "country": "Paese",
+        "country_placeholder": "es. Sri Lanka",
+        "complete_address_notice": "* Completa i campi dell'indirizzo di residenza sopra per abilitare il completamento del check-in.",
+        "address_required_error": "Compila tutti i campi obbligatori nella sezione Indirizzo di residenza sottostante.",
+        "address_save_error": "Impossibile salvare l'indirizzo di residenza. Verifica i campi dell'indirizzo.",
+        "submit_error": "Invio del check-in non riuscito. Riprova.",
+        "submitting": "Invio in corso...",
+        "attached_count": "{count} di {total} allegati",
+        "open_pdf_new_tab": "Apri PDF in una nuova scheda",
+        "close": "Chiudi",
+        "reupload_required": "Rifiutato - Nuovo caricamento richiesto"
     },
     "not_found_page": {
         "badge": "Errore 404",

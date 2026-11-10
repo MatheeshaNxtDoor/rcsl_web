@@ -433,6 +433,13 @@
             "price_per_day": {
                 "title": "1日あたりの料金"
             },
+            "price_range": {
+                "title": "価格帯",
+                "per_day": "1日あたり",
+                "per_trip": "全期間",
+                "minimum": "最小",
+                "maximum": "最大"
+            },
             "seats": {
                 "title": "乗車人数"
             },
@@ -865,7 +872,33 @@
         "previously_uploaded": "以前アップロードされた書類",
         "rejection_reason": "却下の理由",
         "view_document": "書類を見る",
-        "checkin_status": "チェックイン状況"
+        "checkin_status": "チェックイン状況",
+        "home_address_title": "自宅住所",
+        "home_address_required_title": "自宅住所の入力が必要です",
+        "home_address_required_desc": "以下の住所情報を入力してください。チェックインを完了するには住所の登録が必要です。",
+        "home_address_ready": "自宅住所が入力され、チェックインの準備が整いました。",
+        "street_address": "番地・町名",
+        "street_address_placeholder": "例: 123 Main Street",
+        "apt_suite": "建物名・部屋番号",
+        "optional": "任意",
+        "apt_suite_placeholder": "例: 4B号室",
+        "city": "市区町村",
+        "city_placeholder": "例: コロンボ",
+        "state_province": "都道府県 / 州",
+        "state_province_placeholder": "例: 西部州",
+        "zip_postal_code": "郵便番号",
+        "zip_postal_code_placeholder": "例: 00100",
+        "country": "国",
+        "country_placeholder": "例: スリランカ",
+        "complete_address_notice": "* チェックインを完了するには、上記の自宅住所を入力してください。",
+        "address_required_error": "以下の自宅住所セクションの必須項目をすべて入力してください。",
+        "address_save_error": "自宅住所の保存に失敗しました。入力内容をご確認ください。",
+        "submit_error": "チェックインの送信に失敗しました。もう一度お試しください。",
+        "submitting": "送信中...",
+        "attached_count": "{total}件中{count}件添付済み",
+        "open_pdf_new_tab": "新しいタブでPDFを開く",
+        "close": "閉じる",
+        "reupload_required": "却下 - 再アップロードが必要です"
     },
     "not_found_page": {
         "badge": "404 エラー",

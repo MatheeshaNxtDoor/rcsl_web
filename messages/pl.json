@@ -433,6 +433,13 @@
             "price_per_day": {
                 "title": "Cena za dzień"
             },
+            "price_range": {
+                "title": "Zakres cen",
+                "per_day": "Za dzień",
+                "per_trip": "Za wyjazd",
+                "minimum": "Minimum",
+                "maximum": "Maksimum"
+            },
             "seats": {
                 "title": "Liczba miejsc"
             },
@@ -865,7 +872,33 @@
         "previously_uploaded": "Wcześniej przesłane dokumenty",
         "rejection_reason": "Powód odrzucenia",
         "view_document": "Zobacz dokument",
-        "checkin_status": "Status odprawy"
+        "checkin_status": "Status odprawy",
+        "home_address_title": "Adres zamieszkania",
+        "home_address_required_title": "Adres zamieszkania jest wymagany",
+        "home_address_required_desc": "Proszę podać dane adresowe poniżej. Adres jest wymagany, aby przejść do odprawy.",
+        "home_address_ready": "Adres zamieszkania został podany i jest gotowy do odprawy.",
+        "street_address": "Ulica i numer",
+        "street_address_placeholder": "np. ul. Główna 123",
+        "apt_suite": "Mieszkanie, lokal",
+        "optional": "Opcjonalnie",
+        "apt_suite_placeholder": "np. m. 4B",
+        "city": "Miejscowość",
+        "city_placeholder": "np. Kolombo",
+        "state_province": "Województwo / Prowincja",
+        "state_province_placeholder": "np. Prowincja Zachodnia",
+        "zip_postal_code": "Kod pocztowy",
+        "zip_postal_code_placeholder": "np. 00100",
+        "country": "Kraj",
+        "country_placeholder": "np. Sri Lanka",
+        "complete_address_notice": "* Proszę uzupełnić powyższe pola adresu zamieszkania, aby ukończyć odprawę.",
+        "address_required_error": "Proszę wypełnić wszystkie wymagane pola w sekcji Adres zamieszkania poniżej.",
+        "address_save_error": "Nie udało się zapisać adresu zamieszkania. Proszę sprawdzić dane adresowe.",
+        "submit_error": "Nie udało się przesłać odprawy. Proszę spróbować ponownie.",
+        "submitting": "Przesyłanie...",
+        "attached_count": "Załączono {count} z {total}",
+        "open_pdf_new_tab": "Otwórz PDF w nowej karcie",
+        "close": "Zamknij",
+        "reupload_required": "Odrzucono - wymagane ponowne przesłanie"
     },
     "not_found_page": {
         "badge": "Błąd 404",

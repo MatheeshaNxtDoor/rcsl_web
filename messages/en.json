@@ -433,6 +433,13 @@
             "price_per_day": {
                 "title": "Price Per Day"
             },
+            "price_range": {
+                "title": "Price Range",
+                "per_day": "Per day",
+                "per_trip": "Per trip",
+                "minimum": "Minimum",
+                "maximum": "Maximum"
+            },
             "seats": {
                 "title": "Seats"
             },
@@ -865,7 +872,33 @@
         "previously_uploaded": "Previously Uploaded Documents",
         "rejection_reason": "Reason for Rejection",
         "view_document": "View Document",
-        "checkin_status": "Check-In Status"
+        "checkin_status": "Check-In Status",
+        "home_address_title": "Home Address",
+        "home_address_required_title": "Home address is required",
+        "home_address_required_desc": "Please fill in your address details below. An address is required to proceed with check-in.",
+        "home_address_ready": "Home address is provided and ready for check-in.",
+        "street_address": "Street Address",
+        "street_address_placeholder": "e.g. 123 Main Street",
+        "apt_suite": "Apt, Suite, Unit",
+        "optional": "Optional",
+        "apt_suite_placeholder": "e.g. Apt 4B",
+        "city": "City",
+        "city_placeholder": "e.g. Colombo",
+        "state_province": "State / Province",
+        "state_province_placeholder": "e.g. Western Province",
+        "zip_postal_code": "Zip / Postal Code",
+        "zip_postal_code_placeholder": "e.g. 00100",
+        "country": "Country",
+        "country_placeholder": "e.g. Sri Lanka",
+        "complete_address_notice": "* Please complete the Home Address fields above to enable check-in completion.",
+        "address_required_error": "Please fill in all required fields in the Home Address section below.",
+        "address_save_error": "Failed to save Home Address. Please check your address fields.",
+        "submit_error": "Failed to submit check-in. Please try again.",
+        "submitting": "Submitting...",
+        "attached_count": "{count} of {total} attached",
+        "open_pdf_new_tab": "Open PDF in new tab",
+        "close": "Close",
+        "reupload_required": "Rejected - Re-upload required"
     },
     "not_found_page": {
         "badge": "404 Error",

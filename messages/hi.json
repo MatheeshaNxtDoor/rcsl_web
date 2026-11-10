@@ -433,6 +433,13 @@
             "price_per_day": {
                 "title": "प्रति दिन मूल्य"
             },
+            "price_range": {
+                "title": "मूल्य सीमा",
+                "per_day": "प्रति दिन",
+                "per_trip": "प्रति ट्रिप",
+                "minimum": "न्यूनतम",
+                "maximum": "अधिकतम"
+            },
             "seats": {
                 "title": "सीटें"
             },
@@ -865,7 +872,33 @@
         "previously_uploaded": "पहले अपलोड किए गए दस्तावेज",
         "rejection_reason": "अस्वीकृति का कारण",
         "view_document": "दस्तावेज़ देखें",
-        "checkin_status": "चेक-इन स्थिति"
+        "checkin_status": "चेक-इन स्थिति",
+        "home_address_title": "घर का पता",
+        "home_address_required_title": "घर का पता आवश्यक है",
+        "home_address_required_desc": "कृपया नीचे अपने पते का विवरण भरें। चेक-इन जारी रखने के लिए पता आवश्यक है।",
+        "home_address_ready": "घर का पता दर्ज कर दिया गया है और चेक-इन के लिए तैयार है।",
+        "street_address": "सड़क का पता",
+        "street_address_placeholder": "उदा. 123 मेन स्ट्रीट",
+        "apt_suite": "अपार्टमेंट, सुइट, यूनिट",
+        "optional": "वैकल्पिक",
+        "apt_suite_placeholder": "उदा. एपार्टमेंट 4B",
+        "city": "शहर",
+        "city_placeholder": "उदा. कोलंबो",
+        "state_province": "राज्य / प्रांत",
+        "state_province_placeholder": "उदा. पश्चिमी प्रांत",
+        "zip_postal_code": "पिन / पोस्टल कोड",
+        "zip_postal_code_placeholder": "उदा. 00100",
+        "country": "देश",
+        "country_placeholder": "उदा. श्रीलंका",
+        "complete_address_notice": "* चेक-इन पूरा करने के लिए कृपया ऊपर दिए गए घर के पते के फ़ील्ड भरें।",
+        "address_required_error": "कृपया नीचे घर के पते वाले अनुभाग में सभी आवश्यक फ़ील्ड भरें।",
+        "address_save_error": "घर का पता सहेजने में विफल। कृपया अपने पते की जाँच करें।",
+        "submit_error": "चेक-इन सबमिट करने में विफल। कृपया पुनः प्रयास करें।",
+        "submitting": "सबमिट हो रहा है...",
+        "attached_count": "{total} में से {count} संलग्न",
+        "open_pdf_new_tab": "नए टैब में PDF खोलें",
+        "close": "बंद करें",
+        "reupload_required": "अस्वीकृत - पुनः अपलोड आवश्यक"
     },
     "not_found_page": {
         "badge": "404 त्रुटि",

@@ -9,6 +9,7 @@ import {
     BookOpen,
     Briefcase,
     ClipboardCheck,
+    Download,
     ExternalLink,
     FileText,
     HelpCircle,
@@ -19,6 +20,7 @@ import {
     Tag,
 } from "lucide-react";
 import { authClient } from "@/lib/auth/client";
+import ImportBookingModal from "@/components/sections/Admin/ImportBookingModal";
 
 type AdminSidebarProps = {
     name: string;
@@ -34,6 +36,7 @@ export default function AdminSidebar({ name, email, image }: AdminSidebarProps) 
     const router = useRouter();
 
     const [signingOut, setSigningOut] = useState(false);
+    const [isImportModalOpen, setIsImportModalOpen] = useState(false);
 
     const siteHref = `/${locale}`;
     const dashboardHref = `/${locale}/admin`;
@@ -151,6 +154,15 @@ export default function AdminSidebar({ name, email, image }: AdminSidebarProps) 
                     );
                 })}
 
+                <button
+                    type="button"
+                    onClick={() => setIsImportModalOpen(true)}
+                    className="flex w-full items-center gap-[0.75rem] rounded-[0.5rem] px-[0.9375rem] py-[0.625rem] text-[0.9375rem] font-medium text-[#4D4D4D] transition-colors hover:bg-[#F4EFF5] hover:text-[#601B59] cursor-pointer text-left"
+                >
+                    <Download size={1.125 * 16} />
+                    Import Booking
+                </button>
+
                 {upcomingSections.map(({ label, icon: Icon }) => (
                     <span
                         key={label}
@@ -254,6 +266,12 @@ export default function AdminSidebar({ name, email, image }: AdminSidebarProps) 
                     </button>
                 </div>
             </div>
+
+            {/* Import Booking Modal */}
+            <ImportBookingModal
+                isOpen={isImportModalOpen}
+                onClose={() => setIsImportModalOpen(false)}
+            />
         </aside>
     );
 }

@@ -4,6 +4,7 @@ import { eq, desc, sql } from "drizzle-orm";
 
 import { db } from "@/db/index";
 import {
+    billingAddresses,
     bookings,
     customerProfiles,
     neonAuthUsers,
@@ -116,6 +117,66 @@ export async function POST(
                 { success: false, error: "At least one document is required for check-in" },
                 { status: 400 }
             );
+        }
+
+        // Save or update customer Home Address if submitted
+        const formAddress = formData.get("address") ? String(formData.get("address")).trim() : null;
+        const formAddressSecondary = formData.get("addressSecondary") ? String(formData.get("addressSecondary")).trim() : null;
+        const formCity = formData.get("city") ? String(formData.get("city")).trim() : null;
+        const formState = formData.get("state") ? String(formData.get("state")).trim() : null;
+        const formZip = formData.get("zip") ? String(formData.get("zip")).trim() : null;
+        const formCountry = formData.get("country") ? String(formData.get("country")).trim().toLowerCase() : null;
+
+        if (formAddress && formCity && formState && formZip && formCountry) {
+            try {
+                const addressValues = {
+                    address: formAddress,
+                    addressSecondary: formAddressSecondary || null,
+                    city: formCity,
+                    state: formState,
+                    zip: formZip,
+                    country: formCountry,
+                };
+
+                const [existingAddr] = await db
+                    .select({ id: billingAddresses.id })
+                    .from(billingAddresses)
+                    .where(eq(billingAddresses.customerId, row.customerProfile.id))
+                    .orderBy(desc(billingAddresses.createdAt))
+                    .limit(1);
+
+                if (existingAddr) {
+                    await db
+                        .update(billingAddresses)
+                        .set(addressValues)
+                        .where(eq(billingAddresses.id, existingAddr.id));
+                } else {
+                    await db
+                        .insert(billingAddresses)
+                        .values({
+                            customerId: row.customerProfile.id,
+                            ...addressValues,
+                        });
+                }
+
+                if (customerHqId) {
+                    const hqAddrData = new FormData();
+                    hqAddrData.append("street", [formAddress, formAddressSecondary].filter(Boolean).join(", "));
+                    hqAddrData.append("city", formCity);
+                    hqAddrData.append("state", formState);
+                    hqAddrData.append("zip", formZip);
+                    hqAddrData.append("country", formCountry);
+                    hqAddrData.append("field_62", formCountry);
+
+                    await fetch(`${HQ_URL}/contacts/categories/3/contacts/${customerHqId}`, {
+                        method: "PUT",
+                        headers: { "api-key": HQ_KEY },
+                        body: hqAddrData,
+                    }).catch((err) => console.error("HQ address update error in check-in:", err));
+                }
+            } catch (addrErr) {
+                console.error("Error saving address during check-in:", addrErr);
+            }
         }
 
         // 3. Find or create an onlineCheckIns record for this booking

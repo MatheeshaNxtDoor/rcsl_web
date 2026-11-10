@@ -433,6 +433,13 @@
             "price_per_day": {
                 "title": "Prix par jour"
             },
+            "price_range": {
+                "title": "Fourchette de prix",
+                "per_day": "Par jour",
+                "per_trip": "Par trajet",
+                "minimum": "Minimum",
+                "maximum": "Maximum"
+            },
             "seats": {
                 "title": "Places"
             },
@@ -865,7 +872,33 @@
         "previously_uploaded": "Documents précédemment téléchargés",
         "rejection_reason": "Motif du refus",
         "view_document": "Afficher le document",
-        "checkin_status": "Statut de l'enregistrement"
+        "checkin_status": "Statut de l'enregistrement",
+        "home_address_title": "Adresse du domicile",
+        "home_address_required_title": "L'adresse du domicile est requise",
+        "home_address_required_desc": "Veuillez renseigner vos coordonnées d'adresse ci-dessous. Une adresse est requise pour procéder à l'enregistrement.",
+        "home_address_ready": "L'adresse du domicile est fournie et prête pour l'enregistrement.",
+        "street_address": "Adresse postale",
+        "street_address_placeholder": "ex. 123 rue Principale",
+        "apt_suite": "Appt, Suite, Unité",
+        "optional": "Facultatif",
+        "apt_suite_placeholder": "ex. Appt 4B",
+        "city": "Ville",
+        "city_placeholder": "ex. Colombo",
+        "state_province": "État / Province",
+        "state_province_placeholder": "ex. Province de l'Ouest",
+        "zip_postal_code": "Code postal",
+        "zip_postal_code_placeholder": "ex. 00100",
+        "country": "Pays",
+        "country_placeholder": "ex. Sri Lanka",
+        "complete_address_notice": "* Veuillez compléter les champs de l'adresse du domicile ci-dessus pour finaliser l'enregistrement.",
+        "address_required_error": "Veuillez remplir tous les champs obligatoires dans la section Adresse du domicile ci-dessous.",
+        "address_save_error": "Échec de l'enregistrement de l'adresse du domicile. Veuillez vérifier vos coordonnées.",
+        "submit_error": "Échec de la soumission de l'enregistrement. Veuillez réessayer.",
+        "submitting": "Soumission en cours...",
+        "attached_count": "{count} sur {total} joints",
+        "open_pdf_new_tab": "Ouvrir le PDF dans un nouvel onglet",
+        "close": "Fermer",
+        "reupload_required": "Rejeté - Nouveau téléchargement requis"
     },
     "not_found_page": {
         "badge": "Erreur 404",

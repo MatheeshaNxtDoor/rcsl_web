@@ -433,6 +433,13 @@
             "price_per_day": {
                 "title": "Günlük Fiyat"
             },
+            "price_range": {
+                "title": "Fiyat Aralığı",
+                "per_day": "Günlük",
+                "per_trip": "Toplam seyahat",
+                "minimum": "Minimum",
+                "maximum": "Maksimum"
+            },
             "seats": {
                 "title": "Koltuk Sayısı"
             },
@@ -865,7 +872,33 @@
         "previously_uploaded": "Daha Önce Yüklenen Belgeler",
         "rejection_reason": "Reddetme Nedeni",
         "view_document": "Belgeyi Görüntüle",
-        "checkin_status": "Check-In Durumu"
+        "checkin_status": "Check-In Durumu",
+        "home_address_title": "Ev Adresi",
+        "home_address_required_title": "Ev adresi gereklidir",
+        "home_address_required_desc": "Lütfen aşağıdaki adres bilgilerinizi doldurun. Check-in işlemine devam etmek için adres gereklidir.",
+        "home_address_ready": "Ev adresi sağlandı ve check-in için hazır.",
+        "street_address": "Sokak / Cadde Adresi",
+        "street_address_placeholder": "örn. Atatürk Caddesi No: 123",
+        "apt_suite": "Daire, Kat, Bina",
+        "optional": "İsteğe Bağlı",
+        "apt_suite_placeholder": "örn. Daire 4B",
+        "city": "Şehir",
+        "city_placeholder": "örn. Kolombo",
+        "state_province": "Bölge / Eyalet",
+        "state_province_placeholder": "örn. Batı Bölgesi",
+        "zip_postal_code": "Posta Kodu",
+        "zip_postal_code_placeholder": "örn. 00100",
+        "country": "Ülke",
+        "country_placeholder": "örn. Sri Lanka",
+        "complete_address_notice": "* Check-in işlemini tamamlamak için lütfen yukarıdaki Ev Adresi alanlarını doldurun.",
+        "address_required_error": "Lütfen aşağıdaki Ev Adresi bölümündeki tüm zorunlu alanları doldurun.",
+        "address_save_error": "Ev adresi kaydedilemedi. Lütfen adres alanlarınızı kontrol edin.",
+        "submit_error": "Check-in gönderilemedi. Lütfen tekrar deneyin.",
+        "submitting": "Gönderiliyor...",
+        "attached_count": "{count} / {total} eklendi",
+        "open_pdf_new_tab": "PDF'i yeni sekmede aç",
+        "close": "Kapat",
+        "reupload_required": "Reddedildi - Yeniden yükleme gerekli"
     },
     "not_found_page": {
         "badge": "404 Hatası",

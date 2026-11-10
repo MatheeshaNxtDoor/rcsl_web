@@ -35,8 +35,11 @@ const initialFilters: Filters = {
   fuelType: [],
   luggage: null,
   carCategory: [],
+  priceFilterType: 'per_day',
   minPricePerDay: null,
   maxPricePerDay: null,
+  minPricePerTrip: null,
+  maxPricePerTrip: null,
   minSeats: null,
   maxSeats: null,
   distanceLimit: 'all',
@@ -578,6 +581,8 @@ export default function ReservationUpdateFlow({ bookingId }: ReservationUpdateFl
       filters.luggage !== null ||
       filters.minPricePerDay !== null ||
       filters.maxPricePerDay !== null ||
+      filters.minPricePerTrip !== null ||
+      filters.maxPricePerTrip !== null ||
       filters.minSeats !== null ||
       filters.maxSeats !== null ||
       filters.distanceLimit !== 'all' ||
@@ -593,7 +598,14 @@ export default function ReservationUpdateFlow({ bookingId }: ReservationUpdateFl
     count += filters.fuelType.length;
     count += filters.carCategory.length;
     if (filters.luggage !== null) count++;
-    if (filters.minPricePerDay !== null || filters.maxPricePerDay !== null) count++;
+    if (
+      filters.minPricePerDay !== null ||
+      filters.maxPricePerDay !== null ||
+      filters.minPricePerTrip !== null ||
+      filters.maxPricePerTrip !== null
+    ) {
+      count++;
+    }
     if (filters.minSeats !== null || filters.maxSeats !== null) count++;
     if (filters.distanceLimit !== 'all') count++;
     if (Boolean(filters.airConditioning)) count++;
@@ -627,13 +639,25 @@ export default function ReservationUpdateFlow({ bookingId }: ReservationUpdateFl
       const matchesLuggage =
         filters.luggage === null || vehicle.luggageCapacity >= filters.luggage;
 
+      const priceType = filters.priceFilterType ?? 'per_day';
+      const isPerTrip = priceType === 'per_trip';
+      const vehiclePrice = isPerTrip
+        ? (vehicle.totalPriceWithoutTaxes && vehicle.totalPriceWithoutTaxes > 0
+            ? vehicle.totalPriceWithoutTaxes
+            : vehicle.baseDailyPrice)
+        : vehicle.baseDailyPrice;
+      const minPrice = isPerTrip ? filters.minPricePerTrip : filters.minPricePerDay;
+      const maxPrice = isPerTrip ? filters.maxPricePerTrip : filters.maxPricePerDay;
+
       const matchesMinPrice =
-        filters.minPricePerDay === null ||
-        vehicle.baseDailyPrice >= filters.minPricePerDay;
+        minPrice === null ||
+        minPrice === undefined ||
+        vehiclePrice >= minPrice;
 
       const matchesMaxPrice =
-        filters.maxPricePerDay === null ||
-        vehicle.baseDailyPrice <= filters.maxPricePerDay;
+        maxPrice === null ||
+        maxPrice === undefined ||
+        vehiclePrice <= maxPrice;
 
       const matchesMinSeats =
         filters.minSeats === null || vehicle.seats >= filters.minSeats;
@@ -1068,6 +1092,7 @@ export default function ReservationUpdateFlow({ bookingId }: ReservationUpdateFl
             <div className="hidden lg:block relative col-span-1">
               <FiltersCard
                 filters={filters}
+                vehicles={availableVehicles}
                 onToggleFilter={toggleFilter}
                 onUpdateFilter={updateFilter}
                 onReset={resetFilters}
@@ -1110,6 +1135,7 @@ export default function ReservationUpdateFlow({ bookingId }: ReservationUpdateFl
                   <div className="flex-1 overflow-y-auto p-4">
                     <FiltersCard
                       filters={filters}
+                      vehicles={availableVehicles}
                       onToggleFilter={toggleFilter}
                       onUpdateFilter={updateFilter}
                       onReset={resetFilters}
