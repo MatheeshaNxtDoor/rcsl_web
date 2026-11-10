@@ -595,6 +595,13 @@ export default function Header({ variant = 'white' }: HeaderProps) {
                                         {t('menu.business_rentals')}
                                     </Link>
                                     <Link
+                                        href={localizedPath('/about')}
+                                        onClick={closeMenu}
+                                        className="text-lg font-medium text-gray-800 hover:text-black transition-colors"
+                                    >
+                                        {t('menu.about')}
+                                    </Link>
+                                    <Link
                                         href={localizedPath('/reserve')}
                                         onClick={closeMenu}
                                         className="text-lg font-medium text-gray-800 hover:text-black transition-colors"

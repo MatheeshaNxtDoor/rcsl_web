@@ -23,6 +23,7 @@ export default async function Values() {
                             <UserRoundGroup
                                 className="h-16 w-16 sm:h-20 sm:w-20"
                                 strokeWidth={1}
+                                color="#601B59"
                             />
 
                             <p className="!text-center !text-[1.125rem] sm:!text-[1.25rem]">
@@ -34,6 +35,7 @@ export default async function Values() {
                             <GraduationCap
                                 className="h-16 w-16 sm:h-20 sm:w-20"
                                 strokeWidth={1}
+                                color="#601B59"
                             />
 
                             <p className="!text-center !text-[1.125rem] sm:!text-[1.25rem]">
@@ -45,6 +47,7 @@ export default async function Values() {
                             <Sprout
                                 className="h-16 w-16 sm:h-20 sm:w-20"
                                 strokeWidth={1}
+                                color="#601B59"
                             />
 
                             <p className="!text-center !text-[1.125rem] sm:!text-[1.25rem]">

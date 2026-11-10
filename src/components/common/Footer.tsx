@@ -90,7 +90,7 @@ export default async function Footer() {
                     </div>
 
                     <div className="flex min-w-0 flex-wrap items-center justify-center gap-x-2 gap-y-2 border-t border-black/10 pt-5 text-center sm:col-span-2 lg:col-span-8 lg:row-start-2 lg:mt-12 lg:pt-5">
-                        <p className="!font-medium text-black">© {year} Rental Cars Sri Lanka</p>
+                        <p className="!font-medium text-black">© {year} Rentalcars Sri Lanka</p>
                         <div className="hidden h-5 w-[2px] bg-black sm:block"></div>
                         <a href="/legal/cookie-policy" className="text-black transition-colors hover:text-gray-600"><p className="!font-medium">{t('cookies_policy')}</p></a>
                         <div className="hidden h-5 w-[2px] bg-black sm:block"></div>

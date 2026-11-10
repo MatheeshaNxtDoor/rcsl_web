@@ -14,13 +14,13 @@ export default async function Features() {
                 <div className="h-[1.5625rem] w-[1.5625rem]"></div>
 
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-6 lg:grid-rows-3 lg:gap-[1.5625rem]">
-                    <div className="flex min-h-[22rem] min-w-0 flex-col items-center justify-center gap-5 rounded-[0.625rem] border border-[#D9D9D9] p-6 sm:min-h-[24rem] lg:col-span-2 lg:row-span-2 lg:min-h-[26.8125rem]">
+                    <div className="flex min-h-[20rem] min-w-0 flex-col items-center justify-center gap-5 rounded-[0.625rem] border border-[#D9D9D9] p-6 sm:min-h-[22rem] lg:col-span-2 lg:row-span-2 lg:min-h-[24rem]">
                         <Image
-                            src="/images/features/calendar.png"
+                            src="/images/features/date.png"
                             alt="Flexible Rental Terms"
-                            width={209}
-                            height={105}
-                            className="h-auto w-[clamp(9rem,45vw,13.0625rem)] object-contain"
+                            width={120}
+                            height={120}
+                            className="h-auto w-[clamp(5rem,18vw,7.5rem)] object-contain"
                         />
                         <div className="flex max-w-[23.625rem] flex-col items-center justify-center gap-[0.625rem]">
                             <h4 className="!text-center">{t("content.flexible_rental_terms.title")}</h4>
@@ -28,13 +28,13 @@ export default async function Features() {
                         </div>
                     </div>
 
-                    <div className="flex min-h-[22rem] min-w-0 flex-col items-center justify-center gap-5 rounded-[0.625rem] border border-[#D9D9D9] p-6 sm:min-h-[24rem] lg:col-span-2 lg:row-span-2 lg:min-h-[26.8125rem]">
+                    <div className="flex min-h-[20rem] min-w-0 flex-col items-center justify-center gap-5 rounded-[0.625rem] border border-[#D9D9D9] p-6 sm:min-h-[22rem] lg:col-span-2 lg:row-span-2 lg:min-h-[24rem]">
                         <Image
-                            src="/images/features/tag.png"
+                            src="/images/features/pricetag.png"
                             alt="Business Ready Rates"
-                            width={209}
-                            height={105}
-                            className="h-auto w-[clamp(9rem,45vw,13.0625rem)] object-contain"
+                            width={120}
+                            height={120}
+                            className="h-auto w-[clamp(5rem,18vw,7.5rem)] object-contain"
                         />
                         <div className="flex max-w-[23.625rem] flex-col items-center justify-center gap-[0.625rem]">
                             <h4 className="!text-center">{t("content.business_ready_rates.title")}</h4>
@@ -42,13 +42,13 @@ export default async function Features() {
                         </div>
                     </div>
 
-                    <div className="flex min-h-[22rem] min-w-0 flex-col items-center justify-center gap-5 rounded-[0.625rem] border border-[#D9D9D9] p-6 sm:min-h-[24rem] lg:col-span-2 lg:row-span-2 lg:min-h-[26.8125rem]">
+                    <div className="flex min-h-[20rem] min-w-0 flex-col items-center justify-center gap-5 rounded-[0.625rem] border border-[#D9D9D9] p-6 sm:min-h-[22rem] lg:col-span-2 lg:row-span-2 lg:min-h-[24rem]">
                         <Image
-                            src="/images/features/support.png"
+                            src="/images/features/help-desk.png"
                             alt="Dedicated Support"
-                            width={209}
-                            height={105}
-                            className="h-auto w-[clamp(9rem,45vw,13.0625rem)] object-contain"
+                            width={120}
+                            height={120}
+                            className="h-auto w-[clamp(5rem,18vw,7.5rem)] object-contain"
                         />
                         <div className="flex max-w-[23.625rem] flex-col items-center justify-center gap-[0.625rem]">
                             <h4 className="!text-center">{t("content.dedicated_support.title")}</h4>
@@ -58,11 +58,11 @@ export default async function Features() {
 
                     <div className="flex min-w-0 flex-col items-center justify-center gap-5 rounded-[0.625rem] border border-[#D9D9D9] p-6 sm:col-span-2 lg:col-span-3 lg:flex-row lg:gap-[1.5625rem]">
                         <Image
-                            src="/images/features/booking.png"
+                            src="/images/features/computer.png"
                             alt="Online Check-in"
-                            width={209}
-                            height={105}
-                            className="h-auto w-[clamp(9rem,40vw,13.0625rem)] shrink-0 object-contain"
+                            width={120}
+                            height={120}
+                            className="h-auto w-[clamp(5rem,16vw,7.5rem)] shrink-0 object-contain"
                         />
                         <div className="flex max-w-[23.625rem] flex-col justify-center gap-[0.625rem] text-center lg:text-left">
                             <h4>{t("content.online_checkin.title")}</h4>
@@ -72,11 +72,11 @@ export default async function Features() {
 
                     <div className="flex min-w-0 flex-col items-center justify-center gap-5 rounded-[0.625rem] border border-[#D9D9D9] p-6 sm:col-span-2 lg:col-span-3 lg:flex-row lg:gap-[1.5625rem]">
                         <Image
-                            src="/images/features/invoice.png"
+                            src="/images/features/payment-approved.png"
                             alt="E-Invoicing"
-                            width={209}
-                            height={105}
-                            className="h-auto w-[clamp(9rem,40vw,13.0625rem)] shrink-0 object-contain"
+                            width={120}
+                            height={120}
+                            className="h-auto w-[clamp(5rem,16vw,7.5rem)] shrink-0 object-contain"
                         />
                         <div className="flex max-w-[23.625rem] flex-col justify-center gap-[0.625rem] text-center lg:text-left">
                             <h4>{t("content.e_invoicing.title")}</h4>
