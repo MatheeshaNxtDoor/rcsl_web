@@ -7,7 +7,7 @@ import Values from "@/components/sections/about/Values";
 import Vision from "@/components/sections/about/Vision";
 import Blogs from "@/components/sections/Home/Blogs";
 import FAQSection from "@/components/sections/Home/FAQSection";
-import Fleet from "@/components/sections/Home/Fleet";
+import Fleet from "@/components/sections/Home/FleetHorizontally";
 import Metrics from "@/components/sections/Home/Metrics";
 import { getTranslations } from "next-intl/server";
 

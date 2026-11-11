@@ -3,7 +3,7 @@ import { getTranslations } from 'next-intl/server';
 
 import Hero from "@/components/sections/Home/Hero";
 import Offers from "@/components/sections/Home/Offers";
-import Fleet from "@/components/sections/Home/Fleet";
+import Fleet from "@/components/sections/Home/FleetHorizontally";
 import CTA from "@/components/common/CTA";
 import Footer from "@/components/common/Footer";
 import Metrics from "@/components/sections/Home/Metrics";
