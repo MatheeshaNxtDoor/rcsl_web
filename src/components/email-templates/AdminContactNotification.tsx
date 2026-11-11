@@ -29,7 +29,7 @@ export default function AdminContactNotification({
   subject,
   message,
   bookingReference,
-  adminUrl = 'https://rentalcarsrilanka.com/en/admin/contacts',
+  adminUrl = `${process.env.PUBLIC_DOMAIN}/en/admin/contacts`,
 }: AdminContactNotificationProps) {
   const previewText = `New contact message from ${fullName}: ${subject}`;
 
@@ -101,7 +101,7 @@ export default function AdminContactNotification({
           <Section style={footer}>
             <Text style={footerBrand}>Rental Cars Sri Lanka - Admin Notifications</Text>
             <Text style={footerLinks}>
-              <Link href="https://rentalcarsrilanka.com" style={link}>
+              <Link href={process.env.PUBLIC_DOMAIN} style={link}>
                 rentalcarsrilanka.com
               </Link>
             </Text>

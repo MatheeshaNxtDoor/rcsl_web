@@ -59,8 +59,7 @@ async function sendOtp(body: any) {
 
                 const emailResult = await resend.emails.send({
                     from:
-                        process.env.RESEND_FROM_EMAIL ||
-                        "Rental Cars Sri Lanka <acc@testmails.flexo.lol>",
+                        `Accounts - Rentalcars Sri Lanka <acc@${process.env.RESEND_FROM_EMAIL}>`,
                     to: recipientEmail,
                     subject: "Your Verification Code is " + otpCode,
                     react: React.createElement(OtpVerification, {

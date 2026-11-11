@@ -373,8 +373,8 @@ export async function POST(
                     undefined;
                 const baseUrl = process.env.PUBLIC_DOMAIN
                     ? (process.env.PUBLIC_DOMAIN.startsWith("http")
-                          ? process.env.PUBLIC_DOMAIN
-                          : `https://${process.env.PUBLIC_DOMAIN}`)
+                        ? process.env.PUBLIC_DOMAIN
+                        : `${process.env.PUBLIC_DOMAIN}`)
                     : "https://rentalcarssrilanka.com";
                 const bookingUrl = `${baseUrl}/account/booking/${row.bookingId}`;
 
@@ -387,8 +387,7 @@ export async function POST(
 
                 await resend.emails.send({
                     from:
-                        process.env.RESEND_FROM_EMAIL ||
-                        "Rental Cars Sri Lanka <reservations@testmails.flexo.lol>",
+                        `Reservations - Rentalcars Sri Lanka <reservations@${process.env.RESEND_FROM_EMAIL}>`,
                     to: recipientEmail,
                     subject,
                     react: React.createElement(BookingModified, {

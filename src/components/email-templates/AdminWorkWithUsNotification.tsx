@@ -33,7 +33,7 @@ export default function AdminWorkWithUsNotification({
   companyType,
   website,
   message,
-  adminUrl = 'https://rentalcarsrilanka.com/en/admin/work-with-us',
+  adminUrl = `${process.env.PUBLIC_DOMAIN}/en/admin/work-with-us`,
 }: AdminWorkWithUsNotificationProps) {
   const previewText = `New partnership / work-with-us application from ${fullName}${companyName ? ` (${companyName})` : ''}`;
 
@@ -123,7 +123,7 @@ export default function AdminWorkWithUsNotification({
           <Section style={footer}>
             <Text style={footerBrand}>Rental Cars Sri Lanka - Admin Notifications</Text>
             <Text style={footerLinks}>
-              <Link href="https://rentalcarsrilanka.com" style={link}>
+              <Link href={process.env.PUBLIC_DOMAIN} style={link}>
                 rentalcarsrilanka.com
               </Link>
             </Text>

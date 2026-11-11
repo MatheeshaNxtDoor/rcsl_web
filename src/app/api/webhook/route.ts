@@ -800,7 +800,7 @@ async function processReservation(body: any, origin: string) {
         const emailResult = await resend.emails.send({
           from:
             process.env.RESEND_FROM_EMAIL ||
-            "Rental Cars Sri Lanka <automated@testmails.flexo.lol>",
+            `Reservations - Rentalcars Sri Lanka <reservations@${process.env.RESEND_FROM_EMAIL}>`,
           to: recipientEmail,
           subject,
           react: React.createElement(OnlineCheckin, {

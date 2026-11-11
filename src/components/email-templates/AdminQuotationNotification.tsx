@@ -39,7 +39,7 @@ export default function AdminQuotationNotification({
   averageDuration,
   vehicleTypes,
   message,
-  adminUrl = 'https://rentalcarsrilanka.com/en/admin/quotations',
+  adminUrl = `${process.env.PUBLIC_DOMAIN}/en/admin/quotations`,
 }: AdminQuotationNotificationProps) {
   const previewText = `New quotation request from ${fullName}${companyName ? ` (${companyName})` : ''}`;
 
@@ -138,7 +138,7 @@ export default function AdminQuotationNotification({
           <Section style={footer}>
             <Text style={footerBrand}>Rental Cars Sri Lanka - Admin Notifications</Text>
             <Text style={footerLinks}>
-              <Link href="https://rentalcarsrilanka.com" style={link}>
+              <Link href={process.env.PUBLIC_DOMAIN} style={link}>
                 rentalcarsrilanka.com
               </Link>
             </Text>

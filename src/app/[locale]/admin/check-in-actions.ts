@@ -34,7 +34,7 @@ function getBaseUrl(): string {
     if (process.env.PUBLIC_DOMAIN) {
         return process.env.PUBLIC_DOMAIN.startsWith('http')
             ? process.env.PUBLIC_DOMAIN
-            : `https://${process.env.PUBLIC_DOMAIN}`;
+            : `${process.env.PUBLIC_DOMAIN}`;
     }
     return 'https://rentalcarssrilanka.com';
 }
@@ -105,8 +105,7 @@ export async function sendDocumentRejection(documentId: string) {
 
         const resend = new Resend(process.env.RESEND_API_KEY);
         const fromEmail =
-            process.env.RESEND_FROM_EMAIL ||
-            'Rental Cars Sri Lanka <reservations@testmails.flexo.lol>';
+            `Admin notif - Rentalcars <admin@${process.env.RESEND_FROM_EMAIL}>`
 
         const emailResult = await resend.emails.send({
             from: fromEmail,
@@ -199,8 +198,7 @@ export async function sendCheckInRejection(checkInId: string) {
 
         const resend = new Resend(process.env.RESEND_API_KEY);
         const fromEmail =
-            process.env.RESEND_FROM_EMAIL ||
-            'Rental Cars Sri Lanka <reservations@testmails.flexo.lol>';
+            `Admin notif - Rentalcars <admin@${process.env.RESEND_FROM_EMAIL}>`
 
         const emailResult = await resend.emails.send({
             from: fromEmail,
@@ -287,8 +285,7 @@ export async function sendCheckInApproved(checkInId: string) {
 
         const resend = new Resend(process.env.RESEND_API_KEY);
         const fromEmail =
-            process.env.RESEND_FROM_EMAIL ||
-            'Rental Cars Sri Lanka <reservations@testmails.flexo.lol>';
+            `Admin notif - Rentalcars <admin@${process.env.RESEND_FROM_EMAIL}>`
 
         const emailResult = await resend.emails.send({
             from: fromEmail,

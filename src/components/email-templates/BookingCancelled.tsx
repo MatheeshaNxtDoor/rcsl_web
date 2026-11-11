@@ -81,7 +81,7 @@ export default function BookingCancelled({
   const num = bookingNumber || '';
   const previewText = t.preview.replace('{booking_number}', num).trim();
   const bodyText = t.body.replace('{booking_number}', num).trim();
-  const targetBrowseUrl = browseUrl || 'https://rentalcarsrilanka.com';
+  const targetBrowseUrl = browseUrl || process.env.PUBLIC_DOMAIN;
 
   return (
     <Html>
@@ -135,7 +135,7 @@ export default function BookingCancelled({
           <Section style={footer}>
             <Text style={footerBrand}>{t.company_name}</Text>
             <Text style={footerLinks}>
-              <Link href="https://rentalcarsrilanka.com" style={link}>
+              <Link href={process.env.PUBLIC_DOMAIN} style={link}>
                 rentalcarsrilanka.com
               </Link>
             </Text>

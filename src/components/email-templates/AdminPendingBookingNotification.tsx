@@ -39,7 +39,7 @@ export default function AdminPendingBookingNotification({
   pickUpLocation,
   returnLocation,
   flightNumber,
-  adminUrl = 'https://rentalcarsrilanka.com/en/admin/carts',
+  adminUrl = `${process.env.PUBLIC_DOMAIN}/en/admin/carts`,
 }: AdminPendingBookingNotificationProps) {
   const previewText = `New pending booking #${bookingNumber} requires agent follow-up (exceeds $2,000 limit)`;
 
@@ -139,7 +139,7 @@ export default function AdminPendingBookingNotification({
           <Section style={footer}>
             <Text style={footerBrand}>Rental Cars Sri Lanka - Admin Notifications</Text>
             <Text style={footerLinks}>
-              <Link href="https://rentalcarsrilanka.com" style={link}>
+              <Link href={process.env.PUBLIC_DOMAIN} style={link}>
                 rentalcarsrilanka.com
               </Link>
             </Text>

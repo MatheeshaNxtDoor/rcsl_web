@@ -96,8 +96,8 @@ export default function DocumentRejected({
   const targetReuploadUrl =
     reuploadUrl ||
     (num
-      ? `https://rentalcarsrilanka.com/booking/online-check-in/${num}`
-      : 'https://rentalcarsrilanka.com/booking/online-check-in');
+      ? `${process.env.PUBLIC_DOMAIN}/booking/online-check-in/${num}`
+      : `${process.env.PUBLIC_DOMAIN}/booking/online-check-in`);
 
   return (
     <Html>
@@ -167,7 +167,7 @@ export default function DocumentRejected({
           <Section style={footer}>
             <Text style={footerBrand}>{t.company_name}</Text>
             <Text style={footerLinks}>
-              <Link href="https://rentalcarsrilanka.com" style={link}>
+              <Link href={process.env.PUBLIC_DOMAIN} style={link}>
                 rentalcarsrilanka.com
               </Link>
             </Text>

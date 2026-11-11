@@ -29,7 +29,7 @@ export default function AdminNewCheckinNotification({
   customerEmail,
   customerPhone,
   documentCount,
-  reviewUrl = 'https://rentalcarsrilanka.com/en/admin/check-ins',
+  reviewUrl = `${process.env.PUBLIC_DOMAIN}/en/admin/check-ins`,
 }: AdminNewCheckinNotificationProps) {
   const previewText = `New online check-in request for booking ${bookingNumber}`;
 
@@ -107,7 +107,7 @@ export default function AdminNewCheckinNotification({
           <Section style={footer}>
             <Text style={footerBrand}>Rental Cars Sri Lanka - Admin Notifications</Text>
             <Text style={footerLinks}>
-              <Link href="https://rentalcarsrilanka.com" style={link}>
+              <Link href={process.env.PUBLIC_DOMAIN} style={link}>
                 rentalcarsrilanka.com
               </Link>
             </Text>

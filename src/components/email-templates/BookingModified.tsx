@@ -84,8 +84,8 @@ export default function BookingModified({
   const targetBookingUrl =
     bookingUrl ||
     (num
-      ? `https://rentalcarsrilanka.com/reservation/${num}`
-      : 'https://rentalcarsrilanka.com/login');
+      ? `${process.env.PUBLIC_DOMAIN}/reservation/${num}`
+      : `${process.env.PUBLIC_DOMAIN}/login`);
 
   return (
     <Html>
@@ -139,7 +139,7 @@ export default function BookingModified({
           <Section style={footer}>
             <Text style={footerBrand}>{t.company_name}</Text>
             <Text style={footerLinks}>
-              <Link href="https://rentalcarsrilanka.com" style={link}>
+              <Link href={process.env.PUBLIC_DOMAIN} style={link}>
                 rentalcarsrilanka.com
               </Link>
             </Text>

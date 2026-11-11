@@ -110,7 +110,7 @@ export default function OtpVerification({
           <Section style={footer}>
             <Text style={footerBrand}>{t.company_name}</Text>
             <Text style={footerLinks}>
-              <Link href="https://rentalcarsrilanka.com" style={link}>
+              <Link href={process.env.PUBLIC_DOMAIN} style={link}>
                 rentalcarsrilanka.com
               </Link>
             </Text>

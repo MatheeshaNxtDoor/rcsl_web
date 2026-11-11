@@ -14,7 +14,7 @@ async function sendNotification(name: string, email: string, userLocale: string)
         const emailResult = await resend.emails.send({
             from:
                 process.env.RESEND_FROM_EMAIL ||
-                "Rental Cars Sri Lanka <acc@testmails.flexo.lol>",
+                `Accounts - Rentalcars Sri Lanka <accounts@${process.env.RESEND_FROM_EMAIL}>`,
             to: email,
             subject: "An admin created an account for you",
             react: React.createElement(Welcome, {
