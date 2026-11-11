@@ -11,6 +11,8 @@ export default function FleetHorizontally() {
     const headingsRef = useRef<HTMLDivElement>(null);
     const [paddingLeft, setPaddingLeft] = useState<number>(0);
 
+    const [isPaused, setIsPaused] = useState(false);
+
     useEffect(() => {
         const updatePadding = () => {
             if (headingsRef.current) {
@@ -23,6 +25,28 @@ export default function FleetHorizontally() {
         window.addEventListener("resize", updatePadding);
         return () => window.removeEventListener("resize", updatePadding);
     }, []);
+
+    useEffect(() => {
+        if (isPaused) return;
+
+        const interval = setInterval(() => {
+            if (!sliderRef.current) return;
+            const slider = sliderRef.current;
+            const card = slider.querySelector<HTMLElement>(":scope > div > div");
+            const scrollAmount = card ? card.offsetWidth + 24 : 400;
+
+            const isAtEnd =
+                slider.scrollLeft + slider.clientWidth >= slider.scrollWidth - 30;
+
+            if (isAtEnd) {
+                slider.scrollTo({ left: 0, behavior: "smooth" });
+            } else {
+                slider.scrollBy({ left: scrollAmount, behavior: "smooth" });
+            }
+        }, 2000);
+
+        return () => clearInterval(interval);
+    }, [isPaused]);
 
     const scroll = (direction: "left" | "right") => {
         if (!sliderRef.current) return;
@@ -114,6 +138,10 @@ export default function FleetHorizontally() {
 
             <div
                 ref={sliderRef}
+                onMouseEnter={() => setIsPaused(true)}
+                onMouseLeave={() => setIsPaused(false)}
+                onTouchStart={() => setIsPaused(true)}
+                onTouchEnd={() => setIsPaused(false)}
                 className="w-full overflow-x-auto scroll-smooth snap-x snap-mandatory pb-16 pt-2 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
                 style={{
                     scrollPaddingLeft: paddingValue,
@@ -130,7 +158,7 @@ export default function FleetHorizontally() {
                     {fleetItems.map((item) => (
                         <div
                             key={item.id}
-                            className="flex w-[18rem] sm:w-[22rem] lg:w-[24rem] shrink-0 snap-start flex-col items-center lg:items-start justify-start gap-[1.5625rem] p-5 sm:p-6 rounded-[0.625rem] border border-[#E5E5E5] bg-white transition-all"
+                            className="flex w-[18rem] sm:w-[22rem] lg:w-[24rem] shrink-0 snap-start flex-col items-center lg:items-start justify-start gap-[1.5625rem] p-5 sm:p-6 rounded-[0.625rem] bg-white transition-all"
                         >
                             <div className="flex h-[180px] sm:h-[220px] w-full items-center justify-center">
                                 <Image
