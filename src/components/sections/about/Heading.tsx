@@ -6,7 +6,7 @@ export default async function Heading() {
     return (
         <div className="section relative">
             <div className="content-wrapper flex flex-col">
-                <h2>{t('heading')}</h2>
+                <h2 className="!text-center">{t('heading')}</h2>
             </div>
         </div>
     );
