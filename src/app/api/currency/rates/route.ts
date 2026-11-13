@@ -3,34 +3,63 @@ import { FALLBACK_RATES, SUPPORTED_CURRENCIES } from '@/lib/currency';
 
 export const revalidate = 3600; // Cache for 1 hour
 
+interface HqCurrencyItem {
+  code: string;
+  label: string;
+  exchange_rate: string;
+}
+
+interface HqCurrenciesResponse {
+  success: boolean;
+  status_code?: number;
+  data?: HqCurrencyItem[];
+}
+
 export async function GET() {
+  const hqUrl = process.env.RESERVATION_API_URL;
+  const hqKey = process.env.RESERVATION_API_KEY;
+
   try {
-    const res = await fetch('https://open.er-api.com/v6/latest/USD', {
+    if (!hqUrl || !hqKey) {
+      throw new Error('HQ API credentials not configured');
+    }
+
+    const res = await fetch(`${hqUrl}/currencies`, {
+      headers: {
+        Authorization: `Basic ${hqKey}`,
+      },
       next: { revalidate: 3600 },
     });
 
     if (!res.ok) {
-      throw new Error(`Exchange rate API returned ${res.status}`);
+      throw new Error(`HQ Currency API returned status ${res.status}`);
     }
 
-    const data = await res.json();
-    const liveRates: Record<string, number> = {};
+    const json: HqCurrenciesResponse = await res.json();
+    const hqRatesMap: Record<string, number> = {};
 
+    if (Array.isArray(json.data)) {
+      for (const item of json.data) {
+        const rate = parseFloat(item.exchange_rate);
+        if (!isNaN(rate)) {
+          hqRatesMap[item.code.toUpperCase()] = rate;
+        }
+      }
+    }
+
+    const liveRates: Record<string, number> = {};
     SUPPORTED_CURRENCIES.forEach(({ code }) => {
-      liveRates[code] =
-        typeof data.rates?.[code] === 'number'
-          ? data.rates[code]
-          : FALLBACK_RATES[code] ?? 1;
+      liveRates[code] = hqRatesMap[code] ?? FALLBACK_RATES[code] ?? 1;
     });
 
     return NextResponse.json({
       success: true,
       base: 'USD',
       rates: liveRates,
-      timestamp: data.time_last_update_unix ?? Date.now(),
+      timestamp: Date.now(),
     });
   } catch (error) {
-    console.error('Failed to fetch live exchange rates, using fallbacks:', error);
+    console.error('Failed to fetch live exchange rates from HQ, using fallbacks:', error);
     return NextResponse.json({
       success: true,
       base: 'USD',
