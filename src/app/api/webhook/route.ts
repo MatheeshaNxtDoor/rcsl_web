@@ -799,7 +799,6 @@ async function processReservation(body: any, origin: string) {
 
         const emailResult = await resend.emails.send({
           from:
-            process.env.RESEND_FROM_EMAIL ||
             `Reservations - Rentalcars Sri Lanka <reservations@${process.env.RESEND_FROM_EMAIL}>`,
           to: recipientEmail,
           subject,
