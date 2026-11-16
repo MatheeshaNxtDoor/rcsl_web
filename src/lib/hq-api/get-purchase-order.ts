@@ -1,7 +1,7 @@
 // lib/hq/get-purchase-order.ts
 
 import "server-only";
-import { chromium  } from 'playwright-core';
+import { chromium } from 'playwright-core';
 
 export async function getPurchaseOrder(
     reservationId: number
@@ -9,6 +9,8 @@ export async function getPurchaseOrder(
     const username = process.env.HQ_USERNAME;
     const password = process.env.HQ_PASSWORD;
     const browserlessToken = process.env.BROWSERLESS_TOKEN;
+
+    const noPurchaseOrder = ''
 
     if (!username || !password || !browserlessToken) {
         throw new Error("Missing HQ credentials or Browserless token");
@@ -26,7 +28,7 @@ export async function getPurchaseOrder(
 
         await page.goto("https://rcsl.hqrentals.asia/login", {
             waitUntil: "domcontentloaded",
-        } );
+        });
 
         await page.fill('input[name="username"]', username);
         await page.fill('input[name="password"]', password);
@@ -41,7 +43,7 @@ export async function getPurchaseOrder(
         await page.goto(
             `https://rcsl.hqrentals.asia/car-rental/reservations/step5?id=${encodeURIComponent(
                 reservationId
-             )}`,
+            )}`,
             {
                 waitUntil: "domcontentloaded",
             }
@@ -52,7 +54,7 @@ export async function getPurchaseOrder(
             .inputValue();
 
         if (!purchaseOrder) {
-            throw new Error("Purchase Order ID was not found");
+            return noPurchaseOrder
         }
 
         return purchaseOrder;
