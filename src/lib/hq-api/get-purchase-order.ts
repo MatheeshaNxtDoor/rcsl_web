@@ -10,7 +10,7 @@ export async function getPurchaseOrder(
     const password = process.env.HQ_PASSWORD;
     const browserlessToken = process.env.BROWSERLESS_TOKEN;
 
-    const noPurchaseOrder = ''
+    const noPurchaseOrder = 'no-purchase'
 
     if (!username || !password || !browserlessToken) {
         throw new Error("Missing HQ credentials or Browserless token");

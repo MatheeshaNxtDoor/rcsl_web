@@ -747,9 +747,25 @@ async function processReservation(body: any, origin: string) {
 
     // Use the HQ purchase order when a tour operator exists.
     // Otherwise use the reservation ID as the deterministic fallback.
-    const purchaseOrderId = hasTourOperator
-      ? await getPurchaseOrder(id)
-      : reservation?.prefixed_id;
+
+    // Fallback booking number (prefixed_id, or raw id)
+    const fallbackBookingNumber = reservation?.prefixed_id || String(id);
+    let purchaseOrderId = fallbackBookingNumber;
+
+    if (hasTourOperator) {
+      try {
+        const po = (await getPurchaseOrder(id))?.trim();
+        if (po && po !== "no-purchase") {
+          purchaseOrderId = po;
+        }
+      } catch (err) {
+        console.error(`Failed to scrape purchase order for reservation ${id}:`, err);
+        // Fall back gracefully so the booking creation still succeeds
+        purchaseOrderId = fallbackBookingNumber;
+      }
+    }
+
+
 
     const insertedBooking = await db
       .insert(bookings)
