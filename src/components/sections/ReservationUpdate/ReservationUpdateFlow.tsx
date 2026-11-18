@@ -11,7 +11,7 @@ import VehiclesCategory from '../Reservation/VehiclesCategory';
 import PlansSection from '../Reservation/PlansSection';
 import ExtrasSection from '../Reservation/ExtrasSectionNew';
 import ModificationEngine from './ModificationForm';
-import StepsWidget from './StepsWidget';
+import StepsWidget from './StepsWidgetNew';
 import VehiclesList from './VehiclesList';
 import SummaryCard from './SummaryCard';
 import LoadingOverlay from '@/components/common/LoadingOverlay';

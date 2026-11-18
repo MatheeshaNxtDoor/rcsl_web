@@ -13,7 +13,7 @@ import VehiclesList from './VehiclesList';
 import PlansSection from './PlansSection';
 import ExtrasSection from './ExtrasSectionNew';
 import SummaryCard from './SummaryCardNew';
-import StepsWidget from './StepsWidget';
+import StepsWidget from './StepsWidgetNew';
 import ImportantInfo from './ImportantInfo';
 import DriverDetailsForm from './DriverDetailsForm';
 import PaymentSection from './PaymentSection';
@@ -916,8 +916,8 @@ export default function ReservationFlow() {
       const isPerTrip = priceType === 'per_trip';
       const vehiclePrice = isPerTrip
         ? (vehicle.totalPriceWithoutTaxes && vehicle.totalPriceWithoutTaxes > 0
-            ? vehicle.totalPriceWithoutTaxes
-            : vehicle.baseDailyPrice)
+          ? vehicle.totalPriceWithoutTaxes
+          : vehicle.baseDailyPrice)
         : vehicle.baseDailyPrice;
       const minPrice = isPerTrip ? filters.minPricePerTrip : filters.minPricePerDay;
       const maxPrice = isPerTrip ? filters.maxPricePerTrip : filters.maxPricePerDay;
