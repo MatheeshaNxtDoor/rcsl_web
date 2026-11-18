@@ -448,10 +448,23 @@ function AgeSelect({
   onChange: (value: string) => void;
 }) {
   const [isOpen, setIsOpen] = useState(false);
+  const [isClosing, setIsClosing] = useState(false);
   const [isMobileOrTablet, setIsMobileOrTablet] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
 
   const selectedOption = options.find((opt) => opt.value === value);
+
+  const closeModal = () => {
+    if (isMobileOrTablet) {
+      setIsClosing(true);
+      setTimeout(() => {
+        setIsOpen(false);
+        setIsClosing(false);
+      }, 240);
+    } else {
+      setIsOpen(false);
+    }
+  };
 
   useEffect(() => {
     const updateSize = () => setIsMobileOrTablet(window.innerWidth < 1024);
@@ -459,6 +472,15 @@ function AgeSelect({
     window.addEventListener('resize', updateSize);
     return () => window.removeEventListener('resize', updateSize);
   }, []);
+
+  useEffect(() => {
+    if (isMobileOrTablet && (isOpen || isClosing)) {
+      document.body.style.overflow = 'hidden';
+      return () => {
+        document.body.style.overflow = '';
+      };
+    }
+  }, [isOpen, isClosing, isMobileOrTablet]);
 
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
@@ -473,7 +495,7 @@ function AgeSelect({
 
     function handleKeyDown(event: KeyboardEvent) {
       if (event.key === 'Escape') {
-        setIsOpen(false);
+        closeModal();
       }
     }
 
@@ -492,7 +514,7 @@ function AgeSelect({
     <div ref={containerRef} className="relative">
       <button
         type="button"
-        onClick={() => setIsOpen((prev) => !prev)}
+        onClick={() => (isOpen ? closeModal() : setIsOpen(true))}
         className="flex cursor-pointer items-center gap-2 rounded-[0.3125rem] border border-[#D9D9D9] bg-white px-3 py-2 text-sm text-[#666] transition-colors hover:border-[#761B6F] focus:border-[#761B6F] focus:outline-none"
       >
         <span className="shrink-0 text-sm font-normal text-[#666]">{label}</span>
@@ -505,12 +527,14 @@ function AgeSelect({
         />
       </button>
 
-      {isOpen && (() => {
+      {(isOpen || isClosing) && (() => {
         const ageContent = (
           <div
             className={
               isMobileOrTablet
-                ? 'fixed inset-0 z-[999999] flex flex-col bg-white p-4 sm:p-6'
+                ? `fixed inset-0 z-[999999] flex flex-col bg-white p-4 sm:p-6 ${
+                    isClosing ? 'animate-modal-slide-down' : 'animate-modal-slide-up'
+                  }`
                 : 'absolute left-0 top-[calc(100%+0.375rem)] z-50 max-h-56 w-32 overflow-y-auto rounded-md border border-[#D9D9D9] bg-white py-1 shadow-xl'
             }
           >
@@ -523,7 +547,7 @@ function AgeSelect({
                 </div>
                 <button
                   type="button"
-                  onClick={() => setIsOpen(false)}
+                  onClick={closeModal}
                   className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-gray-100 text-gray-600 transition-colors hover:bg-gray-200"
                   aria-label="Close"
                 >
@@ -547,7 +571,7 @@ function AgeSelect({
                     key={option.value}
                     onClick={() => {
                       onChange(option.value);
-                      setIsOpen(false);
+                      closeModal();
                     }}
                     className={
                       isMobileOrTablet
@@ -589,6 +613,7 @@ function CountrySelect({
   onChange: (value: string) => void;
 }) {
   const [isOpen, setIsOpen] = useState(false);
+  const [isClosing, setIsClosing] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [isMobileOrTablet, setIsMobileOrTablet] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -596,12 +621,33 @@ function CountrySelect({
 
   const selectedOption = options.find((opt) => opt.value === value);
 
+  const closeModal = () => {
+    if (isMobileOrTablet) {
+      setIsClosing(true);
+      setTimeout(() => {
+        setIsOpen(false);
+        setIsClosing(false);
+      }, 240);
+    } else {
+      setIsOpen(false);
+    }
+  };
+
   useEffect(() => {
     const updateSize = () => setIsMobileOrTablet(window.innerWidth < 1024);
     updateSize();
     window.addEventListener('resize', updateSize);
     return () => window.removeEventListener('resize', updateSize);
   }, []);
+
+  useEffect(() => {
+    if (isMobileOrTablet && (isOpen || isClosing)) {
+      document.body.style.overflow = 'hidden';
+      return () => {
+        document.body.style.overflow = '';
+      };
+    }
+  }, [isOpen, isClosing, isMobileOrTablet]);
 
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
@@ -616,7 +662,7 @@ function CountrySelect({
 
     function handleKeyDown(event: KeyboardEvent) {
       if (event.key === 'Escape') {
-        setIsOpen(false);
+        closeModal();
       }
     }
 
@@ -644,7 +690,7 @@ function CountrySelect({
     <div ref={containerRef} className="relative">
       <button
         type="button"
-        onClick={() => setIsOpen((prev) => !prev)}
+        onClick={() => (isOpen ? closeModal() : setIsOpen(true))}
         className="flex cursor-pointer items-center gap-2 rounded-[0.3125rem] border border-[#D9D9D9] bg-white px-3 py-2 text-sm text-[#666] transition-colors hover:border-[#761B6F] focus:border-[#761B6F] focus:outline-none"
       >
         <span className="shrink-0 text-sm font-normal text-[#666]">{label}</span>
@@ -659,12 +705,14 @@ function CountrySelect({
         />
       </button>
 
-      {isOpen && (() => {
+      {(isOpen || isClosing) && (() => {
         const countryContent = (
           <div
             className={
               isMobileOrTablet
-                ? 'fixed inset-0 z-[999999] flex flex-col bg-white p-4 sm:p-6'
+                ? `fixed inset-0 z-[999999] flex flex-col bg-white p-4 sm:p-6 ${
+                    isClosing ? 'animate-modal-slide-down' : 'animate-modal-slide-up'
+                  }`
                 : 'absolute left-0 top-[calc(100%+0.375rem)] z-50 flex max-h-72 w-64 flex-col overflow-hidden rounded-md border border-[#D9D9D9] bg-white shadow-xl'
             }
           >
@@ -677,7 +725,7 @@ function CountrySelect({
                 </div>
                 <button
                   type="button"
-                  onClick={() => setIsOpen(false)}
+                  onClick={closeModal}
                   className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-gray-100 text-gray-600 transition-colors hover:bg-gray-200"
                   aria-label="Close"
                 >
@@ -726,8 +774,8 @@ function CountrySelect({
                       ref={isSelected ? selectedRef : null}
                       onClick={() => {
                         onChange(country.value);
-                        setIsOpen(false);
                         setSearchQuery('');
+                        closeModal();
                       }}
                       className={`flex w-full cursor-pointer items-center justify-between px-4 py-3 text-left text-sm transition-colors lg:py-2 ${
                         isSelected
@@ -766,11 +814,24 @@ function LocationSelect({
   onChange: (value: string) => void;
 }) {
   const [isOpen, setIsOpen] = useState(false);
+  const [isClosing, setIsClosing] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [isMobileOrTablet, setIsMobileOrTablet] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
 
   const selectedLocation = locations.find((loc) => loc.id === value);
+
+  const closeModal = () => {
+    if (isMobileOrTablet) {
+      setIsClosing(true);
+      setTimeout(() => {
+        setIsOpen(false);
+        setIsClosing(false);
+      }, 240);
+    } else {
+      setIsOpen(false);
+    }
+  };
 
   useEffect(() => {
     const updateSize = () => setIsMobileOrTablet(window.innerWidth < 1024);
@@ -778,6 +839,15 @@ function LocationSelect({
     window.addEventListener('resize', updateSize);
     return () => window.removeEventListener('resize', updateSize);
   }, []);
+
+  useEffect(() => {
+    if (isMobileOrTablet && (isOpen || isClosing)) {
+      document.body.style.overflow = 'hidden';
+      return () => {
+        document.body.style.overflow = '';
+      };
+    }
+  }, [isOpen, isClosing, isMobileOrTablet]);
 
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
@@ -792,7 +862,7 @@ function LocationSelect({
 
     function handleKeyDown(event: KeyboardEvent) {
       if (event.key === 'Escape') {
-        setIsOpen(false);
+        closeModal();
       }
     }
 
@@ -826,7 +896,7 @@ function LocationSelect({
     <div ref={containerRef} className="relative min-w-0 flex-1">
       <button
         type="button"
-        onClick={() => setIsOpen((prev) => !prev)}
+        onClick={() => (isOpen ? closeModal() : setIsOpen(true))}
         className={`${FIELD_SHELL} w-full cursor-pointer px-4 text-left transition-colors focus:border-[#761B6F] focus:outline-none`}
       >
         <div className="mr-3 shrink-0">
@@ -887,12 +957,14 @@ function LocationSelect({
         onChange={() => { }}
       />
 
-      {isOpen && (() => {
+      {(isOpen || isClosing) && (() => {
         const locationContent = (
           <div
             className={
               isMobileOrTablet
-                ? 'fixed inset-0 z-[999999] flex flex-col bg-white p-4 sm:p-6'
+                ? `fixed inset-0 z-[999999] flex flex-col bg-white p-4 sm:p-6 ${
+                    isClosing ? 'animate-modal-slide-down' : 'animate-modal-slide-up'
+                  }`
                 : 'absolute left-0 top-[calc(100%+0.375rem)] z-50 w-full min-w-[18rem] rounded-[0.5rem] border border-[#D9D9D9] bg-white shadow-xl overflow-hidden py-1'
             }
           >
@@ -905,7 +977,7 @@ function LocationSelect({
                 </div>
                 <button
                   type="button"
-                  onClick={() => setIsOpen(false)}
+                  onClick={closeModal}
                   className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-gray-100 text-gray-600 transition-colors hover:bg-gray-200"
                   aria-label="Close"
                 >
@@ -954,8 +1026,8 @@ function LocationSelect({
                       key={loc.id}
                       onClick={() => {
                         onChange(loc.id);
-                        setIsOpen(false);
                         setSearchQuery('');
+                        closeModal();
                       }}
                       className={`flex w-full cursor-pointer items-center gap-3.5 px-4 py-3 text-left transition-colors hover:bg-[#761B6F]/5 lg:py-2.5 ${
                         isSelected ? 'bg-[#761B6F]/10' : ''
@@ -1065,6 +1137,7 @@ function DateRangeSection({
   dropoffLabel,
 }: DateRangeSectionProps) {
   const [isOpen, setIsOpen] = useState(false);
+  const [isClosing, setIsClosing] = useState(false);
   const [selectingPhase, setSelectingPhase] = useState<'pickup' | 'dropoff'>('pickup');
   const [tempPickup, setTempPickup] = useState(pickupDate);
   const [tempDropoff, setTempDropoff] = useState(dropoffDate);
@@ -1074,12 +1147,33 @@ function DateRangeSection({
   const containerRef = useRef<HTMLDivElement>(null);
   const todayStr = getTodayString();
 
+  const closeModal = () => {
+    if (isMobileOrTablet) {
+      setIsClosing(true);
+      setTimeout(() => {
+        setIsOpen(false);
+        setIsClosing(false);
+      }, 240);
+    } else {
+      setIsOpen(false);
+    }
+  };
+
   useEffect(() => {
     const updateSize = () => setIsMobileOrTablet(window.innerWidth < 1024);
     updateSize();
     window.addEventListener('resize', updateSize);
     return () => window.removeEventListener('resize', updateSize);
   }, []);
+
+  useEffect(() => {
+    if (isMobileOrTablet && (isOpen || isClosing)) {
+      document.body.style.overflow = 'hidden';
+      return () => {
+        document.body.style.overflow = '';
+      };
+    }
+  }, [isOpen, isClosing, isMobileOrTablet]);
 
   const [viewDate, setViewDate] = useState(() => {
     if (pickupDate) {
@@ -1108,7 +1202,7 @@ function DateRangeSection({
 
     function handleKeyDown(event: KeyboardEvent) {
       if (event.key === 'Escape') {
-        setIsOpen(false);
+        closeModal();
       }
     }
 
@@ -1157,7 +1251,7 @@ function DateRangeSection({
         setSelectingPhase('pickup');
         onDatesChange(tempPickup, dateStr);
         setTimeout(() => {
-          setIsOpen(false);
+          closeModal();
         }, 350);
       }
     }
@@ -1188,8 +1282,8 @@ function DateRangeSection({
           <button
             type="button"
             onClick={() => {
-              setIsOpen(true);
               setSelectingPhase('pickup');
+              isOpen ? closeModal() : setIsOpen(true);
             }}
             className="flex h-full min-w-0 flex-1 cursor-pointer items-center px-4 text-left transition-colors hover:bg-gray-50 focus:outline-none"
           >
@@ -1218,12 +1312,12 @@ function DateRangeSection({
           <button
             type="button"
             onClick={() => {
-              setIsOpen(true);
               if (pickupDate) {
                 setSelectingPhase('dropoff');
               } else {
                 setSelectingPhase('pickup');
               }
+              isOpen ? closeModal() : setIsOpen(true);
             }}
             className="flex h-full min-w-0 flex-1 cursor-pointer items-center px-4 text-left transition-colors hover:bg-gray-50 focus:outline-none"
           >
@@ -1263,12 +1357,14 @@ function DateRangeSection({
       />
 
       {/* Date Range Picker Popover */}
-      {isOpen && (() => {
+      {(isOpen || isClosing) && (() => {
         const datePickerContent = (
           <div
             className={
               isMobileOrTablet
-                ? 'fixed inset-0 z-[999999] flex flex-col overflow-y-auto bg-white p-4 sm:p-6'
+                ? `fixed inset-0 z-[999999] flex flex-col overflow-y-auto bg-white p-4 sm:p-6 ${
+                    isClosing ? 'animate-modal-slide-down' : 'animate-modal-slide-up'
+                  }`
                 : 'absolute right-0 top-[calc(100%+0.5rem)] z-50 w-full max-w-[620px] rounded-xl border border-[#D9D9D9] bg-white p-5 shadow-2xl'
             }
           >
@@ -1283,7 +1379,7 @@ function DateRangeSection({
                 </div>
                 <button
                   type="button"
-                  onClick={() => setIsOpen(false)}
+                  onClick={closeModal}
                   className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-gray-100 text-gray-600 transition-colors hover:bg-gray-200"
                   aria-label="Close"
                 >
@@ -1382,7 +1478,7 @@ function DateRangeSection({
                 <div className="mt-3">
                   <button
                     type="button"
-                    onClick={() => setIsOpen(false)}
+                    onClick={closeModal}
                     className="w-full rounded-[0.3125rem] bg-[#761B6F] py-2.5 text-sm font-medium text-white transition-opacity hover:opacity-90"
                   >
                     Done
@@ -1542,11 +1638,24 @@ function TimeSelect({
   onChange: (time: string) => void;
 }) {
   const [isOpen, setIsOpen] = useState(false);
+  const [isClosing, setIsClosing] = useState(false);
   const [isMobileOrTablet, setIsMobileOrTablet] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
   const selectedItemRef = useRef<HTMLButtonElement>(null);
 
   const displayTime = value ? value.slice(0, 5) : '10:00';
+
+  const closeModal = () => {
+    if (isMobileOrTablet) {
+      setIsClosing(true);
+      setTimeout(() => {
+        setIsOpen(false);
+        setIsClosing(false);
+      }, 240);
+    } else {
+      setIsOpen(false);
+    }
+  };
 
   useEffect(() => {
     const updateSize = () => setIsMobileOrTablet(window.innerWidth < 1024);
@@ -1554,6 +1663,15 @@ function TimeSelect({
     window.addEventListener('resize', updateSize);
     return () => window.removeEventListener('resize', updateSize);
   }, []);
+
+  useEffect(() => {
+    if (isMobileOrTablet && (isOpen || isClosing)) {
+      document.body.style.overflow = 'hidden';
+      return () => {
+        document.body.style.overflow = '';
+      };
+    }
+  }, [isOpen, isClosing, isMobileOrTablet]);
 
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
@@ -1568,7 +1686,7 @@ function TimeSelect({
 
     function handleKeyDown(event: KeyboardEvent) {
       if (event.key === 'Escape') {
-        setIsOpen(false);
+        closeModal();
       }
     }
 
@@ -1590,7 +1708,7 @@ function TimeSelect({
     <div ref={containerRef} className="relative flex h-full items-center border-l border-[#D9D9D9]">
       <button
         type="button"
-        onClick={() => setIsOpen((prev) => !prev)}
+        onClick={() => (isOpen ? closeModal() : setIsOpen(true))}
         className="flex h-full cursor-pointer items-center gap-1 px-3 text-sm font-semibold text-gray-800 transition-colors hover:bg-gray-50 focus:outline-none"
       >
         <span>{displayTime}</span>
@@ -1602,12 +1720,14 @@ function TimeSelect({
         />
       </button>
 
-      {isOpen && (() => {
+      {(isOpen || isClosing) && (() => {
         const timeSelectContent = (
           <div
             className={
               isMobileOrTablet
-                ? 'fixed inset-0 z-[999999] flex flex-col bg-white p-4 sm:p-6'
+                ? `fixed inset-0 z-[999999] flex flex-col bg-white p-4 sm:p-6 ${
+                    isClosing ? 'animate-modal-slide-down' : 'animate-modal-slide-up'
+                  }`
                 : 'absolute right-0 top-[calc(100%+0.375rem)] z-50 max-h-56 w-28 overflow-y-auto rounded-md border border-[#D9D9D9] bg-white py-1 shadow-xl'
             }
           >
@@ -1620,7 +1740,7 @@ function TimeSelect({
                 </div>
                 <button
                   type="button"
-                  onClick={() => setIsOpen(false)}
+                  onClick={closeModal}
                   className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-gray-100 text-gray-600 transition-colors hover:bg-gray-200"
                   aria-label="Close"
                 >
@@ -1645,7 +1765,7 @@ function TimeSelect({
                     ref={isSelected ? selectedItemRef : null}
                     onClick={() => {
                       onChange(slot);
-                      setIsOpen(false);
+                      closeModal();
                     }}
                     className={
                       isMobileOrTablet

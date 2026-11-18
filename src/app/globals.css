@@ -514,3 +514,89 @@ label:has(> input[type="checkbox"]) {
   background-color: #f9f9f9;
   font-weight: 600;
 }
+
+/* ==========================================================================
+   Modal & Drawer Slide Animations
+   ========================================================================== */
+
+@keyframes modalSlideUp {
+  0% {
+    transform: translateY(100%);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+@keyframes modalSlideDown {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes drawerSlideInRight {
+  0% {
+    transform: translateX(100%);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+@keyframes drawerSlideOutRight {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes fadeInOverlay {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeOutOverlay {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.animate-modal-slide-up {
+  animation: modalSlideUp 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform;
+}
+
+.animate-modal-slide-down {
+  animation: modalSlideDown 0.24s cubic-bezier(0.4, 0, 1, 1) forwards;
+  will-change: transform;
+}
+
+.animate-drawer-slide-in {
+  animation: drawerSlideInRight 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform;
+}
+
+.animate-drawer-slide-out {
+  animation: drawerSlideOutRight 0.24s cubic-bezier(0.4, 0, 1, 1) forwards;
+  will-change: transform;
+}
+
+.animate-fade-in-overlay {
+  animation: fadeInOverlay 0.25s ease-out forwards;
+}
+
+.animate-fade-out-overlay {
+  animation: fadeOutOverlay 0.2s ease-in forwards;
+}

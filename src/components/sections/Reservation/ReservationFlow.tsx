@@ -211,6 +211,15 @@ export default function ReservationFlow() {
   const [filters, setFilters] = useState<Filters>(initialFilters);
   const [sortBy, setSortBy] = useState<'recommended' | 'price-asc' | 'price-desc'>('price-asc');
   const [isMobileFiltersOpen, setIsMobileFiltersOpen] = useState(false);
+  const [isClosingMobileFilters, setIsClosingMobileFilters] = useState(false);
+
+  const closeMobileFilters = () => {
+    setIsClosingMobileFilters(true);
+    setTimeout(() => {
+      setIsMobileFiltersOpen(false);
+      setIsClosingMobileFilters(false);
+    }, 240);
+  };
   // True when the driver's age is below the selected vehicle's minimumDriverAge
   const [youngDriverForced, setYoungDriverForced] = useState(false);
   const [mounted, setMounted] = useState(false);
@@ -224,7 +233,7 @@ export default function ReservationFlow() {
   }, []);
 
   useEffect(() => {
-    if (isMobileFiltersOpen) {
+    if (isMobileFiltersOpen || isClosingMobileFilters) {
       document.body.style.overflow = 'hidden';
     } else {
       document.body.style.overflow = '';
@@ -232,7 +241,7 @@ export default function ReservationFlow() {
     return () => {
       document.body.style.overflow = '';
     };
-  }, [isMobileFiltersOpen]);
+  }, [isMobileFiltersOpen, isClosingMobileFilters]);
 
   const [vehicles, setVehicles] = useState<Vehicle[]>([]);
   const [loading, setLoading] = useState(true);
@@ -1411,16 +1420,22 @@ export default function ReservationFlow() {
             </div>
 
             {/* Mobile Filters Drawer Modal (Portaled to document.body to escape parent stacking context) */}
-            {mounted && isMobileFiltersOpen && createPortal(
+            {mounted && (isMobileFiltersOpen || isClosingMobileFilters) && createPortal(
               <div className="fixed inset-0 z-[999999] flex lg:hidden">
                 {/* Backdrop */}
                 <div
-                  className="fixed inset-0 bg-black/50 transition-opacity"
-                  onClick={() => setIsMobileFiltersOpen(false)}
+                  className={`fixed inset-0 bg-black/50 ${
+                    isClosingMobileFilters ? 'animate-fade-out-overlay' : 'animate-fade-in-overlay'
+                  }`}
+                  onClick={closeMobileFilters}
                 />
 
                 {/* Drawer Content */}
-                <div className="relative ml-auto flex h-full w-full max-w-sm flex-col bg-white shadow-2xl z-[1000000]">
+                <div
+                  className={`relative ml-auto flex h-full w-full max-w-sm flex-col bg-white shadow-2xl z-[1000000] ${
+                    isClosingMobileFilters ? 'animate-drawer-slide-out' : 'animate-drawer-slide-in'
+                  }`}
+                >
                   <div className="flex items-center justify-between border-b border-[#D9D9D9] px-4 py-3 bg-white">
                     <div className="flex items-center gap-2">
                       <SlidersHorizontal size={18} className="text-[#601B59]" />
@@ -1435,7 +1450,7 @@ export default function ReservationFlow() {
                     </div>
                     <button
                       type="button"
-                      onClick={() => setIsMobileFiltersOpen(false)}
+                      onClick={closeMobileFilters}
                       className="rounded-lg p-1.5 text-gray-500 hover:bg-gray-100 cursor-pointer"
                       aria-label="Close filters"
                     >
@@ -1456,7 +1471,7 @@ export default function ReservationFlow() {
                   <div className="border-t border-[#D9D9D9] p-4 bg-white">
                     <button
                       type="button"
-                      onClick={() => setIsMobileFiltersOpen(false)}
+                      onClick={closeMobileFilters}
                       className="w-full bg-[#601B59] hover:bg-[#761B6F] text-white py-2.5 px-4 rounded-[0.5rem] font-medium transition-colors cursor-pointer"
                     >
                       {locale === 'fr'
