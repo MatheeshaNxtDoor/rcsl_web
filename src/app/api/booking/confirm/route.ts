@@ -23,13 +23,6 @@ import type { PayableCurrencies } from '@/components/sections/Reservation/types'
 // Set of allowed payable currencies
 const PAYABLE_CURRENCIES: Set<PayableCurrencies> = new Set([
     'usd',
-    'sgd',
-    'nzd',
-    'jpy',
-    'gbp',
-    'eur',
-    'cad',
-    'aud',
 ]);
 
 /**

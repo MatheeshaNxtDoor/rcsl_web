@@ -149,7 +149,7 @@ export default function PaymentSection({
           </div>
         )}
 
-        {['INR', 'RUB', 'CNY', 'AED'].includes(selectedCurrency) && (
+        {selectedCurrency !== 'USD' && (
           <p className="!text-[0.8125rem] text-[#761B6F] font-medium bg-[#F4E8F3] p-2.5 rounded-md">
             All transactions are processed in USD. The converted amounts in {selectedCurrency} are estimates based on live exchange rates.
           </p>
