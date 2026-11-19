@@ -57,6 +57,8 @@ export const customerProfiles = pgTable("customer_profiles", {
 
 });
 
+
+
 export const billingAddresses = pgTable("billing_addresses", {
   id: uuid("id").defaultRandom().primaryKey(),
 
