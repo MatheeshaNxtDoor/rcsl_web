@@ -3,57 +3,244 @@
     "lastUpdated": "2026-10-21",
     "sections": [
         {
-            "heading": "Bir Bakışta Gizlilik",
+            "heading": "Kısaca Gizlilik",
             "paragraphs": [
-                "• R.C.S.L., Sri Lanka'da bağımsız olarak faaliyet gösteren bir araç kiralama şirketidir. Uluslararası bir franchise ağının parçası değildir.",
-                "• Yalnızca güvenli bir araç kiralama hizmeti sunmak, ödemeleri almak ve yasal yükümlülükleri yerine getirmek için gereken verileri topluyoruz.",
-                "• Kişisel verilerinizi asla üçüncü taraflara satmıyoruz.",
-                "• Kredi kartı numaralarınızın tamamını veya güvenlik kodunu (CVV) saklamıyoruz. Ödemeler sertifikalı sağlayıcılar tarafından işlenir.",
-                "• Dilediğiniz zaman verilerinize erişme, düzeltme veya silme talebinde bulunabilirsiniz.",
-                "• Sri Lanka 2022 tarihli ve 9 sayılı Kişisel Verilerin Korunması Kanunu'na (PDPA) tam uyum sağlıyoruz."
+                "• R.C.S.L. bağımsız bir Sri Lanka araç kiralama şirketidir. Bayilik (franchise) değiliz ve uluslararası bir kiralama grubunun parçası değiliz. Kişisel verilerinizin nasıl kullanılacağına yalnızca R.C.S.L. karar verir.",
+                "• Size güvenle araç kiralamak, ödemeleri tahsil etmek, Sri Lanka yasal şartlarını yerine getirmek ve seyahatiniz boyunca size destek olmak için yalnızca gereken bilgileri toplarız.",
+                "• Kişisel verilerinizi asla üçüncü kişilere satmayız.",
+                "• Tam kart numaranızı veya CVV güvenlik kodunuzu saklamayız. Ödemeler sertifikalı ödeme kuruluşları tarafından yürütülür.",
+                "• Verilerinizi dilediğiniz zaman görme, düzeltme veya silme talebinde bulunabilir, pazarlama bildirimlerini istediğiniz zaman durdurabilirsiniz.",
+                "• Değişiklikleriyle birlikte Sri Lanka 2022 tarihli ve 9 sayılı Kişisel Verilerin Korunması Kanunu'na (PDPA) eksiksiz uyarız."
             ]
         },
         {
-            "heading": "1. Şirketimiz Hakkında",
+            "heading": "1. Biz Kimiz?",
             "paragraphs": [
-                "Bu Gizlilik Politikası, Rental Cars Sri Lanka (R.C.S.L.) tarafından toplanan verilerin işlenmesini kapsar (Sicil No: V15098, Adres: 155/3, Minuwangoda Road, Bolawalana, Negombo, Sri Lanka). R.C.S.L., kişisel verilerinizin veri sorumlusudur."
+                "İşbu Gizlilik Politikası, R.C.S.L. ticari unvanı altında faaliyet gösteren Rental Cars Sri Lanka (\"R.C.S.L.\", \"biz\", \"bize\", \"bizim\") firmasının kişisel verileri nasıl topladığını, kullandığını, paylaştığını ve koruduğunu açıklamaktadır. Şirketimiz V15098 tescil numarası ile Sri Lanka'da kayıtlı olup tescilli adresi 155/3, Minuwangoda Road, Bolawalana, Negombo, Sri Lanka'dır. R.C.S.L. bağımsız sermayeli ve müstakil olarak işletilen bir araç kiralama şirketidir. Herhangi bir uluslararası araç kiralama markasıyla bayilik, lisans veya acentelik sözleşmesi altında faaliyet göstermemekteyiz. Kişisel verilerinizi alan veya yöneten herhangi bir ana şirket ya da grup kuruluşu bulunmamaktadır. Sri Lanka veri koruma mevzuatı kapsamında, R.C.S.L. kişisel verilerinizin veri sorumlusudur."
             ]
         },
         {
-            "heading": "2. Toplanan Kişisel Veriler",
+            "heading": "1.1 Tedarikçi Ortaklardan Temin Edilen Araçlar",
             "paragraphs": [
-                "• Kimlik ve İletişim Bilgileri: Ad, soyad, doğum tarihi, uyruk, e-posta, telefon/WhatsApp numarası, ikamet ve Sri Lanka'daki konaklama adresi.",
-                "• Kimlik Belgeleri: Pasaport (yabancı misafirler için) veya Sri Lanka kimlik kartı bilgileri ve fotokopileri.",
-                "• Sürücü Belgesi Bilgileri: Belge numarası, veriliş ülkesi, sınıfları, geçerlilik süresi, Uluslararası Sürücü Belgesi (IDP) ve Sri Lanka geçici sürüş izni (AAC onayı).",
-                "• Kiralama ve Rezervasyon Verileri: Araç modeli, kiralama tarihleri, teslim noktaları, araç teslim fotoğrafları ve kilometre kayıtları.",
-                "• Araç Konum ve Telematik Verileri: Yol yardımı ve hırsızlık önleme amacıyla araçlarımızdaki GPS telematik verileri."
+                "Kiraladığımız bazı araçlar güvenilir tedarikçi iş ortaklarımıza aittir. Bu durumda dahi, kiralama sözleşmeniz her zaman R.C.S.L. ile akdedilir ve R.C.S.L. kişisel verilerinizin güvenliğinden sorumlu kalmaya devam eder. Tedarikçiler yalnızca söz konusu kiralamanın ifası için gereken asgari bilgileri alırlar (bkz. Bölüm 7)."
             ]
         },
         {
-            "heading": "3. Verilerin İşlenme Amaçları",
+            "heading": "1.2 Bu Politika Kimleri Kapsar?",
             "paragraphs": [
-                "• Rezervasyon ve sözleşme süreçlerinin yürütülmesi (Sözleşmenin ifası);",
-                "• Sürücü belgesi ve Sri Lanka sürüş izinlerinin doğrulanması (Yasal yükümlülük);",
-                "• Ödeme ve depozito işlemlerinin gerçekleştirilmesi (Sözleşmenin ifası);",
-                "• Araç güvenliğinin sağlanması ve acil yol yardımı desteği (Meşru menfaat);",
-                "• Trafik cezaları ve otoyol geçişlerinin yönetimi (Yasal zorunluluk)."
+                "Bu Politika; rentalcarssrilanka.com web sitemiz, mobil uygulamalarımız, şubelerimiz, havalimanı ofislerimiz, telefon, e-posta, canlı destek, WhatsApp ve seyahat acenteleri ile çevrim içi rezervasyon platformları aracılığıyla topladığımız kişisel veriler için geçerlidir. Şunları kapsar:",
+                "• misafir (hesapsız) rezervasyonlar da dahil olmak üzere araç kiralayan veya rezerve eden müşteriler;",
+                "• ek sürücüler ve bilgileri tarafımıza iletilen yolcular;",
+                "• web sitemizi ve mobil uygulamalarımızı ziyaret eden kişiler;",
+                "• kurumsal müşteriler, seyahat acenteleri, oteller ve diğer turizm ortaklarındaki irtibat kişileri; ve",
+                "• R.C.S.L. Ortak Portalını kullanan tedarikçi ve ortak kullanıcıları. Çalışanlarımız ve iş başvurusunda bulunan adaylar ayrı bir gizlilik bildirimine tabidir."
             ]
         },
         {
-            "heading": "4. Verilerin Saklanma Süresi",
+            "heading": "2. Tabi Olduğumuz Yasal Mevzuat",
             "paragraphs": [
-                "• Kiralama sözleşmeleri ve faturalar: 7 yıl (Sri Lanka vergi mevzuatı gereği);",
-                "• Pasaport ve sürücü belgesi kopyaları: Kiralama bitiminden sonra 12 ay;",
-                "• GPS telematik verileri: 90 gün."
+                "Kişisel verileri; 2025 tarihli ve 22 sayılı Kanun ile tadil edilen 2022 tarihli ve 9 sayılı Kişisel Verilerin Korunması Kanunu (\"PDPA\") ve Sri Lanka Veri Koruma Kurumu'nun yönergeleri doğrultusunda işlemekteyiz. PDPA'nın bazı hükümleri yürürlüğe girmiş olup diğer hükümleri Resmi Gazete bildirimi ile belirlenen tarihlerde yürürlüğe girecektir. Süreçlerimizi her bir maddenin yürürlüğe girmesini beklemek yerine, PDPA'nın en yüksek standartlarını şimdiden karşılayacak şekilde yapılandırdık. Veri işleme süreçlerimizi etkileyen diğer Sri Lanka kanunları şunlardır:",
+                "• 2006 tarihli ve 19 sayılı Elektronik İşlemler Kanunu (elektronik kayıtlar, dijital kiralama sözleşmeleri ve e-imzalar);",
+                "• 2007 tarihli ve 24 sayılı Bilgisayar Suçları Kanunu (sistemlerimizin korunması);",
+                "• Karayolları Trafik Kanunu (Motor Traffic Act, ehliyet ve izin şartları, trafik ihlalleri);",
+                "• 2017 tarihli ve 24 sayılı Gelir Vergisi Kanunu ve KDV kanunları (mali ve vergisel kayıtların saklanması);",
+                "• 2003 tarihli ve 9 sayılı Tüketici Hakları Kurumu Kanunu (tüketicinin korunması); ve",
+                "• Zamanaşımı Kanunu (Prescription Ordinance, evrak saklama sürelerimizi etkileyen yasal dava süreleri). Müşterilerimizin çoğu yurt dışından gelen misafirlerdir. Başka bir ülkenin veri koruma kanununun hizmetlerimize uygulanabildiği durumlarda, o kanunun size tanıdığı yasal haklara saygı gösteririz."
             ]
         },
         {
-            "heading": "5. Haklarınız ve İletişim",
+            "heading": "3. Topladığımız Kişisel Veriler",
             "paragraphs": [
-                "Kişisel verilerinizle ilgili haklarınızı kullanmak için Veri Koruma Görevlimize başvurabilirsiniz:",
-                "R.C.S.L. - 155/3, Minuwangoda Road, Bolawalana, Negombo, Sri Lanka",
-                "E-posta: info@rentalcarssrilanka.com | Telefon / WhatsApp: +94 70 222 7219",
-                "Ayrıca Sri Lanka Veri Koruma Kurumu'na (www.dpa.gov.lk) başvuruda bulunabilirsiniz."
+                "Topladığımız veriler hizmetlerimizi kullanım şeklinize göre değişmekte olup şunları içerebilir:",
+                "• Kimlik ve iletişim bilgileri: Ad ve soyad, doğum tarihi, uyruk, e-posta, cep telefonu ve WhatsApp numarası, ikametgah adresi, Sri Lanka'daki otel veya konaklama adresi, tercih edilen dil.",
+                "• Kimlik belgeleri: Pasaport bilgileri (yabancı müşteriler) veya Ulusal Kimlik Kartı bilgileri (Sri Lanka vatandaşları), belge kopyaları ve tercih etmeniz halinde belgenin size ait olduğunu doğrulamak için kullanılan selfie görüntüsü.",
+                "• Sürücü belgesi bilgileri: Ehliyet numarası, düzenleyen ülke, yetkili araç sınıfları, son geçerlilik tarihi, Uluslararası Sürücü Belgesi (IDP) ve yabancı ehliyet sahipleri için gereken Sri Lanka geçici sürüş izni veya onay mührü.",
+                "• Rezervasyon ve kiralama detayları: Araç, kiralama tarih ve saatleri, alış ve iade yerleri, uçuş numarası, ek hizmetler (özel şoför, havalimanı transferi, Wi-Fi cihazı, çocuk koltuğu, ek kilometre paketi), seçilen kasko güvencesi, sözleşme ve e-imza, araç teslim ekspertiz fotoğrafları, yakıt seviyesi ve kilometre saati değerleri.",
+                "• Ödeme ve faturalama bilgileri: Kart türü, son dört hane, işlem referans numaraları, depozito bloke ve iade kayıtları, faturalar, makbuzlar, kullanılan para birimi. Kurumsal müşteriler için: fatura sorumlusu ve Vergi/KDV numarası (TIN). Tam kart numaralarını veya CVV kodlarını asla kaydetmeyiz.",
+                "• Araç konumu ve telemetri verileri: Araçlarımızdaki GPS/telematik sistemlerinden alınan konum, hız, kilometre, kontak durumu ve ani fren/hızlanma uyarıları.",
+                "• Kaza ve hasar verileri: Kaza tespit tutanakları, polis raporları, fotoğraflar, tanık ve üçüncü şahıs bilgileri, kiralamanızla ilişkili trafik cezaları, otoyol veya park ücretleri. Yaralanma bilgileri yalnızca sigorta hasar dosyası için zorunlu olduğunda toplanır.",
+                "• İletişim kayıtları: E-postalar, canlı destek ve WhatsApp mesajlaşmaları, telefon ses kayıtları (çağrı kaydediliyorsa önceden sesli uyarı verilir), şikayetler, müşteri yorumları ve anket yanıtları.",
+                "• Çevrim içi ve teknik cihaz verileri: IP adresi, cihaz ve tarayıcı türü, ziyaret edilen sayfalar, yaklaşık konum, çerez tanımlayıcıları ve sizi yönlendiren web sitesi veya iş ortağı kodu.",
+                "• Tercihler ve sadakat programları: Seyahat alışkanlıkları ve öneriler için paylaştığınız araç tercihleri, sadakat puanları, kullanılan promosyon ve referans kodları.",
+                "• İş ortağı verileri: Ortak personelin isimleri, unvanları ve iletişim bilgileri, Ortak Portalı giriş logları ve araç tedarikçilerinin ödeme banka hesap bilgileri.",
+                "• Güvenlik kamerası (CCTV) görüntüleri: Şubelerimizde, havalimanı bankolarımızda ve araç otoparklarımızda güvenlik amacıyla kaydedilen video kayıtları."
+            ]
+        },
+        {
+            "heading": "3.1 Özel Nitelikli Kişisel Veriler",
+            "paragraphs": [
+                "Bazı veriler PDPA kapsamında özel nitelikli kabul edilir ve ilave yasal korumaya tabidir:",
+                "• Biyometrik veriler (selfie fotoğrafınızın kimlik fotoğrafıyla eşleştirilmesi) yalnızca açık rızanızla işlenir. Tercih etmemeniz durumunda personelimiz evrak kontrollerini şubede yüz yüze gerçekleştirir.",
+                "• Sağlık verileri, yalnızca bir trafik kazasını veya sigorta hasar dosyasını takip etmek için gerektiğinde ya da engelli erişim desteği talep ettiğinizde sınırlı olarak toplanır.",
+                "• Trafik suçları ve polis tutanakları, yalnızca bizden kiraladığınız bir araçla ilgili olduğu ölçüde veya kanunun zorunlu kıldığı hallerde işlenir."
+            ]
+        },
+        {
+            "heading": "4. Verilerinizin Kaynakları",
+            "paragraphs": [
+                "Çoğu veri doğrudan sizden temin edilir. Ayrıca şu kaynaklardan da veri elde edebiliriz:",
+                "• adınıza rezervasyon oluşturan çevrim içi seyahat acenteleri (Booking.com, Agoda, Klook gibi), tur operatörleri ve oteller;",
+                "• ek sürücülerin veya çalışanların bilgilerini sisteme giren ana sürücü ya da şirket yetkilisi (bu kişilere bu Politikayı bildirmekle yükümlüdür);",
+                "• kimlik ve ehliyet doğrulama servisleri ile ödeme sağlayıcıları (ödeme teyidi, sahtecilik kontrolleri);",
+                "• araçlarımızın araç içi telematik sistemleri;",
+                "• kiralanan aracın karıştığı olaylar veya trafik cezaları konusunda Sri Lanka Polisi gibi kamu makamları; ve",
+                "• bir hasar dosyasını yürüten sigorta eksperleri, kasko şirketleri ve yetkili tamir servisleri."
+            ]
+        },
+        {
+            "heading": "5. Verilerinizi Hangi Amaçlarla ve Hangi Hukuki Sebeplere Dayanarak İşliyoruz?",
+            "paragraphs": [
+                "Kişisel verileri yalnızca PDPA'nın izin verdiği yasal çerçevede işleriz. Amaçlarımız ve dayandığımız hukuki sebepler şunlardır:",
+                "• Rezervasyon ve hesap yönetimi: Rezervasyonunuzun alınması (misafir rezervasyonları dahil), hesap yönetimi, değişiklik ve iptaller. Hukuki sebep: Sözleşmenin ifası.",
+                "• Sürücü yeterliliği ve kimlik doğrulaması: Kimlik, yaş, ehliyet geçerliliği ve Sri Lanka sürüş izninin kontrolü; talep halinde geçici ehliyet işlemlerinin takibi. Hukuki sebep: Sözleşmenin ifası; hukuki yükümlülük (Motor Traffic Act); biyometrik işlemler için açık rıza.",
+                "• Ödemeler ve depozitolar: Ücret tahsilatı, depozito bloke ve serbest bırakma, iadeler, faturalama, çoklu para birimi işlemleri. Hukuki sebep: Sözleşmenin ifası; yasal yükümlülük (vergi mevzuatı).",
+                "• Ek hizmetlerin sağlanması: Özel şoför, transfer, Wi-Fi cihazı, çocuk koltuğu temini. Hukuki sebep: Sözleşmenin ifası.",
+                "• Hizmet bilgilendirmeleri: E-posta, SMS ve WhatsApp ile rezervasyon onayları, makbuzlar, alış-iade hatırlatmaları. Hukuki sebep: Sözleşmenin ifası.",
+                "• Filo ve can güvenliği: Çalınan araçların GPS ile tespiti, yol yardımı sağlama ve sözleşme şartlarının denetimi (yasaklı bölgeler veya aşırı sürat kontrolü). Hukuki sebep: Meşru menfaatler (şirket varlıklarının, müşterilerin ve kamunun güvenliği).",
+                "• Dolandırıcılığı önleme: Çalıntı kart veya sahte belge gibi riskli rezervasyonların taranması. Hukuki sebep: Meşru menfaat; yasal yükümlülük.",
+                "• Kazalar, hasarlar ve cezalar: Kaza raporları, sigorta tazminatı, hasar giderleri ve trafik cezalarının takibi. Hukuki sebep: Sözleşmenin ifası; yasal yükümlülük; meşru menfaat (hakkın tesisi veya savunulması).",
+                "• Müşteri destek hizmetleri: Çevrim içi sohbet, WhatsApp, telefon ve e-posta taleplerinin yanıtlanması. Hukuki sebep: Sözleşmenin ifası; meşru menfaat.",
+                "• Öneriler: Belirttiğiniz tercihlere göre araç, rota ve ek donanım önerileri sunulması. Hukuki sebep: Rıza (istenildiği zaman kapatılabilir).",
+                "• Değerlendirmeler: Geri bildirim toplama ve müşteri yorumlarını yayımlama (yalnızca ad ve ülke). Hukuki sebep: Meşru menfaat; yayım için rıza.",
+                "• Pazarlama: İndirimli teklifler, bültenler ve seyahat rehberleri gönderme. Hukuki sebep: Rıza (yalnızca önceden onay verenlere).",
+                "• Sadakat ve ortaklık programları: Puan kazandırma, acente referans kodlarının takibi. Hukuki sebep: Sözleşmenin ifası.",
+                "• Web sitesi geliştirme ve siber güvenlik: Web analitiği, sistem testleri, siber saldırıların engellenmesi. Hukuki sebep: Meşru menfaat; zorunlu olmayan çerezler için rıza.",
+                "• Hukuki uyum: Vergi kayıtlarının tutulması, mahkemeler ve emniyet güçlerinin yasal bilgi taleplerinin karşılanması. Hukuki sebep: Hukuki yükümlülük."
+            ]
+        },
+        {
+            "heading": "6. Otomatik Karar Verme, Dinamik Fiyatlandırma ve Yapay Zeka",
+            "paragraphs": [
+                "• Fiyatlandırma: Kiralama fiyatlarımız sezonluk döneme, resmi tatillere, piyasa talebine, araç sınıfına, kiralama süresine ve aktif indirimlere göre değişir. Fiyatlar kesinlikle kişisel profiliniz, uyruğunuz veya cihazınız analiz edilerek belirlenmez.",
+                "• Risk ve sahtecilik taraması: Sistemlerimiz bir rezervasyonu otomatik olarak yüksek riskli olarak işaretleyebilir. İşaretlenen her rezervasyon, ret kararı verilmeden önce mutlaka ekibimizin bir üyesi tarafından manuel olarak incelenir. İnsan müdahalesi talep etme, kendi görüşünüzü belirtme ve karara itiraz etme hakkına sahipsiniz.",
+                "• Yapay zeka destekli öneriler: Yapay zeka sistemlerimiz yalnızca tavsiye niteliğinde önerilerde bulunur. Üzerinizde hukuki veya bağlayıcı sonuçlar doğuracak kararlar almaz ve kişiselleştirilmiş önerileri hesap ayarlarınızdan dilediğiniz zaman kapatabilirsiniz."
+            ]
+        },
+        {
+            "heading": "7. Verilerinizi Kimlerle Paylaşıyoruz?",
+            "paragraphs": [
+                "Kişisel verileri yalnızca kesinlikle zorunlu olduğu hallerde ve gereken asgari düzeyde paylaşırız. Verilerinizi asla üçüncü taraflara satmayız.",
+                "• Araç tedarikçisi ortaklar: Kiralama tarihleri, teslim yeri ve araç bilgileri ile sigorta ya da teslimat için gerektiği ölçüde sürücünün adı ve ehliyet bilgileri. Tedarikçiler yalnızca kendi araçlarına atanan rezervasyonları Ortak Portalı üzerinden görürler ve gizlilik taahhüdü altındadırlar.",
+                "• Özel şoförler ve teslimat personeli: Sizi karşılayabilmeleri için adınız, telefon numaranız, buluşma noktası ve uçuş detaylarınız.",
+                "• Sigorta şirketleri ve eksperler: Hasar tazminatını sonuçlandırmak için gereken kiralama, sürücü ve kaza tutanakları.",
+                "• Ödeme kuruluşları ve bankalar: Ödeme, provizyon ve iade süreçlerini güvenle tamamlamak için (örneğin PayHere, Stripe ve anlaşmalı bankamız).",
+                "• Kimlik doğrulama servisleri: Kimlik ve ehliyet belgelerinin gerçekliğini teyit etmek amacıyla.",
+                "• Teknoloji sağlayıcıları: Bulut sunucu, filo yazılımı, SMS, e-posta ve WhatsApp iletim servisleri, siber güvenlik ve sohbet yazılımları sunan ve yalnızca talimatlarımıza göre hareket eden hizmet sağlayıcılar.",
+                "• Rezervasyon aracıları: Adınıza rezervasyon yapan çevrim içi portallar ve oteller rezervasyonun durum güncellemesini alırlar ve verileri kendi gizlilik kurallarına göre işlerler.",
+                "• Yol yardım ve servis istasyonları: Arıza durumunda aracı tamir etmek veya çekmek için gereken konum ve araç bilgileri.",
+                "• Kamu otoriteleri: Sri Lanka Polisi, adli makamlar, Karayolları Departmanı, Seylan Otomobil Birliği (ehliyet izinleri için) ve vergi daireleri gibi kanunun amir hükmü gereği bilgi talep etmeye yetkili kurumlar.",
+                "• Hukuk müşavirleri ve tahsilat büroları: Kiralama sonrasında ödenmemiş borçların tahsili için avukatlar, mali denetçiler ve lisanslı tahsilat kurumları.",
+                "• Olası alıcı veya yatırımcılar: Şirketimizin tamamının veya bir bölümünün devri ya da yeniden yapılandırılması halinde gizlilik anlaşmaları tahtında."
+            ]
+        },
+        {
+            "heading": "8. Sri Lanka Dışına Veri Aktarımı",
+            "paragraphs": [
+                "Bazı teknoloji ve ödeme altyapısı sağlayıcılarımız verileri Sri Lanka dışındaki sunucularda (örneğin Singapur, Avrupa Birliği veya ABD) barındırabilir ya da işleyebilir. Kişisel verileri yurt dışına yalnızca PDPA'nın izin verdiği yasal usullerle aktarırız; örneğin yeterli koruma düzeyine sahip ülkelere veya alıcının verilerinizi PDPA standartlarında korumasını zorunlu kılan standart sözleşme hükümleri tahtında. Bu güvenlik güvenceleri hakkında bizden ayrıntılı bilgi talep edebilirsiniz."
+            ]
+        },
+        {
+            "heading": "9. Verilerinizi Ne Kadar Süreyle Saklıyoruz?",
+            "paragraphs": [
+                "Verileri yalnızca toplanma amacını gerçekleştirmek için gerekli olan süre boyunca veya kanunların öngördüğü yasal süreler boyunca saklarız. Süre dolduğunda veriler güvenli bir şekilde silinir veya anonim hale getirilir.",
+                "• Çevrim içi kullanıcı hesabı: Siz hesabınızı kapatana kadar veya 3 yıl boyunca hareketsiz kalması durumunda.",
+                "• Kiralama sözleşmeleri, faturalar ve tahsilat makbuzları: Vergi, muhasebe ve yasal zamanaşımı sürelerini karşılamak amacıyla kiralama bitiminden itibaren 7 yıl.",
+                "• Pasaport, kimlik ve ehliyet fotokopileri: Açık bir hasar dosyası veya ceza ihtilafı bulunmadığı sürece kiralama tamamlandıktan sonra 12 ay.",
+                "• Biyometrik (selfie doğrulama) verileri: Doğrulama kontrolünün tamamlanmasından itibaren 30 gün içinde.",
+                "• GPS ve telemetri verileri: Hırsızlık, kaza veya yasal uyuşmazlık durumları haricinde 90 gün.",
+                "• Kaza ve sigorta hasar dosyaları: Dosya tamamen karara bağlanana kadar, ardından 6 yıl.",
+                "• Sohbet, WhatsApp ve e-posta yazışmaları: Son temastan itibaren 2 yıl.",
+                "• Pazarlama tercihleri: Siz abonelikten çıkana veya onayınızı geri çekene kadar (tekrar mesaj gitmemesi için ret listesi tutulur).",
+                "• Dolandırıcılık önleme kayıtları: Olay tarihinden itibaren 5 yıl.",
+                "• Güvenlik kamerası (CCTV) kayıtları: Adli soruşturma gerektiren haller hariç 30 gün.",
+                "• Ortak Portalı kayıtları: Ortaklık süresince ve sona ermesini takiben 7 yıl."
+            ]
+        },
+        {
+            "heading": "10. Verilerinizi Nasıl Koruyoruz?",
+            "paragraphs": [
+                "Uluslararası sektör standartlarına uygun teknik ve idari tedbirler uygulamaktayız; bunlar arasında:",
+                "• İletim sırasında veri şifreleme (TLS) ve kimlik belgeleri gibi hassas dosyalar için durağan veri şifreleme (At-rest Encryption);",
+                "• Kart bilgilerinin kendi sistemlerimizde tutulmasını önleyen, PCI DSS uyumlu tokenizasyon tabanlı ödeme altyapısı;",
+                "• Çalışanların yalnızca görevleri gereği ihtiyaç duydukları verilere erişebilmelerini sağlayan rol bazlı yetkilendirme (RBAC);",
+                "• Personel ve Ortak Portalı kullanıcıları için çok faktörlü kimlik doğrulama (2FA);",
+                "• Web Uygulaması Güvenlik Duvarı (WAF), güvenlik izleme, sistem işlem logları ve düzenli yedeklemeler;",
+                "• Çalışanlarımıza yönelik gizlilik taahhütnameleri ve periyodik veri koruma eğitimleri; ve",
+                "• Bizim adımıza veri işleyen tüm tedarikçi ve hizmet sağlayıcılarla akdedilen veri koruma sözleşmeleri. Haklarınızı olumsuz etkileme ihtimali bulunan bir veri güvenliği ihlali meydana gelirse, Sri Lanka Veri Koruma Kurumu'na bildirimde bulunur ve gerekli hallerde alınan tedbirleri açıklayarak sizi de derhal bilgilendiririz."
+            ]
+        },
+        {
+            "heading": "11. Yasal Haklarınız",
+            "paragraphs": [
+                "Sri Lanka PDPA mevzuatı uyarınca aşağıdaki haklara sahipsiniz:",
+                "• kişisel verilerinize erişme ve nasıl işlendiğine dair bilgi talep etme hakkı;",
+                "• hatalı veya güncelliğini yitirmiş verilerin düzeltilmesini veya tamamlanmasını isteme hakkı;",
+                "• artık gerekmeyen veya hukuka aykırı işlenen verilerin silinmesini talep etme hakkı;",
+                "• rızaya dayalı veri işleme süreçlerinde onayınızı her zaman geri çekme hakkı;",
+                "• meşru menfaate dayalı işlemelere itiraz etme ve doğrudan pazarlama iletilerini koşulsuz olarak reddetme hakkı;",
+                "• tamamen otomatik sistemlerle alınan kararların insan gözüyle yeniden incelenmesini talep etme hakkı; ve",
+                "• Sri Lanka Veri Koruma Kurumu'na (www.dpa.gov.lk) şikayette bulunma hakkı."
+            ]
+        },
+        {
+            "heading": "11.1 Başvuru Usulü",
+            "paragraphs": [
+                "Taleplerinizi info@rentalcarssrilanka.com adresine e-posta göndererek, kullanıcı panelinizdeki formu doldurarak veya herhangi bir R.C.S.L. şubesine şahsen başvurarak iletebilirsiniz. Güvenliğiniz için kimliğinizi teyit etmenizi isteyeceğiz (örneğin rezervasyon referansınız ve adınız). Bariz biçimde asılsız veya mükerrer talepler haricinde başvurularınız 21 iş günü içinde ücretsiz olarak sonuçlandırılır. Kanuni zorunluluklar nedeniyle talebinizi yerine getiremediğimiz hallerde gerekçesi ve itiraz yolları tarafınıza yazılı olarak bildirilecektir."
+            ]
+        },
+        {
+            "heading": "12. Çerezler ve Benzeri Teknolojiler",
+            "paragraphs": [
+                "Web sitemizin çalışmasını sağlamak, dil ve para birimi seçimlerinizi anımsamak, performansı ölçmek ve onayınızla kişiye özel teklifler sunmak için çerezler kullanırız. Zorunlu olmayan çerezler yalnızca çerez bildiriminde onay vermeniz halinde yüklenir ve tercihinizi dilediğiniz zaman değiştirebilirsiniz."
+            ]
+        },
+        {
+            "heading": "13. Ticari İletiler ve Pazarlama",
+            "paragraphs": [
+                "E-posta, SMS veya WhatsApp ile pazarlama mesajlarını yalnızca önceden onay (opt-in) vermeniz durumunda göndeririz. Her mesajda kolayca ayrılabileceğiniz bir yöntem (abonelikten çıkma bağlantısı, STOP yanıtı vb.) yer alır. Aktif bir rezervasyonla ilgili bilgilendirme ve operasyonel iletiler (onaylar, hatırlatmalar) pazarlama kapsamına girmez ve gönderilmeye devam eder."
+            ]
+        },
+        {
+            "heading": "14. Çocukların Gizliliği",
+            "paragraphs": [
+                "Kiralama hizmetlerimiz reşit bireylere yöneliktir. Ana ve ek sürücülerin en az [21] yaşında olması zorunludur. Çocuklara ilişkin verileri yalnızca ebeveyn veya vasisinin doğru çocuk koltuğu tahsis edilmesi amacıyla yaş veya kilo bildirmesi durumunda sınırlı olarak işleriz."
+            ]
+        },
+        {
+            "heading": "15. Ortak Portalı Kullanıcıları ve Kurumsal İrtibatlar",
+            "paragraphs": [
+                "R.C.S.L. Ortak Portalını kullanıyorsanız veya kurumsal bir müşteriyi, acenteyi ya da oteli temsil ediyorsanız; iş irtibat bilgilerinizi, oturum ve denetim loglarınızı ve araç tedarikçileri için banka hesap ve vergi kayıtlarını işleriz. Bu veriler ticari ilişkinin yürütülmesi, hakediş ödemeleri ve muhasebe kayıtları için kullanılır. Ortaklar portalda gördükleri müşteri verilerini yalnızca ilgili kiralamayı tamamlamak amacıyla kullanabilirler ve katı gizlilik hükümlerine uymak zorundadırlar."
+            ]
+        },
+        {
+            "heading": "16. Güvenlik Kameraları (CCTV)",
+            "paragraphs": [
+                "Şubelerimizde, havalimanı ofislerimizde ve araç otoparklarımızda can ve mal güvenliğini sağlamak amacıyla kamera sistemleri işletmekteyiz. Kameraların bulunduğu alanlarda uyarı levhaları asılıdır. Görüntülere yalnızca yetkili personel erişebilir ve Bölüm 9'da belirtilen sürelerde saklanır."
+            ]
+        },
+        {
+            "heading": "17. Üçüncü Taraf Web Siteleri ve Platformlar",
+            "paragraphs": [
+                "Web sitemiz harici sitelere bağlantılar içerebilir ve rezervasyonunuz üçüncü taraf platformlar üzerinden yapılmış olabilir. Bu kuruluşların veri işleme uygulamalarından sorumlu değiliz. İlgili kurumların kendi gizlilik politikalarını incelemenizi öneririz."
+            ]
+        },
+        {
+            "heading": "18. Geçerli Dil Metni",
+            "paragraphs": [
+                "Bu Politika İngilizce, Seylanca ve Tamilce dillerinde mevcuttur. Diller arasında herhangi bir anlam veya yorum farkı olması durumunda İngilizce metin esas alınacaktır."
+            ]
+        },
+        {
+            "heading": "19. Politikada Yapılacak Güncellemeler",
+            "paragraphs": [
+                "Mevzuattaki düzenlemeleri (özellikle PDPA'nın yeni maddelerinin yürürlüğe girmesi) veya hizmetlerimizdeki yenilikleri yansıtmak amacıyla bu Politikayı güncelleyebiliriz. Sayfanın başındaki \"Son Güncelleme\" tarihi metnin en son revizyonunu gösterir. Önemli değişiklikler yapılması halinde yürürlüğe girmeden önce e-posta veya web sitemizde yayımlanacak bir duyuru ile sizi önceden bilgilendiririz."
+            ]
+        },
+        {
+            "heading": "20. Bize Ulaşın",
+            "paragraphs": [
+                "Bu Politika veya kişisel verilerinizle ilgili her türlü sorunuz için Veri Koruma Görevlimizle iletişime geçebilirsiniz: Veri Koruma Görevlisi: RCSL Şirket: Rental Cars Sri Lanka (R.C.S.L. unvanıyla) Adres: 155/3, Minuwangoda Road, Bolawalana, Negombo, Sri Lanka E-posta: info@rentalcarssrilanka.com Telefon / WhatsApp: +94 70 222 7219",
+                "Verdiğimiz yanıttan memnun kalmamanız halinde, resmi web sitesi www.dpa.gov.lk üzerinden Sri Lanka Veri Koruma Kurumu'na başvurma hakkınız saklıdır."
             ]
         }
     ]

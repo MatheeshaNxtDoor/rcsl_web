@@ -1,55 +1,142 @@
 {
-    "title": "Polityka kaucji gwarancyjnej",
+    "title": "Polityka kaucji gwarancyjnej (Security Deposit Policy)",
     "lastUpdated": "2026-10-02",
     "sections": [
         {
             "heading": "Kaucja w skrócie",
             "paragraphs": [
-                "Kaucja to preautoryzacja (blokada środków) na karcie płatniczej. Nie jest to pobranie pieniędzy z konta i środki nie opuszczają Twojego rachunku, chyba że po zakończeniu wynajmu powstaną uzasadnione opłaty.",
-                "Blokada jest zakładana w momencie odbioru pojazdu i służy wyłącznie pokryciu ewentualnych zobowiązań powstałych w trakcie wynajmu.",
-                "W przypadku wynajmów trwających dłużej niż 14 dni R.C.S.L. może odnowić preautoryzację w celu zachowania zabezpieczenia.",
-                "Blokada kaucji jest automatycznie zwalniana w ciągu 14 dni od zwrotu pojazdu i zamknięcia umowy najmu.",
-                "Wysokość kaucji zależy od klasy pojazdu i wybranego pakietu ubezpieczenia."
+                "Kaucja to preautoryzacja (blokada środków) na Twojej karcie płatniczej. Nie jest to faktyczna płatność, a środki nie opuszczają Twojego konta, chyba że wystąpią uzasadnione opłaty.",
+                "Blokada jest nakładana w momencie odbioru pojazdu i służy wyłącznie do pokrycia kosztów powstałych w trakcie trwania wynajmu.",
+                "W przypadku wynajmów trwających dłużej niż 14 dni, R.C.S.L. może przedłużyć (odnowić) preautoryzację, aby kaucja pozostała aktywna przez cały okres najmu.",
+                "Kaucja jest automatycznie zwalniana 14 dni po zwrocie pojazdu, po potrąceniu wszelkich ewentualnych należności.",
+                "Wysokość kaucji zależy od kategorii pojazdu oraz wybranego pakietu ubezpieczenia ochronnego."
             ]
         },
         {
-            "heading": "1. Wysokość kaucji",
+            "heading": "1. Informacje o niniejszej Polityce",
             "paragraphs": [
-                "Standardowe kwoty kaucji w USD według kategorii pojazdu:",
-                "Auta ekonomiczne i kompaktowe: 600 USD",
-                "Sedany i klasa średnia: 600 USD",
-                "SUV i auta z napędem 4x4: 800 USD",
-                "Vany i busy pasażerskie: 1000 USD",
-                "Pojazdy luksusowe i premium: 1500 USD",
-                "W przypadku wyboru pełnego pakietu ochrony (zniesienie udziału własnego w szkodzie do zera) kwota kaucji ulega znacznemu obniżeniu. Przy wynajmie z kierowcą kaucja nie jest wymagana."
+                "Niniejsza Polityka kaucji gwarancyjnej ma zastosowanie do wszystkich wynajmów pojazdów świadczonych przez R.C.S.L., działającą pod nazwą Rental Cars – Sri Lanka („R.C.S.L.”, „my”, „nas”, „nasz”), na terenie Sri Lanki. Stanowi integralną część Umowy Najmu i obowiązuje niezależnie od tego, czy rezerwacja została dokonana bezpośrednio u nas, czy za pośrednictwem internetowego biura podróży, pośrednika turystycznego, hotelu lub innego partnera rezerwacyjnego.",
+                "R.C.S.L. jest niezależną lankijską wypożyczalnią samochodów. Nie działamy na zasadzie franczyzy i nie należymy do żadnej międzynarodowej sieci wypożyczalni, w związku z czym niniejsza Polityka jest jedyną regulacją dotyczącą kaucji mającą zastosowanie do Twojego wynajmu w R.C.S.L. Nawet w przypadku, gdy pojazd jest dostarczany przez partnera flotowego, Twoja umowa i kaucja są zawsze obsługiwane bezpośrednio przez R.C.S.L."
             ]
         },
         {
-            "heading": "2. Akceptowane formy płatności",
+            "heading": "2. Czym jest kaucja gwarancyjna",
             "paragraphs": [
-                "Akceptujemy karty kredytowe Visa, Mastercard i American Express wystawione na nazwisko głównego kierowcy. Karty przedpłacone (pre-paid) oraz wirtualne nie są akceptowane.",
-                "Po wcześniejszym uzgodnieniu możliwa jest kaucja gotówkowa w LKR z oficjalnym pokwitowaniem."
+                "Podczas odbioru pojazdu nakładamy preautoryzację na Twoją kartę płatniczą. Oznacza to, że wydawca karty rezerwuje (blokuje) kwotę kaucji. Kwota ta nie zostaje pobrana, lecz tymczasowo pomniejsza dostępny limit na karcie aż do momentu jej zwolnienia.",
+                "Upewnij się, że Twoja karta posiada wystarczający dostępny limit na pokrycie kaucji oraz ceny wynajmu, jeśli nie została ona wcześniej uiszczona. W przypadku odrzucenia preautoryzacji możemy nie być w stanie wydać pojazdu."
             ]
         },
         {
-            "heading": "3. Zakres pokrycia kaucji",
+            "heading": "3. Wysokość kaucji",
             "paragraphs": [
-                "Kaucja służy wyłącznie do rozliczenia udokumentowanych opłat: brakującego paliwa przy zwrocie, nieopłaconych mandatów drogowych i opłat za autostrady na Sri Lance, ponadlimitowych kilometrów, czyszczenia specjalnego lub uszkodzeń pojazdu do wysokości udziału własnego."
+                "Wysokość kaucji zależy od kategorii wybranego pojazdu oraz zakupionego pakietu ochrony. Stawki są określone w dolarach amerykańskich (USD):",
+                "Samochody ekonomiczne i kompaktowe: 600 USD",
+                "Sedany i samochody klasy średniej: 600 USD",
+                "SUV-y i pojazdy z napędem 4x4: 800 USD",
+                "Vany i minibusy pasażerskie: 1000 USD",
+                "Samochody premium i luksusowe: 1500 USD",
+                "W przypadku wyboru pełnego pakietu ochronnego (Full Protection Cover), który redukuje udział własny w szkodzie do zera, kwota kaucji ulega obniżeniu. Zmniejszona kwota zależy od kategorii pojazdu i zostanie przedstawiona podczas rezerwacji, w e-mailu z potwierdzeniem oraz w Umowie Najmu. W przypadku wynajmu samochodu z kierowcą kaucja nie jest wymagana."
             ]
         },
         {
-            "heading": "4. Automatyczne zwolnienie blokady",
+            "heading": "4. Formy wnoszenia kaucji",
             "paragraphs": [
-                "Blokada jest zwalniana automatycznie po 14 dniach od zwrotu auta. Okres 14 dni pozwala na spłynięcie ewentualnych urzędowych opłat autostradowych i mandatów.",
-                "Czas faktycznego odblokowania limitu na koncie zależy od procedur Twojego banku (zwykle od 2 do 5 dni roboczych)."
+                "Akceptujemy karty kredytowe Visa, Mastercard i American Express [oraz wybrane karty debetowe].",
+                "Karta musi być wystawiona na nazwisko głównego kierowcy, ważna przez cały okres wynajmu i okazana osobiście w momencie odbioru auta.",
+                "Do zabezpieczenia kaucji nie akceptujemy kart przedpłaconych (prepaid), kart wirtualnych, kart podarunkowych ani kart wystawionych na osoby trzecie.",
+                "Po uprzednim uzgodnieniu dopuszcza się wpłatę kaucji gotówkowej w LKR. Kaucje gotówkowe podlegają tym samym warunkom i są zwracane zgodnie z zasadami opisanymi w punkcie 8."
             ]
         },
         {
-            "heading": "5. Kontakt",
+            "heading": "5. Kiedy pobierana jest kaucja",
             "paragraphs": [
-                "W sprawach związanych z kaucją prosimy o kontakt z działem rozliczeń:",
-                "E-mail: accounts@rentalcarssrilanka.com | Telefon / WhatsApp: +94 70 222 7219",
-                "Adres: 155/3, Minuwangoda road, Bolawalana, Negombo, Sri Lanka."
+                "Preautoryzacja jest dokonywana w Twojej obecności podczas przekazywania pojazdu, dzięki czemu możesz osobiście zweryfikować kwotę blokowaną na karcie. Zasada ta dotyczy wszystkich wynajmów, w tym wydań na lotnisku oraz dostaw do hoteli, gdzie nasz pracownik przeprowadzi procedurę na terminalu podczas przekazania kluczyków."
+            ]
+        },
+        {
+            "heading": "6. Wynajmy powyżej 14 dni: przedłużenie preautoryzacji",
+            "paragraphs": [
+                "Wydawcy kart nie utrzymują preautoryzacji bezterminowo. Wiele banków zwalnia blokadę automatycznie po określonej liczbie dni, nawet jeśli wynajem nadal trwa. Aby zapewnić ciągłość zabezpieczenia kaucją przez cały okres trwania umowy, obowiązują następujące zasady:",
+                "Jeżeli okres wynajmu przekracza 14 dni, R.C.S.L. ma prawo przedłużyć preautoryzację. Dokonujemy tego, zwracając się do naszego banku o odnowienie istniejącej blokady na karcie na tę samą kwotę kaucji, aby zabezpieczenie pozostało aktywne do momentu zwrotu pojazdu.",
+                "Możemy ponawiać preautoryzację tyle razy, ile jest to konieczne, aż do faktycznego zwrotu auta i zamknięcia rozliczenia umowy najmu.",
+                "Dotyczy to również sytuacji, gdy pierwotnie krótszy wynajem zostanie następnie przedłużony na okres powyżej 14 dni.",
+                "Przedłużenie nie zwiększa kwoty kaucji, chyba że zmienisz kategorię pojazdu na wyższą lub dodasz dodatkowych kierowców bądź usługi objęte wyższą stawką kaucji.",
+                "Przed dokonaniem każdego przedłużenia powiadomimy Cię pocztą elektroniczną, wiadomością SMS lub przez WhatsApp.",
+                "Podpisując Umowę Najmu, upoważniasz R.C.S.L. do dokonywania tych przedłużeń na udostępnionej karcie płatniczej."
+            ]
+        },
+        {
+            "heading": "6.1 W przypadku odrzucenia przedłużenia",
+            "paragraphs": [
+                "Jeśli wydawca karty odrzuci wniosek o przedłużenie preautoryzacji, niezwłocznie się z Tobą skontaktujemy. W ciągu 24 godzin musisz udostępnić inną akceptowaną kartę lub wpłacić kaucję w gotówce. W przypadku braku ważnej kaucji możemy zażądać wcześniejszego zwrotu pojazdu, zgodnie z postanowieniami Umowy Najmu."
+            ]
+        },
+        {
+            "heading": "7. Co pokrywa kaucja gwarancyjna",
+            "paragraphs": [
+                "Kaucja jest przeznaczona wyłącznie na uregulowanie należności wynikających z Umowy Najmu, takich jak:",
+                "brakujące paliwo przy zwrocie pojazdu;",
+                "dodatkowe dni najmu lub opóźnienie w zwrocie pojazdu;",
+                "kilometry przejechane ponad uzgodniony limit lub pakiet kilometrów;",
+                "mandaty drogowe, opłaty za przejazd autostradami (Expressway) oraz opłaty parkingowe naliczone podczas najmu;",
+                "specjalistyczne czyszczenie w przypadku nadmiernego zabrudzenia lub palenia tytoniu w pojeździe;",
+                "zgubione lub uszkodzone kluczyki, routery Wi-Fi, foteliki dziecięce lub inne akcesoria;",
+                "uszkodzenie lub utrata pojazdu do wysokości udziału własnego;",
+                "opłaty za zwrot w innym mieście lub opłaty za dostawę nieopłacone z góry; oraz",
+                "wszelkie inne nieuregulowane opłaty wymienione w Umowie Najmu.",
+                "Każda kwota potrącona z kaucji zostanie wyszczególniona na końcowej fakturze rozliczeniowej. W przypadku uszkodzeń udostępnimy również protokół zdawczo-odbiorczy, dokumentację fotograficzną oraz kosztorys lub fakturę naprawy z warsztatu."
+            ]
+        },
+        {
+            "heading": "8. Zwolnienie blokady i automatyczny zwrot",
+            "paragraphs": [
+                "Kaucja jest zwalniana automatycznie 14 dni po zwrocie pojazdu i formalnym zamknięciu umowy najmu. Nie ma potrzeby składania żadnego wniosku.",
+                "Jeżeli nie wystąpiły żadne opłaty, zwalniana jest cała kwota kaucji. Według naszego uznania możemy zwolnić blokadę wcześniej.",
+                "W przypadku naliczenia opłat obciążamy kartę wyłącznie należną kwotą, a pozostałą część kaucji odblokowujemy w tym samym 14-dniowym terminie.",
+                "14-dniowy okres pozwala nam na otrzymanie urzędowych powiadomień o mandatach drogowych, opłatach za autostrady oraz ekspertyz technicznych stanu auta po wynajmie.",
+                "Po wysłaniu przez nas dyspozycji zwolnienia blokady, bank wydający kartę może potrzebować kilku dodatkowych dni roboczych na zaksięgowanie dostępnych środków na Twoim koncie (zależnie od procedur Twojego banku, zwłaszcza dla kart zagranicznych).",
+                "W przypadku anulowania rezerwacji po założeniu preautoryzacji kaucji, blokada zostaje zwolniona w ciągu 14 dni od momentu anulacji.",
+                "Kaucje wpłacone w gotówce są zwracane w gotówce przy zwrocie auta, jeśli nie naliczono opłat, lub przelewem bankowym w terminie 14 dni."
+            ]
+        },
+        {
+            "heading": "9. Opłaty ujawnione po zwolnieniu kaucji",
+            "paragraphs": [
+                "W sporadycznych przypadkach mandat, opłata drogowa lub inny koszt związany z Twoim wynajmem dociera do nas już po zwolnieniu kaucji. W takiej sytuacji prześlemy Ci dokumentację potwierdzającą i wyrażasz zgodę na obciążenie tą kwotą karty użytej do wynajmu, zgodnie z postanowieniami Umowy Najmu."
+            ]
+        },
+        {
+            "heading": "10. Rozpatrywanie sporów",
+            "paragraphs": [
+                "W przypadku braku zgody na kwotę potrąconą z kaucji prosimy o kontakt w ciągu 7 dni od otrzymania faktury końcowej. Dokonamy ponownej weryfikacji dokumentacji i odpowiemy w ciągu 3–5 dni roboczych."
+            ]
+        },
+        {
+            "heading": "11. Waluta i kursy wymiany",
+            "paragraphs": [
+                "Transakcje kaucji są przetwarzane w USD, EUR lub LKR. Jeśli Twoja karta jest prowadzona w innej walucie, Twój bank przeliczy kwotę według własnego kursu i może naliczyć prowizję za przewalutowanie. Ze względu na wahania kursowe odblokowana kwota może nieznacznie różnić się od kwoty pierwotnie zablokowanej w walucie karty. R.C.S.L. nie ponosi odpowiedzialności za różnice kursowe ani opłaty bankowe."
+            ]
+        },
+        {
+            "heading": "12. Rezerwacje za pośrednictwem partnerów turystycznych",
+            "paragraphs": [
+                "W przypadku rezerwacji dokonanej przez internetowe biuro podróży, pośrednika lub hotel, kaucja przy odbiorze jest nadal wymagana, chyba że na Twoim voucherze rezerwacyjnym wyraźnie zaznaczono inaczej. Wszelkie ubezpieczenia kaucji lub redukcji udziału własnego sprzedawane przez podmioty trzecie stanowią odrębną umowę pomiędzy Tobą a tym dostawcą."
+            ]
+        },
+        {
+            "heading": "13. Bezpieczeństwo danych karty płatniczej",
+            "paragraphs": [
+                "Płatności kartami i preautoryzacje są obsługiwane przez operatorów płatności spełniających standardy bezpieczeństwa PCI DSS. R.C.S.L. nie przechowuje pełnych numerów kart ani kodów CVV w swoich systemach. Więcej informacji znajdziesz w naszej Polityce prywatności."
+            ]
+        },
+        {
+            "heading": "14. Kontakt",
+            "paragraphs": [
+                "W przypadku pytań dotyczących kaucji prosimy o kontakt z naszym działem księgowości:",
+                "E-mail: accounts@rentalcarssrilanka.com",
+                "Telefon / WhatsApp: +94 70 222 7219",
+                "Adres: 155/3, Minuwangoda road, Bolawalana, Negombo, Sri Lanka",
+                "Podaj numer rezerwacji, abyśmy mogli sprawnie udzielić pomocy."
             ]
         }
     ]

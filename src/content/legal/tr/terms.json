@@ -1,70 +1,125 @@
 {
-    "title": "Site Kullanım Koşulları",
+    "title": "Web Sitesi Kullanım Şartları",
     "lastUpdated": "2026-09-10",
     "sections": [
         {
-            "heading": "1. Bu Site Hakkında",
+            "heading": "1. Bu Web Sitesi Hakkında",
             "paragraphs": [
-                "Bu web sitesi, 155/3, Minuwangoda Road, Bolawalana, Negombo, Sri Lanka adresinde kayıtlı R.C.S.L. [(Private) Limited] (Ticari adı: Rental Cars Sri Lanka, Sicil No: V15098) tarafından yayımlanmaktadır.",
-                "R.C.S.L. hem kendi araçlarını hem de güvenilir tedarikçilerin araçlarını kiralamaktadır. Tüm araçlar R.C.S.L. güvencesiyle kiralanır ve müşterinin sözleşmesi doğrudan R.C.S.L. ile akdedilir."
+                "İşbu web sitesi, Sri Lanka 2007 tarihli ve 7 sayılı Şirketler Kanunu kapsamında V15098 tescil numarası ile kayıtlı ve tescilli ofisi 155/3, Minuwangoda Road, Bolawalana, Negombo, Sri Lanka adresinde bulunan R.C.S.L. [(Private) Limited] (\"R.C.S.L.\", \"biz\", \"bize\") tarafından yayımlanmakta ve yönetilmektedir.",
+                "Yayım sorumlusu İş Geliştirme Yöneticisi Dilan'dır.",
+                "R.C.S.L. hem kendi bünyesindeki araçları hem de güvenilir tedarikçi ortaklarının araçlarını kiralamaktadır. Tüm araçlar R.C.S.L. markası altında kiraya verilir ve müşterinin sözleşmesi her zaman doğrudan R.C.S.L. ile akdedilir."
             ]
         },
         {
-            "heading": "2. Koşulların Kabulü",
+            "heading": "2. Bu Şartların Kabul Edilmesi",
             "paragraphs": [
-                "Lütfen sitemizi kullanmadan veya rezervasyon yapmadan önce bu Kullanım Koşullarını dikkatle okuyunuz. Sitemizi kullanarak bu Koşulları ve Gizlilik Politikamızı kabul etmiş sayılırsınız.",
-                "Bu Koşullar yalnızca web sitesi kullanımını kapsar. Araç kiralamaları ayrıca Araç Kiralama Sözleşmesi hükümlerine tabidir."
+                "Lütfen web sitemizi kullanmadan veya rezervasyon yapmadan önce bu Kullanım Şartlarını dikkatlice okuyunuz. Bu şartlara ilişkin bağlantı her sayfanın alt bilgisinde (footer) yer almaktadır; bir kopyasını kaydetmenizi veya yazdırmanızı öneririz.",
+                "Web sitesini kullanarak, Gizlilik Politikamız da dahil olmak üzere işbu Şartları kabul etmiş sayılırsınız. Şartları kabul etmiyorsanız lütfen web sitemizi kullanmayınız.",
+                "Bu Şartlar yalnızca web sitesinin kullanımını kapsar. Yapılan her rezervasyon, ayrıca ilgili araca ait Kiralama Şart ve Koşullarına ve Kiralama Sözleşmesine tabidir. Bu kural, tedarikçi iş ortaklarımızdan temin edilen araçlar da dahil olmak üzere web sitesindeki tüm araçlar için geçerlidir.",
+                "Bu Şartları zaman zaman güncelleyebiliriz. Yukarıdaki \"Son Güncelleme\" tarihi, en son ne zaman değiştirildiğini göstermektedir."
             ]
         },
         {
-            "heading": "3. Web Sitesinin Kullanımı",
+            "heading": "3. Web Sitesinin Kullanım Kuralları",
             "paragraphs": [
-                "Web sitesini kullanırken şunları kabul etmektesiniz:",
-                "1. Sitenin yasa dışı amaçlarla veya R.C.S.L.'nin haklarına zarar verecek şekilde kullanılmaması.",
-                "2. Sistemlerimize yetkisiz erişim sağlanmaması ve zararlı yazılım gönderilmemesi (2007 tarihli ve 24 sayılı Bilgisayar Suçları Kanunu uyarınca suç teşkil eder).",
-                "3. Fikri mülkiyet haklarının ihlal edilmemesi.",
-                "4. Rezervasyon esnasında doğru ve eksiksiz kimlik/sürücü belgesi bilgisi verilmesi.",
-                "5. Fiyatların ve içeriklerin izinsiz otomatik araçlarla (bot, scraper) çekilmemesi."
+                "Web sitesini kullanırken aşağıdaki hususları kabul etmektesiniz:",
+                "1. Siteyi yasa dışı hiçbir amaçla veya R.C.S.L.'nin, tedarikçilerimizin ya da başkalarının haklarına zarar verecek şekilde kullanmamak. Buna yanıltıcı, zararlı, ayrımcı veya saldırgan içerikler ya da sahte yorumlar yayımlamak dahildir.",
+                "2. Web sitesinin işleyişini aksatmamak, sistemlerimize yetkisiz erişim sağlamaya teşebbüs etmemek, siteyi değiştirmemek veya virüs ya da kötü amaçlı yazılım göndermemek. Bu tür eylemler 2007 tarihli ve 24 sayılı Bilgisayar Suçları Kanunu (Computer Crimes Act) uyarınca suç teşkil edebilir.",
+                "3. 2003 tarihli ve 36 sayılı Fikri Mülkiyet Kanunu ve uluslararası hukuk kapsamında korunan hiçbir telif hakkı, ticari marka, tasarım veya diğer fikri mülkiyet haklarını ihlal etmemek.",
+                "4. R.C.S.L. çalışanı veya tedarikçisi de dahil olmak üzere başka bir kişi ya da şirketi taklit etmemek veya bir kişiyle olan bağlantınızı yanlış beyan etmemek.",
+                "5. Rezervasyon yaparken ehliyet ve kimlik bilgileriniz de dahil olmak üzere doğru ve eksiksiz bilgi vermek.",
+                "6. Yazılı iznimiz olmaksızın siteden fiyatları, araç listelerini veya diğer içerikleri kopyalamak için otomatik araçlar (botlar, kazıyıcılar vb.) kullanmamak.",
+                "7. Bu Şartların tamamına riayet etmek.",
+                "Bu Şartları ihlal etmeniz halinde, web sitesine erişiminizi askıya alabilir veya engelleyebilir ve ilgili rezervasyonları herhangi bir tazminat ödemeksizin iptal edebiliriz."
             ]
         },
         {
-            "heading": "4. Bilgilerin Doğruluğu ve Araçlar",
+            "heading": "4. Web Sitesindeki Bilgilerin Doğruluğu",
             "paragraphs": [
-                "Web sitesindeki bilgilerin güncel ve doğru olması için azami özen gösterilmektedir. Araç fotoğrafları ve özellikleri bilgilendirme amaçlıdır; teslim edilen araç aynı kategori içinde model yılı veya renk açısından farklılık gösterebilir.",
-                "Açık bir fiyatlandırma hatası durumunda, rezervasyonu düzeltilmiş fiyattan onaylama veya tam para iadesiyle iptal etme hakkı saklıdır."
+                "Web sitesindeki bilgileri doğru ve güncel tutmak için azami gayreti göstermekteyiz. Bununla birlikte, hata veya eksiklikler meydana gelebilir ve bazı bilgiler güncelliğini yitirebilir.",
+                "Araç detayları, fotoğraflar ve donanım özellikleri rehber niteliğinde sunulmaktadır. Bazı görseller illüstrasyon veya yapay zeka ile oluşturulmuş olduğundan, teslim alacağınız araç aynı kategori içerisinde renk, model yılı veya donanım paketi açısından farklılık gösterebilir. Web sitesindeki tüm araçlar R.C.S.L. adı altında kiralanır ve R.C.S.L. gösterilen araç detaylarının doğruluğundan sorumludur.",
+                "Açık bir teknik hata nedeniyle bir fiyatın bariz bir şekilde yanlış gösterilmesi durumunda, sizi derhal bilgilendirecek ve rezervasyonunuzu doğru fiyat üzerinden onaylama veya tam para iadesi ile iptal etme seçeneği sunacağız."
             ]
         },
         {
-            "heading": "5. Fikri Mülkiyet",
+            "heading": "5. Fikri Mülkiyet Hakları",
             "paragraphs": [
-                "Web sitesinde yer alan tüm ticari markalar, logolar, metinler ve tasarımlar R.C.S.L.'ye veya lisans verenlerine aittir. Yazılı izin olmaksızın ticari amaçla kopyalanamaz veya çoğaltılamaz."
+                "Aksine bir beyan bulunmadıkça, web sitesine ve içeriğine ilişkin telif hakları ve diğer tüm haklar R.C.S.L.'ye aittir. Bu haklar 2003 tarihli ve 36 sayılı Fikri Mülkiyet Kanunu ve uluslararası mevzuat kapsamında korunmaktadır.",
+                "R.C.S.L. adı, logolarımız ve grafiklerimiz R.C.S.L.'nin tescilli ticari markalarıdır. Sitede yer alan diğer şirket, ürün ve araç üreticisi isimleri kendi sahiplerinin ticari markaları olabilir.",
+                "Sayfaları yalnızca kendi kişisel rezervasyon işlemleriniz için görüntüleyebilir ve yazdırabilirsiniz. Yazılı iznimiz olmaksızın web sitesinin herhangi bir bölümünü kopyalayamaz, değiştiremez, satamaz, kiralayamaz, dağıtamaz veya türev eserlerini oluşturamazsınız."
             ]
         },
         {
-            "heading": "6. Sorumluluk Sınırı",
+            "heading": "6. Üçüncü Taraf Bağlantıları, Hizmetler ve Ortaklar",
             "paragraphs": [
-                "Web sitesi \"olduğu gibi\" sunulmaktadır. Tüketicinin Korunması Kanunu kapsamındaki yasal haklarınız saklı kalmak kaydıyla, sitemizin kesintisiz ve hatasız çalışacağına dair mutlak garanti verilmez."
+                "Web sitesi; ödeme geçitleri, Google Maps, WhatsApp, canlı destek modülleri ve filo rezervasyon yazılımı sağlayıcımız gibi harici şirketler tarafından işletilen hizmetlere bağlantı verebilir veya bu hizmetleri kullanabilir. Bu hizmetleri kullandığınızda veya web sitemizden ayrıldığınızda, bizim kurallarımız değil, ilgili sağlayıcıların kendi kullanım şartları ve gizlilik politikaları geçerli olur. Bilgilerinizi paylaşmadan önce lütfen bunları okuyunuz.",
+                "Bazı araçlar anlaşmalı tedarikçilerimizden temin edilmektedir. Bu araçlar da dahil olmak üzere tüm araçlar R.C.S.L. unvanı altında kiralanır ve kiralama sözleşmeniz her zaman R.C.S.L. ile yapılır. Aracı kim tedarik ederse etsin, aracın sağlanmasından ve kiralama hizmetinin ifasından biz sorumluyuz."
             ]
         },
         {
-            "heading": "7. Güvenlik ve Gizlilik",
+            "heading": "7. Sorumluluk Reddi (Disclaimer)",
             "paragraphs": [
-                "Kişisel verileriniz 2022 tarihli ve 9 sayılı PDPA kanununa uygun olarak korunur. Kart ödemeleri PCI DSS standartlarında şifrelenir ve tam kart numaraları sunucularımızda saklanmaz."
+                "Web sitesi \"olduğu gibi\" (\"as is\") ve \"mevcut olduğu şekilde\" (\"as available\") sunulmaktadır. Sri Lanka yasalarının izin verdiği ölçüde, aşağıdakileri taahhüt veya garanti etmemekteyiz:",
+                "• web sitesinin tüm özel beklentilerinizi karşılayacağını;",
+                "• sitenin her zaman kesintisiz, zamanında, güvenli veya hatasız çalışacağını;",
+                "• web sitesinin kullanımından elde edilen sonuçların mutlak surette doğru veya güvenilir olacağını;",
+                "• meydana gelen sistem hatalarının anında düzeltileceğini.",
+                "Web sitesini güvenli tutmak için makul önlemleri almaktayız; ancak siteye erişmek için kullandığınız halka açık Wi-Fi ağlarının veya diğer kablosuz bağlantıların güvenliğini garanti edemeyiz.",
+                "Tarafımızdan veya web sitesinden aldığınız hiçbir tavsiye veya bilgi, bu Şartlarda ya da Kiralama Sözleşmenizde açıkça belirtilmeyen bir garanti doğurmaz."
             ]
         },
         {
-            "heading": "8. Uygulanacak Hukuk ve Yetkili Mahkeme",
+            "heading": "8. Sorumluluğun Sınırlandırılması",
             "paragraphs": [
-                "Bu Koşullar Sri Lanka Demokratik Sosyalist Cumhuriyeti yasalarına tabidir. Doğabilecek uyuşmazlıklarda Colombo (Sri Lanka) mahkemeleri yetkilidir."
+                "Bu Şartlardaki hiçbir hüküm, 2003 tarihli ve 9 sayılı Tüketici Hakları Kanunu (Consumer Affairs Authority Act) kapsamındaki tüketici haklarınızı ortadan kaldırmaz veya kusurumuzdan kaynaklanan ölüm ya da bedensel yaralanmalara ilişkin sorumluluğumuzu sınırlamaz.",
+                "Bu husus saklı kalmak kaydıyla ve yasaların izin verdiği ölçüde, R.C.S.L., yöneticileri, çalışanları ve temsilcileri, web sitesinin kullanımından kaynaklanan dolaylı veya netice kabilinden doğan zararlardan (kar, itibar, veri kaybı veya diğer manevi zararlar dahil) sorumlu tutulamaz. Özellikle aşağıdakilerden sorumlu değiliz:",
+                "1. web sitesini kullanmanız veya kullanamamanız;",
+                "2. ikame mal veya hizmet temin etme maliyeti;",
+                "3. makul güvenlik tedbirlerini almamamızdan kaynaklanmadığı sürece verilerinize veya mesajlarınıza yetkisiz erişim ya da müdahale;",
+                "4. web sitesinde herhangi bir üçüncü tarafın beyan veya eylemleri.",
+                "Araç kiralamasına ilişkin hukuki sorumluluğumuz yürürlükteki Kiralama Sözleşmesinde düzenlenmektedir."
             ]
         },
         {
-            "heading": "9. İletişim",
+            "heading": "9. Gizlilik ve Güvenlik",
             "paragraphs": [
-                "Her türlü sorunuz için bizimle iletişime geçebilirsiniz:",
+                "Gizlilik Politikamız bu Şartların ayrılmaz bir parçasını oluşturur. Kişisel verilerinizi 2022 tarihli ve 9 sayılı Kişisel Verilerin Korunması Kanunu'na (PDPA) uygun olarak nasıl topladığımızı, kullandığımızı ve koruduğumuzu açıklar. Web sitesini kullanarak, verilerinizin orada belirtildiği şekilde işleneceğini kabul etmiş sayılırsınız.",
+                "Kişisel bilgileri ve ödemeleri korumak için güvenli, şifrelenmiş teknolojiler kullanmaktayız. Kredi kartı ödemeleri, kart endüstrisi güvenlik standartlarına (PCI DSS) sahip ödeme geçidi sağlayıcımız tarafından işlenir. Kendi sistemlerimizde tam kart numaralarını saklamayız.",
+                "2006 tarihli ve 19 sayılı Elektronik İşlemler Kanunu (Electronic Transactions Act) uyarınca çevrim içi rezervasyonlar, onaylar ve e-imzalar geçerli elektronik kayıt hükmündedir."
+            ]
+        },
+        {
+            "heading": "10. Genel Hükümler",
+            "paragraphs": [
+                "Bu Şartlar kapsamındaki bir hakkımızı uygulamamamız, o haktan feragat ettiğimiz anlamına gelmez.",
+                "Bir mahkemenin bu Şartların herhangi bir bölümünü geçersiz bulması durumunda, söz konusu kısım asıl amacına en yakın şekilde uygulanacak ve Şartların geri kalanı tam olarak yürürlükte kalacaktır.",
+                "Bölüm başlıkları yalnızca okuma kolaylığı sağlamak amacıyla eklenmiş olup hukuki bir bağlayıcılığı yoktur.",
+                "Bu Şartlar İngilizce olarak yayımlanmıştır. Seylanca veya Tamilce çeviriler sağlandığında ve anlamda herhangi bir farklılık oluştuğunda İngilizce metin geçerli olacaktır."
+            ]
+        },
+        {
+            "heading": "11. Uygulanacak Hukuk ve Yetkili Mahkemeler",
+            "paragraphs": [
+                "İşbu Kullanım Şartları Sri Lanka Demokratik Sosyalist Cumhuriyeti yasalarına tabidir ve bu yasalara göre yorumlanır.",
+                "Bu Şartlardan veya web sitesini kullanımınızdan kaynaklanan her türlü uyuşmazlık, Sri Lanka'nın Kolombo mahkemelerinin münhasır yargı yetkisine tabi olacaktır. Bu durum, tüketici sıfatıyla Tüketici Hakları Kurumu'na (CAA) şikayette bulunma hakkınızı etkilemez."
+            ]
+        },
+        {
+            "heading": "12. Görsel Telif Bilgileri",
+            "paragraphs": [
+                "• Fotoğraflar: Bazı fotoğraflar Pexels platformundan temin edilmiş olup Pexels lisansı altında kullanılmaktadır.",
+                "• Simgeler: Magnific tarafından tasarlanan simgeler, lisans şartlarına uygun olarak kullanılmıştır.",
+                "• Yapay Zeka Görselleri: Bazı araç ve seyahat rotası görselleri yapay zeka araçlarıyla üretilmiş olup yalnızca görsel temsil amaçlıdır.",
+                "Üçüncü taraf görsel materyallerin mülkiyeti hak sahiplerine aittir. Bu siteden izinsiz kopyalanamaz veya yeniden kullanılamaz."
+            ]
+        },
+        {
+            "heading": "13. İletişim",
+            "paragraphs": [
+                "Bu Şartlar hakkında sorularınız varsa bizimle iletişime geçebilirsiniz:",
                 "• E-posta: info@rentalcarssrilanka.com",
                 "• Telefon / WhatsApp: +94 70 222 7219",
-                "• Adres: R.C.S.L., 155/3, Minuwangoda road, Bolawalana, Negombo, Sri Lanka."
+                "• Posta: R.C.S.L., 155/3, Minuwangoda road, Bolawalana, Negombo, Sri Lanka."
             ]
         }
     ]

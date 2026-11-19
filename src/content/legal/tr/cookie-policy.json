@@ -3,79 +3,107 @@
     "lastUpdated": "2026-10-21",
     "sections": [
         {
-            "heading": "Bir Bakışta Çerezler",
+            "heading": "Kısaca Çerezler",
             "paragraphs": [
-                "• Bu Çerez Politikası, Rental Cars Sri Lanka'nın (\"R.C.S.L.\", \"biz\", \"bize\", \"bizim\") rentalcarssrilanka.com web sitesinde çerezleri ve benzer izleme teknolojilerini nasıl kullandığını açıklamaktadır.",
-                "• Çerezleri, araç rezervasyon sistemimizin güvenle çalışması, dil ve para birimi tercihlerinizi hatırlamak ve ziyaretçilerin sitemizi nasıl kullandığını anlamak amacıyla kullanıyoruz.",
-                "• Zorunlu çerezler web sitesinin temel işlevleri için (örneğin rezervasyon sepetinizi aktif ve güvenli tutmak) gereklidir ve devre dışı bırakılamaz.",
-                "• İsteğe bağlı çerezler (analitik ve pazarlama çerezleri) yalnızca sizin açık onayınızla yerleştirilir.",
-                "• Çerez tercihlerinizi dilediğiniz zaman web sitemizden veya tarayıcı ayarlarınızdan değiştirebilir veya onayınızı geri çekebilirsiniz.",
-                "• Çerez verilerini Sri Lanka 2022 tarihli ve 9 sayılı Kişisel Verilerin Korunması Kanunu (PDPA) uyarınca işliyoruz."
+                "• İşbu Çerez Politikası, Rental Cars Sri Lanka (\"R.C.S.L.\", \"biz\", \"bize\", \"bizim\") firmasının rentalcarssrilanka.com web sitesinde çerezleri ve benzer takip teknolojilerini nasıl kullandığını açıklamaktadır.",
+                "• Çerezleri, araç rezervasyon motorumuzun güvenli bir şekilde çalışmasını sağlamak, tercih ettiğiniz dil ve para birimini hatırlamak ve ziyaretçilerin web sitemizle nasıl etkileşimde bulunduğunu anlamak amacıyla kullanmaktayız.",
+                "• Kesinlikle gerekli çerezler, web sitemizin çalışması için vazgeçilmezdir (örneğin araç rezervasyon sepetinizi aktif ve güvenli tutmak gibi) ve devre dışı bırakılamaz.",
+                "• Zorunlu olmayan çerezler (analitik ve pazarlama çerezleri gibi) yalnızca açık rızanız doğrultusunda kullanılır.",
+                "• Çerez tercihlerinizi veya verdiğiniz onayı dilediğiniz zaman web sitemiz üzerinden ya da tarayıcı ayarlarınızdan değiştirebilir veya geri çekebilirsiniz.",
+                "• Çerez verilerini Sri Lanka 2022 tarihli ve 9 sayılı Kişisel Verilerin Korunması Kanunu (PDPA) hükümlerine uygun olarak işlemekteyiz."
             ]
         },
         {
-            "heading": "1. Çerez ve İzleme Teknolojileri Nelerdir?",
+            "heading": "1. Çerezler ve Takip Teknolojileri Nelerdir?",
             "paragraphs": [
-                "Çerezler, bir web sitesini ziyaret ettiğinizde bilgisayarınıza, akıllı telefonunuza veya tabletinize kaydedilen küçük metin dosyalarıdır. Sitelerin düzgün çalışmasını sağlamak, kullanıcı deneyimini zenginleştirmek ve site yöneticilerine istatistik sağlamak amacıyla yaygın olarak kullanılır.",
-                "Benzer teknolojiler arasında yerel depolama (local storage), oturum depolama (session storage) ve piksel etiketleri yer alır. Bu politikada \"çerezler\" terimi tüm bu teknolojileri kapsar."
+                "Çerezler, bir web sitesini ziyaret ettiğinizde bilgisayarınıza, akıllı telefonunuza veya tabletinize kaydedilen küçük metin dosyalarıdır. Web sitelerinin düzgün çalışmasını sağlamak, kullanıcı deneyimini iyileştirmek ve site yöneticilerine istatistiki bilgi sunmak amacıyla yaygın olarak kullanılır.",
+                "Benzer teknolojiler arasında yerel depolama (local storage), oturum depolama (session storage) ve takip pikselleri (web işaretçileri) yer alır. İşbu Politikada, cihazınızda bilgi depolayan veya depolanan bilgilere erişen tüm bu teknolojileri ifade etmek üzere \"çerezler\" terimi kullanılmaktadır."
             ]
         },
         {
             "heading": "2. Verilerinizden Kim Sorumludur?",
             "paragraphs": [
-                "Bu web sitesinde çerezler aracılığıyla toplanan kişisel verilerin veri sorumlusu, Sri Lanka'da V15098 şirket sicil numarasıyla kayıtlı ve 155/3, Minuwangoda Road, Bolawalana, Negombo, Sri Lanka adresinde bulunan R.C.S.L. [(Private) Limited] (Rental Cars Sri Lanka)'dır.",
-                "Kişisel verilerinizi nasıl koruduğumuz hakkında ayrıntılı bilgi için lütfen Gizlilik Politikamızı inceleyin."
+                "Bu web sitesinde çerezler aracılığıyla toplanan kişisel verilerin veri sorumlusu; Sri Lanka'da V15098 şirket tescil numarası ile kayıtlı ve tescilli adresi 155/3, Minuwangoda Road, Bolawalana, Negombo, Sri Lanka olan, Rental Cars Sri Lanka ticari unvanı altında faaliyet gösteren R.C.S.L. [(Private) Limited] şirketidir.",
+                "Kişisel bilgilerinizi nasıl işlediğimiz ve koruduğumuz hakkında daha ayrıntılı bilgi için lütfen Gizlilik Politikamızı inceleyiniz."
             ]
         },
         {
             "heading": "3. Kullandığımız Çerez Türleri",
             "paragraphs": [
-                "Web sitemizde kullanılan çerezler aşağıdaki şekilde sınıflandırılmaktadır:"
+                "Web sitemizde kullanılan çerezler aşağıdaki kategorilere ayrılmaktadır:"
             ]
         },
         {
             "heading": "3.1 Kesinlikle Gerekli Çerezler (Zorunlu)",
             "paragraphs": [
-                "Bu çerezler sitemizin teknik güvenliği ve çalışması için zorunludur. Bunlar olmadan araç seçimi, sepetin korunması, kullanıcı girişi ve güvenli ödeme işlemleri sağlanamaz.",
-                "Talep ettiğiniz hizmetlerin sunulması için zorunlu olduklarından yasa gereği ön onay gerektirmezler."
+                "Bu çerezler web sitemizin teknik işleyişi ve güvenliği için zorunludur. Bunlar olmaksızın, bir araç seçmek, aktif rezervasyon sepetinizi korumak, müşteri hesabınıza giriş yapmak ve ödemeleri güvenli bir şekilde gerçekleştirmek gibi temel hizmetler sunulamaz.",
+                "Bu çerezler talep ettiğiniz hizmetlerin sağlanması için vazgeçilmez olduğundan, yürürlükteki veri koruma mevzuatı uyarınca önceden rıza gerektirmez. Bunları tarayıcınızdan engelleyebilirsiniz; ancak bu durumda sitenin bazı bölümleri çalışmayacaktır."
             ]
         },
         {
             "heading": "3.2 Tercih ve İşlevsellik Çerezleri",
             "paragraphs": [
-                "Bu çerezler web sitesinin yaptığınız seçimleri (örneğin dil seçimi, para birimi ve teslim alma noktaları) hatırlamasını sağlayarak daha akıcı ve kişiselleştirilmiş bir deneyim sunar."
+                "Bu çerezler, daha kişiselleştirilmiş ve sorunsuz bir deneyim sunmak amacıyla web sitemizin yapmış olduğunuz seçimleri hatırlamasını sağlar. Örneğin, seçtiğiniz dili (Türkçe veya İngilizce gibi), tercih ettiğiniz para birimi gösterimini ve seçilen araç teslim alma noktalarını hatırlar.",
+                "Bu çerezlerin devre dışı bırakılması, sonraki ziyaretlerinizde görüntüleme tercihlerinizin varsayılana sıfırlanmasına yol açabilir."
             ]
         },
         {
             "heading": "3.3 Analitik ve Performans Çerezleri",
             "paragraphs": [
-                "Bu çerezler, ziyaretçilerin sitemizle nasıl etkileşimde bulunduğunu anonim olarak ölçer (ziyaretçi sayıları, sayfa yükleme hızları, en çok incelenen sayfalar). Yalnızca onay vermeniz halinde çalışırlar."
+                "Bu çerezler, bilgileri anonim olarak toplayarak ziyaretçilerin web sitemizle nasıl etkileşime girdiğini anlamamıza yardımcı olur. Ziyaretçi sayısı, hemen çıkma oranı, ziyaret edilen sayfalar ve sayfa yükleme hızları gibi ölçümleri takip eder.",
+                "Toplanan veriler, web sitesi gezintisini geliştirmemize, araç müsaitlik gösterimlerini optimize etmemize ve teknik aksaklıkları gidermemize olanak tanır. Bu çerezler yalnızca onay vermeniz durumunda yerleştirilir."
             ]
         },
         {
             "heading": "3.4 Pazarlama ve Reklam Çerezleri",
             "paragraphs": [
-                "Bu çerezler, seyahat ilgi alanlarınıza göre diğer sitelerde size uygun araç kiralama teklifleri göstermek için pazarlama ortaklarımız tarafından yerleştirilebilir. İsteğe bağlıdır ve açık onayınızla çalışır."
+                "Bu çerezler, pazarlama ortaklarımız veya reklam platformları tarafından sitemiz üzerinden yerleştirilebilir. İlgi alanlarınıza dair bir profil oluşturmak, promosyon kampanyalarının etkinliğini ölçmek ve diğer web sitelerinde size uygun araç kiralama teklifleri göstermek amacıyla kullanılır.",
+                "Pazarlama çerezleri isteğe bağlıdır ve yalnızca açık rızanızı vermeniz durumunda etkinleştirilir."
             ]
         },
         {
-            "heading": "4. Çerez Süresi: Oturum ve Kalıcı Çerezler",
+            "heading": "4. Çerezlerin Saklanma Süresi: Oturum Çerezleri ve Kalıcı Çerezler",
             "paragraphs": [
-                "• Oturum Çerezleri: Tarayıcınızı kapattığınızda otomatik olarak silinen geçici çerezlerdir.",
-                "• Kalıcı Çerezler: Belirlenen süre boyunca cihazınızda saklanan ve sitemizi tekrar ziyaret ettiğinizde sizi tanıyan çerezlerdir."
+                "• Oturum Çerezleri: Bu geçici çerezler, yalnızca tarayıcı oturumunuz süresince tarayıcınızın çerez dosyasında saklanır ve web tarayıcınızı kapattığınızda otomatik olarak silinir.",
+                "• Kalıcı Çerezler: Bu çerezler, belirlenen bir süre sona erene kadar veya siz bunları manuel olarak silene kadar tarayıcınızın alt klasöründe kalır. Web sitemizi yeniden ziyaret ettiğinizde cihazınızı tanımamıza olanak tanır."
             ]
         },
         {
-            "heading": "5. Çerezlerin Yönetimi ve Kontrolü",
+            "heading": "5. Üçüncü Taraf Çerezleri ve Entegrasyonlar",
             "paragraphs": [
-                "Tarayıcınızın ayarlarından (Chrome, Safari, Firefox, Edge) çerezleri istediğiniz zaman görüntüleyebilir, silebilir veya engelleyebilirsiniz.",
-                "Zorunlu çerezlerin engellenmesi durumunda araç rezervasyon sürecinin düzgün çalışmayabileceğini unutmayın."
+                "Sitemizdeki bazı çerezler, bizim adımıza hizmet sunan üçüncü taraf hizmet sağlayıcılar tarafından yerleştirilmektedir:",
+                "• Ödeme Geçitleri: Rezervasyon teminatı veya kiralama bedeli ödemesi yaptığınızda, sertifikalı ödeme ortaklarımız (PayHere veya kart işlem merkezleri gibi) dolandırıcılığı önlemek, işlem güvenliğini sağlamak ve ödemeleri doğrulamak için çerez yerleştirebilir.",
+                "• Harita Hizmetleri: Havalimanı ofislerimizi, Negombo şubemizi ve araç teslim noktalarımızı bulmanıza yardımcı olmak için etkileşimli harita hizmetleri (Google Maps gibi) entegre edebiliriz.",
+                "• Web Analitiği: Tekil kullanıcıların kimliğini tespit etmeksizin toplu trafik modellerini ölçmek için gizlilik standartlarına uygun web analitiği araçları kullanmaktayız."
             ]
         },
         {
-            "heading": "6. İletişim",
+            "heading": "6. Çerezler Nasıl Yönetilir ve Kontrol Edilir?",
             "paragraphs": [
-                "Çerez politikamız hakkında sorularınız için bize ulaşabilirsiniz:",
+                "Cihazınızda saklanan çerezler üzerinde tam kontrole sahipsiniz:",
+                "• Çerez İzin Bildirimi: Web sitemizi ilk kez ziyaret ettiğinizde, tüm çerezleri kabul etmenize, zorunlu olmayan çerezleri reddetmenize veya tercihlerinizi özelleştirmenize olanak tanıyan bir çerez başlığı sunulur.",
+                "• Tarayıcı Ayarları: Çoğu web tarayıcısı, ayarlar menüsü üzerinden çerezleri görüntülemenize, yönetmenize ve silmenize izin verir. Tarayıcınızı tüm çerezleri reddedecek veya bir çerez yerleştirildiğinde sizi uyaracak şekilde yapılandırabilirsiniz.",
+                "Tarayıcınızdaki çerezleri yönetmek için lütfen ilgili tarayıcının (Google Chrome, Apple Safari, Mozilla Firefox, Microsoft Edge veya Opera vb.) yardım sayfalarını ziyaret ediniz.",
+                "Kesinlikle gerekli çerezleri engellemeyi veya silmeyi seçmeniz halinde, web sitemizin bazı temel özelliklerinin (araç rezervasyonu, sepet ödemesi ve kullanıcı hesabı erişimi gibi) düzgün çalışmayabileceğini lütfen unutmayınız."
+            ]
+        },
+        {
+            "heading": "7. Gizlilik Haklarınız",
+            "paragraphs": [
+                "Çerez verilerinin Sri Lanka 2022 tarihli ve 9 sayılı Kişisel Verilerin Korunması Kanunu (PDPA) uyarınca kişisel veri teşkil ettiği durumlarda; onayınızı dilediğiniz zaman geri çekme, verilere erişim talep etme ve verilerin düzeltilmesini veya silinmesini isteme hakkına sahipsiniz.",
+                "Haklarınızı kullanmak veya çerez verilerini nasıl işlediğimize dair sorularınız için lütfen Gizlilik Politikamıza başvurunuz veya aşağıda belirtilen Veri Koruma Görevlimizle iletişime geçiniz."
+            ]
+        },
+        {
+            "heading": "8. Bu Çerez Politikasındaki Değişiklikler",
+            "paragraphs": [
+                "Operasyonel, yasal veya mevzuattan kaynaklanan değişiklikleri yansıtmak amacıyla (PDPA'nın ek hükümlerinin yürürlüğe girmesi dahil) bu Çerez Politikasını zaman zaman güncelleyebiliriz. Her türlü değişiklik, sayfanın en üstünde yer alan güncellenmiş \"Son Güncelleme\" tarihiyle birlikte bu sayfada yayımlanacaktır."
+            ]
+        },
+        {
+            "heading": "9. İletişim",
+            "paragraphs": [
+                "Çerez kullanımımız veya bu Çerez Politikası ile ilgili herhangi bir sorunuz ya da görüşünüz varsa lütfen bizimle iletişime geçiniz:",
                 "Rental Cars Sri Lanka (R.C.S.L.)",
                 "Adres: 155/3, Minuwangoda Road, Bolawalana, Negombo, Sri Lanka",
                 "E-posta: info@rentalcarssrilanka.com / reservations@rentalcarssrilanka.com",

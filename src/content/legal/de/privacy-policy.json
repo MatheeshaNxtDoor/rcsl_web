@@ -5,76 +5,242 @@
         {
             "heading": "Datenschutz auf einen Blick",
             "paragraphs": [
-                "• R.C.S.L. ist ein unabhängiges sri-lankisches Mietwagenunternehmen. Wir gehören keinem internationalen Konzern an und entscheiden eigenverantwortlich über die Datenverarbeitung.",
-                "• Wir erheben ausschließlich Daten, die für die sichere Bereitstellung Ihres Mietfahrzeugs, die Zahlungsabwicklung und die Erfüllung gesetzlicher Vorgaben in Sri Lanka erforderlich sind.",
-                "• Wir verkaufen Ihre personenbezogenen Daten niemals an Dritte.",
-                "• Wir speichern keine vollständigen Kreditkartennummern oder Prüfziffern (CVV). Zahlungen erfolgen über PCI-DSS-zertifizierte Dienstleister.",
-                "• Sie können jederzeit Auskunft, Korrektur oder Löschung Ihrer Daten verlangen.",
-                "• Wir befolgen den Personal Data Protection Act Nr. 9 von 2022 von Sri Lanka (PDPA)."
+                "• R.C.S.L. ist ein unabhängiges sri-lankisches Mietwagenunternehmen. Wir sind kein Franchiseunternehmen und gehören keiner internationalen Mietwagengruppe an. R.C.S.L. allein entscheidet über die Verwendung Ihrer personenbezogenen Daten.",
+                "• Wir erfassen nur das, was wir benötigen, um Ihnen sicher ein Fahrzeug zu vermieten, Zahlungen abzuwickeln, gesetzliche Vorschriften in Sri Lanka zu erfüllen und Sie während Ihrer Reise zu unterstützen.",
+                "• Wir verkaufen Ihre personenbezogenen Daten niemals.",
+                "• Wir speichern weder Ihre vollständige Kartennummer noch den CVV-Sicherheitscode. Zahlungen werden von zertifizierten Zahlungsanbietern abgewickelt.",
+                "• Sie können jederzeit Auskunft über Ihre Daten verlangen, diese korrigieren oder löschen lassen und Werbenachrichten jederzeit abbestellen.",
+                "• Wir halten uns an den Personal Data Protection Act, No. 9 of 2022 von Sri Lanka in seiner jeweils gültigen Fassung."
             ]
         },
         {
             "heading": "1. Wer wir sind",
             "paragraphs": [
-                "Diese Datenschutzerklärung erläutert die Verarbeitung personenbezogener Daten durch Rental Cars Sri Lanka, handelnd als R.C.S.L. (Unternehmensnummer V15098, Sitz: 155/3, Minuwangoda Road, Bolawalana, Negombo, Sri Lanka). Nach dem sri-lankischen Datenschutzrecht ist R.C.S.L. die verantwortliche Stelle für Ihre Daten."
+                "Diese Datenschutzerklärung erläutert, wie Rental Cars Sri Lanka, handelnd als R.C.S.L. (\"R.C.S.L.\", \"wir\", \"uns\", \"unser\"), personenbezogene Daten erhebt, verwendet, weitergibt und schützt. Wir sind in Sri Lanka unter der Firmennummer V15098 mit Sitz in 155/3, Minuwangoda Road, Bolawalana, Negombo, Sri Lanka eingetragen. R.C.S.L. ist ein unabhängig geführtes Autovermietungsunternehmen. Wir agieren weder unter einem Franchise-, Lizenz- noch Agenturvertrag mit einer internationalen Mietwagenmarke. Es gibt keine Muttergesellschaft, keinen Franchisegeber und keine Gruppenorganisation, die Ihre personenbezogenen Daten erhält oder kontrolliert. Im Sinne des sri-lankischen Datenschutzrechts ist R.C.S.L. der Verantwortliche für Ihre personenbezogenen Daten."
             ]
         },
         {
-            "heading": "2. Anwendbares Recht",
+            "heading": "1.1 Von Partnern bezogene Fahrzeuge",
             "paragraphs": [
-                "Wir verarbeiten Daten nach dem Personal Data Protection Act Nr. 9 von 2022 (PDPA) sowie den relevanten Bestimmungen des Motor Traffic Act, des Electronic Transactions Act und des Steuerrechts von Sri Lanka."
+                "Einige der von uns vermieteten Fahrzeuge befinden sich im Eigentum vertrauenswürdiger Lieferpartner. Auch in diesem Fall besteht Ihr Mietvertrag stets mit R.C.S.L., und R.C.S.L. bleibt für Ihre personenbezogenen Daten verantwortlich. Partner erhalten nur die begrenzten Informationen, die sie für die jeweilige Anmietung zwingend benötigen (siehe Abschnitt 7)."
             ]
         },
         {
-            "heading": "3. Erhobene personenbezogene Daten",
+            "heading": "1.2 Für wen diese Richtlinie gilt",
             "paragraphs": [
-                "• Identitäts- und Kontaktdaten: Vollständiger Name, Geburtsdatum, Nationalität, E-Mail-Adresse, Telefon-/WhatsApp-Nummer, Heimatadresse sowie Aufenthaltsadresse in Sri Lanka.",
-                "• Ausweisdokumente: Reisepassdaten (bei ausländischen Gästen) bzw. National Identity Card (bei Inländern) und Dokumentkopien.",
-                "• Führerscheindaten: Führerscheinnummer, Ausstellungsland, Fahrzeugklassen, Gültigkeitsdauer, Internationaler Führerschein und temporäre sri-lankische Fahrerlaubnis (AAC-Endorsement).",
-                "• Buchungs- und Mietdaten: Fahrzeug, Mietdaten, Abhol- und Rückgabeorte, Zusatzleistungen, Mietvertrag, Übergabefotos und Kilometerstände.",
-                "• Rechnungs- und Zahlungsdaten: Kartentyp, letzte 4 Ziffern, Rechnungen und Kautionsbelege.",
-                "• Telematik- und Standortdaten: GPS-Signale unserer Mietfahrzeuge für Notfall-Pannenhilfe und Diebstahlschutz."
+                "Diese Richtlinie gilt für personenbezogene Daten, die wir über unsere Website rentalcarssrilanka.com, unsere mobilen Apps, unsere Niederlassungen und Flughafenschalter, per Telefon, E-Mail, Live-Chat, WhatsApp sowie über Reisebüros und Online-Buchungsplattformen erheben. Sie gilt für:",
+                "• Kunden, die ein Fahrzeug buchen oder mieten, einschließlich Buchungen als Gast (ohne Kundenkonto);",
+                "• Zusatzfahrer und Mitreisende, deren Daten uns mitgeteilt werden;",
+                "• Besucher unserer Website und Apps;",
+                "• Ansprechpartner bei Firmenkunden, Reisebüros, Hotels und sonstigen touristischen Partnern; sowie",
+                "• Nutzer des R.C.S.L. Partnerportals auf Lieferanten- und Partnerseite. Unsere Mitarbeiter und Stellenbewerber erhalten eine gesonderte Datenschutzmitteilung."
             ]
         },
         {
-            "heading": "4. Zwecke der Datenverarbeitung",
+            "heading": "2. Gesetzliche Grundlagen",
             "paragraphs": [
-                "• Durchführung von Reservierungen und Mietverträgen (Vertragserfüllung);",
-                "• Führerscheinprüfung und Einholen behördlicher Fahrgenehmigungen in Sri Lanka (Gesetzliche Pflicht);",
-                "• Zahlungsabwicklung und Kautionsverwaltung (Vertragserfüllung);",
-                "• Fahrzeugsicherheit und Pannenhilfe (Berechtigtes Interesse);",
-                "• Abwicklung von Bußgeldern und Autobahngebühren (Gesetzliche Verpflichtung);",
-                "• Kundensupport per WhatsApp, Telefon und E-Mail (Vertragserfüllung)."
+                "Wir verarbeiten personenbezogene Daten im Einklang mit dem Personal Data Protection Act, No. 9 of 2022 in der Fassung des Personal Data Protection (Amendment) Act, No. 22 of 2025 (zusammen der \"PDPA\") sowie den Leitlinien der Datenschutzbehörde von Sri Lanka (Data Protection Authority). Einige Teile des PDPA sind bereits in Kraft; die übrigen Teile treten zu durch Bekanntmachung im Gesetzblatt festgelegten Zeitpunkten in Kraft. Wir haben unsere Verfahren so gestaltet, dass sie bereits jetzt dem vollständigen Standard des PDPA entsprechen, anstatt auf das jeweilige Inkrafttreten einzelner Abschnitte zu warten. Weitere sri-lankische Gesetze regeln unseren Umgang mit Daten, darunter:",
+                "• der Electronic Transactions Act, No. 19 of 2006 (elektronische Aufzeichnungen, digitale Mietverträge und E-Signaturen);",
+                "• der Computer Crime Act, No. 24 of 2007 (Schutz unserer Computersysteme);",
+                "• der Motor Traffic Act (Führerschein- und Genehmigungspflichten, Verkehrsdelikte);",
+                "• der Inland Revenue Act, No. 24 of 2017 und die Mehrwertsteuergesetze (Aufbewahrung von Finanz- und Steuerunterlagen);",
+                "• der Consumer Affairs Authority Act, No. 9 of 2003 (Verbraucherschutz); sowie",
+                "• die Prescription Ordinance (Verjährungsfristen für rechtliche Ansprüche, die unsere Aufbewahrungsfristen bestimmen). Viele unserer Kunden reisen aus dem Ausland an. Soweit das Datenschutzrecht eines anderen Landes ebenfalls auf unsere Dienste anwendbar ist, respektieren wir die Rechte, die Ihnen dieses Gesetz einräumt."
             ]
         },
         {
-            "heading": "5. Weitergabe von Daten",
+            "heading": "3. Von uns erhobene personenbezogene Daten",
             "paragraphs": [
-                "Eine Weitergabe erfolgt ausschließlich an unabdingbare Dienstleister: Chaffeure/Zustellfahrer zur Abholung, Versicherungsgesellschaften im Schadensfall, zertifizierte Zahlungsanbieter sowie sri-lankische Polizeibehörden bei Verkehrsverstößen."
+                "Die erhobenen Daten hängen davon ab, wie Sie unsere Dienste nutzen. Sie können umfassen:",
+                "• Identitäts- und Kontaktdaten: Vollständiger Name, Geburtsdatum, Nationalität, E-Mail-Adresse, Mobilfunk- und WhatsApp-Nummer, Wohnanschrift, Hotel- oder Aufenthaltsadresse in Sri Lanka, bevorzugte Sprache.",
+                "• Ausweisdokumente: Reisepassdaten (ausländische Kunden) oder Personalausweisdaten (sri-lankische Staatsbürger), Dokumentenbilder und, falls Sie zustimmen, ein Selfie zum Abgleich, dass das Dokument Ihnen gehört.",
+                "• Führerscheindaten: Führerscheinnummer, Ausstellungsland, Fahrzeugklassen, Ablaufdatum, Internationaler Führerschein sowie die für ausländische Führerscheine erforderliche temporäre Fahrerlaubnis von Sri Lanka oder Bestätigungsvermerk.",
+                "• Buchungs- und Mietdaten: Fahrzeug, Mietdaten und -zeiten, Abhol- und Rückgabeorte, Flugnummer, Zusatzleistungen (Chauffeur, Flughafen-Shuttle, WLAN-Gerät, Kindersitze, Zusatzkilometer), gewählter Versicherungsschutz, Mietvertrag und E-Signatur, Fotos der Fahrzeugübergabe, Tank- und Kilometerstände.",
+                "• Zahlungs- und Rechnungsdaten: Kartentyp, die letzten vier Ziffern, Transaktionsreferenzen, Kautionsautorisierungen und -rückerstattungen, Rechnungen, Quittungen, verwendete Währung. Bei Firmenkunden: Rechnungskontakt und USt-IdNr./TIN. Wir speichern keine vollständigen Kartennummern oder CVV-Codes.",
+                "• Fahrzeugstandort- und Nutzungsdaten: GPS-/Telematikdaten aus unseren Fahrzeugen wie Standort, Geschwindigkeit, Kilometerstand, Zündungsstatus und Meldungen zu starkem Bremsen/Beschleunigen.",
+                "• Schadens- und Vorfallsdaten: Unfall- und Schadensberichte, Polizeiberichte, Fotos, Zeugen- und Drittangaben, Bußgeldbescheide, Maut- oder Parkgebühren während Ihrer Miete. Verletzungsdaten nur insoweit, als dies für einen Versicherungsfall zwingend erforderlich ist.",
+                "• Kommunikation: E-Mails, Live-Chat- und WhatsApp-Nachrichten, Anrufprotokolle (wir weisen Sie darauf hin, falls ein Telefonat aufgezeichnet wird), Beschwerden, Bewertungen und Umfrageantworten.",
+                "• Online- und Gerätedaten: IP-Adresse, Geräte- und Browsertyp, aufgerufene Seiten, ungefährer Standort, Cookie-Kennungen sowie Website-, Plattform- oder Partnercodes, über die Sie zu uns gelangt sind.",
+                "• Präferenzen und Programme: Reisestil und Fahrzeugpräferenzen für Empfehlungen, Treueprogramm-Mitgliedschaft und Punkte, eingelöste Empfehlungs- und Aktionscodes.",
+                "• Daten von Geschäftspartnern: Namen, Funktionen und Kontaktdaten von Partnermitarbeitern, Zugangsdaten und Aktivitätsprotokolle im Partnerportal sowie Bankverbindungen von Lieferanten für Auszahlungen.",
+                "• Videoüberwachung (CCTV): Videoaufzeichnungen in unseren Filialen, an Flughafenschaltern und auf Fahrzeughöfen zu Sicherheitszwecken."
             ]
         },
         {
-            "heading": "6. Speicherdauer",
+            "heading": "3.1 Sensible personenbezogene Daten",
             "paragraphs": [
-                "• Mietverträge und steuerliche Belege: 7 Jahre (gesetzliche Buchführungspflicht);",
-                "• Kopien von Reisepässen und Führerscheinen: 12 Monate nach Mietende;",
-                "• Telematik-/GPS-Daten: 90 Tage;",
-                "• Versicherungsakten: 6 Jahre nach Abschluss des Schadenfalls."
+                "Einige Daten gelten nach dem PDPA als besondere Datenkategorien und genießen erhöhten Schutz:",
+                "• Biometrische Daten (Abgleich Ihres Selfies mit dem Ausweisfoto) werden ausschließlich mit Ihrer ausdrücklichen Einwilligung verarbeitet. Falls Sie dies ablehnen, überprüfen unsere Mitarbeiter Ihre Dokumente persönlich vor Ort.",
+                "• Gesundheitsdaten werden nur erfasst, wenn dies zur Bearbeitung eines Unfalls oder Versicherungsanspruchs erforderlich ist oder Sie uns um barrierefreie Unterstützung bitten.",
+                "• Daten über Verkehrsdelikte und Polizeiberichte werden nur verarbeitet, soweit sie sich auf ein von Ihnen gemietetes Fahrzeug beziehen oder gesetzlich vorgeschrieben sind."
             ]
         },
         {
-            "heading": "7. Ihre Rechte",
+            "heading": "4. Herkunft Ihrer Daten",
             "paragraphs": [
-                "Sie haben nach dem PDPA das Recht auf Auskunft, Berichtigung, Löschung und Widerspruch gegen die Datenverarbeitung. Anfragen richten Sie bitte an info@rentalcarssrilanka.com."
+                "Die meisten Daten erhalten wir direkt von Ihnen. Wir können jedoch auch Daten empfangen von:",
+                "• Buchungsplattformen und Reisepartnern wie Online-Reisebüros (z. B. Booking.com, Agoda und Klook), Reisevermittlern, Tour-Operatoren und Hotels, wenn diese eine Buchung für Sie durchführen;",
+                "• dem Hauptfahrer oder einem Firmenkontoinhaber, der Angaben zu Zusatzfahrern oder Mitarbeitern übermittelt (bitte stellen Sie sicher, dass diese Personen diese Richtlinie kennen);",
+                "• Identitäts- und Führerscheinprüfungsdienstleistern sowie Zahlungsdienstleistern (Zahlungsstatus, Betrugsprüfungen);",
+                "• den Telematiksystemen unserer Fahrzeuge;",
+                "• Behörden wie der Polizei von Sri Lanka hinsichtlich Bußgeldern oder Vorfällen mit einem Mietfahrzeug; sowie",
+                "• Versicherern, Schadensgutachtern und Werkstätten bei der Abwicklung eines Schadensfalls."
             ]
         },
         {
-            "heading": "8. Kontakt",
+            "heading": "5. Zwecke der Datenverwendung und Rechtsgrundlagen",
             "paragraphs": [
-                "Datenschutzbeauftragter von R.C.S.L.:",
-                "Adresse: 155/3, Minuwangoda Road, Bolawalana, Negombo, Sri Lanka",
-                "E-Mail: info@rentalcarssrilanka.com | Telefon / WhatsApp: +94 70 222 7219",
-                "Sie haben zudem das Recht, sich an die Data Protection Authority of Sri Lanka (www.dpa.gov.lk) zu wenden."
+                "Wir verarbeiten personenbezogene Daten nur, soweit der PDPA dies gestattet. Nachfolgend sind unsere Zwecke und die jeweiligen Rechtsgrundlagen aufgeführt:",
+                "• Buchungen und Konten: Entgegennahme Ihrer Buchung (einschließlich Gastbestellung), Verwaltung Ihres Kontos, Umbuchungen und Stornierungen. Rechtsgrundlage: Vertragserfüllung.",
+                "• Fahrerberechtigung und Überprüfung: Überprüfung von Identität, Alter, Führerscheingültigkeit und sri-lankischer Fahrerlaubnis; Beantragung der temporären Fahrerlaubnis, wenn Sie uns damit beauftragen. Rechtsgrundlage: Vertragserfüllung; rechtliche Verpflichtung (Motor Traffic Act); ausdrückliche Einwilligung für biometrische Prüfungen.",
+                "• Zahlungen und Kautionen: Einzug von Zahlungen, Autorisierung und Freigabe von Sicherheitskautionen, Erstattungen, Rechnungsstellung, Mehrwährungsabwicklung. Rechtsgrundlage: Vertragserfüllung; rechtliche Verpflichtung (steuerliche Vorschriften).",
+                "• Bereitstellung von Zusatzleistungen: Vermittlung von Chauffeuren, Flughafen-Transfers, WLAN-Geräten, Kindersitzen und Kilometerpaketen. Rechtsgrundlage: Vertragserfüllung.",
+                "• Servicenachrichten: Buchungsbestätigungen, Zahlungsbelege, Abhol- und Rückgabeerinnerungen per E-Mail, SMS und WhatsApp. Rechtsgrundlage: Vertragserfüllung.",
+                "• Fahrzeugsicherheit und -schutz: Einsatz von GPS/Telematik zur Wiederbeschaffung gestohlener Fahrzeuge, Bereitstellung von Pannenhilfe und Durchsetzung von Mietbedingungen (z. B. unzulässige Gebiete oder Mehrkilometer). Rechtsgrundlage: Berechtigte Interessen (Schutz unserer Fahrzeuge, Kunden und der Allgemeinheit).",
+                "• Betrugsprävention: Überprüfung von Buchungen auf Risikomerkmale wie gestohlene Karten oder gefälschte Dokumente. Rechtsgrundlage: Berechtigte Interessen; rechtliche Verpflichtung.",
+                "• Unfälle, Schäden und Bußgelder: Abwicklung von Unfallberichten, Versicherungsansprüchen, Schadensgebühren, Bußgeldern und Mautgebühren. Rechtsgrundlage: Vertragserfüllung; rechtliche Verpflichtung; berechtigte Interessen (Geltendmachung oder Abwehr von Rechtsansprüchen).",
+                "• Kundenservice: Beantwortung von Anfragen über Live-Chat, WhatsApp, Telefon und E-Mail. Rechtsgrundlage: Vertragserfüllung; berechtigte Interessen.",
+                "• Empfehlungen: Vorschläge für Fahrzeuge, Reiserouten und Extras auf Basis Ihrer Präferenzen. Rechtsgrundlage: Einwilligung (kann jederzeit deaktiviert werden).",
+                "• Bewertungen und Feedback: Einholung von Feedback und Veröffentlichung von Bewertungen (nur Vorname und Land). Rechtsgrundlage: Berechtigte Interessen; Einwilligung zur Veröffentlichung.",
+                "• Marketing: Versand von Angeboten, Newslettern und Reiseinspirationen. Rechtsgrundlage: Einwilligung (ausschließlich Opt-in).",
+                "• Treue-, Empfehlungs- und Partnerprogramme: Vergabe von Punkten und Prämien, Nachverfolgung von Partner-Empfehlungscodes. Rechtsgrundlage: Vertragserfüllung.",
+                "• Website-Optimierung und Sicherheit: Webanalyse, Tests, Abwehr von Angriffen auf unsere Systeme. Rechtsgrundlage: Berechtigte Interessen; Einwilligung für nicht notwendige Cookies.",
+                "• Gesetzliche Compliance: Führung von Steuerunterlagen und Beantwortung rechtmäßiger Ersuchen von Polizei, Gerichten und Aufsichtsbehörden. Rechtsgrundlage: Rechtliche Verpflichtung."
+            ]
+        },
+        {
+            "heading": "6. Automatisierte Entscheidungsfindung, Preisgestaltung und KI",
+            "paragraphs": [
+                "• Preisgestaltung: Unsere Mietpreise variieren je nach Saison, Feiertagen, Nachfrage, Fahrzeugkategorie, Mietdauer und aktiven Rabattaktionen. Preise werden niemals auf Grundlage Ihres persönlichen Profils, Ihrer Nationalität oder Ihres Endgeräts festgelegt.",
+                "• Betrugserkennung: Unsere Systeme können eine Buchung automatisch als erhöhtes Risiko einstufen. Eine markierte Buchung wird stets von einem Teammitglied manuell überprüft, bevor eine Ablehnung erfolgt. Sie können eine menschliche Überprüfung anfordern, Ihren Standpunkt darlegen und die Entscheidung anfechten.",
+                "• KI-Empfehlungen: Unsere KI-Tools sprechen lediglich Vorschläge aus. Sie treffen keine Entscheidungen mit rechtlicher oder ähnlich erheblicher Wirkung auf Sie, und personalisierte Empfehlungen können in den Kontoeinstellungen deaktiviert werden."
+            ]
+        },
+        {
+            "heading": "7. Weitergabe Ihrer Daten",
+            "paragraphs": [
+                "Wir geben personenbezogene Daten nur im notwendigen Mindestumfang weiter. Wir verkaufen Ihre Daten niemals.",
+                "• Fahrzeuglieferanten: Mietdaten, Abholorte, Fahrzeugdetails sowie Name und Führerscheindaten des Fahrers nur, soweit für Versicherung oder Übergabe erforderlich. Partner sehen Buchungen ihrer Fahrzeuge ausschließlich über das Partnerportal und sind zur Geheimhaltung verpflichtet.",
+                "• Chauffeure und Zustellpersonal: Name, Telefonnummer, Treffpunkt und Flugdaten zur reibungslosen Übergabe.",
+                "• Versicherungen und Schadensgutachter: Miet-, Fahrer- und Vorfallsdetails, die für Deckungsprüfungen und Schadensabwicklungen erforderlich sind.",
+                "• Zahlungsdienstleister und Banken: Zur sicheren Abwicklung von Zahlungen, Kautionen und Erstattungen (z. B. PayHere, Stripe und unsere Partnerbank).",
+                "• Prüfdienstleister: Zur Überprüfung Ihrer Identitäts- und Führerscheindokumente.",
+                "• IT- und Technologieanbieter: Cloud-Hosting, Flotten- und Buchungssoftware, E-Mail-, SMS- und WhatsApp-Dienstleister, Websicherheit, Analytik und Chat-Systeme, die streng nach unseren Weisungen handeln.",
+                "• Buchungspartner: Online-Reisebüros, Reisevermittler und Hotels, die für Sie gebucht haben, erhalten Statusaktualisierungen zur Buchung. Sie verarbeiten Ihre Daten nach ihren eigenen Richtlinien.",
+                "• Pannenhilfe und Reparaturwerkstätten: Standort- und Fahrzeugdaten, die für Reparaturen oder Hilfestellungen erforderlich sind.",
+                "• Öffentliche Stellen: Polizei Sri Lankas, Gerichte, Straßenverkehrsbehörde (Department of Motor Traffic), Automobile Association of Ceylon (für Fahrlizenzen), Steuerbehörden und sonstige Stellen bei gesetzlicher Verpflichtung oder zur Erlangung beauftragter Genehmigungen.",
+                "• Professionelle Berater und Inkassobüros: Rechtsanwälte, Wirtschaftsprüfer und bei unbezahlten Forderungen nach Mietende lizenzierte Inkassounternehmen.",
+                "• Künftige Erwerber oder Investoren: Im Falle des Verkaufs oder der Umstrukturierung unseres Unternehmens unter strenger Vertraulichkeit."
+            ]
+        },
+        {
+            "heading": "8. Übermittlungen außerhalb Sri Lankas",
+            "paragraphs": [
+                "Einige unserer Technologie- und Zahlungsanbieter speichern oder verarbeiten Daten außerhalb Sri Lankas, beispielsweise in [z. B. Singapur, der Europäischen Union oder den Vereinigten Staaten]. Wir übermitteln Daten ins Ausland nur auf Wegen, die der PDPA zulässt, z. B. in Länder mit angemessenem Schutzniveau oder unter schriftlichen Verträgen mit Garantien, die den Empfänger auf das Schutzniveau des PDPA verpflichten. Sie können bei uns weitere Auskünfte zu diesen Garantien anfordern."
+            ]
+        },
+        {
+            "heading": "9. Dauer der Datenspeicherung",
+            "paragraphs": [
+                "Wir speichern Daten nur so lange, wie es für den Erhebungszweck erforderlich ist oder gesetzlich vorgeschrieben wird. Danach werden sie sicher gelöscht oder anonymisiert.",
+                "• Online-Konto: Bis zur Kontoschließung oder nach 3 Jahren Inaktivität.",
+                "• Mietverträge, Rechnungen und Zahlungsbelege: 7 Jahre ab Mietende zur Erfüllung steuerlicher und handelsrechtlicher Pflichten und Verjährungsfristen.",
+                "• Kopien von Pässen, Personalausweisen und Führerscheinen: 12 Monate nach Mietende, es sei denn, sie werden für offene Schadensfälle, Bußgelder oder Streitigkeiten länger benötigt.",
+                "• Biometrische Verifizierungsdaten (Selfies): Löschung innerhalb von 30 Tagen nach Abschluss der Prüfung.",
+                "• GPS-/Telematikdaten: 90 Tage, außer bei Diebstahl, Unfall, Bußgeld oder Streitigkeiten.",
+                "• Unfall- und Versicherungsakten: Bis zum Abschluss des Anspruchs, danach 6 Jahre.",
+                "• Chat-, WhatsApp- und E-Mail-Korrespondenz: 2 Jahre ab dem letzten Kontakt.",
+                "• Marketing-Präferenzen: Bis zum Widerruf der Einwilligung (wir vermerken Ihre Abmeldung, um Sie nicht erneut zu kontaktieren).",
+                "• Betrugspräventionsdaten: 5 Jahre ab Ereignisdatum.",
+                "• Videoüberwachungsmaterial (CCTV): 30 Tage, außer bei laufenden Untersuchungen.",
+                "• Partnerportal-Aufzeichnungen: Für die Dauer der Partnerschaft plus 7 Jahre."
+            ]
+        },
+        {
+            "heading": "10. Schutz Ihrer Daten",
+            "paragraphs": [
+                "Wir ergreifen technische und organisatorische Maßnahmen nach internationalen Branchenstandards, darunter:",
+                "• Verschlüsselung von Daten bei der Übertragung (TLS) und im Ruhezustand für sensible Dokumente;",
+                "• Zahlungsabwicklung durch PCI DSS-zertifizierte Dienstleister mittels Tokenisierung, sodass wir keine vollen Kartendaten speichern;",
+                "• rollenbasierte Zugriffskontrolle, damit Mitarbeiter und Partner nur Zugriff auf die jeweils notwendigen Daten erhalten;",
+                "• Multi-Faktor-Authentifizierung für interne Systeme und das Partnerportal;",
+                "• Web Application Firewall, Sicherheitsüberwachung, Aktivitätsprotokolle und regelmäßige Backups;",
+                "• Vertraulichkeitsvereinbarungen und Datenschutzschulungen für Mitarbeiter; sowie",
+                "• schriftliche Auftragsverarbeitungsverträge mit allen Partnern und Lieferanten. Sollte es zu einer Datenschutzverletzung kommen, die Ihre Rechte beeinträchtigt, benachrichtigen wir die Datenschutzbehörde von Sri Lanka und unverzüglich auch Sie, unter Erläuterung der ergriffenen Maßnahmen."
+            ]
+        },
+        {
+            "heading": "11. Ihre Rechte",
+            "paragraphs": [
+                "Nach dem PDPA haben Sie das Recht:",
+                "• auf Auskunft über Ihre gespeicherten Daten und deren Verwendung;",
+                "• auf Berichtigung oder Vervollständigung unrichtiger oder veralteter Daten;",
+                "• auf Löschung von Daten, die nicht mehr benötigt werden oder unrechtmäßig verarbeitet wurden;",
+                "• auf jederzeitigen Widerruf erteilter Einwilligungen;",
+                "• auf Widerspruch gegen Verarbeitungen auf Basis berechtigter Interessen sowie jederzeit gegen Direktwerbung;",
+                "• auf Überprüfung von Entscheidungen, die ausschließlich automatisiert getroffen wurden; und",
+                "• auf Beschwerde bei der Datenschutzbehörde von Sri Lanka (Data Protection Authority of Sri Lanka, www.dpa.gov.lk)."
+            ]
+        },
+        {
+            "heading": "11.1 Ausübung Ihrer Rechte",
+            "paragraphs": [
+                "Senden Sie eine E-Mail an info@rentalcarssrilanka.com, nutzen Sie das Formular in Ihrem Kundenkonto oder besuchen Sie eine R.C.S.L.-Filiale. Zu Ihrem Schutz bitten wir um einen Identitätsnachweis (z. B. Buchungsnummer und Name). Wir antworten innerhalb von 21 Werktagen kostenfrei, sofern Anfragen nicht offenkundig unbegründet oder exzessiv sind. Können wir einer Anfrage nicht vollständig entsprechen (z. B. wegen gesetzlicher Aufbewahrungspflichten), erläutern wir Ihnen die Gründe und Ihre Einspruchsmöglichkeiten."
+            ]
+        },
+        {
+            "heading": "12. Cookies und ähnliche Technologien",
+            "paragraphs": [
+                "Wir verwenden Cookies, um den Betrieb der Website zu gewährleisten, Sprach- und Währungsauswahlen zu speichern, die Leistung zu messen und mit Ihrer Zustimmung passende Angebote anzuzeigen. Optionale Cookies werden erst nach Ihrer Zustimmung im Cookie-Banner gesetzt; Ihre Auswahl können Sie jederzeit anpassen."
+            ]
+        },
+        {
+            "heading": "13. Werbenachrichten",
+            "paragraphs": [
+                "Marketing per E-Mail, SMS oder WhatsApp versenden wir nur nach vorheriger Einwilligung (Opt-in). Jede Nachricht enthält Hinweise zur Abbestellung (Abmelde-Link, Antwort mit STOP oder Kontaktaufnahme). Servicenachrichten zu aktiven Buchungen (Bestätigungen, Erinnerungen) stellen kein Marketing dar und werden weiterhin versendet."
+            ]
+        },
+        {
+            "heading": "14. Minderjährige",
+            "paragraphs": [
+                "Unsere Mietwagenangebote richten sich an Erwachsene. Haupt- und Zusatzfahrer müssen das Mindestalter von [21] Jahren erfüllen. Daten über Kinder erfassen wir ausschließlich, wenn Eltern oder Erziehungsberechtigte diese bereitstellen, etwa Alter oder Gewicht zur Bereitstellung des passenden Kindersitzes."
+            ]
+        },
+        {
+            "heading": "15. Partnerportal-Nutzer und geschäftliche Kontakte",
+            "paragraphs": [
+                "Bei der Nutzung des R.C.S.L. Partnerportals oder bei geschäftlichen Kontakten verarbeiten wir geschäftliche Kontaktdaten, Anmelde- und Protokolldaten sowie bei Fahrzeuglieferanten Abrechnungs-, Provisions- und Bankdaten. Wir nutzen diese Daten zur Abwicklung der Partnerschaft, Zahlungsabwicklung und Buchführung. Partner dürfen im Portal angezeigte Kundendaten nur zur Erfüllung des konkreten Mietauftrags und nach Maßgabe unserer Partner-Datenschutzbedingungen verwenden."
+            ]
+        },
+        {
+            "heading": "16. Videoüberwachung (CCTV)",
+            "paragraphs": [
+                "Wir betreiben Videoüberwachung an Standorten, Flughafenschaltern und Parkplätzen zum Schutz von Personen, Fahrzeugen und Eigentum. Überwachungsbereiche sind deutlich gekennzeichnet. Zugriff haben ausschließlich autorisierte Mitarbeiter; die Aufbewahrung erfolgt gemäß Abschnitt 9."
+            ]
+        },
+        {
+            "heading": "17. Externe Websites und Drittanbieter",
+            "paragraphs": [
+                "Unsere Website kann Links zu externen Websites enthalten, und Buchungen können über Drittplattformen erfolgen. Wir sind für die Datenverarbeitung dieser Unternehmen nicht verantwortlich. Bitte beachten Sie deren jeweilige Datenschutzerklärungen."
+            ]
+        },
+        {
+            "heading": "18. Sprache",
+            "paragraphs": [
+                "Diese Erklärung ist auf Englisch, Singhalesisch und Tamil verfügbar. Bei Abweichungen zwischen den Sprachfassungen ist die englische Fassung maßgebend."
+            ]
+        },
+        {
+            "heading": "19. Änderungen dieser Datenschutzerklärung",
+            "paragraphs": [
+                "Wir können diese Richtlinie anpassen, um Änderungen der Rechtslage (einschließlich des Inkrafttretens weiterer Bestimmungen des PDPA) oder unserer Dienste Rechnung zu tragen. Das Datum \"Zuletzt aktualisiert\" am Anfang zeigt den aktuellen Stand an. Bei wesentlichen Änderungen informieren wir Sie vorab per E-Mail oder über Hinweise auf unserer Website."
+            ]
+        },
+        {
+            "heading": "20. Kontakt",
+            "paragraphs": [
+                "Bei Fragen zu dieser Datenschutzerklärung oder Ihren Daten wenden Sie sich bitte an unseren Datenschutzbeauftragten: Datenschutzbeauftragter: RCSL Unternehmen: Rental Cars Sri Lanka, handelnd als R.C.S.L. Adresse: 155/3, Minuwangoda Road, Bolawalana, Negombo, Sri Lanka E-Mail: info@rentalcarssrilanka.com Telefon / WhatsApp: +94 70 222 7219",
+                "Sollten Sie mit unserer Antwort unzufrieden sein, können Sie sich an die Datenschutzbehörde von Sri Lanka wenden: www.dpa.gov.lk."
             ]
         }
     ]

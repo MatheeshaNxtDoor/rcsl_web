@@ -3,68 +3,140 @@
     "lastUpdated": "2026-10-02",
     "sections": [
         {
-            "heading": "Bir Bakışta Güvence Depozitosu",
+            "heading": "Kısaca Güvence Depozitosu",
             "paragraphs": [
-                "Güvence depozitosu, kredi kartınızda yapılan bir ön provizyon (bloke) işlemidir. Bu bir doğrudan çekim değildir ve herhangi bir ek masraf doğmadığı sürece para hesabınızdan çıkmaz.",
-                "Provizyon, aracı teslim alırken alınır ve yalnızca kiralama süresince doğabilecek masrafları karşılamak için kullanılır.",
-                "14 günden uzun kiralamalarda, güvence teminatının sürmesi için R.C.S.L. ön provizyonu yenileyebilir.",
-                "Araç eksiksiz teslim edildikten 14 gün sonra depozito blokesi otomatik olarak kaldırılır.",
-                "Depozito tutarı, seçilen araç grubuna ve sigorta paketine göre değişir."
+                "Depozito, ödeme kartınızda gerçekleştirilen bir ön provizyon (bloke/tutma) işlemidir. Bu kesin bir tahsilat değildir ve herhangi bir ek ücret doğmadığı sürece para hesabınızdan çıkmaz.",
+                "Bloke işlemi aracı teslim aldığınız sırada uygulanır ve yalnızca kiralama süreniz boyunca ortaya çıkabilecek masrafları karşılamak amacıyla kullanılır.",
+                "14 günü aşan kiralamalarda R.C.S.L., depozitonun tüm kiralama süresi boyunca geçerli kalmasını sağlamak amacıyla ön provizyonu uzatabilir (yenileyebilir).",
+                "Depozito, aracı iade etmenizden 14 gün sonra, varsa borçlu olunan ücretler mahsup edildikten sonra otomatik olarak serbest bırakılır.",
+                "Depozito tutarı, seçilen araç kategorisine ve tercih ettiğiniz sigorta koruma paketine bağlıdır."
             ]
         },
         {
-            "heading": "1. Politika Kapsamı",
+            "heading": "1. Bu Politika Hakkında",
             "paragraphs": [
-                "Bu politika, Rental Cars – Sri Lanka (R.C.S.L.) tarafından gerçekleştirilen tüm araç kiralamalarında geçerlidir ve kiralama sözleşmenizin ayrılmaz bir parçasıdır."
+                "İşbu Güvence Depozitosu Politikası, Sri Lanka'da Rental Cars – Sri Lanka ticari unvanı altında faaliyet gösteren R.C.S.L. (\"R.C.S.L.\", \"biz\", \"bize\", \"bizim\") tarafından sağlanan tüm araç kiralamaları için geçerlidir. Kiralama Sözleşmenizin ayrılmaz bir parçasını oluşturur ve rezervasyonunuzu doğrudan bizimle veya bir çevrim içi seyahat acentesi, tur operatörü, otel ya da başka bir rezervasyon ortağı aracılığıyla yapmış olmanız fark etmeksizin geçerlidir.",
+                "R.C.S.L. bağımsız bir Sri Lanka araç kiralama şirketidir. Bir bayilik (franchise) değiliz ve uluslararası bir kiralama grubunun parçası değiliz; bu nedenle işbu Politika, R.C.S.L. kiralamanız için geçerli olan yegane depozito politikasıdır. Bir aracın bize anlaşmalı bir iş ortağı tarafından sağlanması durumunda dahi sözleşmeniz ve depozitonuz doğrudan R.C.S.L. tarafından yönetilir."
             ]
         },
         {
-            "heading": "2. Depozito Tutarları",
+            "heading": "2. Depozito Nedir ve Nasıl İşler?",
             "paragraphs": [
-                "Araç sınıflarına göre belirlenen standart güvence depozitosu tutarları (USD cinsinden):",
+                "Aracınızı teslim alırken ödeme kartınıza bir ön provizyon koyarız. Bu, kartı veren bankanızın depozito tutarını rezerve ettiği (bloke ettiği) anlamına gelir. Tutar hesaptan çekilmez; ancak serbest bırakılana kadar kartınızdaki kullanılabilir limiti geçici olarak düşürür.",
+                "Lütfen kartınızda depozito tutarını ve henüz ödenmemişse kiralama bedelini karşılamaya yetecek kadar kullanılabilir limit bulunduğundan emin olunuz. Ön provizyonun reddedilmesi durumunda aracı teslim edemeyebiliriz."
+            ]
+        },
+        {
+            "heading": "3. Depozito Tutarları",
+            "paragraphs": [
+                "Depozito miktarı araç kategorisine ve seçtiğiniz güvence paketine bağlıdır. Tutarlar ABD Doları (USD) bazında belirlenmiştir:",
                 "Ekonomik ve kompakt araçlar: 600 USD",
                 "Sedan ve orta sınıf araçlar: 600 USD",
-                "SUV ve 4x4 araçlar: 800 USD",
-                "Minibüs ve geniş aile araçları: 1000 USD",
-                "Lüks ve premium araçlar: 1500 USD",
-                "Tam güvence paketi (muafiyetsiz sigorta) satın alındığında depozito tutarı önemli ölçüde düşürülür. Şoförlü kiralamalarda depozito talep edilmez."
+                "SUV ve 4x4 arazi araçları: 800 USD",
+                "Van ve yolcu minibüsleri: 1000 USD",
+                "Premium ve lüks araçlar: 1500 USD",
+                "Hasar muafiyet payınızı sıfıra indiren tam koruma paketimizi (Full Protection Cover) tercih etmeniz durumunda depozito tutarınız düşürülecektir. İndirimli tutar araç kategorinize bağlıdır ve rezervasyon sırasında, onay e-postanızda ve Kiralama Sözleşmenizde açıkça gösterilecektir. Şoförlü araç kiralamalarında herhangi bir depozito talep edilmez."
             ]
         },
         {
-            "heading": "3. Kabul Edilen Ödeme Yöntemleri",
+            "heading": "4. Depozitoyu Nasıl Ödeyebilirsiniz?",
             "paragraphs": [
-                "Visa, Mastercard ve American Express kredi kartları kabul edilir. Kart ana sürücü adına olmalı ve teslimatta fiziksel olarak sunulmalıdır. Ön ödemeli (prepaid) veya sanal kartlar kabul edilmez.",
-                "Önceden teyit edilmesi kaydıyla LKR cinsinden nakit depozito kabul edilebilir."
+                "Visa, Mastercard ve American Express kredi kartlarını [ve seçili banka kartlarını] kabul etmekteyiz.",
+                "Kart, ana sürücünün adına düzenlenmiş olmalı, tüm kiralama süresi boyunca geçerliliğini korumalı ve teslim alma anında fiziken ibraz edilmelidir.",
+                "Ön ödemeli kartlar, sanal kartlar, hediye kartları veya üçüncü bir şahıs adına kayıtlı kartlar depozito için kabul edilmez.",
+                "Önceden mutabık kalınması halinde LKR cinsinden nakit depozito kabul edilebilir. Nakit depozitolar da aynı şartlara tabidir ve Bölüm 8'de açıklandığı şekilde iade edilir."
             ]
         },
         {
-            "heading": "4. Depozitonun Kapsadığı Durumlar",
+            "heading": "5. Depozito Ne Zaman Alınır?",
             "paragraphs": [
-                "Depozito yalnızca kiralama sözleşmesinden doğan borçların kapatılmasında kullanılır:",
-                "Eksik yakıt bedeli;",
-                "Onaysız geç teslim veya ek gün ücretleri;",
-                "Paket dışı kilometre aşım ücretleri;",
-                "Kiralama süresince oluşan otoyol geçiş ücretleri ve trafik cezaları;",
-                "Aşırı kirletme veya araç içi sigara kullanımı temizlik bedeli;",
-                "Araç anahtarı veya aksesuarların hasarı/kaybı;",
-                "Sözleşmedeki muafiyet sınırına kadar olan araç hasarları."
+                "Ön provizyon işlemi, araç teslimi sırasında bizzat gözünüzün önünde gerçekleştirilir; böylece kartınızda bloke edilen tutarı doğrudan görebilirsiniz. Bu uygulama, personelimizin anahtar tesliminde provizyonu huzurunuzda alacağı havalimanı ve otel teslimatları da dahil olmak üzere tüm kiralamalar için geçerlidir."
             ]
         },
         {
-            "heading": "5. Otomatik İade ve Blokenin Kaldırılması",
+            "heading": "6. 14 Günü Aşan Kiralamalar: Ön Provizyonun Uzatılması",
             "paragraphs": [
-                "Araç teslim edildikten 14 gün sonra depozito blokesi otomatik olarak kaldırılır. Herhangi bir talepte bulunmanıza gerek yoktur.",
-                "14 günlük süre, Sri Lanka otoyol gişeleri ve emniyet birimlerinden gelebilecek resmi ceza bildirimlerinin kontrolü için gereklidir.",
-                "Bankanızın tutarı hesabınızda tekrar kullanılabilir hale getirmesi uluslararası işlemlerde birkaç iş günü sürebilir."
+                "Kart veren kuruluşlar bir ön provizyonu süresiz olarak tutmazlar. Birçok banka, kiralama halen devam ediyor olsa dahi belirli bir gün sayısının ardından blokeyi otomatik olarak kaldırır. Depozitonun tüm kiralama süresince geçerli kalmasını sağlamak adına aşağıdaki kurallar uygulanır:",
+                "Kiralama süreniz 14 günden uzunsa, R.C.S.L. ön provizyonu uzatma yetkisine sahiptir. Bu işlem, bankamız aracılığıyla mevcut blokenin aynı depozito tutarı kadar yenilenmesi talebiyle yapılır ve böylece araç iade edilene kadar güvence sürdürülür.",
+                "Araç iade edilene ve kiralama hesabı kapatılana kadar ön provizyonu gerektiği kadar yenileyebiliriz.",
+                "Bu durum, başlangıçta daha kısa bir kiralama yapıp daha sonra süreyi 14 günün üzerine uzatmanız halinde de geçerlidir.",
+                "Uzatma işlemi, daha yüksek bir araç kategorisine geçmediğiniz veya daha yüksek depozito gerektiren ek sürücüler ya da hizmetler eklemediğiniz sürece depozito tutarını artırmaz.",
+                "Her bir uzatma işlemi yapılmadan önce sizi e-posta, SMS veya WhatsApp yoluyla bilgilendireceğiz.",
+                "Kiralama Sözleşmesini imzalayarak, R.C.S.L.'ye sağladığınız kart üzerinden bu uzatma işlemlerini yapma yetkisi vermiş olursunuz."
             ]
         },
         {
-            "heading": "6. İletişim",
+            "heading": "6.1 Uzatma Talebinin Reddedilmesi Durumu",
             "paragraphs": [
-                "Depozitonuzla ilgili her türlü soru için muhasebe birimimizle iletişime geçebilirsiniz:",
+                "Kartınızı veren kuruluşun uzatılan ön provizyonu reddetmesi durumunda sizinle derhal irtibata geçeriz. 24 saat içinde kabul edilebilir başka bir kart sağlamanız veya nakit depozito yatırmanız gerekir. Geçerli bir depozito sağlanamaması durumunda, Kiralama Sözleşmesinde belirtildiği üzere aracı erken iade etmenizi talep edebiliriz."
+            ]
+        },
+        {
+            "heading": "7. Güvence Depozitosunun Kapsamı",
+            "paragraphs": [
+                "Depozito, yalnızca Kiralama Sözleşmeniz kapsamında borçlu olduğunuz yasal tutarları tahsil etmek için kullanılır; örneğin:",
+                "araç iade edildiğinde eksik olan yakıt bedeli;",
+                "ek günler veya geç teslim ücreti;",
+                "dahil edilen kilometre sınırının veya satın alınan kilometre paketinin üzerindeki aşım ücretleri;",
+                "kiralama sırasında tahakkuk eden trafik cezaları, otoyol (Expressway) geçiş ücretleri ve otopark cezaları;",
+                "aşırı kirlenme veya araçta sigara içilmesi durumunda özel detaylı temizlik bedeli;",
+                "kaybolan veya hasar gören anahtarlar, Wi-Fi cihazları, çocuk koltukları veya diğer aksesuarlar;",
+                "hasar muafiyet sınırınıza kadar araçta meydana gelen hasar veya kayıplar;",
+                "önceden ödenmemiş tek yön veya adrese teslimat ücretleri; ve",
+                "Kiralama Sözleşmenizde listelenen ödenmemiş diğer tüm ücretler.",
+                "Depozitodan tahsil ettiğimiz her tutar, kalem kalem dökümlü nihai faturada gösterilir. Hasar durumunda ayrıca araç iade ekspertiz raporu, fotoğraflar ve onarım ekspertiz faturası sizinle paylaşılacaktır."
+            ]
+        },
+        {
+            "heading": "8. Blokenin Kaldırılması ve Otomatik İade",
+            "paragraphs": [
+                "Depozito, aracı iade etmenizden ve kiralama hesabı kapatıldıktan 14 gün sonra otomatik olarak serbest bırakılır. Herhangi bir talepte bulunmanıza gerek yoktur.",
+                "Herhangi bir ek masraf doğmamışsa, depozitonun tamamı serbest bırakılır. Kendi takdirimize bağlı olarak blokeyi daha erken bir tarihte de kaldırabiliriz.",
+                "Ek masraflar söz konusu olduğunda, yalnızca borçlu olunan tutarı tahsil eder ve kalan kısmı aynı 14 günlük süre içerisinde serbest bırakırız.",
+                "14 günlük bekleme süresi, kiralamanızla ilişkili trafik cezaları, otoyol geçişleri veya hasar tespit tutanaklarının tarafımıza ulaşmasına imkan tanır.",
+                "Blokeyi kaldırmamızın ardından, bankanızın tutarı limitinizde kullanılabilir göstermesi (özellikle Sri Lanka dışından verilen kartlar için bankanızın işlem sürelerine bağlı olarak) birkaç ek iş günü alabilir.",
+                "Depozito alındıktan sonra rezervasyonunuzu iptal ederseniz, iptal tarihinden itibaren 14 gün içinde bloke kaldırılır.",
+                "Nakit depozitolar, herhangi bir borç bulunmaması halinde iade anında nakit olarak ya da 14 gün içinde banka havalesi yoluyla geri ödenir."
+            ]
+        },
+        {
+            "heading": "9. İade Sonrasında Tespit Edilen Masraflar",
+            "paragraphs": [
+                "Bazen kiralamanızla bağlantılı bir ceza, otoyol geçişi veya masraf tarafımıza depozito serbest bırakıldıktan sonra ulaşabilir. Bu durumda size belgeleri ve kanıtları iletiriz; Kiralama Sözleşmenizin izin verdiği çerçevede, söz konusu tutarın kiralama için kullanılan karta borç kaydedilebileceğini kabul etmiş sayılırsınız."
+            ]
+        },
+        {
+            "heading": "10. İtirazlar ve Uyuşmazlıklar",
+            "paragraphs": [
+                "Depozitonuzdan kesilen bir tutara itirazınız varsa, lütfen nihai faturanızı aldıktan sonraki 7 gün içinde bizimle iletişime geçiniz. Kanıtları inceleyerek 3-5 iş günü içinde size yazılı olarak geri dönüş sağlayacağız."
+            ]
+        },
+        {
+            "heading": "11. Para Birimi ve Döviz Kurları",
+            "paragraphs": [
+                "Depozitolar USD, EUR veya LKR cinsinden işleme alınır. Kartınız başka bir para birimindeyse, bankanız tutarı kendi döviz kurundan çevirecek olup işlem komisyonu uygulayabilir. Döviz kurlarındaki dalgalanmalar nedeniyle serbest bırakılan tutarın kartınızın para birimindeki karşılığı, başlangıçta bloke edilen tutardan küçük farklılıklar gösterebilir. R.C.S.L. bu kur farklarından veya banka masraflarından sorumlu tutulamaz."
+            ]
+        },
+        {
+            "heading": "12. Seyahat Ortakları Aracılığıyla Yapılan Rezervasyonlar",
+            "paragraphs": [
+                "Bir çevrim içi seyahat acentesi, tur operatörü veya otel üzerinden rezervasyon yapmış olsanız dahi, rezervasyon kuponunuzda açıkça aksi belirtilmedikçe araç tesliminde depozito zorunludur. Üçüncü taraflarca satılan herhangi bir depozito güvencesi veya muafiyet sigortası, siz ile o sağlayıcı arasındaki bağımsız bir sözleşmedir ve fiziki depozito yükümlülüğünü ortadan kaldırmaz."
+            ]
+        },
+        {
+            "heading": "13. Kart Bilgilerinizin Güvenliği",
+            "paragraphs": [
+                "Kart ödemeleri ve ön provizyonlar, PCI DSS standartlarına tam uyumlu ödeme sağlayıcıları tarafından yürütülür. R.C.S.L. tam kart numaranızı veya CVV kodunuzu kendi sunucularında saklamaz. Daha ayrıntılı bilgi için lütfen Gizlilik Politikamızı okuyunuz."
+            ]
+        },
+        {
+            "heading": "14. İletişim",
+            "paragraphs": [
+                "Depozitonuzla ilgili sorularınız için lütfen finans departmanımızla irtibata geçiniz:",
                 "E-posta: accounts@rentalcarssrilanka.com",
                 "Telefon / WhatsApp: +94 70 222 7219",
-                "Adres: 155/3, Minuwangoda road, Bolawalana, Negombo, Sri Lanka."
+                "Adres: 155/3, Minuwangoda road, Bolawalana, Negombo, Sri Lanka",
+                "Hızlı işlem yapabilmemiz adına lütfen rezervasyon referans numaranızı belirtiniz."
             ]
         }
     ]

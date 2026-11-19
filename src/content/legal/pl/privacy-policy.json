@@ -5,48 +5,242 @@
         {
             "heading": "Prywatność w skrócie",
             "paragraphs": [
-                "• R.C.S.L. jest niezależną lankijską firmą wynajmu samochodów. Nie należymy do międzynarodowych sieci franczyzowych i samodzielnie decydujemy o przetwarzaniu danych.",
-                "• Zbieramy wyłącznie dane niezbędne do bezpiecznego wynajmu pojazdu, obsługi płatności i spełnienia wymogów prawnych Sri Lanki.",
-                "• Nigdy nie sprzedajemy Twoich danych osobowych.",
-                "• Nie przechowujemy pełnych numerów kart płatniczych ani kodów CVV. Płatności są obsługiwane przez certyfikowanych operatorów PCI DSS.",
-                "• Masz prawo wglądu, sprostowania lub usunięcia swoich danych w dowolnym momencie.",
-                "• Przestrzegamy Ustawy o ochronie danych osobowych nr 9 z 2022 r. Sri Lanki (PDPA)."
+                "• R.C.S.L. jest niezależną lankijską wypożyczalnią samochodów. Nie działamy w modelu franczyzy ani nie należymy do żadnej międzynarodowej sieci wypożyczalni. R.C.S.L. samodzielnie decyduje o celach i sposobach przetwarzania Twoich danych osobowych.",
+                "• Zbieramy wyłącznie te dane, które są niezbędne do bezpiecznego wynajęcia pojazdu, rozliczenia płatności, spełnienia wymogów prawa Sri Lanki oraz zapewnienia wsparcia w trakcie podróży.",
+                "• Nigdy nie sprzedajemy Twoich danych osobowych podmiotom trzecim.",
+                "• Nie przechowujemy pełnych numerów kart płatniczych ani kodów CVV. Płatności są obsługiwane przez certyfikowanych operatorów płatności.",
+                "• Masz prawo wglądu w swoje dane, ich sprostowania lub usunięcia w dowolnym momencie, jak również prawo do rezygnacji z komunikatów marketingowych.",
+                "• Ściśle przestrzegamy lankijskiej ustawy o ochronie danych osobowych Personal Data Protection Act nr 9 z 2022 roku (z późn. zm.)."
             ]
         },
         {
-            "heading": "1. Administrator danych",
+            "heading": "1. Kim jesteśmy",
             "paragraphs": [
-                "Rental Cars Sri Lanka (R.C.S.L.), nr rej. V15098, z siedzibą pod adresem: 155/3, Minuwangoda Road, Bolawalana, Negombo, Sri Lanka. R.C.S.L. jest administratorem Twoich danych osobowych."
+                "Niniejsza Polityka prywatności wyjaśnia, w jaki sposób Rental Cars Sri Lanka, działająca pod nazwą R.C.S.L. („R.C.S.L.”, „my”, „nas”, „nasz”), gromadzi, wykorzystuje, udostępnia i chroni dane osobowe. Jesteśmy zarejestrowani na Sri Lance pod numerem rejestracyjnym V15098, z siedzibą pod adresem: 155/3, Minuwangoda Road, Bolawalana, Negombo, Sri Lanka. R.C.S.L. jest w pełni niezależnym przedsiębiorstwem. Nie prowadzimy działalności na podstawie umów franczyzy, licencji ani umów agencyjnych z międzynarodowymi markami wynajmu aut. Nie istnieje żadna spółka dominująca ani podmiot powiązany, który otrzymywałby Twoje dane lub nimi zarządzał. W rozumieniu lankijskich przepisów o ochronie danych R.C.S.L. jest administratorem Twoich danych osobowych."
             ]
         },
         {
-            "heading": "2. Zakres zbieranych danych",
+            "heading": "1.1 Samochody pozyskiwane od partnerów flotowych",
             "paragraphs": [
-                "• Dane identyfikacyjne i kontaktowe: imię i nazwisko, data urodzenia, obywatelstwo, e-mail, telefon/WhatsApp, adres zamieszkania oraz adres pobytu na Sri Lance.",
-                "• Dokumenty tożsamości: dane paszportu (dla turystów zagranicznych) lub krajowego dowodu tożsamości oraz kopie dokumentów.",
-                "• Dane prawa jazdy: numer, kraj wydania, kategorie, data ważności, Międzynarodowe Prawo Jazdy (IDP) i tymczasowe zezwolenie na prowadzenie pojazdu na Sri Lance (poświadczenie AAC).",
-                "• Dane rezerwacji i telemetria: model pojazdu, daty, miejsca odbioru/zwrotu, protokół stanu pojazdu ze zdjęciami oraz sygnały GPS telematyki pokładowej służące pomocy drogowej i ochronie przed kradzieżą."
+                "Część wynajmowanych pojazdów stanowi własność sprawdzonych partnerów flotowych. Nawet w takich przypadkach umowa najmu jest zawsze zawierana z R.C.S.L., a R.C.S.L. ponosi pełną odpowiedzialność za bezpieczeństwo Twoich danych osobowych. Partnerzy otrzymują jedynie minimalny zakres informacji niezbędnych do realizacji danego wynajmu (patrz punkt 7)."
             ]
         },
         {
-            "heading": "3. Cele i podstawy przetwarzania",
+            "heading": "1.2 Kogo dotyczy niniejsza Polityka",
             "paragraphs": [
-                "Przetwarzamy dane w celu realizacji umowy najmu pojazdu, weryfikacji uprawnień kierowcy (wymóg prawny na podstawie Motor Traffic Act), obsługi płatności i kaucji oraz zapewnienia bezpieczeństwa pojazdu i wsparcia klienta."
+                "Niniejsza Polityka dotyczy danych osobowych zbieranych za pośrednictwem serwisu rentalcarssrilanka.com, aplikacji mobilnych, oddziałów stacjonarnych i stanowisk na lotniskach, telefonicznie, pocztą e-mail, przez czat na żywo, WhatsApp oraz za pośrednictwem biur podróży i internetowych portali rezerwacyjnych. Obejmuje:",
+                "• klientów rezerwujących lub wynajmujących pojazdy, w tym rezerwacje gościnne (bez tworzenia konta);",
+                "• dodatkowych kierowców oraz pasażerów, których dane zostały nam przekazane;",
+                "• osoby odwiedzające naszą stronę internetową oraz aplikacje;",
+                "• osoby kontaktowe u klientów korporacyjnych, w biurach podróży, hotelach i u partnerów turystycznych; oraz",
+                "• użytkowników partnerskich korzystających z Portalu Partnera R.C.S.L. Nasi pracownicy i kandydaci do pracy podlegają odrębnej klauzuli informacyjnej."
             ]
         },
         {
-            "heading": "4. Okres przechowywania danych",
+            "heading": "2. Ramy prawne, których przestrzegamy",
             "paragraphs": [
-                "Umowy najmu i dokumenty księgowe: 7 lat (zgodnie z przepisami podatkowymi Sri Lanki); kopie paszportów i praw jazdy: 12 miesięcy od zakończenia wynajmu; dane GPS: 90 dni."
+                "Przetwarzamy dane osobowe zgodnie z ustawą o ochronie danych osobowych Personal Data Protection Act nr 9 z 2022 roku, ze zmianami wprowadzonymi ustawą Personal Data Protection (Amendment) Act nr 22 z 2025 roku (łącznie zwanymi „PDPA”), oraz wytycznymi Urzędu Ochrony Danych Osobowych Sri Lanki. Niektóre przepisy PDPA już obowiązują, a pozostałe wejdą w życie w terminach określonych w Dzienniku Urzędowym (Gazette). Wdrożyliśmy pełne standardy PDPA w naszej działalności już teraz, nie czekając na formalne wejście w życie poszczególnych artykułów. Nasze procedury regulują także inne akty prawne Sri Lanki, w tym:",
+                "• Electronic Transactions Act nr 19 z 2006 roku (dokumenty elektroniczne, cyfrowe umowy najmu i podpisy elektroniczne);",
+                "• Computer Crime Act nr 24 z 2007 roku (ochrona systemów informatycznych);",
+                "• Motor Traffic Act (wymagania dotyczące uprawnień do kierowania pojazdami, zezwoleń i wykroczeń drogowych);",
+                "• Inland Revenue Act nr 24 z 2017 roku oraz przepisy o podatku VAT (obowiązek przechowywania dokumentacji finansowo-podatkowej);",
+                "• Consumer Affairs Authority Act nr 9 z 2003 roku (ochrona praw konsumentów); oraz",
+                "• Prescription Ordinance (przepisy o przedawnieniu roszczeń, regulujące terminy przechowywania archiwów). Wielu naszych klientów przybywa z zagranicy. W przypadku gdy przepisy o ochronie danych innego państwa mają zastosowanie do naszych usług, będziemy respektować prawa przyznane przez te regulacje."
             ]
         },
         {
-            "heading": "5. Prawa użytkownika i kontakt",
+            "heading": "3. Zakres zbieranych danych osobowych",
             "paragraphs": [
-                "W celu skorzystania ze swoich praw prosimy o kontakt z Inspektorem Ochrony Danych:",
-                "R.C.S.L. - 155/3, Minuwangoda Road, Bolawalana, Negombo, Sri Lanka",
-                "E-mail: info@rentalcarssrilanka.com | Telefon / WhatsApp: +94 70 222 7219",
-                "Możesz również złożyć skargę do Urzędu Ochrony Danych Sri Lanki (www.dpa.gov.lk)."
+                "Zakres zbieranych danych zależy od sposobu korzystania z naszych usług i może obejmować:",
+                "• Dane identyfikacyjne i kontaktowe: imię i nazwisko, data urodzenia, obywatelstwo, adres e-mail, numer telefonu i WhatsApp, adres zamieszkania, adres hotelu lub pobytu na Sri Lance, preferowany język.",
+                "• Dokumenty tożsamości: dane paszportu (klienci zagraniczni) lub krajowego dowodu tożsamości (obywatele Sri Lanki), cyfrowe skany dokumentów oraz, za Twoją zgodą, zdjęcie selfie używane do weryfikacji tożsamości z dokumentem.",
+                "• Dane prawa jazdy: numer dokumentu, kraj wydania, kategorie pojazdów, data ważności, Międzynarodowe Prawo Jazdy oraz tymczasowe lankijskie zezwolenie na prowadzenie pojazdów lub pieczęć uznaniowa wymagana dla obcokrajowców.",
+                "• Szczegóły rezerwacji i najmu: model pojazdu, terminy i godziny odbioru/zwrotu, punkty wydań, numer rejsu lotniczego, usługi dodatkowe (kierowca, transfer lotniskowy, router Wi-Fi, foteliki dla dzieci, pakiety kilometrów), wybrany wariant ubezpieczenia, podpisana umowa cyfrowa, zdjęcia z protokołu zdawczo-odbiorczego, stan licznika i poziom paliwa.",
+                "• Dane finansowe i rozliczeniowe: rodzaj karty, ostatnie cztery cyfry, numery referencyjne transakcji, blokady i zwolnienia kaucji, faktury, paragony, waluta rozliczeniowa. Dla podmiotów gospodarczych: dane do faktury i NIP/TIN. Nie przechowujemy pełnych numerów kart ani kodów CVV.",
+                "• Dane telemetryczne i geolokalizacyjne: współrzędne GPS/telematyka z nadajników pokładowych (lokalizacja, prędkość, przebieg, status zapłonu i alerty o gwałtownym hamowaniu).",
+                "• Dane o szkodach i zdarzeniach drogowych: protokoły powypadkowe, notatki policji, dokumentacja fotograficzna, dane świadków i uczestników kolizji, mandaty drogowe, opłaty za autostrady i parkowanie powiązane z Twoim wynajmem. Dane o uszczerbku na zdrowiu gromadzimy wyłącznie w przypadku likwidacji szkody ubezpieczeniowej.",
+                "• Historia komunikacji: wiadomości e-mail, rozmowy na czacie i WhatsApp, nagrania rozmów telefonicznych (zawsze informujemy przed nagrywaniem), reklamacje i ankiety opinii.",
+                "• Dane sieciowe i sprzętowe: adres IP, typ urządzenia i przeglądarki, przeglądane podstrony, przybliżona lokalizacja, identyfikatory plików cookie oraz kody partnerskie, z których nastąpiło przekierowanie.",
+                "• Preferencje i programy lojalnościowe: preferencje dotyczące podróży i aut pod kątem rekomendacji, stan punktów lojalnościowych, wykorzystane kody promocyjne.",
+                "• Dane partnerów biznesowych: imiona, nazwiska, stanowiska i służbowe dane kontaktowe pracowników partnerów, logi Portalu Partnera oraz numery kont bankowych dostawców.",
+                "• Nagrania monitoringu wizyjnego (CCTV): materiały wideo rejestrowane dla celów bezpieczeństwa w naszych oddziałach, punktach na lotniskach i na parkingach firmowych."
+            ]
+        },
+        {
+            "heading": "3.1 Wrażliwe dane osobowe (szczególne kategorie)",
+            "paragraphs": [
+                "Niektóre dane stanowią szczególną kategorię w rozumieniu PDPA i podlegają zaostrzonej ochronie:",
+                "• Dane biometryczne (porównanie rysów twarzy ze zdjęcia selfie z fotografią w dokumencie): przetwarzane wyłącznie za Twoją wyraźną, uprzednią zgodą. W przypadku braku zgody weryfikacja dokumentów odbywa się tradycyjnie przez pracownika w punkcie obsługi.",
+                "• Dane o stanie zdrowia: gromadzone wyłącznie wtedy, gdy jest to niezbędne do likwidacji szkody powypadkowej lub gdy zgłaszasz potrzebę udogodnień dla osób z niepełnosprawnością.",
+                "• Dane o wykroczeniach i protokołach policyjnych: przetwarzane jedynie w zakresie dotyczącym wynajętego od nas pojazdu lub na wyraźne żądanie organów ścigania."
+            ]
+        },
+        {
+            "heading": "4. Źródła pochodzenia danych",
+            "paragraphs": [
+                "Większość danych otrzymujemy bezpośrednio od Ciebie. Możemy również uzyskiwać dane od:",
+                "• platform rezerwacyjnych i pośredników turystycznych, takich jak internetowe biura podróży (np. Booking.com, Agoda, Klook), agencje turystyczne, touroperatorzy i hotele dokonujące rezerwacji w Twoim imieniu;",
+                "• głównego kierowcy lub administratora konta firmowego, który podaje dane dodatkowych kierowców lub pracowników (zobowiązanego do uprzedniego poinformowania ich o niniejszej Polityce);",
+                "• dostawców usług weryfikacji tożsamości i uprawnień kierowców oraz operatorów płatności (status płatności, scoring antyfraudowy);",
+                "• pokładowych systemów telemetrycznych zainstalowanych w naszych pojazdach;",
+                "• organów publicznych, takich jak policja Sri Lanki, w odniesieniu do mandatów lub wypadków z udziałem wynajętego auta; oraz",
+                "• zakładów ubezpieczeń, rzeczoznawców majątkowych i warsztatów naprawczych likwidujących szkodę komunikacyjną."
+            ]
+        },
+        {
+            "heading": "5. Cele i podstawy prawne przetwarzania danych",
+            "paragraphs": [
+                "Przetwarzamy dane osobowe wyłącznie w granicach dopuszczonych przez PDPA. Poniżej przedstawiono cele i odpowiadające im podstawy prawne:",
+                "• Realizacja rezerwacji i obsługa konta: przyjęcie rezerwacji (w tym w trybie gościa), zarządzanie kontem, dokonywanie zmian i anulacji. Podstawa prawna: Wykonanie umowy.",
+                "• Weryfikacja uprawnień kierowcy i tożsamości: weryfikacja tożsamości, wieku, ważności prawa jazdy i zezwoleń lankijskich; pośrednictwo w uzyskaniu tymczasowego prawa jazdy. Podstawa: Umowa; obowiązek prawny (Motor Traffic Act); wyraźna zgoda w przypadku biometrii.",
+                "• Rozliczenia i kaucje: pobieranie płatności, preautoryzacja i zwalnianie kaucji, zwroty, fakturowanie, obsługa transakcji wielowalutowych. Podstawa: Umowa; obowiązek prawny (przepisy podatkowe).",
+                "• Świadczenie usług dodatkowych: przydział kierowców, transfery lotniskowe, routery Wi-Fi, foteliki dziecięce i pakiety kilometrów. Podstawa: Umowa.",
+                "• Powiadomienia operacyjne: potwierdzenia rezerwacji, faktury, powiadomienia o odbiorze i zwrocie auta wysyłane przez e-mail, SMS i WhatsApp. Podstawa: Umowa.",
+                "• Bezpieczeństwo floty i mienia: wykorzystanie lokalizatorów GPS do odzyskiwania skradzionych aut, pomoc drogowa i egzekwowanie warunków umowy (np. zakazane strefy). Podstawa: Prawnie uzasadniony interes (ochrona mienia, klientów i bezpieczeństwa publicznego).",
+                "• Zapobieganie oszustwom: weryfikacja podejrzanych transakcji pod kątem kradzionych kart i sfałszowanych dokumentów. Podstawa: Prawnie uzasadniony interes; obowiązek prawny.",
+                "• Wypadki, szkody i mandaty: obsługa szkód powypadkowych, roszczeń ubezpieczeniowych, opłat za naprawy, mandatów i opłat drogowych. Podstawa: Umowa; obowiązek prawny; prawnie uzasadniony interes (dochodzenie lub obrona roszczeń).",
+                "• Obsługa klienta: odpowiadanie na zapytania w czacie, WhatsApp, telefonicznie i e-mailem. Podstawa: Umowa; prawnie uzasadniony interes.",
+                "• Spersonalizowane rekomendacje: dobór aut i tras na podstawie wskazanych preferencji. Podstawa: Zgoda (możliwa do wyłączenia w dowolnym momencie).",
+                "• Opinie i recenzje: zbieranie opinii i publikacja recenzji (wyłącznie imię i kraj). Podstawa: Prawnie uzasadniony interes; zgoda na publikację.",
+                "• Działania marketingowe: przesyłanie ofert promocyjnych, biuletynów i przewodników turystycznych. Podstawa: Zgoda (wyłącznie po wcześniejszym opt-in).",
+                "• Programy lojalnościowe i partnerskie: naliczanie punktów, rozliczanie prowizji partnerskich. Podstawa: Umowa.",
+                "• Optymalizacja serwisu i cyberbezpieczeństwo: analityka witryny, testy obciążeniowe, ochrona przed cyberatakami. Podstawa: Prawnie uzasadniony interes; zgoda na pliki cookie opcjonalne.",
+                "• Zgodność z prawem: prowadzenie księgowości i realizacja nakazów sądów, policji i organów nadzorczych. Podstawa: Obowiązek prawny."
+            ]
+        },
+        {
+            "heading": "6. Zautomatyzowane podejmowanie decyzji, ceny dynamiczne i sztuczna inteligencja",
+            "paragraphs": [
+                "• Ustalanie cen najmu: Nasze ceny zależą od sezonu turystycznego, świąt, popytu rynkowego, kategorii auta, długości najmu oraz aktualnych promocji. Ceny nigdy nie są ustalane na podstawie Twojego profilu osobowego, narodowości ani rodzaju urządzenia.",
+                "• Weryfikacja antyfraudowa: Nasze systemy mogą automatycznie oznaczyć daną rezerwację jako obarczoną podwyższonym ryzykiem. Każda taka rezerwacja jest zawsze weryfikowana ręcznie przez członka naszego zespołu przed podjęciem ewentualnej decyzji o odmowie. Masz prawo zażądać interwencji człowieka, przedstawić swoje wyjaśnienia i zakwestionować decyzję.",
+                "• Rekomendacje generowane przez AI: Narzędzia sztucznej inteligencji służą wyłącznie formułowaniu sugestii podróżnych. Nie podejmują decyzji wywołujących skutki prawne, a spersonalizowane sugestie można wyłączyć w ustawieniach konta."
+            ]
+        },
+        {
+            "heading": "7. Odbiorcy danych osobowych",
+            "paragraphs": [
+                "Udostępniamy dane osobowe wyłącznie wtedy, gdy jest to absolutnie konieczne i w minimalnym wymaganym zakresie. Nigdy nie sprzedajemy Twoich danych.",
+                "• Dostawcy pojazdów (partnerzy flotowi): terminy, miejsca najmu i parametry auta, a także imię i nazwisko oraz uprawnienia kierowcy wyłącznie wtedy, gdy wymaga tego polisa lub wydanie pojazdu. Dostawcy widzą rezerwacje swoich aut wyłącznie przez Portal Partnera i są zobowiązani do zachowania poufności.",
+                "• Kierowcy prywatni i pracownicy dostarczający auta: imię, telefon, miejsce spotkania i numer rejsu w celu powitania na lotnisku.",
+                "• Zakłady ubezpieczeń i rzeczoznawcy: dane umowy, kierowcy i dokumentacja szkody niezbędne do likwidacji roszczenia.",
+                "• Operatorzy płatności i banki: w celu bezpiecznej realizacji płatności, kaucji i zwrotów (np. PayHere, Stripe i nasz bank rozliczeniowy).",
+                "• Podmioty weryfikujące tożsamość: do potwierdzania autentyczności dokumentów tożsamości i uprawnień kierowcy.",
+                "• Dostawcy technologii: firmy hostingowe, oprogramowanie do zarządzania flotą, bramki SMS, e-mail i WhatsApp, specjaliści ds. cyberbezpieczeństwa i systemy czatu, działający wyłącznie na nasze polecenie.",
+                "• Pośrednicy rezerwacyjni: internetowe biura podróży i hotele rezerwujące w Twoim imieniu otrzymują aktualizacje statusu rezerwacji w oparciu o ich własne regulaminy.",
+                "• Pomoc drogowa i warsztaty naprawcze: lokalizacja i dane techniczne pojazdu niezbędne do holowania lub naprawy.",
+                "• Organy władzy publicznej: policja Sri Lanki, sądy, Departament Ruchu Drogowego, Automobilklub Cejlonu (dla pozwoleń na jazdę), urząd skarbowy oraz inne instytucje uprawnione na mocy prawa.",
+                "• Doradcy prawni i windykatorzy: kancelarie prawne, audytorzy oraz licencjonowane agencje windykacyjne w przypadku nieuregulowanych należności po najmie.",
+                "• Potencjalny inwestor lub nabywca: w przypadku restrukturyzacji lub sprzedaży przedsiębiorstwa, z zachowaniem rygorystycznych klauzul poufności."
+            ]
+        },
+        {
+            "heading": "8. Przekazywanie danych poza terytorium Sri Lanki",
+            "paragraphs": [
+                "Niektórzy z naszych dostawców usług chmurowych i operatorów płatności przechowują lub przetwarzają dane poza granicami Sri Lanki, np. w Singapurze, Unii Europejskiej lub Stanach Zjednoczonych. Przekazujemy dane za granicę wyłącznie na zasadach określonych w PDPA, m.in. do państw zapewniających odpowiedni stopień ochrony lub w oparciu o standardowe klauzule umowne zobowiązujące odbiorcę do stosowania ochrony na poziomie wymaganym przez PDPA. Możesz zwrócić się do nas o szczegółowe informacje dotyczące tych zabezpieczeń."
+            ]
+        },
+        {
+            "heading": "9. Okres przechowywania danych osobowych",
+            "paragraphs": [
+                "Przechowujemy dane tylko tak długo, jak jest to konieczne do realizacji celów, dla których zostały zebrane, lub w granicach określonych przepisami prawa. Po tym czasie dane podlegają bezpiecznemu usunięciu lub anonimizacji.",
+                "• Konto użytkownika: do momentu zamknięcia konta lub po 3 latach braku aktywności.",
+                "• Umowy najmu, faktury i dokumentacja płatnicza: 7 lat od zakończenia najmu, zgodnie z przepisami podatkowo-rachunkowymi oraz terminami przedawnienia roszczeń.",
+                "• Kopie paszportów, dowodów tożsamości i praw jazdy: 12 miesięcy od zakończenia najmu, o ile nie toczy się postępowanie wyjaśniające dotyczące szkody lub mandatu.",
+                "• Dane biometryczne (weryfikacja selfie): usuwane w ciągu 30 dni od zatwierdzenia weryfikacji.",
+                "• Dane telemetryczne i GPS: 90 dni, chyba że są niezbędne w sprawie kradzieży, wypadku, mandatu lub sporu prawnego.",
+                "• Akta wypadkowe i ubezpieczeniowe: do ostatecznego zamknięcia sprawy likwidacji szkody, a następnie przez okres 6 lat.",
+                "• Zapisy korespondencji (czat, WhatsApp, e-mail): 2 lata od ostatniego kontaktu.",
+                "• Preferencje marketingowe: do momentu wycofania zgody lub wypisania się z subskrypcji (z zachowaniem rejestru rezygnacji).",
+                "• Rejestr prewencji antyfraudowej: 5 lat od daty incydentu.",
+                "• Nagrania z monitoringu (CCTV): 30 dni, chyba że toczy się postępowanie dowodowe.",
+                "• Ewidencja Portalu Partnera: przez czas trwania partnerstwa oraz przez 7 lat po jego zakończeniu."
+            ]
+        },
+        {
+            "heading": "10. Środki bezpieczeństwa danych",
+            "paragraphs": [
+                "Stosujemy środki techniczne i organizacyjne odpowiadające międzynarodowym standardom branżowym, w tym:",
+                "• szyfrowanie danych podczas transmisji (TLS) oraz szyfrowanie w spoczynku dla poufnych dokumentów tożsamości;",
+                "• przetwarzanie płatności przez certyfikowanych operatorów PCI DSS z wykorzystaniem tokenizacji (nie przechowujemy pełnych numerów kart);",
+                "• kontrolę dostępu opartą na rolach, ograniczającą uprawnienia pracowników wyłącznie do danych niezbędnych do wykonywania obowiązków;",
+                "• uwierzytelnianie wieloskładnikowe (2FA) dla pracowników oraz użytkowników Portalu Partnera;",
+                "• zaporę aplikacji internetowych (WAF), stały monitoring bezpieczeństwa, logi audytowe oraz regularne kopie zapasowe;",
+                "• zobowiązania do zachowania poufności i cykliczne szkolenia pracowników z zakresu ochrony danych osobowych; oraz",
+                "• pisemne umowy powierzenia przetwarzania danych zawarte ze wszystkimi podwykonawcami. W przypadku naruszenia ochrony danych osobowych mogącego zagrozić Twoim prawom, powiadomimy Urząd Ochrony Danych Osobowych Sri Lanki oraz bezpośrednio Ciebie, wskazując podjęte działania naprawcze."
+            ]
+        },
+        {
+            "heading": "11. Twoje prawa",
+            "paragraphs": [
+                "Zgodnie z przepisami PDPA przysługują Ci następujące prawa:",
+                "• prawo dostępu do swoich danych osobowych oraz uzyskania informacji o celach ich wykorzystania;",
+                "• prawo do sprostowania lub uzupełnienia danych nieprawidłowych lub nieaktualnych;",
+                "• prawo do usunięcia danych, które nie są już niezbędne lub były przetwarzane niezgodnie z prawem;",
+                "• prawo do wycofania zgody w dowolnym momencie (w odniesieniu do procesów opartych na zgodzie);",
+                "• prawo do sprzeciwu wobec przetwarzania opartego na prawnie uzasadnionym interesie oraz bezwarunkowy sprzeciw wobec marketingu bezpośredniego;",
+                "• prawo do żądania weryfikacji przez człowieka decyzji podjętych wyłącznie w sposób zautomatyzowany; oraz",
+                "• prawo do wniesienia skargi do Urzędu Ochrony Danych Osobowych Sri Lanki (www.dpa.gov.lk)."
+            ]
+        },
+        {
+            "heading": "11.1 Jak złożyć wniosek",
+            "paragraphs": [
+                "Wyślij wiadomość e-mail na adres info@rentalcarssrilanka.com, skorzystaj z formularza na swoim koncie lub zgłoś się osobiście do dowolnego oddziału R.C.S.L. Ze względów bezpieczeństwa poprosimy o potwierdzenie tożsamości (np. podanie numeru rezerwacji i nazwiska). Odpowiedzi udzielamy bezpłatnie w ciągu 21 dni roboczych, z wyjątkiem żądań oczywiście bezzasadnych lub nadmiernych. Jeżeli nie będziemy mogli zrealizować wniosku (np. z uwagi na ustawowy obowiązek przechowywania dokumentów), wyjaśnimy przyczyny odmowy i wskażemy procedurę odwoławczą."
+            ]
+        },
+        {
+            "heading": "12. Pliki cookie i technologie śledzące",
+            "paragraphs": [
+                "Używamy plików cookie w celu zapewnienia prawidłowego działania strony, zapamiętania preferencji językowych i waluty, analizowania statystyk oraz wyświetlania spersonalizowanych ofert za Twoją zgodą. Nienieodzowne pliki cookie są instalowane wyłącznie po zaakceptowaniu ich w banerze zgody, a decyzję możesz zmienić w każdej chwili."
+            ]
+        },
+        {
+            "heading": "13. Wiadomości marketingowe",
+            "paragraphs": [
+                "Materiały promocyjne przesyłamy pocztą e-mail, wiadomościami SMS lub przez WhatsApp wyłącznie wtedy, gdy wyraziłeś na to uprzednią zgodę (opt-in). Każda wiadomość zawiera prosty mechanizm rezygnacji (link do wypisania, odpowiedź STOP lub kontakt z nami). Komunikaty techniczne i operacyjne dotyczące aktywnego wynajmu (potwierdzenia, przypomnienia) nie stanowią marketingu i będą nadal doręczane."
+            ]
+        },
+        {
+            "heading": "14. Ochrona prywatności osób niepełnoletnich",
+            "paragraphs": [
+                "Nasze usługi wynajmu są przeznaczone wyłącznie dla osób pełnoletnich. Kierowcy muszą mieć ukończone co najmniej [21] lat. Dane dotyczące dzieci przetwarzamy wyłącznie wtedy, gdy zostaną przekazane przez rodzica lub opiekuna prawnego w celu dobrania odpowiedniego fotelika dziecięcego (np. wiek lub waga dziecka)."
+            ]
+        },
+        {
+            "heading": "15. Użytkownicy Portalu Partnera i kontakty biznesowe",
+            "paragraphs": [
+                "W odniesieniu do osób korzystających z Portalu Partnera R.C.S.L. lub reprezentujących klientów biznesowych, biura podróży i hotele, przetwarzamy służbowe dane kontaktowe, dane logowania, logi systemowe oraz dane rachunków bankowych i podatkowych dostawców. Dane te służą do zarządzania współpracą, rozliczania prowizji i spełniania obowiązków księgowych. Partnerzy mogą wykorzystywać dane klientów widoczne w portalu wyłącznie w celu realizacji konkretnego wynajmu i podlegają rygorystycznym umowom powierzenia danych."
+            ]
+        },
+        {
+            "heading": "16. Monitoring wizyjny (CCTV)",
+            "paragraphs": [
+                "Prowadzimy monitoring wizyjny w naszych oddziałach, stanowiskach lotniskowych i na parkingach w celu ochrony osób, pojazdów i mienia. Miejsca objęte kamerami są wyraźnie oznakowane tabliczkami informacyjnymi. Dostęp do nagrań mają wyłącznie upoważnieni pracownicy, a nagrania są przechowywane zgodnie z punktem 9."
+            ]
+        },
+        {
+            "heading": "17. Serwisy zewnętrzne i platformy partnerskie",
+            "paragraphs": [
+                "Nasza strona może zawierać odnośniki do serwisów zewnętrznych, a rezerwacja może zostać zainicjowana z poziomu platform partnerskich. Nie odpowiadamy za polityki prywatności stosowane przez te podmioty. Zalecamy zapoznanie się z ich własnymi regulacjami."
+            ]
+        },
+        {
+            "heading": "18. Wersje językowe",
+            "paragraphs": [
+                "Niniejsza Polityka została sporządzona w języku angielskim, syngaleskim i tamilskim. W przypadku rozbieżności interpretacyjnych pomiędzy wersjami językowymi wersja angielska ma moc rozstrzygającą."
+            ]
+        },
+        {
+            "heading": "19. Zmiany w Polityce prywatności",
+            "paragraphs": [
+                "Zastrzegamy sobie prawo do modyfikacji niniejszej Polityki w celu uwzględnienia zmian w przepisach prawa (w tym wchodzenia w życie kolejnych części PDPA) lub w naszych usługach. Data „Ostatnia aktualizacja” u góry dokumentu wskazuje na datę ostatniej rewizji. W przypadku istotnych zmian poinformujemy o nich za pośrednictwem poczty e-mail lub wyraźnego komunikatu na stronie przed ich wejściem w życie."
+            ]
+        },
+        {
+            "heading": "20. Kontakt",
+            "paragraphs": [
+                "W przypadku pytań dotyczących niniejszej Polityki lub przetwarzania danych osobowych prosimy o kontakt z naszym Inspektorem Ochrony Danych: Inspektor Ochrony Danych: RCSL Spółka: Rental Cars Sri Lanka (działająca jako R.C.S.L.) Adres: 155/3, Minuwangoda Road, Bolawalana, Negombo, Sri Lanka E-mail: info@rentalcarssrilanka.com Telefon / WhatsApp: +94 70 222 7219",
+                "W przypadku braku satysfakcji z naszej odpowiedzi przysługuje Ci prawo do wniesienia skargi do Urzędu Ochrony Danych Osobowych Sri Lanki za pośrednictwem strony www.dpa.gov.lk."
             ]
         }
     ]

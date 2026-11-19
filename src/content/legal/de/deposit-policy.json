@@ -5,96 +5,138 @@
         {
             "heading": "Die Kaution im Überblick",
             "paragraphs": [
-                "Die Kaution ist eine Vorabautorisierung (Blockierung) auf Ihrer Kreditkarte. Es handelt sich um keine Abbuchung; das Geld verbleibt auf Ihrem Konto, sofern keine berechtigten Nachforderungen anfallen.",
-                "Die Blockierung erfolgt bei Fahrzeugübergabe und dient der Absicherung von Verpflichtungen während der Mietdauer.",
-                "Bei Anmietungen von mehr als 14 Tagen kann R.C.S.L. die Autorisierung erneuern, um die Kautionssicherung aufrechtzuerhalten.",
-                "Die Kaution wird 14 Tage nach Rückgabe des Fahrzeugs automatisch freigegeben, abzüglich eventuell anfallender Kosten.",
-                "Die Kautionshöhe richtet sich nach der Fahrzeugkategorie und dem gewählten Versicherungspaket."
+                "Die Kaution ist eine Vorabautorisierung (Blockierung) auf Ihrer Zahlungskarte. Es handelt sich nicht um eine Zahlung, und das Geld verlässt Ihr Konto nicht, es sei denn, es fallen berechtigte Gebühren an.",
+                "Die Blockierung erfolgt bei Abholung des Fahrzeugs und dient ausschließlich dazu, Kosten zu decken, die während Ihrer Miete entstehen.",
+                "Bei Anmietungen von mehr als 14 Tagen kann R.C.S.L. die Vorabautorisierung verlängern (erneuern), damit die Kaution für die gesamte Mietdauer gesichert bleibt.",
+                "Die Kaution wird 14 Tage nach Rückgabe des Fahrzeugs automatisch freigegeben, abzüglich eventuell geschuldeter Beträge.",
+                "Die Kautionshöhe hängt von der Fahrzeugkategorie und dem gewählten Versicherungsschutz ab."
             ]
         },
         {
             "heading": "1. Über diese Richtlinie",
             "paragraphs": [
-                "Diese Kautionsrichtlinie gilt für alle von R.C.S.L. (Rental Cars – Sri Lanka) durchgeführten Fahrzeuganmietungen in Sri Lanka und ist fester Bestandteil Ihres Mietvertrags.",
-                "R.C.S.L. ist ein unabhängiger sri-lankischer Mietwagenanbieter. Ihr Vertrag und Ihre Kaution werden unabhängig von Partnernetzwerken stets direkt von R.C.S.L. verwaltet."
+                "Diese Kautionsrichtlinie gilt für alle Fahrzeuganmietungen, die von R.C.S.L., handelnd als Rental Cars – Sri Lanka (\"R.C.S.L.\", \"wir\", \"uns\", \"unser\"), in Sri Lanka erbracht werden. Sie ist Bestandteil Ihres Mietvertrags und gilt unabhängig davon, ob Sie direkt bei uns oder über ein Online-Reisebüro, Reisevermittler, Hotel oder einen anderen Buchungspartner buchen.",
+                "R.C.S.L. ist ein unabhängiges sri-lankisches Mietwagenunternehmen. Wir sind kein Franchiseunternehmen und gehören keiner internationalen Mietwagengruppe an; daher ist diese Richtlinie die einzige Kautionsrichtlinie, die für Ihre R.C.S.L.-Miete gilt. Falls ein Fahrzeug von einem Partner bereitgestellt wird, werden Ihr Vertrag und Ihre Kaution dennoch durch R.C.S.L. abgewickelt."
             ]
         },
         {
             "heading": "2. Wesen der Kaution",
             "paragraphs": [
-                "Bei der Fahrzeugübernahme reservieren wir den Kautionsbetrag auf Ihrer Zahlungskarte. Der Betrag wird nicht abgebucht, reduziert jedoch vorübergehend Ihren Verfügungsrahmen.",
-                "Bitte stellen Sie sicher, dass Ihr Kartenlimit ausreichend gedeckt ist."
+                "Wenn Sie Ihr Fahrzeug abholen, nehmen wir eine Vorabautorisierung auf Ihrer Zahlungskarte vor. Das bedeutet, dass Ihr Kartenaussteller den Kautionsbetrag reserviert (blockiert). Der Betrag wird nicht abgebucht, verringert jedoch das verfügbare Limit auf Ihrer Karte, bis er freigegeben wird.",
+                "Bitte stellen Sie sicher, dass Ihre Karte über ein ausreichendes Limit verfügt, um die Kaution sowie den Mietpreis abzudecken, falls dieser noch nicht bezahlt wurde. Wenn die Vorabautorisierung abgelehnt wird, können wir das Fahrzeug möglicherweise nicht übergeben."
             ]
         },
         {
-            "heading": "3. Kautionshöhen",
+            "heading": "3. Kautionsbeträge",
             "paragraphs": [
-                "Die Kaution bemisst sich nach Fahrzeugklasse und Schutzpaket. Richtwerte in USD:",
-                "Economy- und Kleinwagen: 600 USD",
-                "Limousinen und Mittelklasse: 600 USD",
-                "SUVs und Allradfahrzeuge: 800 USD",
-                "Vans und Kleinbusse: 1000 USD",
-                "Premium- und Luxusfahrzeuge: 1500 USD",
-                "Bei Abschluss unseres Rundumschutzes (0 USD Selbstbeteiligung) reduziert sich die erforderliche Kaution deutlich. Bei Anmietung mit Chauffeur entfällt die Kaution vollständig."
+                "Die Kaution hängt von der Fahrzeugkategorie und dem von Ihnen gewählten Versicherungsschutz ab. Die Beträge sind in USD festgesetzt:",
+                "Economy- und Kompaktwagen: USD 600",
+                "Limousinen und Mittelklassewagen: USD 600",
+                "SUVs und 4x4-Fahrzeuge: USD 800",
+                "Vans und Kleinbusse: USD 1000",
+                "Premium- und Luxusfahrzeuge: USD 1500",
+                "Wenn Sie unseren Vollschutz (Full Protection Cover) wählen, der Ihre Selbstbeteiligung auf null reduziert, verringert sich Ihre Kaution. Der ermäßigte Betrag richtet sich nach Ihrer Fahrzeugkategorie und wird während der Buchung, in Ihrer Bestätigungs-E-Mail und auf Ihrem Mietvertrag ausgewiesen. Für Anmietungen mit Chauffeur ist keine Kaution erforderlich."
             ]
         },
         {
-            "heading": "4. Akzeptierte Zahlungsmittel",
+            "heading": "4. Wie Sie die Kaution hinterlegen können",
             "paragraphs": [
-                "Wir akzeptieren Visa-, Mastercard- und American Express-Kreditkarten.",
-                "Die Karte muss auf den Namen des Hauptfahrers ausgestellt sein, während der gesamten Mietzeit gültig sein und bei Abholung im Original vorgelegt werden.",
-                "Prepaid- oder virtuelle Karten sowie Karten Dritter werden für die Kautionsleistung nicht akzeptiert.",
-                "Nach vorheriger Absprache kann eine Barkaution in LKR hinterlegt werden."
+                "Wir akzeptieren Kreditkarten von Visa, Mastercard und American Express [sowie ausgewählte Debitkarten].",
+                "Die Karte muss auf den Namen des Hauptfahrers ausgestellt sein, für die gesamte Mietdauer gültig sein und bei der Abholung persönlich vorgelegt werden.",
+                "Prepaid-Karten, virtuelle Karten, Geschenkkarten oder Karten, die auf eine andere Person lauten, akzeptieren wir für die Kaution nicht.",
+                "Nach vorheriger Vereinbarung kann eine Barkaution in LKR akzeptiert werden. Barkautionen unterliegen denselben Bedingungen und werden gemäß Abschnitt 8 erstattet."
             ]
         },
         {
-            "heading": "5. Zeitpunkt der Kautionsblockierung",
+            "heading": "5. Wann die Kaution einbehalten wird",
             "paragraphs": [
-                "Die Autorisierung erfolgt transparent in Ihrem Beisein bei Fahrzeugübergabe – sei es an unserer Station, am Flughafen oder in Ihrem Hotel."
+                "Die Vorabautorisierung wird bei der Fahrzeugübernahme direkt vor Ihren Augen durchgeführt, sodass Sie den auf Ihrer Karte blockierten Betrag einsehen können. Dies gilt für alle Anmietungen, einschließlich Flughafen- und Hotelzustellungen, bei denen unsere Mitarbeiter die Autorisierung in Ihrer Gegenwart bei der Übergabe vornehmen."
             ]
         },
         {
-            "heading": "6. Mieten über 14 Tage: Erneuerung der Autorisierung",
+            "heading": "6. Anmietungen von mehr als 14 Tagen: Verlängerung der Vorabautorisierung",
             "paragraphs": [
-                "Da Banken Vorabautorisierungen nach einer gewissen Frist automatisch freigeben, verlängert R.C.S.L. bei Langzeitmieten über 14 Tage die bestehende Blockierung rechtzeitig um den gleichen Betrag bis zur Fahrzeugrückgabe.",
-                "Sie werden vor jeder Verlängerung per E-Mail oder WhatsApp benachrichtigt."
+                "Kartenaussteller halten Vorabautorisierungen nicht unbegrenzt aufrecht. Viele Banken heben die Blockierung nach einer bestimmten Anzahl von Tagen automatisch auf, selbst wenn die Miete noch andauert. Um sicherzustellen, dass die Kaution für die gesamte Mietdauer bestehen bleibt, gilt Folgendes:",
+                "Wenn Ihre Mietdauer länger als 14 Tage ist, ist R.C.S.L. berechtigt, die Vorabautorisierung zu verlängern. Hierzu ersuchen wir unsere Bank, die bestehende Blockierung auf Ihrer Karte um denselben Kautionsbetrag zu verlängern, damit die Kaution bis zur Fahrzeugrückgabe erhalten bleibt.",
+                "Wir können die Vorabautorisierung so oft wie erforderlich verlängern, bis das Fahrzeug zurückgegeben und die Miete abgeschlossen ist.",
+                "Dies gilt auch dann, wenn Sie zunächst eine kürzere Miete vereinbart haben und diese später auf über 14 Tage verlängern.",
+                "Eine Verlängerung erhöht den Kautionsbetrag nicht, es sei denn, Sie wechseln in eine höhere Fahrzeugkategorie oder buchen zusätzliche Fahrer oder Leistungen hinzu, für die eine höhere Kaution gilt.",
+                "Wir benachrichtigen Sie per E-Mail, SMS oder WhatsApp, bevor eine Verlängerung vorgenommen wird.",
+                "Mit Unterzeichnung des Mietvertrags ermächtigen Sie R.C.S.L., diese Verlängerungen auf der von Ihnen bereitgestellten Karte durchzuführen."
             ]
         },
         {
-            "heading": "7. Verwendungszweck der Kaution",
+            "heading": "6.1 Wenn eine Verlängerung abgelehnt wird",
             "paragraphs": [
-                "Die Kaution dient ausschließlich der Verrechnung vertraglicher Nachforderungen bei Rückgabe:",
-                "Fehlender Kraftstoff gemäß Übergabeprotokoll;",
-                "Verlängerungstage oder unautorisierte verspätete Rückgabe;",
-                "Zusatzkilometer über das gebuchte Paket hinaus;",
-                "Verkehrsstrafen, Mautgebühren (Expressway) und Parktickets;",
-                "Sonderreinigung bei übermäßiger Verschmutzung oder Rauchgeruch;",
-                "Verlust oder Beschädigung von Schlüsseln, Kindersitzen oder Wi-Fi-Routern;",
-                "Fahrzeugschäden bis zur Höhe der vereinbarten Selbstbeteiligung.",
-                "Einbehaltene Beträge werden mit Einzelnachweisen und Kostenvoranschlägen detailliert abgerechnet."
+                "Falls Ihr Kartenaussteller die verlängerte Vorabautorisierung ablehnt, werden wir Sie kontaktieren. Sie müssen innerhalb von 24 Stunden eine andere akzeptierte Karte oder eine Barkaution bereitstellen. Wird keine gültige Kaution hinterlegt, können wir Sie gemäß Mietvertrag auffordern, das Fahrzeug vorzeitig zurückzugeben."
             ]
         },
         {
-            "heading": "8. Automatische Freigabe",
+            "heading": "7. Was die Kaution abdeckt",
             "paragraphs": [
-                "Die Kaution wird 14 Tage nach ordnungsgemäßer Fahrzeugrückgabe und Abschluss des Mietvertrags automatisch freigegeben. Sie müssen keinen Antrag stellen.",
-                "Das 14-tägige Zeitfenster ist erforderlich, um behördliche Maut- und Bußgeldbescheide aus Sri Lanka abzuwarten.",
-                "Die tatsächliche Gutschrift auf Ihrem Konto hängt von den Bearbeitungszeiten Ihrer Bank ab (in der Regel 2 bis 5 Werktage)."
+                "Die Kaution wird ausschließlich zur Begleichung von Beträgen verwendet, die Sie aus dem Mietvertrag schulden, wie beispielsweise:",
+                "Fehlender Kraftstoff bei Rückgabe des Fahrzeugs;",
+                "Zusatztage oder verspätete Rückgabe;",
+                "Kilometerstand über der vereinbarten Freigrenze oder dem Kilometerpaket;",
+                "Verkehrsstrafen, Autobahnmautgebühren (Expressway) und Parkgebühren während der Mietzeit;",
+                "Sonderreinigung oder Rauchen im Fahrzeug;",
+                "Verlorene oder beschädigte Schlüssel, WLAN-Geräte, Kindersitze oder sonstiges Zubehör;",
+                "Schäden oder Verlust am Fahrzeug bis zur Höhe Ihrer Selbstbeteiligung;",
+                "Einwegmiet- oder Zustellgebühren, die nicht im Voraus bezahlt wurden; sowie",
+                "sonstige unbezahlte Gebühren, die in Ihrem Mietvertrag aufgeführt sind.",
+                "Jeder Betrag, den wir von der Kaution einbehalten, wird auf einer detaillierten Schlussrechnung ausgewiesen. Bei Schäden legen wir zudem den Rückgabe-Inspektionsbericht, Fotos sowie den Kostenvoranschlag oder die Reparaturrechnung vor."
             ]
         },
         {
-            "heading": "9. Währung und Wechselkurse",
+            "heading": "8. Freigabe und automatische Erstattung",
             "paragraphs": [
-                "Kautionen werden in USD, EUR oder LKR verarbeitet. Bei abweichender Kartenwährung rechnet Ihre kartenausgebende Bank zu deren Wechselkursen um."
+                "Die Kaution wird 14 Tage nach Rückgabe des Fahrzeugs und Abschluss der Miete automatisch freigegeben. Sie müssen keinen Antrag stellen.",
+                "Fallen keine Gebühren an, wird die Kaution in voller Höhe freigegeben. Nach unserem Ermessen können wir sie auch früher freigeben.",
+                "Fallen Kosten an, buchen wir nur den geschuldeten Betrag ab und geben den Restbetrag innerhalb desselben 14-Tage-Zeitraums frei.",
+                "Die 14-tägige Frist gibt uns Zeit, behördliche Bußgelder, Mautgebühren oder Schadensgutachten zu erhalten, die mit Ihrer Miete verknüpft sind.",
+                "Sobald wir die Blockierung aufheben, kann Ihre Bank einige zusätzliche Werktage benötigen, um das Guthaben als verfügbar anzuzeigen. Dies hängt von Ihrer Bank ab, insbesondere bei Karten, die außerhalb Sri Lankas ausgestellt wurden.",
+                "Wenn Sie Ihre Anmietung stornieren, nachdem die Kaution autorisiert wurde, wird die Blockierung innerhalb von 14 Tagen nach der Stornierung aufgehoben.",
+                "Barkautionen werden bei Rückgabe erstattet, sofern keine Kosten anfallen, oder per Banküberweisung innerhalb von 14 Tagen."
             ]
         },
         {
-            "heading": "10. Kontakt",
+            "heading": "9. Nachträglich festgestellte Kosten",
             "paragraphs": [
-                "Bei Fragen zur Kaution erreichen Sie unsere Buchhaltung unter:",
+                "Gelegentlich erreicht uns ein Bußgeld, eine Mautgebühr oder eine andere mit Ihrer Miete verknüpfte Forderung erst nach Freigabe der Kaution. In diesem Fall senden wir Ihnen die Nachweise und Belege zu, und Sie erklären sich damit einverstanden, dass wir den Betrag der für Ihre Miete verwendeten Karte belasten dürfen, wie im Mietvertrag vereinbart."
+            ]
+        },
+        {
+            "heading": "10. Streitigkeiten",
+            "paragraphs": [
+                "Wenn Sie mit einem von Ihrer Kaution einbehaltenen Betrag nicht einverstanden sind, kontaktieren Sie uns bitte innerhalb von 7 Tagen nach Erhalt der Schlussrechnung. Wir prüfen die Nachweise und antworten innerhalb von 3 bis 5 Werktagen."
+            ]
+        },
+        {
+            "heading": "11. Währung und Wechselkurse",
+            "paragraphs": [
+                "Kautionen werden in USD, EUR oder LKR verarbeitet. Wenn Ihre Karte auf eine andere Währung lautet, rechnet Ihre Bank den Betrag zu ihrem eigenen Wechselkurs um und kann Gebühren erheben. Aufgrund von Wechselkursschwankungen kann der freigegebene Betrag geringfügig von dem ursprünglich blockierten Betrag in Ihrer Kartenwährung abweichen. R.C.S.L. haftet nicht für Wechselkursdifferenzen oder Bankgebühren."
+            ]
+        },
+        {
+            "heading": "12. Buchungen über Reisepartner",
+            "paragraphs": [
+                "Wenn Sie über ein Online-Reisebüro, einen Reisevermittler oder ein Hotel gebucht haben, ist bei der Abholung dennoch eine Kaution erforderlich, es sei denn, auf Ihrem Buchungsgutschein ist ausdrücklich etwas anderes angegeben. Eine von Dritten verkaufte Kautions- oder Selbstbeteiligungsversicherung ist eine separate Vereinbarung zwischen Ihnen und diesem Anbieter."
+            ]
+        },
+        {
+            "heading": "13. Ihre Kartendaten",
+            "paragraphs": [
+                "Kartenzahlungen und Vorabautorisierungen werden von PCI DSS-konformen Zahlungsdienstleistern verarbeitet. R.C.S.L. speichert weder Ihre vollständige Kartennummer noch die Prüfnummer (CVV). Weitere Informationen finden Sie in unserer Datenschutzerklärung."
+            ]
+        },
+        {
+            "heading": "14. Kontakt",
+            "paragraphs": [
+                "Bei Fragen zu Ihrer Kaution kontaktieren Sie uns bitte:",
                 "E-Mail: accounts@rentalcarssrilanka.com",
                 "Telefon / WhatsApp: +94 70 222 7219",
-                "Adresse: 155/3, Minuwangoda road, Bolawalana, Negombo, Sri Lanka."
+                "Adresse: 155/3, Minuwangoda road, Bolawalana, Negombo, Sri Lanka",
+                "Bitte geben Sie Ihre Buchungsnummer an, damit wir Ihnen zügig helfen können."
             ]
         }
     ]

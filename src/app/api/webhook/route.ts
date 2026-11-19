@@ -678,12 +678,12 @@ async function processReservation(body: any, origin: string) {
         .insert(billingAddresses)
         .values({
           customerId: customerProfile.id,
-          country: customer.country || "USA",
-          address: customer.address || "123 Main St",
-          addressSecondary: customer.address_secondary || "Apt 1",
-          city: customer.city || "New York",
-          state: customer.state || "NY",
-          zip: customer.zip || "10001",
+          country: customer.country || "lk",
+          address: customer.address || '',
+          addressSecondary: customer.address_secondary || "",
+          city: customer.city || "",
+          state: customer.state || "",
+          zip: customer.zip || "",
         })
         .returning({ id: billingAddresses.id });
 
