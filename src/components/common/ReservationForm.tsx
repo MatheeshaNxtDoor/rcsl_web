@@ -1144,8 +1144,8 @@ function LocationSelect({
               </div>
             )}
 
-            {/* Search Bar */}
-            <div className={isMobileOrTablet ? 'mb-3' : 'sticky top-0 z-10 border-b border-gray-100 bg-white p-2'}>
+            {/* Search Bar (commented out) */}
+            {/* <div className={isMobileOrTablet ? 'mb-3' : 'sticky top-0 z-10 border-b border-gray-100 bg-white p-2'}>
               <div className="relative flex items-center">
                 <Search
                   size={16}
@@ -1170,7 +1170,7 @@ function LocationSelect({
                   </button>
                 )}
               </div>
-            </div>
+            </div> */}
 
             <div className={`overflow-y-auto divide-y divide-gray-50 ${isMobileOrTablet ? 'flex-1' : 'max-h-64'}`}>
               {filteredLocations.length > 0 ? (
