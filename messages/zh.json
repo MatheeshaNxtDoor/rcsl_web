@@ -1,17 +1,17 @@
 {
     "home_page": {
         "title": "首页",
-        "description": "直接预订，租车立省高达40%",
+        "description": "直接预订，租车立省高达30%",
         "seo_title": "斯里兰卡租车 | 自驾与机场取车 | RCSL",
         "seo_description": "通过 Rental Cars Sri Lanka 租车，畅享自驾游、科伦坡机场送车、$0起赔额全保、24/7全天候中文客服及无隐形费用。",
         "hero_section": {
-            "title": "直接预订，租车立省高达40%",
+            "title": "直接预订，租车立省高达30%",
             "description": "省心、值得信赖、绝无隐藏费用"
         },
         "info_section": {
             "support": {
                 "title": "24/7全天候支持",
-                "description": "随时随地为您服务"
+                "description": "任何时间、任何一天均可取车"
             },
             "insurance": {
                 "title": "$0起赔额保障",
@@ -154,7 +154,7 @@
     },
     "login_page": {
         "title": "登录",
-        "description": "直接预订，租车立省高达40%",
+        "description": "直接预订，租车立省高达30%",
         "seo_title": "客户登录与管理入口 | Rental Cars Sri Lanka",
         "seo_description": "登录您的 Rental Cars Sri Lanka 账户，轻松管理您的租车预订、修改行程并完成快速在线值机。",
         "email_page": {
@@ -214,7 +214,7 @@
     },
     "business_page": {
         "title": "企业商务租车",
-        "description": "直接预订，租车立省高达40%",
+        "description": "直接预订，租车立省高达30%",
         "seo_title": "斯里兰卡企业及长租租车服务 | RCSL 车队",
         "seo_description": "为在斯里兰卡的企业、国际组织及外籍人士提供灵活的企业租车和长期车队租赁服务，配备专属客户经理与正规电子发票。",
         "hero_section": {
@@ -275,7 +275,7 @@
     },
     "contact_us_page": {
         "title": "联系我们",
-        "description": "直接预订，租车立省高达40%",
+        "description": "直接预订，租车立省高达30%",
         "seo_title": "联系我们与24小时道路救援 | Rental Cars Sri Lanka",
         "seo_description": "有疑问或需要预订协助？欢迎通过电话、WhatsApp 或邮件联系我们。提供 24/7 客户支持及全岛紧急道路救援。",
         "contact_form": {
@@ -377,7 +377,7 @@
     },
     "reservation_page": {
         "title": "预订租车",
-        "description": "直接预订，租车立省高达40%",
+        "description": "直接预订，租车立省高达30%",
         "seo_title": "在线预订斯里兰卡租车 | 即时确认",
         "seo_description": "选择经济型轿车、中级轿车、SUV与多座客车。价格透明、即时确认、免费取消，支持科伦坡机场免排队取车。",
         "filters": {
@@ -669,7 +669,7 @@
     },
     "booking_status_page": {
         "title": "预订状态",
-        "description": "预订详情 | 直接预订，租车立省高达40%",
+        "description": "预订详情 | 直接预订，租车立省高达30%",
         "seo_title": "查看与管理您的租车预订 | Rental Cars Sri Lanka",
         "seo_description": "在 Rental Cars Sri Lanka 查看您的租车订单详情、取车时间表、加装配件与支付结算凭据。",
         "booking_confirmed": {

@@ -1,17 +1,17 @@
 {
     "home_page": {
         "title": "ホーム",
-        "description": "直前予約でレンタカーが最大40%お得に",
+        "description": "直前予約でレンタカーが最大30%お得に",
         "seo_title": "スリランカ レンタカー | セルフドライブ＆空港ピックアップ | RCSL",
         "seo_description": "Rental Cars Sri Lankaでスリランカのレンタカーをお得に予約。セルフドライブ、コロンボ空港配車、$0免責補償、24時間年中無休サポート、隠れた追加費用なし。",
         "hero_section": {
-            "title": "直接予約でレンタカーが最大40%お得に",
+            "title": "直接予約でレンタカーが最大30%お得に",
             "description": "ストレスフリー、安心の信頼性、隠れた追加料金一切なし"
         },
         "info_section": {
             "support": {
                 "title": "24時間年中無休サポート",
-                "description": "いつでも、どこでも迅速に対応"
+                "description": "いつでも、何曜日でも受取可能"
             },
             "insurance": {
                 "title": "$0免責プラン",
@@ -154,7 +154,7 @@
     },
     "login_page": {
         "title": "ログイン",
-        "description": "直接予約でレンタカーが最大40%お得に",
+        "description": "直接予約でレンタカーが最大30%お得に",
         "seo_title": "お客様ログイン | Rental Cars Sri Lanka",
         "seo_description": "Rental Cars Sri Lankaアカウントにサインインして、予約の確認・変更や便利なオンラインチェックインをご利用ください。",
         "email_page": {
@@ -214,7 +214,7 @@
     },
     "business_page": {
         "title": "法人向けレンタカー",
-        "description": "直接予約でレンタカーが最大40%お得に",
+        "description": "直接予約でレンタカーが最大30%お得に",
         "seo_title": "スリランカ 法人向け・ビジネスレンタカー | RCSLフリート",
         "seo_description": "スリランカの企業、NGO、駐在員向けの法人レンタカー＆長期リース。専用の請求書発行と専任アカウントマネージャーがサポート。",
         "hero_section": {
@@ -275,7 +275,7 @@
     },
     "contact_us_page": {
         "title": "お問い合わせ",
-        "description": "直接予約でレンタカーが最大40%お得に",
+        "description": "直接予約でレンタカーが最大30%お得に",
         "seo_title": "お問い合わせ＆24時間ロードサービス | Rental Cars Sri Lanka",
         "seo_description": "ご質問や予約のサポートが必要ですか？お電話、WhatsApp、メールでお気軽にご連絡ください。24時間対応のロードサービスも完備。",
         "contact_form": {
@@ -377,7 +377,7 @@
     },
     "reservation_page": {
         "title": "レンタカー予約",
-        "description": "直接予約でレンタカーが最大40%お得に",
+        "description": "直接予約でレンタカーが最大30%お得に",
         "seo_title": "スリランカのレンタカー予約 | 即時確定オンライン予約",
         "seo_description": "スリランカのコンパクトカー、セダン、SUV、バンから自由に選択。明瞭会計、即時予約確定、無料キャンセル、空港配車対応。",
         "filters": {
@@ -669,7 +669,7 @@
     },
     "booking_status_page": {
         "title": "予約状況",
-        "description": "ご予約内容 | 直接予約でレンタカーが最大40%お得に",
+        "description": "ご予約内容 | 直接予約でレンタカーが最大30%お得に",
         "seo_title": "ご予約内容の確認・管理 | Rental Cars Sri Lanka",
         "seo_description": "Rental Cars Sri Lankaでのレンタカー予約内容、受取時間、オプション、お支払い明細をご確認いただけます。",
         "booking_confirmed": {

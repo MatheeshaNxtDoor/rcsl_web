@@ -1,17 +1,17 @@
 {
     "home_page": {
         "title": "Startseite",
-        "description": "Direkt buchen & bis zu 40% bei Mietwagen sparen",
+        "description": "Direkt buchen & bis zu 30% bei Mietwagen sparen",
         "seo_title": "Mietwagen Sri Lanka | Selbstfahrer & Flughafen-Abholung | RCSL",
         "seo_description": "Mieten Sie ein Auto in Sri Lanka mit Rental Cars Sri Lanka. Selbstfahrer-Mietwagen, Übergabe am Flughafen Colombo, 0 $ Selbstbeteiligung, 24/7-Support & keine versteckten Gebühren.",
         "hero_section": {
-            "title": "Direkt buchen & bis zu 40% bei Mietwagen sparen",
+            "title": "Direkt buchen & bis zu 30% bei Mietwagen sparen",
             "description": "Stressfrei, vertrauenswürdig und ohne versteckte Kosten"
         },
         "info_section": {
             "support": {
                 "title": "24/7 Support",
-                "description": "Jederzeit und überall verfügbar"
+                "description": "Abholung jederzeit, an jedem Tag"
             },
             "insurance": {
                 "title": "0 $ Selbstbeteiligung",
@@ -154,7 +154,7 @@
     },
     "login_page": {
         "title": "Anmelden",
-        "description": "Direkt buchen & bis zu 40% bei Mietwagen sparen",
+        "description": "Direkt buchen & bis zu 30% bei Mietwagen sparen",
         "seo_title": "Kunden-Login & Portal | Rental Cars Sri Lanka",
         "seo_description": "Melden Sie sich in Ihrem Konto an, um Reservierungen zu verwalten, Buchungen zu ändern und den schnellen Online-Check-in durchzuführen.",
         "email_page": {
@@ -214,7 +214,7 @@
     },
     "business_page": {
         "title": "Geschäftskunden-Mietwagen",
-        "description": "Direkt buchen & bis zu 40% bei Mietwagen sparen",
+        "description": "Direkt buchen & bis zu 30% bei Mietwagen sparen",
         "seo_title": "Firmenmietwagen in Sri Lanka | Flottenlösungen | RCSL",
         "seo_description": "Flexible Firmenmietwagen und Langzeitmieten für Unternehmen, NGOs und Expats in Sri Lanka. Maßgeschneiderte Rechnungen und persönliche Betreuung.",
         "hero_section": {
@@ -275,7 +275,7 @@
     },
     "contact_us_page": {
         "title": "Kontakt",
-        "description": "Direkt buchen & bis zu 40% bei Mietwagen sparen",
+        "description": "Direkt buchen & bis zu 30% bei Mietwagen sparen",
         "seo_title": "Kontakt & 24/7 Pannenhilfe | Rental Cars Sri Lanka",
         "seo_description": "Fragen oder Unterstützung bei der Buchung? Kontaktieren Sie uns per Telefon, WhatsApp oder E-Mail. 24/7-Support und zuverlässige Pannenhilfe.",
         "contact_form": {
@@ -377,7 +377,7 @@
     },
     "reservation_page": {
         "title": "Reservierung",
-        "description": "Direkt buchen & bis zu 40% bei Mietwagen sparen",
+        "description": "Direkt buchen & bis zu 30% bei Mietwagen sparen",
         "seo_title": "Mietwagen in Sri Lanka buchen | Sofortige Online-Bestätigung",
         "seo_description": "Wählen Sie aus Kleinwagen, Limousinen, SUVs und Vans in Sri Lanka. Transparente Preise, Sofortbestätigung, flexible Stornierung und Flughafenübergabe.",
         "filters": {
@@ -669,7 +669,7 @@
     },
     "booking_status_page": {
         "title": "Buchungsstatus",
-        "description": "Ihre Buchungsdetails | Direkt buchen & bis zu 40% bei Mietwagen sparen",
+        "description": "Ihre Buchungsdetails | Direkt buchen & bis zu 30% bei Mietwagen sparen",
         "seo_title": "Buchung ansehen & verwalten | Rental Cars Sri Lanka",
         "seo_description": "Prüfen Sie Ihre Mietwagenreservierung, Abholzeiten, Zusatzleistungen und Zahlungsdetails bei Rental Cars Sri Lanka.",
         "booking_confirmed": {

@@ -1,17 +1,17 @@
 {
     "home_page": {
         "title": "Home",
-        "description": "Prenota direttamente e risparmia fino al 40% sul noleggio auto",
+        "description": "Prenota direttamente e risparmia fino al 30% sul noleggio auto",
         "seo_title": "Noleggio Auto Sri Lanka | Guida Autonoma e Ritiro in Aeroporto | RCSL",
         "seo_description": "Noleggia un'auto in Sri Lanka con Rental Cars Sri Lanka. Guida autonoma, consegna all'aeroporto di Colombo, franchigia $0, assistenza 24/7 e nessun costo nascosto.",
         "hero_section": {
-            "title": "Prenota direttamente e risparmia fino al 40% sul noleggio auto",
+            "title": "Prenota direttamente e risparmia fino al 30% sul noleggio auto",
             "description": "Senza stress, affidabile e senza costi nascosti"
         },
         "info_section": {
             "support": {
                 "title": "Assistenza 24/7",
-                "description": "Disponibile sempre, ovunque tu sia"
+                "description": "Ritiro in qualsiasi momento, qualsiasi giorno"
             },
             "insurance": {
                 "title": "Offerte con Franchigia $0",
@@ -154,7 +154,7 @@
     },
     "login_page": {
         "title": "Accesso",
-        "description": "Prenota direttamente e risparmia fino al 40% sul noleggio auto",
+        "description": "Prenota direttamente e risparmia fino al 30% sul noleggio auto",
         "seo_title": "Login Clienti & Portale | Rental Cars Sri Lanka",
         "seo_description": "Accedi al tuo account Rental Cars Sri Lanka per gestire le tue prenotazioni, modificare itinerari ed effettuare il check-in online.",
         "email_page": {
@@ -214,7 +214,7 @@
     },
     "business_page": {
         "title": "Noleggio Auto Aziendale",
-        "description": "Prenota direttamente e risparmia fino al 40% sul noleggio auto",
+        "description": "Prenota direttamente e risparmia fino al 30% sul noleggio auto",
         "seo_title": "Noleggio Auto Corporate e Flotte Sri Lanka | RCSL",
         "seo_description": "Noleggio auto aziendale e leasing flotta a lungo termine per aziende, ONG ed espatriati in Sri Lanka. Fatturazione dedicata e account manager.",
         "hero_section": {
@@ -275,7 +275,7 @@
     },
     "contact_us_page": {
         "title": "Contattaci",
-        "description": "Prenota direttamente e risparmia fino al 40% sul noleggio auto",
+        "description": "Prenota direttamente e risparmia fino al 30% sul noleggio auto",
         "seo_title": "Contatti & Soccorso Stradale 24/7 | Rental Cars Sri Lanka",
         "seo_description": "Hai domande o hai bisogno di supporto per la prenotazione? Contattaci via telefono, WhatsApp o email. Assistenza clienti attiva 24 ore su 24.",
         "contact_form": {
@@ -377,7 +377,7 @@
     },
     "reservation_page": {
         "title": "Prenotazione",
-        "description": "Prenota direttamente e risparmia fino al 40% sul noleggio auto",
+        "description": "Prenota direttamente e risparmia fino al 30% sul noleggio auto",
         "seo_title": "Prenota un'Auto a Noleggio in Sri Lanka | Conferma Immediata",
         "seo_description": "Scegli tra city car, berline, SUV e monovolume in Sri Lanka. Prezzi trasparenti, conferma istantanea, cancellazione gratuita e ritiro in aeroporto.",
         "filters": {
@@ -669,7 +669,7 @@
     },
     "booking_status_page": {
         "title": "Stato Prenotazione",
-        "description": "Dettagli della tua prenotazione | Prenota direttamente e risparmia fino al 40% sul noleggio auto",
+        "description": "Dettagli della tua prenotazione | Prenota direttamente e risparmia fino al 30% sul noleggio auto",
         "seo_title": "Visualizza & Gestisci la Prenotazione | Rental Cars Sri Lanka",
         "seo_description": "Controlla i dettagli del noleggio, date, orari di ritiro, optional e riepilogo del pagamento su Rental Cars Sri Lanka.",
         "booking_confirmed": {

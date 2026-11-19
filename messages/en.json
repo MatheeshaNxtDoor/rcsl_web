@@ -1,17 +1,17 @@
 {
     "home_page": {
         "title": "Home",
-        "description": "Book Direct & Save up to 40% on Car rentals",
+        "description": "Book Direct & Save up to 30% on Car rentals",
         "seo_title": "Car Rental Sri Lanka | Self-Drive & Airport Pickups | RCSL",
         "seo_description": "Rent a car in Sri Lanka with Rental Cars Sri Lanka. Enjoy self-drive rentals, Colombo airport delivery, $0 excess insurance, 24/7 support & no hidden fees.",
         "hero_section": {
-            "title": "Book Direct & Save up to 40% on Car rentals",
+            "title": "Book Direct & Save up to 30% on Car rentals",
             "description": "Stress-free, Trustworthy and No hidden costs"
         },
         "info_section": {
             "support": {
                 "title": "24/7 Support",
-                "description": "Available anytime, anywhere"
+                "description": "Pick Up Anytime, Any Day"
             },
             "insurance": {
                 "title": "$0 Excess Offers",
@@ -154,7 +154,7 @@
     },
     "login_page": {
         "title": "Login",
-        "description": "Book Direct & Save up to 40% on Car rentals",
+        "description": "Book Direct & Save up to 30% on Car rentals",
         "seo_title": "Customer Login & Portal | Rental Cars Sri Lanka",
         "seo_description": "Sign in to your Rental Cars Sri Lanka account to manage your reservations, modify bookings, and complete fast online check-in.",
         "email_page": {
@@ -214,7 +214,7 @@
     },
     "business_page": {
         "title": "Business Car Rentals",
-        "description": "Book Direct & Save up to 40% on Car rentals",
+        "description": "Book Direct & Save up to 30% on Car rentals",
         "seo_title": "Corporate & Business Car Rental Sri Lanka | RCSL Fleet",
         "seo_description": "Flexible corporate car rentals and long-term fleet leasing for businesses, NGOs, and expats in Sri Lanka. Tailored invoicing and dedicated account managers.",
         "hero_section": {
@@ -275,7 +275,7 @@
     },
     "contact_us_page": {
         "title": "Contact Us",
-        "description": "Book Direct & Save up to 40% on Car rentals",
+        "description": "Book Direct & Save up to 30% on Car rentals",
         "seo_title": "Contact Us & 24/7 Roadside Support | Rental Cars Sri Lanka",
         "seo_description": "Have questions or need booking assistance? Contact Rental Cars Sri Lanka via phone, WhatsApp, or email. 24/7 customer support and breakdown assistance.",
         "contact_form": {
@@ -377,7 +377,7 @@
     },
     "reservation_page": {
         "title": "Reservation",
-        "description": "Book Direct & Save up to 40% on Car rentals",
+        "description": "Book Direct & Save up to 30% on Car rentals",
         "seo_title": "Book a Rental Car in Sri Lanka | Instant Online Booking",
         "seo_description": "Choose from our fleet of city cars, sedans, SUVs, and vans in Sri Lanka. Transparent pricing, instant confirmation, flexible cancellation, and airport pickup.",
         "filters": {
@@ -669,7 +669,7 @@
     },
     "booking_status_page": {
         "title": "Booking",
-        "description": "Your booking is details | Book Direct & Save up to 40% on Car rentals   ",
+        "description": "Your booking is details | Book Direct & Save up to 30% on Car rentals   ",
         "seo_title": "View & Manage Your Reservation | Rental Cars Sri Lanka",
         "seo_description": "Review your vehicle rental reservation details, pickup schedule, add-ons, and payment summary with Rental Cars Sri Lanka.",
         "booking_confirmed": {

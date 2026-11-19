@@ -1,17 +1,17 @@
 {
     "home_page": {
         "title": "Strona główna",
-        "description": "Rezerwuj bezpośrednio i zaoszczędź do 40% na wynajmie samochodów",
+        "description": "Rezerwuj bezpośrednio i zaoszczędź do 30% na wynajmie samochodów",
         "seo_title": "Wynajem Samochodów Sri Lanka | Auta na Własną Rękę i Odbiór z Lotniska | RCSL",
         "seo_description": "Wynajmij samochód na Sri Lance z Rental Cars Sri Lanka. Samodzielna jazda, dostawa na lotnisko w Kolombo, ubezpieczenie z wkładem własnym 0$, wsparcie 24/7 i brak ukrytych opłat.",
         "hero_section": {
-            "title": "Rezerwuj bezpośrednio i zaoszczędź do 40% na wynajmie samochodów",
+            "title": "Rezerwuj bezpośrednio i zaoszczędź do 30% na wynajmie samochodów",
             "description": "Bezstresowo, bezpiecznie i bez ukrytych kosztów"
         },
         "info_section": {
             "support": {
                 "title": "Wsparcie 24/7",
-                "description": "Dostępni zawsze i wszędzie"
+                "description": "Odbiór o dowolnej porze, każdego dnia"
             },
             "insurance": {
                 "title": "Oferty z wkładem własnym 0$",
@@ -154,7 +154,7 @@
     },
     "login_page": {
         "title": "Logowanie",
-        "description": "Rezerwuj bezpośrednio i zaoszczędź do 40% na wynajmie samochodów",
+        "description": "Rezerwuj bezpośrednio i zaoszczędź do 30% na wynajmie samochodów",
         "seo_title": "Logowanie klienta i portal | Rental Cars Sri Lanka",
         "seo_description": "Zaloguj się na konto Rental Cars Sri Lanka, aby zarządzać rezerwacjami, modyfikować szczegóły i przejść szybką odprawę online.",
         "email_page": {
@@ -214,7 +214,7 @@
     },
     "business_page": {
         "title": "Wynajem samochodów dla firm",
-        "description": "Rezerwuj bezpośrednio i zaoszczędź do 40% na wynajmie samochodów",
+        "description": "Rezerwuj bezpośrednio i zaoszczędź do 30% na wynajmie samochodów",
         "seo_title": "Wynajem Samochodów dla Firm Sri Lanka | Flota RCSL",
         "seo_description": "Elastyczny wynajem korporacyjny i długoterminowy leasing floty dla firm, organizacji pozarządowych i ekspatów na Sri Lance. Faktury i dedykowany opiekun konta.",
         "hero_section": {
@@ -275,7 +275,7 @@
     },
     "contact_us_page": {
         "title": "Kontakt",
-        "description": "Rezerwuj bezpośrednio i zaoszczędź do 40% na wynajmie samochodów",
+        "description": "Rezerwuj bezpośrednio i zaoszczędź do 30% na wynajmie samochodów",
         "seo_title": "Kontakt i Pomoc Drogowa 24/7 | Rental Cars Sri Lanka",
         "seo_description": "Masz pytania lub potrzebujesz pomocy przy rezerwacji? Skontaktuj się z Rental Cars Sri Lanka telefonicznie, przez WhatsApp lub e-mail. Wsparcie 24/7.",
         "contact_form": {
@@ -377,7 +377,7 @@
     },
     "reservation_page": {
         "title": "Rezerwacja",
-        "description": "Rezerwuj bezpośrednio i zaoszczędź do 40% na wynajmie samochodów",
+        "description": "Rezerwuj bezpośrednio i zaoszczędź do 30% na wynajmie samochodów",
         "seo_title": "Zarezerwuj Samochód na Sri Lance | Natychmiastowa Rezerwacja Online",
         "seo_description": "Wybierz spośród naszej floty aut miejskich, sedanów, SUV-ów i vanów na Sri Lance. Przejrzyste ceny, natychmiastowe potwierdzenie i odbiór na lotnisku.",
         "filters": {
@@ -669,7 +669,7 @@
     },
     "booking_status_page": {
         "title": "Rezerwacja",
-        "description": "Szczegóły Twojej rezerwacji | Rezerwuj bezpośrednio i zaoszczędź do 40% na wynajmie samochodów",
+        "description": "Szczegóły Twojej rezerwacji | Rezerwuj bezpośrednio i zaoszczędź do 30% na wynajmie samochodów",
         "seo_title": "Zobacz i Zarządzaj Swoją Rezerwacją | Rental Cars Sri Lanka",
         "seo_description": "Sprawdź szczegóły rezerwacji, harmonogram odbioru, wybrane dodatki i podsumowanie płatności w Rental Cars Sri Lanka.",
         "booking_confirmed": {
