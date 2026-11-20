@@ -101,11 +101,20 @@ export default async function Offers() {
                 </div>
 
                 {/* Clickable Card Overlay */}
-                <Link
-                  href={targetLink}
-                  className="absolute inset-0 z-20 cursor-pointer"
-                  aria-label={title}
-                />
+
+                {offer.fromMenu && offer.externalLink ? (
+                  <Link
+                    href={offer.externalLink}
+                    className="absolute inset-0 z-20 cursor-pointer"
+                    aria-label={title} />
+                ) : (
+                  <Link
+                    href={targetLink}
+                    className="absolute inset-0 z-20 cursor-pointer"
+                    aria-label={title}
+                  />
+                )}
+
               </GradientImage>
             );
           })}

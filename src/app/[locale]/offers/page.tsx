@@ -154,11 +154,18 @@ export default async function OffersPage() {
                                             </div>
 
                                             {/* Clickable Overlay Link to Detail Page */}
-                                            <Link
-                                                href={detailLink}
-                                                className="absolute inset-0 z-20 cursor-pointer"
-                                                aria-label={title}
-                                            />
+                                            {offer.fromMenu && offer.externalLink ? (
+                                                <Link
+                                                    href={offer.externalLink}
+                                                    className="absolute inset-0 z-20 cursor-pointer"
+                                                    aria-label={title} />
+                                            ) : (
+                                                <Link
+                                                    href={detailLink}
+                                                    className="absolute inset-0 z-20 cursor-pointer"
+                                                    aria-label={title}
+                                                />
+                                            )}
                                         </GradientImage>
                                     );
                                 })}

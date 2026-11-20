@@ -104,6 +104,7 @@ export const offers = pgTable("offers", {
   externalLink: text("external_link"),
 
   featured: boolean("featured"),
+  fromMenu: boolean("from_menu").default(false),
 
   order: numeric("order").unique().notNull(),
 

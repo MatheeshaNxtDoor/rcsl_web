@@ -133,7 +133,10 @@ function mapFuelType(
 
 
 // Matches feature labels like "premium_security_deposit_150"
-const SECURITY_DEPOSIT_PATTERN = /^(.+)_security_deposit_(\d+(?:\.\d+)?)$/i;
+//const SECURITY_DEPOSIT_PATTERN = /^(.+)_security_deposit_(\d+(?:\.\d+)?)$/i;
+
+const SECURITY_DEPOSIT_PATTERN =
+  /^(.+?)[\s_]+security[\s_]+deposit[\s_]+(\d+(?:\.\d+)?)$/i;
 
 function parseSecurityDeposits(
   features: { label?: string }[] | undefined
