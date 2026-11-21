@@ -41,7 +41,7 @@ export default async function LocaleLayout({
             {children}
           </CurrencyProvider>
         </NextIntlClientProvider>
-        <Analytics gaId={process.env.G_ANALYTIC_ID as string} />
+        <Analytics gaId={process.env.G_ANALYTIC_ID as string} gtmId={process.env.GTM_ID as string} gtm={process.env.GTM} />
         <FeedbackWidget />
       </body>
     </html>
