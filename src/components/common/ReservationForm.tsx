@@ -19,6 +19,7 @@ import {
 } from 'lucide-react';
 import type { FleetLocation } from '@/lib/hq-api/location-fetcher';
 import Button from "@/components/common/Button";
+import { trackSearchVehicles } from '@/lib/analytics';
 
 type ReservationEngineInitialValues = {
   pickupLocation?: string;
@@ -399,6 +400,16 @@ export default function ReservationEngine({ locations, initialValues }: Reservat
     if (couponCode) {
       params.set('coupon_code', couponCode);
     }
+
+    trackSearchVehicles({
+      pickupLocation,
+      dropoffLocation: !sameReturnLocation ? dropoffLocation : pickupLocation,
+      pickupDate,
+      dropoffDate,
+      pickupTime,
+      dropoffTime,
+      driverAge: actualAge !== null ? actualAge : age,
+    });
 
     router.push(`/reserve?${params.toString()}`);
   }

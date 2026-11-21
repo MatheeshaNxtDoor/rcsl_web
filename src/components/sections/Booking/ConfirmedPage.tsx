@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import Link from 'next/link';
@@ -9,6 +9,7 @@ import { Check, CarFront, MapPin, CalendarDays, CreditCard } from 'lucide-react'
 import Button from '@/components/common/Button';
 import LoadingOverlay from '@/components/common/LoadingOverlay';
 import { formatPrice } from '@/lib/format-price';
+import { trackBookingConfirmed } from '@/lib/analytics';
 import type { FleetLocation } from '@/lib/hq-api/location-fetcher';
 
 type BookingStatus = {
@@ -38,6 +39,7 @@ export default function ConfirmedPage() {
   const [error, setError] = useState('');
   const [vehicleName, setVehicleName] = useState('');
   const [locationName, setLocationName] = useState('');
+  const hasTrackedBookingRef = useRef(false);
 
   // Load the booking status, then resolve vehicle + location names
   useEffect(() => {
@@ -60,6 +62,17 @@ export default function ConfirmedPage() {
         if (cancelled) return;
 
         setStatus(data);
+
+        if (data.paid && !hasTrackedBookingRef.current) {
+          hasTrackedBookingRef.current = true;
+          trackBookingConfirmed({
+            bookingNumber: data.bookingNumber,
+            amount: data.amount,
+            currency: data.currency,
+            paymentType: data.paymentType,
+            status: 'paid',
+          });
+        }
 
         // Resolve the vehicle name (best effort)
         fetch('/api/vehicles', {

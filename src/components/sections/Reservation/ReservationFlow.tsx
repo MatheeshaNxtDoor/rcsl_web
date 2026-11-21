@@ -21,6 +21,13 @@ import ReservationEngine from '@/components/common/ReservationForm';
 import AuthModal from '@/components/common/AuthModal';
 import LoadingOverlay from '@/components/common/LoadingOverlay';
 import Button from '@/components/common/Button';
+import {
+  trackSearchVehicles,
+  trackSelectVehicle,
+  trackAddExtrasPlans,
+  trackStartCheckout,
+  trackBookingConfirmed,
+} from '@/lib/analytics';
 import type { FleetLocation } from '@/lib/hq-api/location-fetcher';
 import type {
   ExtrasCharge,
@@ -1046,6 +1053,14 @@ export default function ReservationFlow() {
   // Stores the picked vehicle and advances to the plans & extras step
   function handleSelectVehicle(vehicle: Vehicle) {
     setSelectedVehicle(vehicle);
+    trackSelectVehicle({
+      id: vehicle.id,
+      name: vehicle.name,
+      category: vehicle.category,
+      transmission: vehicle.transmission,
+      dailyRate: vehicle.baseDailyPrice,
+      totalPrice: vehicle.totalPriceWithoutTaxes,
+    });
     const ageNum = Number(driverAge);
     const isYoungDriver =
       YOUNG_DRIVER_CHARGE_ID > 0 &&
@@ -1075,8 +1090,30 @@ export default function ReservationFlow() {
     setStep(step);
   }
 
+  function handleSelectPackage(packageId: number) {
+    setSelectedPackageId(packageId);
+    const selectedPkg = rentalPackages.find((pkg) => pkg.packageId === packageId);
+    const charge = additionalCharges.find((item) => item.id === packageId);
+    if (selectedPkg) {
+      trackAddExtrasPlans({
+        type: 'plan',
+        id: packageId,
+        name: selectedPkg.packageKey,
+        price: charge ? parseFloat(charge.totalPrice.withTaxes.amount) : undefined,
+      });
+    }
+  }
+
   // Summary card: advances to the KYC/review step
   function handleContinueToReview() {
+    trackStartCheckout({
+      vehicleId: selectedVehicle?.id,
+      vehicleName: selectedVehicle?.name,
+      planName: selectedPlanPricing?.packageKey,
+      extrasCount: Object.keys(selectedExtras).length,
+      totalAmount: summaryTotalPrice,
+      rentalDays,
+    });
     setStep('finalize-kyc');
   }
 
@@ -1116,6 +1153,14 @@ export default function ReservationFlow() {
           message:
             data.message ||
             'This booking exceeds the 2000 USD limit that supported by our payment gateway. Your booking is placed as "Pending" and one of our support agent will reach to you',
+        });
+        trackBookingConfirmed({
+          bookingNumber: data.bookingNumber || '',
+          amount: summaryTotalPrice,
+          currency: 'USD',
+          vehicleName: selectedVehicle?.name,
+          paymentType,
+          status: 'pending',
         });
         setPaymentSubmitting(false);
         busyStop();
@@ -1193,6 +1238,15 @@ export default function ReservationFlow() {
         delete nextExtras[chargeId];
       } else {
         nextExtras[chargeId] = 1;
+        if (charge) {
+          trackAddExtrasPlans({
+            type: 'extra',
+            id: chargeId,
+            name: charge.label,
+            price: parseFloat(charge.totalPrice.withTaxes.amount),
+            quantity: 1,
+          });
+        }
       }
 
       return nextExtras;
@@ -1215,6 +1269,15 @@ export default function ReservationFlow() {
         delete nextExtras[chargeId];
       } else {
         nextExtras[chargeId] = quantity;
+        if (charge) {
+          trackAddExtrasPlans({
+            type: 'extra',
+            id: chargeId,
+            name: charge.label,
+            price: parseFloat(charge.totalPrice.withTaxes.amount),
+            quantity,
+          });
+        }
       }
 
       return nextExtras;
@@ -1726,7 +1789,7 @@ export default function ReservationFlow() {
                   error={packagesError}
                   selectedPackageId={selectedPackageId}
                   securityDeposits={selectedVehicle?.security_deposits}
-                  onSelectPackage={setSelectedPackageId}
+                  onSelectPackage={handleSelectPackage}
                 />
               </div>
 
