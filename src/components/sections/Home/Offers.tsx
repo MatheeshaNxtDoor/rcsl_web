@@ -19,6 +19,8 @@ export default async function Offers() {
     return null;
   }
 
+  const isSingleOffer = dbOffers.length === 1;
+
   return (
     <div className="section relative overflow-hidden">
       <div className="content-wrapper relative z-10 flex h-fit flex-col gap-8 sm:gap-10 lg:gap-[3.125rem]">
@@ -33,7 +35,13 @@ export default async function Offers() {
         <div className="h-5 w-5"></div>
 
         {/* Offers Grid */}
-        <div className="relative grid w-full grid-cols-1 gap-4 sm:gap-5 lg:grid-cols-3 lg:grid-rows-4 lg:gap-[1.5625rem] lg:aspect-[1340/870.52]">
+        <div
+          className={`relative grid w-full grid-cols-1 gap-4 sm:gap-5 lg:grid-cols-3 ${
+            isSingleOffer
+              ? "lg:grid-rows-2 lg:aspect-[1340/422.76]"
+              : "lg:grid-rows-4 lg:aspect-[1340/870.52]"
+          } lg:gap-[1.5625rem]`}
+        >
           {dbOffers.slice(0, 4).map((offer, index) => {
             const isFirst = index === 0;
             const isEnded = offer.endDate

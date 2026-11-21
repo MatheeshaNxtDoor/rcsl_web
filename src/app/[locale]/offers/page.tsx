@@ -56,6 +56,8 @@ export default async function OffersPage() {
         .from(offers)
         .orderBy(desc(offers.order), desc(offers.createdAt));
 
+    const isSingleOffer = allOffers.length === 1;
+
     return (
         <>
             <Header variant="black" />
@@ -83,7 +85,13 @@ export default async function OffersPage() {
                         </div>
                     ) : (
                         <>
-                            <div className="relative grid grid-cols-1 md:grid-cols-3 md:grid-rows-4 w-full md:aspect-[1340/870.52] gap-[1.5625rem]">
+                            <div
+                                className={`relative grid grid-cols-1 md:grid-cols-3 ${
+                                    isSingleOffer
+                                        ? "md:grid-rows-2 md:aspect-[1340/422.76]"
+                                        : "md:grid-rows-4 md:aspect-[1340/870.52]"
+                                } w-full gap-[1.5625rem]`}
+                            >
                                 {allOffers.slice(0, 4).map((offer, index) => {
                                     const isFirst = index === 0;
                                     const isEnded = offer.endDate
