@@ -10,11 +10,11 @@ export default function FeedbackWidget() {
         <>
             <link
                 rel="stylesheet"
-                href="https://cdn.jsdelivr.net/npm/pushfeedback/dist/pushfeedback/pushfeedback.css"
+                href="https://pub-6f6b27d104b944dca16861a2e735de87.r2.dev/pushfeedback/pushfeedback.css"
             />
             <Script
                 type="module"
-                src="https://cdn.jsdelivr.net/npm/pushfeedback/dist/pushfeedback/pushfeedback.esm.js"
+                src="https://pub-6f6b27d104b944dca16861a2e735de87.r2.dev/pushfeedback/pushfeedback.esm.js"
                 strategy="afterInteractive"
             />
             <style>{`:root { --feedback-primary-color: #601b59; }`}</style>
