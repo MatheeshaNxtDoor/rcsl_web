@@ -16,7 +16,7 @@ interface AnalyticsProps {
     gtm?: boolean | string;
 }
 
-export default function Analytics({ gaId, gtmId, gtm }: AnalyticsProps) {
+export default function GoogleAnalyticsModule({ gaId, gtmId, gtm }: AnalyticsProps) {
     const pathname = usePathname();
 
     // Skips every locale variant: /en/admin, /ru/admin, /en/admin/... etc.

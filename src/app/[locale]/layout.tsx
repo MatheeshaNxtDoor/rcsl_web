@@ -4,7 +4,8 @@ import { notFound } from "next/navigation";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { getMessages } from "next-intl/server";
 import { routing } from "../../../i18n/routing";
-import Analytics from "@/components/common/Analytics";
+import GoogleAnalyticsModule from "@/components/common/Analytics";
+import { Analytics } from "@vercel/analytics/next"
 import "../globals.css";
 ;
 import FeedbackWidget from "@/components/common/FeedbackWidget";
@@ -41,7 +42,8 @@ export default async function LocaleLayout({
             {children}
           </CurrencyProvider>
         </NextIntlClientProvider>
-        <Analytics gaId={process.env.G_ANALYTIC_ID as string} gtmId={process.env.GTM_ID as string} gtm={process.env.GTM} />
+        <GoogleAnalyticsModule gaId={process.env.G_ANALYTIC_ID as string} gtmId={process.env.GTM_ID as string} gtm={process.env.GTM} />
+        <Analytics />
         <FeedbackWidget />
       </body>
     </html>
