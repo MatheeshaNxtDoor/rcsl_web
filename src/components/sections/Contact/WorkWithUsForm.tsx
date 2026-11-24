@@ -265,8 +265,8 @@ export default function ContactForm() {
                     </div>
                     <div className="relative flex flex-col justify-between items-left min-w-0">
                         <p className="!text-[0.8125rem] text-[#666]">{t('contact_us_page.contact_options.email_us')}</p>
-                        <a href="mailto:reservations@rentalcarssrilanka.com" className="hover:underline break-all">
-                            <p className="text-black !font-medium text-xs sm:text-sm"> reservations@rentalcarssrilanka.com </p>
+                        <a href="mailto:reservation@rentalcarssrilanka.com" className="hover:underline break-all">
+                            <p className="text-black !font-medium text-xs sm:text-sm"> reservation@rentalcarssrilanka.com </p>
                         </a>
                     </div>
                 </div>

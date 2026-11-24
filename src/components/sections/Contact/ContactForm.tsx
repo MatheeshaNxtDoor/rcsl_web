@@ -80,9 +80,9 @@ export default function ContactForm() {
                     />
                 </div>
             ) : (
-            <form
-                onSubmit={HandleSubmit}
-                className="w-full flex-1 max-w-full lg:max-w-[54rem] min-h-[100px] flex flex-col gap-4 sm:gap-[1.5625rem] p-4 sm:p-[1.5625rem] border border-[#D9D9D9] rounded-[0.625rem] bg-white">
+                <form
+                    onSubmit={HandleSubmit}
+                    className="w-full flex-1 max-w-full lg:max-w-[54rem] min-h-[100px] flex flex-col gap-4 sm:gap-[1.5625rem] p-4 sm:p-[1.5625rem] border border-[#D9D9D9] rounded-[0.625rem] bg-white">
                     <h3 className="text-xl sm:text-2xl font-semibold">{t('contact_us_page.contact_form.send_message')}</h3>
                     <div className="flex flex-col sm:flex-row gap-4 sm:gap-[1.5625rem] relative">
                         <label className="flex flex-col gap-[0.3125rem] w-full">
@@ -97,7 +97,7 @@ export default function ContactForm() {
                                 value={fields.fullName}
                                 onChange={(event) => updateField("fullName", event.target.value)}
                                 className="border border-[#D9D9D9] min-h-[2.8125rem] rounded-[0.3125rem] px-3 sm:px-[1.5rem] text-base w-full focus:outline-none focus:border-[#761B6F]"
-                                />
+                            />
                         </label>
 
                         <label className="flex flex-col gap-[0.3125rem] w-full">
@@ -112,7 +112,7 @@ export default function ContactForm() {
                                 value={fields.email}
                                 onChange={(event) => updateField("email", event.target.value)}
                                 className="border border-[#D9D9D9] min-h-[2.8125rem] rounded-[0.3125rem] px-3 sm:px-[1.5rem] text-base w-full focus:outline-none focus:border-[#761B6F]"
-                                />
+                            />
                         </label>
                     </div>
 
@@ -128,7 +128,7 @@ export default function ContactForm() {
                                 value={fields.bookingReference}
                                 onChange={(event) => updateField("bookingReference", event.target.value)}
                                 className="border border-[#D9D9D9] min-h-[2.8125rem] rounded-[0.3125rem] px-3 sm:px-[1.5rem] text-base w-full focus:outline-none focus:border-[#761B6F]"
-                                />
+                            />
                         </label>
                     </div>
 
@@ -145,7 +145,7 @@ export default function ContactForm() {
                                 value={fields.subject}
                                 onChange={(event) => updateField("subject", event.target.value)}
                                 className="border border-[#D9D9D9] min-h-[2.8125rem] rounded-[0.3125rem] px-3 sm:px-[1.5rem] text-base w-full focus:outline-none focus:border-[#761B6F]"
-                                />
+                            />
                         </label>
                     </div>
 
@@ -162,7 +162,7 @@ export default function ContactForm() {
                                 value={fields.message}
                                 onChange={(event) => updateField("message", event.target.value)}
                                 className="border border-[#D9D9D9] min-h-[8rem] sm:min-h-[10rem] h-[8rem] sm:h-[10rem] max-h-[20rem] rounded-[0.3125rem] p-3 sm:p-[1.5rem] text-base w-full focus:outline-none focus:border-[#761B6F]"
-                                />
+                            />
                         </label>
                     </div>
                     <div className="flex flex-col gap-[0.625rem] relative">
@@ -184,7 +184,7 @@ export default function ContactForm() {
                     </div>
 
 
-            </form>
+                </form>
             )}
 
             <div className="w-full lg:w-[22rem] lg:shrink-0 min-h-[100px] flex flex-col sm:grid sm:grid-cols-2 lg:flex lg:flex-col gap-4 sm:gap-[1.5625rem] relative">
@@ -204,7 +204,7 @@ export default function ContactForm() {
                             <p className="text-black !font-medium text-sm sm:text-base"> +94 70 222 7219 </p>
                         </a>
                     </div>
-                </div> 
+                </div>
 
                 <div className="relative flex flex-row min-h-[6.5rem] sm:min-h-[7.8125rem] rounded-[0.625rem] p-4 sm:p-[1.5625rem] gap-3 sm:gap-[1.5625rem] border border-[#D9D9D9] bg-white items-center">
                     <div className="flex flex-row items-center gap-[0.625rem] shrink-0">
@@ -218,11 +218,11 @@ export default function ContactForm() {
                     </div>
                     <div className="relative flex flex-col justify-between items-left min-w-0">
                         <p className="!text-[0.8125rem] text-[#666]">{t('contact_us_page.contact_options.email_us')}</p>
-                        <a href="mailto:reservations@rentalcarssrilanka.com" className="hover:underline break-all">
-                            <p className="text-black !font-medium text-xs sm:text-sm"> reservations@rentalcarssrilanka.com </p>
+                        <a href="mailto:reservation@rentalcarssrilanka.com" className="hover:underline break-all">
+                            <p className="text-black !font-medium text-xs sm:text-sm"> reservation@rentalcarssrilanka.com </p>
                         </a>
                     </div>
-                </div>   
+                </div>
 
                 <div className="relative flex flex-row min-h-[6.5rem] sm:min-h-[7.8125rem] rounded-[0.625rem] p-4 sm:p-[1.5625rem] gap-3 sm:gap-[1.5625rem] border border-[#D9D9D9] bg-white items-center">
                     <div className="flex flex-row items-center gap-[0.625rem] shrink-0">
@@ -240,7 +240,7 @@ export default function ContactForm() {
                             <p className="text-black !font-medium text-xs sm:text-sm leading-tight"> {t('contact_us_page.contact_options.address')} </p>
                         </a>
                     </div>
-                </div> 
+                </div>
 
                 <div className="relative flex flex-row min-h-[6.5rem] sm:min-h-[7.8125rem] rounded-[0.625rem] p-4 sm:p-[1.5625rem] gap-3 sm:gap-[1.5625rem] border border-[#D9D9D9] bg-white items-center">
                     <div className="relative flex flex-col gap-[0.625rem] items-left w-full">
@@ -252,7 +252,7 @@ export default function ContactForm() {
                             </Button>
                         </Link>
                     </div>
-                </div> 
+                </div>
             </div>
 
         </div>

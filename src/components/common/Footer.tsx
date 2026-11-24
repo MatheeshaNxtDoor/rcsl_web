@@ -59,10 +59,10 @@ export default async function Footer() {
                                     className="mt-0.5 h-auto w-8 shrink-0 object-contain"
                                 />
                                 <a
-                                    href="mailto:reservations@rentalcarssrilanka.com"
+                                    href="mailto:reservation@rentalcarssrilanka.com"
                                     className="min-w-0 break-all text-black transition-colors hover:text-gray-600"
                                 >
-                                    <p className="!font-medium">reservations@rentalcarssrilanka.com</p>
+                                    <p className="!font-medium">reservation@rentalcarssrilanka.com</p>
                                 </a>
                             </div>
                         </div>
