@@ -1117,6 +1117,40 @@ export default function ReservationFlow() {
     setStep('finalize-kyc');
   }
 
+  function gtagReportConversion(url: string, amount: number, bookingNumber: string) {
+    let redirected = false;
+    const redirect = () => {
+      if (!redirected && url) {
+        redirected = true;
+        window.location.href = url;
+      }
+    };
+
+    // Safety fallback: redirect after 1s if gtag is blocked by adblockers
+    const fallbackTimer = setTimeout(redirect, 1000);
+
+    const callback = () => {
+      clearTimeout(fallbackTimer);
+      redirect();
+    };
+
+    if (typeof window !== 'undefined' && typeof (window as any).gtag === 'function') {
+      (window as any).gtag('event', 'conversion', {
+        send_to: 'AW-18494161085/9OIvCNO1yLwdEL2B2vJE',
+        value: amount || 1.0,
+        currency: 'USD',
+        transaction_id: bookingNumber || '',
+        event_callback: callback,
+      });
+    } else {
+      clearTimeout(fallbackTimer);
+      redirect();
+    }
+
+    return false;
+  }
+
+
   // Payment step: confirm the booking on HQ, then redirect to the payment link
   async function handleConfirmAndPay() {
     if (!cartId || paymentSubmitting) return;
@@ -1167,7 +1201,8 @@ export default function ReservationFlow() {
         return;
       }
 
-      window.location.href = data.paymentLink;
+      gtagReportConversion(data.paymentLink, summaryTotalPrice, data.bookingNumber || '');
+      //window.location.href = data.paymentLink;
     } catch (error) {
       console.error('Confirm & pay failed:', error);
       setPaymentError(
@@ -1487,17 +1522,15 @@ export default function ReservationFlow() {
               <div className="fixed inset-0 z-[999999] flex lg:hidden">
                 {/* Backdrop */}
                 <div
-                  className={`fixed inset-0 bg-black/50 ${
-                    isClosingMobileFilters ? 'animate-fade-out-overlay' : 'animate-fade-in-overlay'
-                  }`}
+                  className={`fixed inset-0 bg-black/50 ${isClosingMobileFilters ? 'animate-fade-out-overlay' : 'animate-fade-in-overlay'
+                    }`}
                   onClick={closeMobileFilters}
                 />
 
                 {/* Drawer Content */}
                 <div
-                  className={`relative ml-auto flex h-full w-full max-w-sm flex-col bg-white shadow-2xl z-[1000000] ${
-                    isClosingMobileFilters ? 'animate-drawer-slide-out' : 'animate-drawer-slide-in'
-                  }`}
+                  className={`relative ml-auto flex h-full w-full max-w-sm flex-col bg-white shadow-2xl z-[1000000] ${isClosingMobileFilters ? 'animate-drawer-slide-out' : 'animate-drawer-slide-in'
+                    }`}
                 >
                   <div className="flex items-center justify-between border-b border-[#D9D9D9] px-4 py-3 bg-white">
                     <div className="flex items-center gap-2">
