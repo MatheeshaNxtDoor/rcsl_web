@@ -12,11 +12,15 @@ import FeedbackWidget from "@/components/common/FeedbackWidget";
 import { CurrencyProvider } from "@/context/CurrencyContext";
 
 
+export function generateStaticParams() {
+  return routing.locales.map((locale) => ({ locale }));
+}
+
 export const metadata: Metadata = {
   icons: {
-    icon: "/images/common/favicon.png",
-    shortcut: "/images/common/favicon.png",
-    apple: "/images/common/favicon.png",
+    icon: "https://website-files.dayarathna.me/rcsl/common/favicon.png",
+    shortcut: "https://website-files.dayarathna.me/rcsl/common/favicon.png",
+    apple: "https://website-files.dayarathna.me/rcsl/common/favicon.png",
   },
 };
 
