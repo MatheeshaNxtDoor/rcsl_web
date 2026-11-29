@@ -9,6 +9,8 @@ import { getTranslations } from "next-intl/server";
 
 import type { Metadata } from 'next';
 
+export const revalidate = 3600;
+
 export async function generateMetadata({
     params,
 }: {

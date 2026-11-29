@@ -11,6 +11,8 @@ import Fleet from "@/components/sections/Home/FleetHorizontally";
 import Metrics from "@/components/sections/Home/Metrics";
 import { getTranslations } from "next-intl/server";
 
+export const revalidate = 3600;
+
 export async function generateMetadata({
     params,
 }: {

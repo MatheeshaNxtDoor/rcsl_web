@@ -10,6 +10,8 @@ import GradientImage from "@/components/common/GradientImage";
 import { db } from "@/db";
 import { offers, type LocalizedText } from "@/db/schema";
 
+export const revalidate = 3600;
+
 interface SingleOfferPageProps {
     params: Promise<{
         locale: string;

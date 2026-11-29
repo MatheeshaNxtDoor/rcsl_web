@@ -10,6 +10,8 @@ import BlogCard from "@/components/common/BlogCard";
 import { db } from "@/db";
 import { blogs, type LocalizedText } from "@/db/schema";
 
+export const revalidate = 3600;
+
 interface BlogPageProps {
     params: Promise<{
         locale: string;

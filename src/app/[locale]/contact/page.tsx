@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 
+export const revalidate = 3600;
+
 import ContactForm from "@/components/sections/Contact/ContactForm";
 import Footer from "@/components/common/Footer";
 import Header from "@/components/common/header";
