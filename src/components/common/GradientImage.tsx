@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { CSSProperties, ReactNode } from "react";
 
 type GradientImageDirection =
@@ -64,6 +63,10 @@ export default function GradientImage({
   absolute = false,
   children,
 }: GradientImageProps) {
+  const resolvedSrc = src?.startsWith("/images/")
+    ? src.replace("/images/", "https://website-files.dayarathna.me/rcsl/")
+    : src;
+
   return (
     <div
       className={`${
@@ -71,13 +74,10 @@ export default function GradientImage({
       } z-0 overflow-hidden ${className}`}
       style={{ "--blur-direction": blurDirections[direction] } as CSSProperties}
     >
-      <Image
-        src={src}
+      <img
+        src={resolvedSrc}
         alt={alt}
-        fill
-        priority={priority}
-        sizes={sizes || (absolute ? "100vw" : "(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw")}
-        className="object-cover"
+        className="absolute inset-0 w-full h-full object-cover"
       />
       {/* Progressive blur: 0px at the opposite side -> 10px at the direction edge */}
       <div className="progressive-blur">

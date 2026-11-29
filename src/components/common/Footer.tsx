@@ -1,5 +1,4 @@
 import { getTranslations } from "next-intl/server";
-import Image from "next/image";
 
 export default async function Footer() {
     const t = await getTranslations("footer");
@@ -17,8 +16,8 @@ export default async function Footer() {
 
                         <div className="flex max-w-[27rem] flex-col items-start gap-4">
                             <div className="flex min-w-0 w-full items-start gap-[0.625rem]">
-                                <Image
-                                    src="/images/common/placeholder.png"
+                                <img
+                                    src="https://website-files.dayarathna.me/rcsl/common/placeholder.png"
                                     alt="Address"
                                     width={32}
                                     height={32}
@@ -35,8 +34,8 @@ export default async function Footer() {
                             </div>
 
                             <div className="flex min-w-0 w-full items-start gap-[0.625rem]">
-                                <Image
-                                    src="/images/common/telephone.png"
+                                <img
+                                    src="https://website-files.dayarathna.me/rcsl/common/telephone.png"
                                     alt="Telephone"
                                     width={32}
                                     height={32}
@@ -51,8 +50,8 @@ export default async function Footer() {
                             </div>
 
                             <div className="flex min-w-0 w-full items-start gap-[0.625rem]">
-                                <Image
-                                    src="/images/common/email.png"
+                                <img
+                                    src="https://website-files.dayarathna.me/rcsl/common/email.png"
                                     alt="Email"
                                     width={32}
                                     height={32}

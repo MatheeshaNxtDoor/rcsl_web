@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { and, desc, eq, isNull, ne, or } from "drizzle-orm";
@@ -177,13 +176,14 @@ export default async function SingleBlogPage({ params }: BlogPageProps) {
                     {/* Banner Image */}
                     {post.bannerImage && (
                         <div className="relative w-full aspect-[16/9] overflow-hidden rounded-[1rem] bg-[#EDEDED] my-[2.5rem]">
-                            <Image
-                                src={post.bannerImage}
+                            <img
+                                src={
+                                    post.bannerImage.startsWith("/images/")
+                                        ? post.bannerImage.replace("/images/", "https://website-files.dayarathna.me/rcsl/")
+                                        : post.bannerImage
+                                }
                                 alt={title}
-                                fill
-                                priority
-                                sizes="(max-width: 1024px) 100vw, 900px"
-                                className="object-cover"
+                                className="w-full h-full object-cover"
                             />
                         </div>
                     )}

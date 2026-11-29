@@ -5,7 +5,6 @@ import { useRouter, useSearchParams } from 'next/navigation'
 
 import { authClient } from '@/lib/auth/client';
 import { COUNTRIES, flagUrl } from '@/lib/countries';
-import Image from "next/image";
 import { useTranslations } from 'next-intl';
 
 import Button from "@/components/common/Button";
@@ -671,8 +670,8 @@ export default function AuthFlow({ onSuccess, returnTo }: AuthFlowProps) {
   return (
     <div className="w-fit-content h-fit-content flex flex-col justify-center items-top relative">
       <div className="flex flex-col justify-center items-center relative pb-[0.625rem]">
-        <Image
-          src="/images/common/logo-dark-rcsl.png"
+        <img
+          src="https://website-files.dayarathna.me/rcsl/common/logo-dark-rcsl.png"
           alt="Rental Cars Sri Lanka Logo"
           width={91}
           height={63}

@@ -133,23 +133,23 @@ export default function VehiclesList({
 
                             <div className="flex flex-row gap-[1.5625rem]">
                                 <div className="flex items-center gap-[0.3125rem]">
-                                    <img src="/images/reservation/icons/air_conditioning.png" alt="Air conditioning" className="h-[1.5625rem] object-contain" />
+                                    <img src="https://website-files.dayarathna.me/rcsl/reservation/icons/air_conditioning.png" alt="Air conditioning" className="h-[1.5625rem] object-contain" />
                                     <p className="!text-[0.8125rem]">{vehicle.airConditioning ? "A/C" : "NO"}</p>
                                 </div>
                                 <div className="flex items-center gap-[0.3125rem]">
-                                    <img src="/images/reservation/icons/doors.png" alt="Doors" className="h-[1.5625rem] object-contain" />
+                                    <img src="https://website-files.dayarathna.me/rcsl/reservation/icons/doors.png" alt="Doors" className="h-[1.5625rem] object-contain" />
                                     <p className="!text-[0.8125rem]">{vehicle.doors}</p>
                                 </div>
                                 <div className="flex items-center gap-[0.3125rem]">
-                                    <img src="/images/reservation/icons/seats.png" alt="Seats" className="h-[1.5625rem] object-contain" />
+                                    <img src="https://website-files.dayarathna.me/rcsl/reservation/icons/seats.png" alt="Seats" className="h-[1.5625rem] object-contain" />
                                     <p className="!text-[0.8125rem]">{vehicle.seats}</p>
                                 </div>
                                 <div className="flex items-center gap-[0.3125rem]">
-                                    <img src="/images/reservation/icons/transmission.png" alt="Transmission" className="h-[1.5625rem] object-contain" />
+                                    <img src="https://website-files.dayarathna.me/rcsl/reservation/icons/transmission.png" alt="Transmission" className="h-[1.5625rem] object-contain" />
                                     <p className="!text-[0.8125rem]">{vehicle.transmission === "automatic" ? "AUTO" : "MAN"}</p>
                                 </div>
                                 <div className="flex items-center gap-[0.3125rem]">
-                                    <img src="/images/reservation/icons/suitcases.png" alt="Luggage capacity" className="h-[1.5625rem] object-contain" />
+                                    <img src="https://website-files.dayarathna.me/rcsl/reservation/icons/suitcases.png" alt="Luggage capacity" className="h-[1.5625rem] object-contain" />
                                     <p className="!text-[0.8125rem]">{vehicle.luggageCapacity}</p>
                                 </div>
                             </div>

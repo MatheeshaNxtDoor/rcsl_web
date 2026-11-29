@@ -1,6 +1,5 @@
 'use client';
 
-import Image from "next/image";
 import { useTranslations } from "next-intl";
 import type { CarCategory, Filters } from "./types";
 
@@ -30,12 +29,12 @@ const CAR_CATEGORY_OPTIONS: {
     labelKey: string;
     image: string;
 }[] = [
-        { value: "small_cars", labelKey: "small_cars", image: "/images/reservation/city_cars.png" },
-        { value: "medium_cars", labelKey: "medium_cars", image: "/images/reservation/station_wagons.png" },
-        { value: "suvs", labelKey: "suvs", image: "/images/reservation/suvs.png" },
-        { value: "premium", labelKey: "premium", image: "/images/reservation/premium.png" },
-        { value: "people_carrier", labelKey: "people_carrier", image: "/images/reservation/vans.png" },
-        { value: "minivan", labelKey: "minivan", image: "/images/reservation/minivans.png" },
+        { value: "small_cars", labelKey: "small_cars", image: "https://website-files.dayarathna.me/rcsl/reservation/city_cars.png" },
+        { value: "medium_cars", labelKey: "medium_cars", image: "https://website-files.dayarathna.me/rcsl/reservation/station_wagons.png" },
+        { value: "suvs", labelKey: "suvs", image: "https://website-files.dayarathna.me/rcsl/reservation/suvs.png" },
+        { value: "premium", labelKey: "premium", image: "https://website-files.dayarathna.me/rcsl/reservation/premium.png" },
+        { value: "people_carrier", labelKey: "people_carrier", image: "https://website-files.dayarathna.me/rcsl/reservation/vans.png" },
+        { value: "minivan", labelKey: "minivan", image: "https://website-files.dayarathna.me/rcsl/reservation/minivans.png" },
     ];
 
 
@@ -68,7 +67,7 @@ export default function VehiclesCategory({
                             : "border-transparent bg-white hover:border-[#D9D9D9]"
                             }`}
                     >
-                        <Image
+                        <img
                             src={option.image}
                             alt={t(`filters.car_category.${option.labelKey}`)}
                             width={96}

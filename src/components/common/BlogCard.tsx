@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 
 interface BlogCardProps {
@@ -20,6 +19,10 @@ export default function BlogCard({
     category,
     createdAt,
 }: BlogCardProps) {
+    const resolvedBanner = bannerImage?.startsWith("/images/")
+        ? bannerImage.replace("/images/", "https://website-files.dayarathna.me/rcsl/")
+        : bannerImage;
+
     const formattedDate = createdAt
         ? new Date(createdAt).toLocaleDateString(
             locale === "ru" ? "ru-RU" : locale === "fr" ? "fr-FR" : "en-US",
@@ -38,13 +41,11 @@ export default function BlogCard({
         >
             {/* Banner Image Container */}
             <div className="relative w-full aspect-[16/10] overflow-hidden rounded-[0.625rem] bg-[#EDEDED]">
-                {bannerImage ? (
-                    <Image
-                        src={bannerImage}
+                {resolvedBanner ? (
+                    <img
+                        src={resolvedBanner}
                         alt={title}
-                        fill
-                        sizes="(max-width: 768px) 100vw, 50vw"
-                        className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                        className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
                     />
                 ) : (
                     <div className="flex h-full w-full items-center justify-center bg-linear-to-br from-[#E6E1E8] to-[#D5CBD8] text-[#601B59] font-medium text-sm">

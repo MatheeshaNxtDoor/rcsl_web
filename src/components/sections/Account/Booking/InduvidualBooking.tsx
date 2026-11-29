@@ -331,23 +331,23 @@ export default function InduvidualBooking({ bookingId }: BookingClientViewProps)
                             </div>
                             <div className="relative flex flex-wrap items-center gap-3 sm:gap-[1.5625rem]">
                                 <div className="relative flex max-h-[1.5625rem] flex-row items-center justify-center gap-[0.3125rem]">
-                                    <img src="/images/reservation/icons/air_conditioning.png" alt="Air conditioning" className="h-[1rem] object-contain" />
+                                    <img src="https://website-files.dayarathna.me/rcsl/reservation/icons/air_conditioning.png" alt="Air conditioning" className="h-[1rem] object-contain" />
                                     <p className="!text-[0.8125rem]">{bookingData?.airConditioning ? "A/C" : "NO"}</p>
                                 </div>
                                 <div className="relative flex max-h-[1.5625rem] flex-row items-center justify-center gap-[0.3125rem]">
-                                    <img src="/images/reservation/icons/doors.png" alt="Doors" className="h-[1rem] object-contain" />
+                                    <img src="https://website-files.dayarathna.me/rcsl/reservation/icons/doors.png" alt="Doors" className="h-[1rem] object-contain" />
                                     <p className="!text-[0.8125rem]">{bookingData?.doors ?? 0}</p>
                                 </div>
                                 <div className="relative flex max-h-[1.5625rem] flex-row items-center justify-center gap-[0.3125rem]">
-                                    <img src="/images/reservation/icons/seats.png" alt="Seats" className="h-[1rem] object-contain" />
+                                    <img src="https://website-files.dayarathna.me/rcsl/reservation/icons/seats.png" alt="Seats" className="h-[1rem] object-contain" />
                                     <p className="!text-[0.8125rem]">{bookingData?.seats ?? 0}</p>
                                 </div>
                                 <div className="relative flex max-h-[1.5625rem] flex-row items-center justify-center gap-[0.3125rem]">
-                                    <img src="/images/reservation/icons/transmission.png" alt="Transmission" className="h-[1rem] object-contain" />
+                                    <img src="https://website-files.dayarathna.me/rcsl/reservation/icons/transmission.png" alt="Transmission" className="h-[1rem] object-contain" />
                                     <p className="!text-[0.8125rem]">{bookingData?.transmission === "automatic" ? "AUTO" : "MAN"}</p>
                                 </div>
                                 <div className="relative flex max-h-[1.5625rem] flex-row items-center justify-center gap-[0.3125rem]">
-                                    <img src="/images/reservation/icons/suitcases.png" alt="Luggage capacity" className="h-[1rem] object-contain" />
+                                    <img src="https://website-files.dayarathna.me/rcsl/reservation/icons/suitcases.png" alt="Luggage capacity" className="h-[1rem] object-contain" />
                                     <p className="!text-[0.8125rem]">{bookingData?.luggageCapacity ?? bookingData?.bags ?? 0}</p>
                                 </div>
                             </div>
@@ -521,7 +521,7 @@ export default function InduvidualBooking({ bookingId }: BookingClientViewProps)
                                                 <div className="flex flex-row gap-[0.3125rem]">
                                                     <p className="!text-[0.75rem]">{currencySymbol} {formatAmount(rentalPackage.unitPrice)}</p>
 
-                                                     <p className="!text-[0.75rem]">/ {t('reservation_page.day')}</p>
+                                                    <p className="!text-[0.75rem]">/ {t('reservation_page.day')}</p>
                                                     <p className="!text-[0.75rem]">x</p>
                                                     <p className="!text-[0.75rem]">{t('induvidual_booking_page.rental_duration.days', { days: bookingData?.totalDays ?? 0 })}</p>
                                                 </div>

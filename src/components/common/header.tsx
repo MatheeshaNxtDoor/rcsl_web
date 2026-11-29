@@ -2,7 +2,6 @@
 
 import { useState, useRef, useEffect } from 'react';
 import { createPortal } from 'react-dom';
-import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { useLocale, useTranslations } from 'next-intl';
@@ -327,16 +326,13 @@ export default function Header({ variant = 'white' }: HeaderProps) {
                         <div className="relative max-w-[90rem] w-full flex flex-row items-center justify-between px-4 sm:px-6 md:px-[3.125rem]">
                             {/* Logo */}
                             <Link href={localizedPath('/')} className="flex flex-row items-center">
-                                <Image
-                                    width={2000}
-                                    height={1000}
+                                <img
                                     src={
                                         isBlack
-                                            ? '/images/common/logo-dark-rcsl.png'
-                                            : '/images/common/logo-white-rcsl.png'
+                                            ? 'https://website-files.dayarathna.me/rcsl/common/logo-dark-rcsl.png'
+                                            : 'https://website-files.dayarathna.me/rcsl/common/logo-white-rcsl.png'
                                     }
                                     alt="Rental Cars Sri Lanka"
-                                    priority
                                     className="object-contain w-[7rem] h-[4.25rem] sm:w-[8.125rem] sm:h-[5.125rem]"
                                 />
                             </Link>

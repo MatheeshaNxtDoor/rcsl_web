@@ -1,5 +1,4 @@
 import { getTranslations } from "next-intl/server";
-import Image from "next/image";
 
 export default async function Fleet() {
   const t = await getTranslations("home_page");
@@ -17,8 +16,8 @@ export default async function Fleet() {
         <div className="relative grid w-full grid-cols-1 gap-4 sm:gap-5 lg:grid-cols-3 lg:grid-rows-4 lg:gap-[1.5625rem]">
           <div className="grid min-w-0 grid-cols-1 gap-4 rounded-[0.625rem] bg-[#F2F2F2] p-4 sm:gap-5 sm:p-5 lg:col-span-2 lg:row-span-2 lg:grid-cols-2 lg:gap-[1.5625rem] lg:p-0">
             <div className="flex min-w-0 flex-col items-center justify-start gap-[1.5625rem] p-2 sm:p-4 lg:items-start lg:p-[1.5625rem]">
-              <Image
-                src="/images/fleet/city_car.png"
+              <img
+                src="https://website-files.dayarathna.me/rcsl/fleet/city_car.png"
                 alt="City Car"
                 width={380}
                 height={304}
@@ -31,8 +30,8 @@ export default async function Fleet() {
             </div>
 
             <div className="flex min-w-0 flex-col items-center justify-start gap-[1.5625rem] p-2 sm:p-4 lg:items-start lg:p-[1.5625rem]">
-              <Image
-                src="/images/fleet/station_wagon.png"
+              <img
+                src="https://website-files.dayarathna.me/rcsl/fleet/station_wagon.png"
                 alt="Station Wagon"
                 width={380}
                 height={304}
@@ -47,8 +46,8 @@ export default async function Fleet() {
 
           <div className="min-w-0 rounded-[0.625rem] bg-[#F2F2F2] lg:col-span-1 lg:row-span-2">
             <div className="flex h-full min-w-0 flex-col items-center justify-start gap-[1.5625rem] p-5 sm:p-6 lg:items-start lg:p-[1.5625rem]">
-              <Image
-                src="/images/fleet/suv.png"
+              <img
+                src="https://website-files.dayarathna.me/rcsl/fleet/suv.png"
                 alt="SUV"
                 width={380}
                 height={304}
@@ -63,8 +62,8 @@ export default async function Fleet() {
 
           <div className="min-w-0 rounded-[0.625rem] bg-[#F2F2F2] lg:col-span-1 lg:row-span-2">
             <div className="flex h-full min-w-0 flex-col items-center justify-start gap-[1.5625rem] p-5 sm:p-6 lg:items-start lg:p-[1.5625rem]">
-              <Image
-                src="/images/fleet/premium.png"
+              <img
+                src="https://website-files.dayarathna.me/rcsl/fleet/premium.png"
                 alt="Premium Car"
                 width={380}
                 height={304}
@@ -79,8 +78,8 @@ export default async function Fleet() {
 
           <div className="grid min-w-0 grid-cols-1 gap-4 rounded-[0.625rem] bg-[#F2F2F2] p-4 sm:gap-5 sm:p-5 lg:col-span-2 lg:row-span-2 lg:grid-cols-2 lg:gap-[1.5625rem] lg:p-0">
             <div className="flex min-w-0 flex-col items-center justify-start gap-[1.5625rem] p-2 sm:p-4 lg:items-start lg:p-[1.5625rem]">
-              <Image
-                src="/images/fleet/vans.png"
+              <img
+                src="https://website-files.dayarathna.me/rcsl/fleet/vans.png"
                 alt="Vans"
                 width={380}
                 height={304}
@@ -93,8 +92,8 @@ export default async function Fleet() {
             </div>
 
             <div className="flex min-w-0 flex-col items-center justify-start gap-[1.5625rem] p-2 sm:p-4 lg:items-start lg:p-[1.5625rem]">
-              <Image
-                src="/images/fleet/minivan.png"
+              <img
+                src="https://website-files.dayarathna.me/rcsl/fleet/minivan.png"
                 alt="Mini Vans"
                 width={380}
                 height={304}

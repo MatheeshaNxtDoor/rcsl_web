@@ -1,5 +1,4 @@
 import { getTranslations } from "next-intl/server";
-import Image from "next/image";
 
 export default async function Features() {
     const t = await getTranslations("business_page.features_section");
@@ -15,8 +14,8 @@ export default async function Features() {
 
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-6 lg:grid-rows-3 lg:gap-[1.5625rem]">
                     <div className="flex min-h-[20rem] min-w-0 flex-col items-center justify-center gap-5 rounded-[0.625rem] border border-[#D9D9D9] p-6 sm:min-h-[22rem] lg:col-span-2 lg:row-span-2 lg:min-h-[24rem]">
-                        <Image
-                            src="/images/features/date.png"
+                        <img
+                            src="https://website-files.dayarathna.me/rcsl/features/date.png"
                             alt="Flexible Rental Terms"
                             width={120}
                             height={120}
@@ -29,8 +28,8 @@ export default async function Features() {
                     </div>
 
                     <div className="flex min-h-[20rem] min-w-0 flex-col items-center justify-center gap-5 rounded-[0.625rem] border border-[#D9D9D9] p-6 sm:min-h-[22rem] lg:col-span-2 lg:row-span-2 lg:min-h-[24rem]">
-                        <Image
-                            src="/images/features/pricetag.png"
+                        <img
+                            src="https://website-files.dayarathna.me/rcsl/features/pricetag.png"
                             alt="Business Ready Rates"
                             width={120}
                             height={120}
@@ -43,8 +42,8 @@ export default async function Features() {
                     </div>
 
                     <div className="flex min-h-[20rem] min-w-0 flex-col items-center justify-center gap-5 rounded-[0.625rem] border border-[#D9D9D9] p-6 sm:min-h-[22rem] lg:col-span-2 lg:row-span-2 lg:min-h-[24rem]">
-                        <Image
-                            src="/images/features/help-desk.png"
+                        <img
+                            src="https://website-files.dayarathna.me/rcsl/features/help-desk.png"
                             alt="Dedicated Support"
                             width={120}
                             height={120}
@@ -57,8 +56,8 @@ export default async function Features() {
                     </div>
 
                     <div className="flex min-w-0 flex-col items-center justify-center gap-5 rounded-[0.625rem] border border-[#D9D9D9] p-6 sm:col-span-2 lg:col-span-3 lg:flex-row lg:gap-[1.5625rem]">
-                        <Image
-                            src="/images/features/computer.png"
+                        <img
+                            src="https://website-files.dayarathna.me/rcsl/features/computer.png"
                             alt="Online Check-in"
                             width={120}
                             height={120}
@@ -71,8 +70,8 @@ export default async function Features() {
                     </div>
 
                     <div className="flex min-w-0 flex-col items-center justify-center gap-5 rounded-[0.625rem] border border-[#D9D9D9] p-6 sm:col-span-2 lg:col-span-3 lg:flex-row lg:gap-[1.5625rem]">
-                        <Image
-                            src="/images/features/payment-approved.png"
+                        <img
+                            src="https://website-files.dayarathna.me/rcsl/features/payment-approved.png"
                             alt="E-Invoicing"
                             width={120}
                             height={120}

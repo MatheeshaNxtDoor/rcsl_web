@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { and, asc, desc, eq, ne } from "drizzle-orm";
@@ -136,7 +135,10 @@ export default async function SingleOfferPage({ params }: SingleOfferPageProps) 
         offer.offerEyebrowTag?.en ||
         "Special Offer";
 
-    const bannerImage = offer.bannerImage || "/images/offers/airport-offer.jpg";
+    const rawBannerImage = offer.bannerImage || "/images/offers/airport-offer.jpg";
+    const bannerImage = rawBannerImage.startsWith("/images/")
+        ? rawBannerImage.replace("/images/", "https://website-files.dayarathna.me/rcsl/")
+        : rawBannerImage;
     const targetLink = offer.externalLink || "/reserve";
 
     const claimButtonText =
@@ -275,13 +277,10 @@ export default async function SingleOfferPage({ params }: SingleOfferPageProps) 
 
                     {/* Banner Image */}
                     <div className="relative w-full aspect-[16/9] overflow-hidden rounded-[1rem] bg-[#EDEDED] my-[2.5rem]">
-                        <Image
+                        <img
                             src={bannerImage}
                             alt={title}
-                            fill
-                            priority
-                            sizes="(max-width: 1024px) 100vw, 900px"
-                            className="object-cover"
+                            className="w-full h-full object-cover"
                         />
                     </div>
 

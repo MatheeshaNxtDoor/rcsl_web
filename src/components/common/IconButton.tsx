@@ -1,4 +1,3 @@
-import Image from "next/image";
 import {ButtonHTMLAttributes, ReactNode} from "react";
 
 interface IconButtonProps
@@ -16,14 +15,18 @@ export default function IconButton({
   type = "button",
   ...props
 }: IconButtonProps) {
+  const resolvedIcon = icon?.startsWith("/images/")
+    ? icon.replace("/images/", "https://website-files.dayarathna.me/rcsl/")
+    : icon;
+
   return (
     <button
       type={type}
       {...props}
       className={`flex min-h-[3.25rem] w-full items-center justify-center gap-4 rounded-[0.625rem] border border-[#D9D9D9] bg-white px-6 text-[1rem] font-medium text-black transition-colors duration-300 hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-50 ${className}`}
     >
-      <Image
-        src={icon}
+      <img
+        src={resolvedIcon}
         alt={iconAlt}
         width={30}
         height={30}

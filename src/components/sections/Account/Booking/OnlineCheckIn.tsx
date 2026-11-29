@@ -313,11 +313,10 @@ function CountrySelect({ value, onChange }: CountrySelectProps) {
                                                 setIsOpen(false);
                                                 setSearchQuery('');
                                             }}
-                                            className={`flex w-full cursor-pointer items-center justify-between px-3.5 py-3 text-left text-sm transition-colors lg:py-2 ${
-                                                isSelected
+                                            className={`flex w-full cursor-pointer items-center justify-between px-3.5 py-3 text-left text-sm transition-colors lg:py-2 ${isSelected
                                                     ? 'bg-[#761B6F]/10 font-bold text-[#761B6F]'
                                                     : 'font-normal text-gray-800 hover:bg-[#761B6F]/5'
-                                            }`}
+                                                }`}
                                         >
                                             <div className="flex items-center gap-2.5 min-w-0">
                                                 <img
@@ -786,23 +785,23 @@ export default function OnlineCheckIn({ bookingId }: OnlineCheckInClientProps) {
                             </div>
                             <div className="relative flex flex-wrap items-center gap-3 sm:gap-[1.5625rem]">
                                 <div className="relative flex max-h-[1.5625rem] flex-row items-center justify-center gap-[0.3125rem]">
-                                    <img src="/images/reservation/icons/air_conditioning.png" alt="Air conditioning" className="h-[1rem] object-contain" />
+                                    <img src="https://website-files.dayarathna.me/rcsl/reservation/icons/air_conditioning.png" alt="Air conditioning" className="h-[1rem] object-contain" />
                                     <p className="!text-[0.8125rem]">{airConditioning ? "A/C" : "NO"}</p>
                                 </div>
                                 <div className="relative flex max-h-[1.5625rem] flex-row items-center justify-center gap-[0.3125rem]">
-                                    <img src="/images/reservation/icons/doors.png" alt="Doors" className="h-[1rem] object-contain" />
+                                    <img src="https://website-files.dayarathna.me/rcsl/reservation/icons/doors.png" alt="Doors" className="h-[1rem] object-contain" />
                                     <p className="!text-[0.8125rem]">{doors ?? 0}</p>
                                 </div>
                                 <div className="relative flex max-h-[1.5625rem] flex-row items-center justify-center gap-[0.3125rem]">
-                                    <img src="/images/reservation/icons/seats.png" alt="Seats" className="h-[1rem] object-contain" />
+                                    <img src="https://website-files.dayarathna.me/rcsl/reservation/icons/seats.png" alt="Seats" className="h-[1rem] object-contain" />
                                     <p className="!text-[0.8125rem]">{seats ?? 0}</p>
                                 </div>
                                 <div className="relative flex max-h-[1.5625rem] flex-row items-center justify-center gap-[0.3125rem]">
-                                    <img src="/images/reservation/icons/transmission.png" alt="Transmission" className="h-[1rem] object-contain" />
+                                    <img src="https://website-files.dayarathna.me/rcsl/reservation/icons/transmission.png" alt="Transmission" className="h-[1rem] object-contain" />
                                     <p className="!text-[0.8125rem]">{transmission === "automatic" ? "AUTO" : "MAN"}</p>
                                 </div>
                                 <div className="relative flex max-h-[1.5625rem] flex-row items-center justify-center gap-[0.3125rem]">
-                                    <img src="/images/reservation/icons/suitcases.png" alt="Luggage capacity" className="h-[1rem] object-contain" />
+                                    <img src="https://website-files.dayarathna.me/rcsl/reservation/icons/suitcases.png" alt="Luggage capacity" className="h-[1rem] object-contain" />
                                     <p className="!text-[0.8125rem]">{luggageCapacity ?? 0}</p>
                                 </div>
                             </div>

@@ -115,7 +115,7 @@ export default function VehiclesList({
                                         <div className="relative flex flex-wrap items-center gap-3 sm:gap-[1.5625rem]">
                                             <div className="relative flex max-h-[1.5625rem] flex-row items-center justify-center gap-[0.3125rem]">
                                                 <img
-                                                    src="/images/reservation/icons/air_conditioning.png"
+                                                    src="https://website-files.dayarathna.me/rcsl/reservation/icons/air_conditioning.png"
                                                     alt="Air conditioning"
                                                     className="h-[1rem] object-contain"
                                                 />
@@ -125,7 +125,7 @@ export default function VehiclesList({
                                             </div>
                                             <div className="relative flex max-h-[1.5625rem] flex-row items-center justify-center gap-[0.3125rem]">
                                                 <img
-                                                    src="/images/reservation/icons/doors.png"
+                                                    src="https://website-files.dayarathna.me/rcsl/reservation/icons/doors.png"
                                                     alt="Doors"
                                                     className="h-[1rem] object-contain"
                                                 />
@@ -133,7 +133,7 @@ export default function VehiclesList({
                                             </div>
                                             <div className="relative flex max-h-[1.5625rem] flex-row items-center justify-center gap-[0.3125rem]">
                                                 <img
-                                                    src="/images/reservation/icons/seats.png"
+                                                    src="https://website-files.dayarathna.me/rcsl/reservation/icons/seats.png"
                                                     alt="Seats"
                                                     className="h-[1rem] object-contain"
                                                 />
@@ -141,7 +141,7 @@ export default function VehiclesList({
                                             </div>
                                             <div className="relative flex max-h-[1.5625rem] flex-row items-center justify-center gap-[0.3125rem]">
                                                 <img
-                                                    src="/images/reservation/icons/transmission.png"
+                                                    src="https://website-files.dayarathna.me/rcsl/reservation/icons/transmission.png"
                                                     alt="Transmission"
                                                     className="h-[1rem] object-contain"
                                                 />
@@ -151,7 +151,7 @@ export default function VehiclesList({
                                             </div>
                                             <div className="relative flex max-h-[1.5625rem] flex-row items-center justify-center gap-[0.3125rem]">
                                                 <img
-                                                    src="/images/reservation/icons/suitcases.png"
+                                                    src="https://website-files.dayarathna.me/rcsl/reservation/icons/suitcases.png"
                                                     alt="Luggage capacity"
                                                     className="h-[1rem] object-contain"
                                                 />

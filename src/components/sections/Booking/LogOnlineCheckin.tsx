@@ -4,7 +4,6 @@ import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { FormEvent } from "react";
-import Image from "next/image";
 import Button from "@/components/common/Button";
 
 export default function OnlineCheckInForm() {
@@ -44,8 +43,8 @@ export default function OnlineCheckInForm() {
     return (
         <div className="w-fit-content h-fit-content flex flex-col justify-center items-top relative">
             <div className="flex flex-col justify-center items-center relative pb-[0.625rem]">
-                <Image
-                    src="/images/common/logo-dark-rcsl.png"
+                <img
+                    src="https://website-files.dayarathna.me/rcsl/common/logo-dark-rcsl.png"
                     alt="Rental Cars Sri Lanka Logo"
                     width={91}
                     height={63}

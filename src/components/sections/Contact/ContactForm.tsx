@@ -1,5 +1,4 @@
 "use client";
-import Image from "next/image";
 import Link from "next/link";
 import { FormEvent, useState } from "react";
 import { useTranslations } from "next-intl";
@@ -190,8 +189,8 @@ export default function ContactForm() {
             <div className="w-full lg:w-[22rem] lg:shrink-0 min-h-[100px] flex flex-col sm:grid sm:grid-cols-2 lg:flex lg:flex-col gap-4 sm:gap-[1.5625rem] relative">
                 <div className="relative flex flex-row min-h-[6.5rem] sm:min-h-[7.8125rem] rounded-[0.625rem] p-4 sm:p-[1.5625rem] gap-3 sm:gap-[1.5625rem] border border-[#D9D9D9] bg-white items-center">
                     <div className="flex flex-row items-center gap-[0.625rem] shrink-0">
-                        <Image
-                            src="/images/common/telephone.png"
+                        <img
+                            src="https://website-files.dayarathna.me/rcsl/common/telephone.png"
                             alt="Telephone"
                             width={65}
                             height={65}
@@ -208,8 +207,8 @@ export default function ContactForm() {
 
                 <div className="relative flex flex-row min-h-[6.5rem] sm:min-h-[7.8125rem] rounded-[0.625rem] p-4 sm:p-[1.5625rem] gap-3 sm:gap-[1.5625rem] border border-[#D9D9D9] bg-white items-center">
                     <div className="flex flex-row items-center gap-[0.625rem] shrink-0">
-                        <Image
-                            src="/images/common/email.png"
+                        <img
+                            src="https://website-files.dayarathna.me/rcsl/common/email.png"
                             alt="Email"
                             width={65}
                             height={65}
@@ -226,8 +225,8 @@ export default function ContactForm() {
 
                 <div className="relative flex flex-row min-h-[6.5rem] sm:min-h-[7.8125rem] rounded-[0.625rem] p-4 sm:p-[1.5625rem] gap-3 sm:gap-[1.5625rem] border border-[#D9D9D9] bg-white items-center">
                     <div className="flex flex-row items-center gap-[0.625rem] shrink-0">
-                        <Image
-                            src="/images/common/placeholder.png"
+                        <img
+                            src="https://website-files.dayarathna.me/rcsl/common/placeholder.png"
                             alt="Location"
                             width={65}
                             height={65}

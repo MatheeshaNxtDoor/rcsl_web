@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
 import { useLocale } from "next-intl";
 import {
@@ -105,13 +104,12 @@ export default function AdminSidebar({ name, email, image }: AdminSidebarProps) 
         <aside className="flex w-[16.25rem] shrink-0 flex-col border-r border-[#D9D9D9] bg-white">
             {/* Brand */}
             <div className="flex items-center gap-[0.625rem] px-[1.5625rem] py-[1.5625rem]">
-                <Image
-                    src="/images/common/logo-dark-rcsl.png"
+                <img
+                    src="https://website-files.dayarathna.me/rcsl/common/logo-dark-rcsl.png"
                     alt="Rental Cars Sri Lanka Logo"
                     width={91}
                     height={63}
                     className="w-[4.375rem] h-auto object-contain"
-                    priority
                 />
                 <span className="rounded-[0.3125rem] bg-[#601B59] px-[0.5rem] py-[0.1875rem] text-[0.75rem] font-semibold tracking-wide text-white">
                     ADMIN
@@ -235,7 +233,7 @@ export default function AdminSidebar({ name, email, image }: AdminSidebarProps) 
 
                 <div className="flex items-center gap-[0.75rem] rounded-[0.5rem] bg-[#F7F5F8] px-[0.9375rem] py-[0.75rem]">
                     {image ? (
-                        <Image
+                        <img
                             src={image}
                             alt={name}
                             width={36}

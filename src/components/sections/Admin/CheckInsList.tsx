@@ -1,7 +1,6 @@
 'use client';
 
 import { useState, useTransition } from "react";
-import Image from "next/image";
 import {
     AlertCircle,
     Calendar,
