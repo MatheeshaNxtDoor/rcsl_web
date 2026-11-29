@@ -52,20 +52,36 @@ export async function GET() {
       liveRates[code] = hqRatesMap[code] ?? FALLBACK_RATES[code] ?? 1;
     });
 
-    return NextResponse.json({
-      success: true,
-      base: 'USD',
-      rates: liveRates,
-      timestamp: Date.now(),
-    });
+    return NextResponse.json(
+      {
+        success: true,
+        base: 'USD',
+        rates: liveRates,
+        timestamp: Date.now(),
+      },
+      {
+        status: 200,
+        headers: {
+          'Cache-Control': 'public, s-maxage=3600, stale-while-revalidate=86400',
+        },
+      }
+    );
   } catch (error) {
     console.error('Failed to fetch live exchange rates from HQ, using fallbacks:', error);
-    return NextResponse.json({
-      success: true,
-      base: 'USD',
-      rates: FALLBACK_RATES,
-      timestamp: Date.now(),
-      fallback: true,
-    });
+    return NextResponse.json(
+      {
+        success: true,
+        base: 'USD',
+        rates: FALLBACK_RATES,
+        timestamp: Date.now(),
+        fallback: true,
+      },
+      {
+        status: 200,
+        headers: {
+          'Cache-Control': 'public, s-maxage=300, stale-while-revalidate=600',
+        },
+      }
+    );
   }
 }

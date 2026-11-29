@@ -10,7 +10,12 @@ export async function GET() {
                 success: true,
                 locations,
             },
-            { status: 200 }
+            {
+                status: 200,
+                headers: {
+                    "Cache-Control": "public, s-maxage=86400, stale-while-revalidate=43200",
+                },
+            }
         );
     } catch (error) {
         console.error("Reservation API Error whilist obtaining Locations:", error);
