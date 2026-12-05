@@ -48,7 +48,7 @@ export async function POST(request: NextRequest) {
         }
 
         const totalNum = Number(totalAmount ?? 0);
-        const partialNum = totalNum * 0.5;
+        const partialNum = totalNum * 0.25;
         // If partial payment is possible (<= 2000), allow online payment link.
         // If neither partial nor full payment is possible (> 2000) OR paymentType is full and totalNum > 2000,
         // mark as exceedsLimit so HQ is called without generating a payment link.

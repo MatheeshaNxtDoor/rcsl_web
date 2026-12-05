@@ -28,7 +28,7 @@ export default function PaymentSection({
   const t = useTranslations('');
   const { formatCurrency, selectedCurrency } = useCurrency();
 
-  const partialPrice = totalPrice * 0.5;
+  const partialPrice = totalPrice * 0.25;
 
   const isFullOverLimit = totalPrice > 2000;
   const isPartialOverLimit = partialPrice > 2000;
