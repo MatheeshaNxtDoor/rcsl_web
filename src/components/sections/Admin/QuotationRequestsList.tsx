@@ -31,6 +31,7 @@ export type QuotationRequestItem = {
     averageRentDuration: string;
     whatTypeOfVehicles: string;
     employees: string;
+    rentalType: string;
     createdAt: Date;
 };
 
@@ -72,6 +73,7 @@ export default function QuotationRequestsList({
             (item.companyName && item.companyName.toLowerCase().includes(query)) ||
             (item.position && item.position.toLowerCase().includes(query)) ||
             (item.whatTypeOfVehicles && item.whatTypeOfVehicles.toLowerCase().includes(query)) ||
+            (item.rentalType && item.rentalType.toLowerCase().includes(query)) ||
             item.message.toLowerCase().includes(query)
         );
     });
@@ -330,6 +332,12 @@ export default function QuotationRequestsList({
                                         <span className="block text-[0.6875rem] text-[#7A7A7A]">Company Size</span>
                                         <span className="mt-[0.125rem] block font-semibold text-[#1A1A1A]">
                                             {formatLabel(selectedItem.employees)}
+                                        </span>
+                                    </div>
+                                    <div className="col-span-1 row-span-1 rounded-[0.5rem] border border-[#E6E1E8] bg-[#FDFCFD] p-[0.75rem]">
+                                        <span className="block text-[0.6875rem] text-[#7A7A7A]">Rental Type</span>
+                                        <span className="mt-[0.125rem] block font-semibold text-[#1A1A1A]">
+                                            {formatLabel(selectedItem.rentalType)}
                                         </span>
                                     </div>
                                 </div>

@@ -365,6 +365,11 @@
                     "answer_two": "От 20 до 50 человек",
                     "answer_three": "Более 50 человек"
                 },
+                "rental_types": {
+                    "title": "Выберите тип аренды",
+                    "with_driver": "С водителем",
+                    "without_driver": "Без водителя"
+                },
                 "cta_button": "Продолжить"
             },
             "second_step": {

@@ -365,6 +365,11 @@
                     "answer_two": "20 à 50 personnes",
                     "answer_three": "Plus de 50 personnes"
                 },
+                "rental_types": {
+                    "title": "Choisissez votre type de location",
+                    "with_driver": "Avec chauffeur",
+                    "without_driver": "Sans chauffeur"
+                },
                 "cta_button": "Continuer"
             },
             "second_step": {

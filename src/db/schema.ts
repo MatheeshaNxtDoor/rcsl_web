@@ -397,6 +397,7 @@ export const quotationRequests = pgTable("quotation_requests", {
   averageRentDuration: text("average_rent_duration").notNull().default("1_to_4"),
   whatTypeOfVehicles: text("type_of_vehicles").notNull().default("city_cars"),
   employees: text("employees").notNull().default("1_to_20"),
+  rentalType: text("rental_type").notNull().default("with_driver"),
 
   createdAt: timestamp("created_at")
     .notNull()

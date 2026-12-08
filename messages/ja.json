@@ -365,6 +365,11 @@
                     "answer_two": "20〜50名",
                     "answer_three": "50名以上"
                 },
+                "rental_types": {
+                    "title": "レンタルタイプを選択",
+                    "with_driver": "ドライバー付き",
+                    "without_driver": "ドライバーなし"
+                },
                 "cta_button": "次へ進む"
             },
             "second_step": {

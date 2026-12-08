@@ -26,6 +26,7 @@ export async function POST(request: NextRequest) {
                 .filter(Boolean)
             : [];
         const employees = String(body.employees ?? "").trim();
+        const rentalType = String(body.rentalType ?? "").trim();
 
         if (
             !fullName ||
@@ -34,7 +35,8 @@ export async function POST(request: NextRequest) {
             !averageRentals ||
             !averageDuration ||
             vehicleTypes.length === 0 ||
-            !employees
+            !employees ||
+            !rentalType
         ) {
             return NextResponse.json(
                 { error: "Missing required fields" },
@@ -63,6 +65,7 @@ export async function POST(request: NextRequest) {
                 // Multi-select vehicle types, stored as a comma-separated list
                 whatTypeOfVehicles: vehicleTypes.join(","),
                 employees,
+                rentalType,
             })
             .returning();
 

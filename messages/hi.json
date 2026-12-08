@@ -365,6 +365,11 @@
                     "answer_two": "20 से 50 लोग",
                     "answer_three": "50+ लोग"
                 },
+                "rental_types": {
+                    "title": "अपना रेंटल प्रकार चुनें",
+                    "with_driver": "ड्राइवर के साथ",
+                    "without_driver": "ड्राइवर के बिना"
+                },
                 "cta_button": "जारी रखें"
             },
             "second_step": {

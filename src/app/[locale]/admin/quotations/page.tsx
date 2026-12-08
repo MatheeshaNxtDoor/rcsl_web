@@ -22,6 +22,7 @@ export default async function QuotationRequestsPage() {
             averageRentDuration: quotationRequests.averageRentDuration,
             whatTypeOfVehicles: quotationRequests.whatTypeOfVehicles,
             employees: quotationRequests.employees,
+            rentalType: quotationRequests.rentalType,
             createdAt: quotationRequests.createdAt,
         })
         .from(quotationRequests)

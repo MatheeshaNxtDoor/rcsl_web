@@ -365,6 +365,11 @@
                     "answer_two": "20 to 50 People",
                     "answer_three": "50+ People"
                 },
+                "rental_types": {
+                    "title": "Choose your rental type",
+                    "with_driver": "With Driver",
+                    "without_driver": "Without Driver"
+                },
                 "cta_button": "Continue"
             },
             "second_step": {

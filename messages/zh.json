@@ -365,6 +365,11 @@
                     "answer_two": "20 至 50 人",
                     "answer_three": "50 人以上"
                 },
+                "rental_types": {
+                    "title": "选择租车类型",
+                    "with_driver": "含司机",
+                    "without_driver": "不含司机"
+                },
                 "cta_button": "继续"
             },
             "second_step": {

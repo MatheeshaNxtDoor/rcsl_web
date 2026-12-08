@@ -365,6 +365,11 @@
                     "answer_two": "Od 20 do 50 osób",
                     "answer_three": "Powyżej 50 osób"
                 },
+                "rental_types": {
+                    "title": "Wybierz typ wynajmu",
+                    "with_driver": "Z kierowcą",
+                    "without_driver": "Bez kierowcy"
+                },
                 "cta_button": "Kontynuuj"
             },
             "second_step": {

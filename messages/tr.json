@@ -365,6 +365,11 @@
                     "answer_two": "20 ila 50 kişi",
                     "answer_three": "50+ kişi"
                 },
+                "rental_types": {
+                    "title": "Kiralama türünüzü seçin",
+                    "with_driver": "Şoförlü",
+                    "without_driver": "Şoförsüz"
+                },
                 "cta_button": "Devam Et"
             },
             "second_step": {
